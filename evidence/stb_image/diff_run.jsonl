@@ -1,0 +1,774 @@
+{"run":"core","cmd":"corpus","subject":"Core","family":"?","seed":1792087313,"cases":834,"compared":0,"unsupported":0,"divergences":0,"c_crash":834,"c_timeout":0,"c_uninit":0,"uninit_dep":0,"pattern_sampled":0,"rust_panic":0,"rust_clean_after_c_crash":834,"secs":168.1}
+{"run":"core","cmd":"corpus","subject":"Core","family":"bmp","seed":1792087313,"cases":252,"compared":18,"unsupported":234,"divergences":0,"c_crash":0,"c_timeout":0,"c_uninit":0,"uninit_dep":0,"pattern_sampled":18,"rust_panic":0,"rust_clean_after_c_crash":0,"secs":168.1}
+{"run":"core","cmd":"corpus","subject":"Core","family":"jpeg","seed":1792087313,"cases":33102,"compared":33102,"unsupported":0,"divergences":0,"c_crash":0,"c_timeout":0,"c_uninit":0,"uninit_dep":120,"pattern_sampled":33102,"rust_panic":0,"rust_clean_after_c_crash":0,"secs":168.1}
+{"run":"core","cmd":"corpus","subject":"Core","family":"png","seed":1792087313,"cases":23436,"compared":23436,"unsupported":0,"divergences":0,"c_crash":0,"c_timeout":0,"c_uninit":0,"uninit_dep":0,"pattern_sampled":23436,"rust_panic":0,"rust_clean_after_c_crash":0,"secs":168.1}
+{"run":"core","cmd":"corpus","subject":"Core","family":"pnm","seed":1792087313,"cases":672,"compared":48,"unsupported":624,"divergences":0,"c_crash":0,"c_timeout":0,"c_uninit":0,"uninit_dep":0,"pattern_sampled":48,"rust_panic":0,"rust_clean_after_c_crash":0,"secs":168.1}
+{"run":"core","cmd":"corpus","subject":"Core","family":"unknown","seed":1792087313,"cases":504,"compared":36,"unsupported":468,"divergences":0,"c_crash":0,"c_timeout":0,"c_uninit":0,"uninit_dep":0,"pattern_sampled":36,"rust_panic":0,"rust_clean_after_c_crash":0,"secs":168.1}
+{"run":"core","cmd":"corpus","counter":"jpeg_c_compared_sse2_vs_scalar","count":33102}
+{"run":"core","cmd":"corpus","counter":"jpeg_c_scalar_crash_where_sse2_ok","count":834}
+{"run":"core","cmd":"corpus","counter":"jpeg_c_sse2_differs_from_scalar","count":2994}
+{"run":"core","cmd":"corpus","counter":"ub_crash_rust_equals_plain_scalar_build","count":834}
+{"run":"core","cmd":"corpus","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: -1964784557 + -189256938 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":48,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=2335 file=ccrash_1c63b6a713213336_97.bin | rust=clean result: 31x29x3"}
+{"run":"core","cmd":"corpus","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: -211067 * -10497 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":78,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=1618 file=ccrash_14f2efc708beac23_79.bin | rust=clean result: 8x10x3"}
+{"run":"core","cmd":"corpus","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: -243472 * -10497 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":48,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=1437 file=ccrash_d60ec4ca2b05cde0_1.bin | rust=clean result: 11x22x3"}
+{"run":"core","cmd":"corpus","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: -325763 * 12586 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":78,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=2626 file=ccrash_76fe264599142c90_1.bin | rust=clean result: 23x30x3"}
+{"run":"core","cmd":"corpus","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: 1169068032 - -1453537032 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":48,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=2093 file=ccrash_30387485dbb24d7a_1.bin | rust=clean error: can't merge dc and ac"}
+{"run":"core","cmd":"corpus","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: 1476009984 + 1595950368 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":78,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=1016 file=ccrash_acc0b07e70a532e6_1.bin | rust=clean result: 25x26x1"}
+{"run":"core","cmd":"corpus","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: 177022 * 12586 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":48,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=604 file=ccrash_357f1a5970fdfe7c_49.bin | rust=clean result: 1x7x1"}
+{"run":"core","cmd":"corpus","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: 284167 * -10497 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":48,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=1851 file=ccrash_0c6f210177e9b620_1.bin | rust=clean result: 33x17x3"}
+{"run":"core","cmd":"corpus","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: 322845 * -8034 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":78,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=1056 file=ccrash_657d90bb77b43350_1.bin | rust=clean error: can't merge dc and ac"}
+{"run":"core","cmd":"corpus","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: 519278 * 4816 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":78,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=899 file=ccrash_968566cdfddc61a5_1.bin | rust=clean result: 40x18x1"}
+{"run":"core","cmd":"corpus","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2517:29: runtime error: signed integer overflow: -1538531109 + -642857421 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2517:29","count":48,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=3439 file= | rust=clean result: 36x33x3"}
+{"run":"core","cmd":"corpus","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2517:29: runtime error: signed integer overflow: 979917799 + 1494230478 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2517:29","count":78,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=3126 file=ccrash_50ecfabd0f727117_79.bin | rust=clean result: 25x20x3"}
+{"run":"core","cmd":"corpus","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2521:29: runtime error: signed integer overflow: 1303628952 + 1304818377 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2521:29","count":78,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=566 file=ccrash_475fa3663a5e0725_1.bin | rust=clean result: 12x16x1"}
+{"run":"core","cmd":"corpus","reason_key":"bmp|<success>","count":12}
+{"run":"core","cmd":"corpus","reason_key":"bmp|bad png sig","count":6}
+{"run":"core","cmd":"corpus","reason_key":"jpeg|<success>","count":25654}
+{"run":"core","cmd":"corpus","reason_key":"jpeg|bad png sig","count":808}
+{"run":"core","cmd":"corpus","reason_key":"jpeg|can't merge dc and ac","count":2082}
+{"run":"core","cmd":"corpus","reason_key":"jpeg|no SOF","count":380}
+{"run":"core","cmd":"corpus","reason_key":"jpeg|only 8-bit","count":58}
+{"run":"core","cmd":"corpus","reason_key":"jpeg|unknown image type","count":4042}
+{"run":"core","cmd":"corpus","reason_key":"jpeg|unknown marker","count":78}
+{"run":"core","cmd":"corpus","reason_key":"png|1/2/4/8/16-bit only","count":141}
+{"run":"core","cmd":"corpus","reason_key":"png|<success>","count":17040}
+{"run":"core","cmd":"corpus","reason_key":"png|bad ctype","count":80}
+{"run":"core","cmd":"corpus","reason_key":"png|bad png sig","count":1793}
+{"run":"core","cmd":"corpus","reason_key":"png|no IDAT","count":58}
+{"run":"core","cmd":"corpus","reason_key":"png|outofdata","count":1960}
+{"run":"core","cmd":"corpus","reason_key":"png|unknown image type","count":2364}
+{"run":"core","cmd":"corpus","reason_key":"pnm|<success>","count":34}
+{"run":"core","cmd":"corpus","reason_key":"pnm|bad png sig","count":11}
+{"run":"core","cmd":"corpus","reason_key":"pnm|unknown image type","count":3}
+{"run":"core","cmd":"corpus","reason_key":"unknown|<success>","count":12}
+{"run":"core","cmd":"corpus","reason_key":"unknown|bad png sig","count":12}
+{"run":"core","cmd":"corpus","reason_key":"unknown|unknown image type","count":12}
+{"run":"core","cmd":"trunc","subject":"Core","family":"?","seed":1792087313,"cases":5579,"compared":0,"unsupported":0,"divergences":0,"c_crash":5579,"c_timeout":0,"c_uninit":0,"uninit_dep":0,"pattern_sampled":0,"rust_panic":0,"rust_clean_after_c_crash":5579,"secs":3754.2}
+{"run":"core","cmd":"trunc","subject":"Core","family":"bmp","seed":1792087313,"cases":6015,"compared":2406,"unsupported":3609,"divergences":0,"c_crash":0,"c_timeout":0,"c_uninit":0,"uninit_dep":0,"pattern_sampled":151,"rust_panic":0,"rust_clean_after_c_crash":0,"secs":3754.2}
+{"run":"core","cmd":"trunc","subject":"Core","family":"jpeg","seed":1792087313,"cases":1736716,"compared":1736703,"unsupported":13,"divergences":0,"c_crash":0,"c_timeout":0,"c_uninit":0,"uninit_dep":26626,"pattern_sampled":108528,"rust_panic":0,"rust_clean_after_c_crash":0,"secs":3754.2}
+{"run":"core","cmd":"trunc","subject":"Core","family":"png","seed":1792087313,"cases":859225,"compared":859225,"unsupported":0,"divergences":0,"c_crash":0,"c_timeout":0,"c_uninit":0,"uninit_dep":0,"pattern_sampled":53697,"rust_panic":0,"rust_clean_after_c_crash":0,"secs":3754.2}
+{"run":"core","cmd":"trunc","subject":"Core","family":"pnm","seed":1792087313,"cases":46515,"compared":18606,"unsupported":27909,"divergences":0,"c_crash":0,"c_timeout":0,"c_uninit":0,"uninit_dep":0,"pattern_sampled":1163,"rust_panic":0,"rust_clean_after_c_crash":0,"secs":3754.2}
+{"run":"core","cmd":"trunc","subject":"Core","family":"unknown","seed":1792087313,"cases":19145,"compared":7658,"unsupported":11487,"divergences":0,"c_crash":0,"c_timeout":0,"c_uninit":0,"uninit_dep":0,"pattern_sampled":493,"rust_panic":0,"rust_clean_after_c_crash":0,"secs":3754.2}
+{"run":"core","cmd":"trunc","counter":"cb_prefix_took_untranslated_loader","count":13}
+{"run":"core","cmd":"trunc","counter":"jpeg_c_compared_sse2_vs_scalar","count":1736716}
+{"run":"core","cmd":"trunc","counter":"jpeg_c_scalar_crash_where_sse2_ok","count":5579}
+{"run":"core","cmd":"trunc","counter":"jpeg_c_sse2_differs_from_scalar","count":16058}
+{"run":"core","cmd":"trunc","counter":"ub_crash_rust_equals_plain_scalar_build","count":5579}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: -171154 * 12586 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":3,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=1329 file=ccrash_5c20db480838f7cc_1.bin | rust=clean result: 3x17x3"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: -1716663468 + -1293698952 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":3,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=679 file=ccrash_b0868dd566d57587_7.bin | rust=clean result: 1x21x3"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: -171784 * 12586 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":2,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=1213 file=ccrash_562605f19a1016f6_8.bin | rust=clean result: 32x10x3"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: -172436 * 12586 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":3,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=1034 file=ccrash_fc250d0a37f9ebcd_3.bin | rust=clean result: 9x33x3"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: -173474 * 12586 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":3,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=1262 file=ccrash_4580c3879661f4df_1.bin | rust=clean error: can't merge dc and ac"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: -174590 * 12586 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":3,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=629 file=ccrash_ecee4864bc74068e_1.bin | rust=clean result: 28x25x1"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: -180067 * 12586 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":2,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=745 file=ccrash_ffbf715d7e0d4c5b_13.bin | rust=clean result: 32x22x3"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: -181651 * 12586 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":3,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=1236 file=ccrash_45518f440e2fe8b0_17.bin | rust=clean result: 23x18x3"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: -181691 * 12586 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":3,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=1500 file=ccrash_d37e72c703b60f67_1.bin | rust=clean error: can't merge dc and ac"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: -182443 * 12586 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":3,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=1416 file=ccrash_614cbffd9bce9684_6.bin | rust=clean result: 26x32x3"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: -182786 * 12586 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":8,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=537 file=ccrash_47af2da98ee52df6_6.bin | rust=clean result: 23x31x1"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: -1964784557 + -189256938 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":2,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=2335 file=ccrash_1c63b6a713213336_12.bin | rust=clean result: 31x29x3"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: -208907 * -10497 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":34,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=484 file=ccrash_baee69a32275e87b_57.bin | rust=clean error: can't merge dc and ac"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: -211067 * -10497 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":2,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=1618 file=ccrash_14f2efc708beac23_4.bin | rust=clean result: 8x10x3"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: -212163 * -10497 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":2,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=938 file=ccrash_6ff0938c9e95c417_49.bin | rust=clean result: 17x9x3"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: -243472 * -10497 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":2,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=1437 file=ccrash_d60ec4ca2b05cde0_1.bin | rust=clean result: 11x22x3"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: -280639 * -10497 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":2,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=937 file=ccrash_d1a755a484309afb_47.bin | rust=clean result: 17x9x3"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: -325763 * 12586 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":3,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=2626 file=ccrash_76fe264599142c90_1.bin | rust=clean result: 23x30x3"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: -342499 * -7567 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":8,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=286 file=ccrash_d366cc679c1e1247_4.bin | rust=clean error: can't merge dc and ac"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: -366453 * 12586 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":2,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=246 file=ccrash_2154fc78e2badfaf_15.bin | rust=clean result: 13x12x1"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: -374216 * -7567 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":11,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=264 file=ccrash_e69b7729329e1cb1_20.bin | rust=clean error: can't merge dc and ac"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: -392290 * -7567 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":14,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=484 file=ccrash_4b2f760ba6cd95b1_4.bin | rust=clean result: 23x2x1"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: -538113 * 4096 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":7,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=287 file=ccrash_55c0150e4719ddf3_7.bin | rust=clean error: can't merge dc and ac"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: -680367 * 4096 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":3,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=285 file=ccrash_f22d7d2a9c501bd4_1.bin | rust=clean error: can't merge dc and ac"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: -718737408 - 1616137404 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":5,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=935 file=ccrash_5bcda2ae28ca4ce7_42.bin | rust=clean result: 17x9x3"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: -918630551 + -1260735450 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":2,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=958 file=ccrash_a34927f559029f1c_6.bin | rust=clean result: 32x10x3"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: -944263756 + -1293698952 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":6,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=680 file=ccrash_ca18709dbcb68b9d_10.bin | rust=clean result: 1x21x3"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: 1150025728 - -1006961604 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":3,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=512 file= | rust=clean error: can't merge dc and ac"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: 1150025728 - -1056309807 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":3,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=513 file= | rust=clean error: can't merge dc and ac"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: 1150025728 - -1216955844 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":2,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=511 file= | rust=clean error: can't merge dc and ac"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: 1169068032 - -1453537032 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":4252,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=519 file= | rust=clean error: can't merge dc and ac"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: 1239040000 - -1028326212 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":3,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=508 file= | rust=clean error: can't merge dc and ac"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: 1335574528 - -1056309807 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":3,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=514 file= | rust=clean error: can't merge dc and ac"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: 1347170304 - -1056309807 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":3,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=515 file= | rust=clean error: can't merge dc and ac"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: 1347170304 - -1499937087 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":6,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=517 file= | rust=clean error: can't merge dc and ac"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: 1347170304 - -1504240095 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":2,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=516 file= | rust=clean error: can't merge dc and ac"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: 1476009984 + 1595950368 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":3,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=1016 file=ccrash_acc0b07e70a532e6_1.bin | rust=clean result: 25x26x1"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: 1485398016 - -1437436748 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":3,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=501 file= | rust=clean error: can't merge dc and ac"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: 1485398016 - -1442812973 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":3,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=500 file= | rust=clean error: can't merge dc and ac"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: 1672794112 + 932360214 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":3,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=933 file=ccrash_e1a821a12fc22b09_37.bin | rust=clean result: 17x9x3"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: 1742532608 + 932360214 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":2,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=934 file=ccrash_32dc56e426ef65f6_40.bin | rust=clean result: 17x9x3"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: 177022 * 12586 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":2,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=604 file=ccrash_357f1a5970fdfe7c_4.bin | rust=clean result: 1x7x1"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: 181437 * 12586 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":3,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=831 file=ccrash_151dc596e002fec0_9.bin | rust=clean result: 5x15x3"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: 1927274496 + 932360214 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":2,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=931 file=ccrash_67e4b9beda9bf2ee_32.bin | rust=clean result: 17x9x3"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: 1929207808 + 932360214 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":3,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=939 file=ccrash_cb8f2bf1787cd11c_51.bin | rust=clean result: 17x9x3"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: 1929437184 + 932360214 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":3,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=932 file=ccrash_259a094d76fcea1e_34.bin | rust=clean result: 17x9x3"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: 1935400960 + 932360214 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":10,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=927 file=ccrash_c4277b6c63e51ec7_22.bin | rust=clean result: 17x9x3"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: 1935630336 + 932360214 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":3,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=926 file=ccrash_a355a70ef6399cbd_19.bin | rust=clean result: 17x9x3"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: 280784 * -8034 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":2,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=682 file=ccrash_49c0d1062e8015ce_16.bin | rust=clean result: 1x21x3"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: 284167 * -10497 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":3,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=1851 file=ccrash_0c6f210177e9b620_1.bin | rust=clean result: 33x17x3"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: 322845 * -8034 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":1002,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=683 file=ccrash_d2b8d18103a4c5ac_18.bin | rust=clean result: 1x21x3"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: 454036 * 4816 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":4,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=256 file=ccrash_13a1183ea3e1777f_14.bin | rust=clean result: 18x10x1"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: 502848 * 4816 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":12,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=579 file=ccrash_635bba6df9f6e69e_1.bin | rust=clean result: 39x24x3"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: 519278 * 4816 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":3,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=899 file=ccrash_968566cdfddc61a5_1.bin | rust=clean result: 40x18x1"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: 602126 * 4096 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":3,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=940 file=ccrash_6118c44fbc174d7b_54.bin | rust=clean result: 17x9x3"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: 881280931 + 1285391796 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":3,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=1147 file=ccrash_5e5e6e72d3f973e5_4.bin | rust=clean result: 21x11x3"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: 922124475 + 1299250446 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":3,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=1726 file=ccrash_cb3f52be1a39b5af_6.bin | rust=clean result: 31x12x3"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: 968502799 + 1366157598 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":2,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=1350 file=ccrash_6df2f5a03bfe5fe7_31.bin | rust=clean result: 23x34x3"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: 989396992 - -1412406818 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":3,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=505 file= | rust=clean error: can't merge dc and ac"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: 989396992 - -1437436748 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":3,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=504 file= | rust=clean error: can't merge dc and ac"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2515:29: runtime error: signed integer overflow: 1111961855 + 1307874286 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2515:29","count":3,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=481 file=ccrash_e8570ad028fadde5_72.bin | rust=clean result: 7x1x1"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2515:29: runtime error: signed integer overflow: 1360776854 + 1182765953 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2515:29","count":3,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=474 file=ccrash_b6629a8df802fc14_58.bin | rust=clean result: 7x1x1"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2515:29: runtime error: signed integer overflow: 1360776854 + 1194632577 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2515:29","count":3,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=475 file=ccrash_ec88b03c6d1250e3_61.bin | rust=clean result: 7x1x1"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2515:29: runtime error: signed integer overflow: 1379096046 + 1264928106 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2515:29","count":3,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=473 file=ccrash_99cd2b8bcd5ec1c2_55.bin | rust=clean result: 7x1x1"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2515:29: runtime error: signed integer overflow: 1386493422 + 1258361346 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2515:29","count":3,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=471 file=ccrash_1d00de9efa7c9914_49.bin | rust=clean result: 7x1x1"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2515:29: runtime error: signed integer overflow: 1387490798 + 1262246210 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2515:29","count":3,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=477 file=ccrash_b5978989577d6d2b_67.bin | rust=clean result: 7x1x1"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2515:29: runtime error: signed integer overflow: 1388473838 + 1263276290 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2515:29","count":2,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=479 file=ccrash_caa90a8e173ab27f_70.bin | rust=clean result: 7x1x1"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2515:29: runtime error: signed integer overflow: 1465306198 + 1179401617 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2515:29","count":3,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=470 file=ccrash_e4e3a458a42e308a_46.bin | rust=clean result: 7x1x1"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2515:29: runtime error: signed integer overflow: 1465371734 + 1179401617 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2515:29","count":3,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=472 file=ccrash_c513e323a1b90261_52.bin | rust=clean result: 7x1x1"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2515:29: runtime error: signed integer overflow: 1467370582 + 1179401617 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2515:29","count":11,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=466 file=ccrash_4c42d1f0b8ec485f_35.bin | rust=clean result: 7x1x1"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2515:29: runtime error: signed integer overflow: 1677554678 + 1252498878 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2515:29","count":3,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=476 file=ccrash_fe945ead561f7a38_64.bin | rust=clean result: 7x1x1"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2515:29: runtime error: signed integer overflow: 797746880 + 1356659928 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2515:29","count":3,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=677 file=ccrash_5df877bcbfc6bbc4_4.bin | rust=clean result: 1x21x3"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2516:29: runtime error: signed integer overflow: 1599064492 - -1118511325 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2516:29","count":3,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=496 file=ccrash_35cba435d7f04202_91.bin | rust=clean error: can't merge dc and ac"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2516:29: runtime error: signed integer overflow: 1634199980 - -754094633 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2516:29","count":2,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=497 file=ccrash_594ac27ded4163c1_94.bin | rust=clean error: can't merge dc and ac"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2516:29: runtime error: signed integer overflow: 1700829612 - -666559384 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2516:29","count":3,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=499 file=ccrash_55e3d90ec2d4bf59_99.bin | rust=clean error: can't merge dc and ac"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2516:29: runtime error: signed integer overflow: 1700829612 - -754094633 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2516:29","count":3,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=498 file=ccrash_fb6c5ffa261cbc6c_96.bin | rust=clean error: can't merge dc and ac"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2517:29: runtime error: signed integer overflow: -1538531109 + -642857421 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2517:29","count":3,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=3439 file=ccrash_c4d61a75fa6d9170_18.bin | rust=clean result: 36x33x3"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2517:29: runtime error: signed integer overflow: 979917799 + 1494230478 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2517:29","count":2,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=3126 file=ccrash_50ecfabd0f727117_4.bin | rust=clean result: 25x20x3"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2518:29: runtime error: signed integer overflow: -1028264774 - 1579298915 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2518:29","count":3,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=507 file= | rust=clean error: can't merge dc and ac"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2518:29: runtime error: signed integer overflow: -1028264774 - 1898936835 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2518:29","count":5,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=509 file= | rust=clean error: can't merge dc and ac"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2518:29: runtime error: signed integer overflow: -1148316370 - 1431957298 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2518:29","count":3,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=503 file= | rust=clean error: can't merge dc and ac"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2518:29: runtime error: signed integer overflow: -1401748288 - 1082388851 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2518:29","count":3,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=506 file= | rust=clean error: can't merge dc and ac"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2518:29: runtime error: signed integer overflow: -792881874 - 1431957298 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2518:29","count":3,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=502 file= | rust=clean error: can't merge dc and ac"}
+{"run":"core","cmd":"trunc","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2521:29: runtime error: signed integer overflow: 1303628952 + 1304818377 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2521:29","count":2,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=566 file=ccrash_475fa3663a5e0725_33.bin | rust=clean result: 12x16x1"}
+{"run":"core","cmd":"trunc","reason_key":"bmp|<success>","count":1203}
+{"run":"core","cmd":"trunc","reason_key":"bmp|bad png sig","count":1203}
+{"run":"core","cmd":"trunc","reason_key":"jpeg|0 width","count":2176}
+{"run":"core","cmd":"trunc","reason_key":"jpeg|<success>","count":742528}
+{"run":"core","cmd":"trunc","reason_key":"jpeg|bad APP len","count":2937}
+{"run":"core","cmd":"trunc","reason_key":"jpeg|bad COM len","count":671}
+{"run":"core","cmd":"trunc","reason_key":"jpeg|bad H","count":6526}
+{"run":"core","cmd":"trunc","reason_key":"jpeg|bad SOF len","count":2193}
+{"run":"core","cmd":"trunc","reason_key":"jpeg|bad SOS","count":9976}
+{"run":"core","cmd":"trunc","reason_key":"jpeg|bad SOS component count","count":37693}
+{"run":"core","cmd":"trunc","reason_key":"jpeg|bad component count","count":1103}
+{"run":"core","cmd":"trunc","reason_key":"jpeg|bad huffman code","count":2118}
+{"run":"core","cmd":"trunc","reason_key":"jpeg|bad png sig","count":368003}
+{"run":"core","cmd":"trunc","reason_key":"jpeg|can't merge dc and ac","count":84448}
+{"run":"core","cmd":"trunc","reason_key":"jpeg|expected marker","count":800}
+{"run":"core","cmd":"trunc","reason_key":"jpeg|no SOF","count":266495}
+{"run":"core","cmd":"trunc","reason_key":"jpeg|no header height","count":2203}
+{"run":"core","cmd":"trunc","reason_key":"jpeg|only 8-bit","count":2054}
+{"run":"core","cmd":"trunc","reason_key":"jpeg|unknown image type","count":199351}
+{"run":"core","cmd":"trunc","reason_key":"jpeg|unknown marker","count":5428}
+{"run":"core","cmd":"trunc","reason_key":"png|","count":167167}
+{"run":"core","cmd":"trunc","reason_key":"png|1/2/4/8/16-bit only","count":9919}
+{"run":"core","cmd":"trunc","reason_key":"png|<success>","count":259668}
+{"run":"core","cmd":"trunc","reason_key":"png|I","count":2336}
+{"run":"core","cmd":"trunc","reason_key":"png|ID","count":1811}
+{"run":"core","cmd":"trunc","reason_key":"png|IDA","count":1761}
+{"run":"core","cmd":"trunc","reason_key":"png|IE","count":560}
+{"run":"core","cmd":"trunc","reason_key":"png|IEN","count":561}
+{"run":"core","cmd":"trunc","reason_key":"png|P","count":236}
+{"run":"core","cmd":"trunc","reason_key":"png|PL","count":243}
+{"run":"core","cmd":"trunc","reason_key":"png|PLT","count":241}
+{"run":"core","cmd":"trunc","reason_key":"png|bad ctype","count":839}
+{"run":"core","cmd":"trunc","reason_key":"png|bad png sig","count":56186}
+{"run":"core","cmd":"trunc","reason_key":"png|first not IHDR","count":7819}
+{"run":"core","cmd":"trunc","reason_key":"png|no IDAT","count":13}
+{"run":"core","cmd":"trunc","reason_key":"png|outofdata","count":297685}
+{"run":"core","cmd":"trunc","reason_key":"png|unknown image type","count":52180}
+{"run":"core","cmd":"trunc","reason_key":"pnm|<success>","count":12040}
+{"run":"core","cmd":"trunc","reason_key":"pnm|bad png sig","count":6318}
+{"run":"core","cmd":"trunc","reason_key":"pnm|invalid width","count":124}
+{"run":"core","cmd":"trunc","reason_key":"pnm|unknown image type","count":124}
+{"run":"core","cmd":"trunc","reason_key":"unknown|bad png sig","count":3829}
+{"run":"core","cmd":"trunc","reason_key":"unknown|unknown image type","count":3829}
+{"run":"core","cmd":"zlib","subject":"Core","family":"zlib","seed":1792087313,"cases":4992,"compared":4992,"unsupported":0,"divergences":0,"c_crash":0,"c_timeout":0,"c_uninit":0,"uninit_dep":0,"pattern_sampled":312,"rust_panic":0,"rust_clean_after_c_crash":0,"secs":0.1}
+{"run":"core","cmd":"zlib","reason_key":"zlib|<fail, no reason>","count":4}
+{"run":"core","cmd":"zlib","reason_key":"zlib|<success>","count":3466}
+{"run":"core","cmd":"zlib","reason_key":"zlib|bad codelengths","count":566}
+{"run":"core","cmd":"zlib","reason_key":"zlib|bad compression","count":15}
+{"run":"core","cmd":"zlib","reason_key":"zlib|bad dist","count":82}
+{"run":"core","cmd":"zlib","reason_key":"zlib|bad huffman code","count":186}
+{"run":"core","cmd":"zlib","reason_key":"zlib|bad sizes","count":3}
+{"run":"core","cmd":"zlib","reason_key":"zlib|bad zlib header","count":170}
+{"run":"core","cmd":"zlib","reason_key":"zlib|read past buffer","count":85}
+{"run":"core","cmd":"zlib","reason_key":"zlib|unexpected end","count":2}
+{"run":"core","cmd":"zlib","reason_key":"zlib|zlib corrupt","count":413}
+{"run":"core","cmd":"gen","subject":"Core","family":"png","seed":1792087313,"cases":99138,"compared":99138,"unsupported":0,"divergences":0,"c_crash":0,"c_timeout":0,"c_uninit":0,"uninit_dep":22,"pattern_sampled":6195,"rust_panic":0,"rust_clean_after_c_crash":0,"secs":2.5}
+{"run":"core","cmd":"gen","subject":"Core","family":"unknown","seed":1792087313,"cases":870,"compared":242,"unsupported":628,"divergences":0,"c_crash":0,"c_timeout":0,"c_uninit":0,"uninit_dep":0,"pattern_sampled":10,"rust_panic":0,"rust_clean_after_c_crash":0,"secs":2.5}
+{"run":"core","cmd":"gen","reason_key":"png|","count":3603}
+{"run":"core","cmd":"gen","reason_key":"png|\u0001EXt PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u0001IDA PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|\u0001\\�� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u0001sRG PNG chunk not known","count":6}
+{"run":"core","cmd":"gen","reason_key":"png|\u0001tRN PNG chunk not known","count":9}
+{"run":"core","cmd":"gen","reason_key":"png|\u0001�I\u0003 PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u0001�[. PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|\u0001��� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u0002C�c PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u0002bKG PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u0002u$^ PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u0002��\u0012 PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u0003\u000d� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u0003IDA PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|\u0003sBI PNG chunk not known","count":7}
+{"run":"core","cmd":"gen","reason_key":"png|\u0003sB� PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|\u0003�CU PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u0004gAM PNG chunk not known","count":32}
+{"run":"core","cmd":"gen","reason_key":"png|\u0004gaM PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u0004gjA PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|\u0004�,\u007f PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u0005��A PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u0006\u0002\"� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u0006PLT PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u0006bKG PNG chunk not known","count":10}
+{"run":"core","cmd":"gen","reason_key":"png|\u0006�\u0009A PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|\u0006�ߋ PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u0007\u000c\u0007� PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|\u0007^�� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u00088=� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u0008sb\u0013 PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u0008�","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u0008�\u0011\u000c PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u0008�8� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u0009DAT PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u0009PLT PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|\u0009~ܐ PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u000aC:� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u000aIDA PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u000at�  PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|\u000a~�k PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u000a�Td PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u000a�^� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u000b�5� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u000cPLT PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|\u000ch�\u000e PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u000dIDA PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u000dS�� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u000dW$s PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|\u000d�aU PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|\u000d��� PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|\u000eIDA PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u000e`�� PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|\u000etEX PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u000eˋ\u001e PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u000e�\u0004x PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|\u000e��� PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|\u000f","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u0010\u0015i\u0001 PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|\u0010�T� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u0011M�4 PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u0011r\u0002� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u0011u�� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u0011�\u0011� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u0011�ӆ PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u0011��K PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u0012�~1 PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|\u00135�� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u0013\\�� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u0013�& PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|\u0014�\u0003o PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u0014��� PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|\u0015{j� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u0015�Ɨ PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u0016\u0007�� PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|\u0016-\u0016� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u0016IDA PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u0016~\u0014� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u0016��\u0007 PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|\u0017\u0014�~ PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u0017^","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u0017�6. PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u0017�<\u000c PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u0017��r PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u0018c�x PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|\u0018jm� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u0018{�T PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u0018{�� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u0018�\u000b","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u0018�?� PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|\u0018��[ PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u0018��� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u0019\u0017�r PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u0019�\u0018L PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u001aIDA PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u001a�X� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u001b9�� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u001bC�n PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u001bIDA PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u001bUi\u000c PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|\u001b�@g PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u001b�|� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u001c\"\u0011\u0017 PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u001c�#C PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u001c�BJ PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u001c�d\u000f PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u001d\u001d�� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u001dE]K PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u001dRNS PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u001d�\u0004. PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u001d��� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u001e\u0002Hk PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u001ePLT PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u001e�:\\ PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u001e�TW PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u001e��\u0006 PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u001e��J PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u001e��| PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u001f$�\u000b PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|\u001f+H? PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u001f/�w PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u001fQ\u0009\u001d PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|0-pixel image","count":66}
+{"run":"core","cmd":"gen","reason_key":"png|1/2/4/8/16-bit only","count":1239}
+{"run":"core","cmd":"gen","reason_key":"png|<fail, no reason>","count":23}
+{"run":"core","cmd":"gen","reason_key":"png|<success>","count":42836}
+{"run":"core","cmd":"gen","reason_key":"png|@\u000e�� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|@gН PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|A#[� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|A4�� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|AMA","count":30}
+{"run":"core","cmd":"gen","reason_key":"png|AMA  PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|AT\u0008� PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|ATx� PNG chunk not known","count":8}
+{"run":"core","cmd":"gen","reason_key":"png|AbCd PNG chunk not known","count":8}
+{"run":"core","cmd":"gen","reason_key":"png|AiTX PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|AzTX PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|A�ш PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|A��| PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|B\u0011i� PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|B\u0019�j PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|BIT\u0001 PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|BIT\u0004 PNG chunk not known","count":18}
+{"run":"core","cmd":"gen","reason_key":"png|BIT\u0005 PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|BKGD PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|C\"Z\u000d PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|C:*� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|CU�� PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|CgB","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|Ch`\u0008 PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|C��? PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|D","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|D\u0001`� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|DAT8 PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|DATX PNG chunk not known","count":19}
+{"run":"core","cmd":"gen","reason_key":"png|DATx PNG chunk not known","count":43}
+{"run":"core","cmd":"gen","reason_key":"png|DAT� PNG chunk not known","count":13}
+{"run":"core","cmd":"gen","reason_key":"png|DM�F PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|D��\u0014 PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|EN","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|END� PNG chunk not known","count":87}
+{"run":"core","cmd":"gen","reason_key":"png|EXtC PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|EXtd PNG chunk not known","count":63}
+{"run":"core","cmd":"gen","reason_key":"png|EiEl PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|F��� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|G)\u0008[ PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|G5D\u000f PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|GAMA PNG chunk not known","count":20}
+{"run":"core","cmd":"gen","reason_key":"png|GIDA PNG chunk not known","count":4}
+{"run":"core","cmd":"gen","reason_key":"png|G֞� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|HRM","count":15}
+{"run":"core","cmd":"gen","reason_key":"png|Hn�� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|Hς� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|H�>W PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|I","count":29}
+{"run":"core","cmd":"gen","reason_key":"png|I\u000aDA PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|I>�� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|IAND PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|ICCP PNG chunk not known","count":4}
+{"run":"core","cmd":"gen","reason_key":"png|ID","count":19}
+{"run":"core","cmd":"gen","reason_key":"png|IDA","count":9}
+{"run":"core","cmd":"gen","reason_key":"png|IDAT size limit","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|IDA\\ PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|IDAt PNG chunk not known","count":66}
+{"run":"core","cmd":"gen","reason_key":"png|IDAx PNG chunk not known","count":5}
+{"run":"core","cmd":"gen","reason_key":"png|IDA� PNG chunk not known","count":4}
+{"run":"core","cmd":"gen","reason_key":"png|IDCT PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|IDIT PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|IDaT PNG chunk not known","count":92}
+{"run":"core","cmd":"gen","reason_key":"png|ID�T PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|IE","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|IEN","count":11}
+{"run":"core","cmd":"gen","reason_key":"png|IENd PNG chunk not known","count":49}
+{"run":"core","cmd":"gen","reason_key":"png|IEnD PNG chunk not known","count":35}
+{"run":"core","cmd":"gen","reason_key":"png|IE�N PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|IST","count":5}
+{"run":"core","cmd":"gen","reason_key":"png|ITAT PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|IT�@ PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|IdAT PNG chunk not known","count":59}
+{"run":"core","cmd":"gen","reason_key":"png|IdaT PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|IeND PNG chunk not known","count":31}
+{"run":"core","cmd":"gen","reason_key":"png|IgƯ PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|IhDR PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|I\u007fAT PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|I�AT PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|I�DA PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|I�ݫ PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|I��4 PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|JIDA PNG chunk not known","count":4}
+{"run":"core","cmd":"gen","reason_key":"png|J��� PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|K3P� PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|KF�� PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|KGD","count":9}
+{"run":"core","cmd":"gen","reason_key":"png|KGD\u0009 PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|Kir� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|Kz � PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|K�z\u0004 PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|LTE","count":12}
+{"run":"core","cmd":"gen","reason_key":"png|LTE\" PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|LTE� PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|LTe","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|L�.T PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|MϽ{ PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|N!�] PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|ND�B PNG chunk not known","count":16}
+{"run":"core","cmd":"gen","reason_key":"png|NJ\u000e5 PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|NS","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|N�-� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|On�A PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|P","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|P\u000c#� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|P!LT PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|PDTE PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|PHYs PNG chunk not known","count":11}
+{"run":"core","cmd":"gen","reason_key":"png|PL","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|PLT","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|PLTe PNG chunk not known","count":24}
+{"run":"core","cmd":"gen","reason_key":"png|PLtE PNG chunk not known","count":7}
+{"run":"core","cmd":"gen","reason_key":"png|PlTE PNG chunk not known","count":14}
+{"run":"core","cmd":"gen","reason_key":"png|P�LT PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|Q\u0017\u001f\u007f PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|Q)�h PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|Q5(N PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|Q<�� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|Qh=� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|Q�l� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|Q��� PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|R)�j PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|RGB","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|RM","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|RNS","count":5}
+{"run":"core","cmd":"gen","reason_key":"png|ROM� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|R[�\u0015 PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|R�ĸ PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|R��A PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|S)j2 PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|SRGB PNG chunk not known","count":16}
+{"run":"core","cmd":"gen","reason_key":"png|S��^ PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|TEXt PNG chunk not known","count":24}
+{"run":"core","cmd":"gen","reason_key":"png|TRNS PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|TXtC PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|TXtD PNG chunk not known","count":4}
+{"run":"core","cmd":"gen","reason_key":"png|TXtS PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|U\u0006�� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|UIDA PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|U_�\u000e PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|U�9\u000c PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|V%�\u001b PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|V��\u000e PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|W�\u001b\u000f PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|W�Ie PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|W��\\ PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|X\u000c0f PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|Xtda PNG chunk not known","count":10}
+{"run":"core","cmd":"gen","reason_key":"png|YK�8 PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|ZZZZ PNG chunk not known","count":196}
+{"run":"core","cmd":"gen","reason_key":"png|Z�aj PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|[m*o PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|[��\u0013 PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\\xo� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\\�U\u0005 PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\\�f� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\\��+ PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|^IDA PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|^J�� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|^tu� PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|_\u001b�\u0005 PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|bad IHDR len","count":3785}
+{"run":"core","cmd":"gen","reason_key":"png|bad codelengths","count":361}
+{"run":"core","cmd":"gen","reason_key":"png|bad comp method","count":917}
+{"run":"core","cmd":"gen","reason_key":"png|bad compression","count":24}
+{"run":"core","cmd":"gen","reason_key":"png|bad ctype","count":714}
+{"run":"core","cmd":"gen","reason_key":"png|bad dist","count":256}
+{"run":"core","cmd":"gen","reason_key":"png|bad filter method","count":727}
+{"run":"core","cmd":"gen","reason_key":"png|bad huffman code","count":156}
+{"run":"core","cmd":"gen","reason_key":"png|bad interlace method","count":568}
+{"run":"core","cmd":"gen","reason_key":"png|bad png sig","count":7732}
+{"run":"core","cmd":"gen","reason_key":"png|bad req_comp","count":1784}
+{"run":"core","cmd":"gen","reason_key":"png|bad sizes","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|bad tRNS len","count":212}
+{"run":"core","cmd":"gen","reason_key":"png|bad zlib header","count":570}
+{"run":"core","cmd":"gen","reason_key":"png|first not IHDR","count":7348}
+{"run":"core","cmd":"gen","reason_key":"png|invalid PLTE","count":455}
+{"run":"core","cmd":"gen","reason_key":"png|invalid filter","count":551}
+{"run":"core","cmd":"gen","reason_key":"png|multiple IHDR","count":756}
+{"run":"core","cmd":"gen","reason_key":"png|no IDAT","count":675}
+{"run":"core","cmd":"gen","reason_key":"png|no PLTE","count":258}
+{"run":"core","cmd":"gen","reason_key":"png|no preset dict","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|not enough pixels","count":966}
+{"run":"core","cmd":"gen","reason_key":"png|outofdata","count":4917}
+{"run":"core","cmd":"gen","reason_key":"png|outofmem","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|read past buffer","count":67}
+{"run":"core","cmd":"gen","reason_key":"png|tRNS after IDAT","count":84}
+{"run":"core","cmd":"gen","reason_key":"png|tRNS before PLTE","count":34}
+{"run":"core","cmd":"gen","reason_key":"png|tRNS with alpha","count":56}
+{"run":"core","cmd":"gen","reason_key":"png|too large","count":599}
+{"run":"core","cmd":"gen","reason_key":"png|unexpected end","count":22}
+{"run":"core","cmd":"gen","reason_key":"png|unknown image type","count":13564}
+{"run":"core","cmd":"gen","reason_key":"png|zlib corrupt","count":1293}
+{"run":"core","cmd":"gen","reason_key":"png|�- PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|Ô`w PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|Û�- PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|ŉM\u0005 PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|ƛHr PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|Ʊ[) PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|Ǆ � PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|ɮ","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|ʔ\u0017s PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|˰#) PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|ψw+ PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|ϙ1\u001e PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|Җ]� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|ҝz� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|Ү�\u001c PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|ӢS� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|ӥ\u001d� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|֌�� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|ؿ9� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|۰�� PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|ݒ�� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|ݩ\u0004� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�","count":10}
+{"run":"core","cmd":"gen","reason_key":"png|�\u0001\u0004p PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|�\u0002�0 PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�\u0005\u000b' PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|�\u0005�\u000b PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�\u0007\u0001� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�\u0008W","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|�\u0008j� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�\u000c(S PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|�\u000ed( PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�\u000f*- PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�\u0012�","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�\u0018\u0014\u0019 PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|�\u0018ݜ PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|�\u0019�� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�\u001a�� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�\u001cE� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|�\u001f�d PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|�\u001f�� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�!\u001f; PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�#F� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|�$W^ PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|�$�\u001d PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|�%p} PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�&�� PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|�')K PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|�+�o PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|�,�","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|�-�� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�/e� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�/�\" PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�0mu PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�1t8 PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|�3�� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�4W! PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|�4i\u000b PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�8�� PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|�=�5 PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�>�� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�By\u0008 PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�D�� PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|�F PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�IDA PNG chunk not known","count":18}
+{"run":"core","cmd":"gen","reason_key":"png|�N\u000b� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�N�H PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�Oʷ PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�Q\u0006� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�R�� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|�VAS PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|�VK\u000e PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�]4� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|�]�� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�_\u0013\u0015 PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�a,\u0019 PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|�aA� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�b�L PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�c�� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|�d\u0002� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�l8� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�l�� PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|�o�u PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|�o�� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|�p.� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�u�� PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|�w�� PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|�}3� PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|�}b� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|�}�q PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|�~\u0012� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�~&] PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�~z> PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|�Ūf PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|�֪= PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|�ټ$ PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|�۞+ PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�ᯎ PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|�䥧 PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|��\u0002\u001d PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|��\u0005z PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|��\u000a� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|��\u000c� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|��\u0012\u0010 PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|��\u001eq PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|��\u001f� PNG chunk not known","count":4}
+{"run":"core","cmd":"gen","reason_key":"png|��\"","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|��'� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|��)� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|��-� PNG chunk not known","count":5}
+{"run":"core","cmd":"gen","reason_key":"png|��;� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|��>l PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|��?� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|��D\u0018 PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|��D� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|��E� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|��H\u0011 PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|��T� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|��\\� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|��]j PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|��^G PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|��k\u001c PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|��kW PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|��k� PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|��n> PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|��q� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|��tD PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|��t� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|��w� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|��x� PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|��Ü PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|��ԝ PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|��ܘ PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|���\u001f PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|��� PNG chunk not known","count":10}
+{"run":"core","cmd":"gen","reason_key":"png|���$ PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|���* PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|���V PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|���] PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|���f PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|���\u007f PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|���� PNG chunk not known","count":14}
+{"run":"core","cmd":"gen","reason_key":"unknown|<success>","count":44}
+{"run":"core","cmd":"gen","reason_key":"unknown|bad png sig","count":88}
+{"run":"core","cmd":"gen","reason_key":"unknown|unknown image type","count":110}
+{"run":"core","cmd":"helpers","subject":"Core","family":"internal","seed":1792087313,"cases":148640,"compared":148640,"unsupported":0,"divergences":0,"c_crash":0,"c_timeout":0,"c_uninit":0,"uninit_dep":0,"pattern_sampled":9290,"rust_panic":0,"rust_clean_after_c_crash":0,"secs":1.9}
+{"run":"core","cmd":"helpers","reason_key":"internal|<success>","count":148640}
+{"run":"core","cmd":"ctx","subject":"Core","family":"internal","seed":1792087313,"cases":33332,"compared":33332,"unsupported":0,"divergences":0,"c_crash":0,"c_timeout":0,"c_uninit":0,"uninit_dep":0,"pattern_sampled":2080,"rust_panic":0,"rust_clean_after_c_crash":0,"secs":0.2}
+{"run":"core","cmd":"ctx","reason_key":"internal|<success>","count":33332}
+{"run":"core","cmd":"convert","subject":"Core","family":"internal","seed":1792087313,"cases":312,"compared":312,"unsupported":0,"divergences":0,"c_crash":0,"c_timeout":0,"c_uninit":0,"uninit_dep":0,"pattern_sampled":19,"rust_panic":0,"rust_clean_after_c_crash":0,"secs":0.0}
+{"run":"core","cmd":"convert","reason_key":"internal|<success>","count":192}
+{"run":"core","cmd":"convert","reason_key":"internal|outofmem","count":120}
+{"run":"core","cmd":"hdr","subject":"Core","family":"internal","seed":1792087313,"cases":8014,"compared":8014,"unsupported":0,"divergences":0,"c_crash":0,"c_timeout":0,"c_uninit":0,"uninit_dep":0,"pattern_sampled":500,"rust_panic":0,"rust_clean_after_c_crash":0,"secs":0.2}
+{"run":"core","cmd":"hdr","reason_key":"internal|<success>","count":8000}
+{"run":"core","cmd":"hdr","reason_key":"internal|outofmem","count":14}
+{"run":"core","cmd":"dims","subject":"Core","family":"png","seed":1792087313,"cases":420,"compared":420,"unsupported":0,"divergences":0,"c_crash":0,"c_timeout":0,"c_uninit":0,"uninit_dep":0,"pattern_sampled":26,"rust_panic":0,"rust_clean_after_c_crash":0,"secs":7.2}
+{"run":"core","cmd":"dims","reason_key":"png|","count":126}
+{"run":"core","cmd":"dims","reason_key":"png|\u000a","count":1}
+{"run":"core","cmd":"dims","reason_key":"png|0-pixel image","count":6}
+{"run":"core","cmd":"dims","reason_key":"png|<fail, no reason>","count":15}
+{"run":"core","cmd":"dims","reason_key":"png|<success>","count":31}
+{"run":"core","cmd":"dims","reason_key":"png|IDAT size limit","count":3}
+{"run":"core","cmd":"dims","reason_key":"png|not enough pixels","count":50}
+{"run":"core","cmd":"dims","reason_key":"png|outofdata","count":4}
+{"run":"core","cmd":"dims","reason_key":"png|outofmem","count":1}
+{"run":"core","cmd":"dims","reason_key":"png|too large","count":105}
+{"run":"core","cmd":"dims","reason_key":"png|unknown image type","count":78}
+{"run":"core","cmd":"zlib2","subject":"Core","family":"zlib","seed":1792087313,"cases":33332,"compared":33332,"unsupported":0,"divergences":0,"c_crash":0,"c_timeout":0,"c_uninit":0,"uninit_dep":0,"pattern_sampled":2080,"rust_panic":0,"rust_clean_after_c_crash":0,"secs":0.3}
+{"run":"core","cmd":"zlib2","reason_key":"zlib|<success>","count":30214}
+{"run":"core","cmd":"zlib2","reason_key":"zlib|bad codelengths","count":2745}
+{"run":"core","cmd":"zlib2","reason_key":"zlib|bad huffman code","count":3}
+{"run":"core","cmd":"zlib2","reason_key":"zlib|bad sizes","count":148}
+{"run":"core","cmd":"zlib2","reason_key":"zlib|zlib corrupt","count":222}
+{"run":"core","cmd":"headers","subject":"Core","family":"bmp","seed":1792087313,"cases":4007,"compared":4007,"unsupported":0,"divergences":0,"c_crash":0,"c_timeout":0,"c_uninit":0,"uninit_dep":0,"pattern_sampled":247,"rust_panic":0,"rust_clean_after_c_crash":0,"secs":0.5}
+{"run":"core","cmd":"headers","subject":"Core","family":"gif","seed":1792087313,"cases":3035,"compared":3035,"unsupported":0,"divergences":0,"c_crash":0,"c_timeout":0,"c_uninit":0,"uninit_dep":0,"pattern_sampled":202,"rust_panic":0,"rust_clean_after_c_crash":0,"secs":0.5}
+{"run":"core","cmd":"headers","subject":"Core","family":"hdr","seed":1792087313,"cases":7158,"compared":7158,"unsupported":0,"divergences":0,"c_crash":0,"c_timeout":0,"c_uninit":0,"uninit_dep":0,"pattern_sampled":436,"rust_panic":0,"rust_clean_after_c_crash":0,"secs":0.5}
+{"run":"core","cmd":"headers","subject":"Core","family":"jpeg","seed":1792087313,"cases":3735,"compared":3735,"unsupported":0,"divergences":0,"c_crash":0,"c_timeout":0,"c_uninit":0,"uninit_dep":0,"pattern_sampled":213,"rust_panic":0,"rust_clean_after_c_crash":0,"secs":0.5}
+{"run":"core","cmd":"headers","subject":"Core","family":"pic","seed":1792087313,"cases":2258,"compared":2258,"unsupported":0,"divergences":0,"c_crash":0,"c_timeout":0,"c_uninit":0,"uninit_dep":0,"pattern_sampled":143,"rust_panic":0,"rust_clean_after_c_crash":0,"secs":0.5}
+{"run":"core","cmd":"headers","subject":"Core","family":"pnm","seed":1792087313,"cases":1102,"compared":1102,"unsupported":0,"divergences":0,"c_crash":0,"c_timeout":0,"c_uninit":0,"uninit_dep":0,"pattern_sampled":73,"rust_panic":0,"rust_clean_after_c_crash":0,"secs":0.5}
+{"run":"core","cmd":"headers","subject":"Core","family":"psd","seed":1792087313,"cases":3599,"compared":3599,"unsupported":0,"divergences":0,"c_crash":0,"c_timeout":0,"c_uninit":0,"uninit_dep":0,"pattern_sampled":215,"rust_panic":0,"rust_clean_after_c_crash":0,"secs":0.5}
+{"run":"core","cmd":"headers","subject":"Core","family":"tga","seed":1792087313,"cases":989,"compared":989,"unsupported":0,"divergences":0,"c_crash":0,"c_timeout":0,"c_uninit":0,"uninit_dep":0,"pattern_sampled":72,"rust_panic":0,"rust_clean_after_c_crash":0,"secs":0.5}
+{"run":"core","cmd":"headers","subject":"Core","family":"unknown","seed":1792087313,"cases":24117,"compared":24117,"unsupported":0,"divergences":0,"c_crash":0,"c_timeout":0,"c_uninit":0,"uninit_dep":0,"pattern_sampled":1523,"rust_panic":0,"rust_clean_after_c_crash":0,"secs":0.5}
+{"run":"core","cmd":"headers","counter":"jpeg_c_compared_sse2_vs_scalar","count":3735}
+{"run":"core","cmd":"headers","reason_key":"bmp|<success>","count":2241}
+{"run":"core","cmd":"headers","reason_key":"bmp|bad png sig","count":797}
+{"run":"core","cmd":"headers","reason_key":"bmp|unknown image type","count":969}
+{"run":"core","cmd":"headers","reason_key":"gif|<success>","count":2426}
+{"run":"core","cmd":"headers","reason_key":"gif|bad png sig","count":595}
+{"run":"core","cmd":"headers","reason_key":"gif|unknown image type","count":14}
+{"run":"core","cmd":"headers","reason_key":"hdr|<success>","count":3734}
+{"run":"core","cmd":"headers","reason_key":"hdr|bad png sig","count":1440}
+{"run":"core","cmd":"headers","reason_key":"hdr|unknown image type","count":1984}
+{"run":"core","cmd":"headers","reason_key":"jpeg|<success>","count":1460}
+{"run":"core","cmd":"headers","reason_key":"jpeg|bad png sig","count":739}
+{"run":"core","cmd":"headers","reason_key":"jpeg|unknown image type","count":1536}
+{"run":"core","cmd":"headers","reason_key":"pic|<success>","count":1120}
+{"run":"core","cmd":"headers","reason_key":"pic|bad png sig","count":434}
+{"run":"core","cmd":"headers","reason_key":"pic|unknown image type","count":704}
+{"run":"core","cmd":"headers","reason_key":"pnm|<success>","count":707}
+{"run":"core","cmd":"headers","reason_key":"pnm|bad png sig","count":98}
+{"run":"core","cmd":"headers","reason_key":"pnm|invalid width","count":60}
+{"run":"core","cmd":"headers","reason_key":"pnm|max value > 65535","count":8}
+{"run":"core","cmd":"headers","reason_key":"pnm|unknown image type","count":229}
+{"run":"core","cmd":"headers","reason_key":"psd|<success>","count":1452}
+{"run":"core","cmd":"headers","reason_key":"psd|bad png sig","count":748}
+{"run":"core","cmd":"headers","reason_key":"psd|unknown image type","count":1399}
+{"run":"core","cmd":"headers","reason_key":"tga|<success>","count":778}
+{"run":"core","cmd":"headers","reason_key":"tga|bad png sig","count":178}
+{"run":"core","cmd":"headers","reason_key":"tga|unknown image type","count":33}
+{"run":"core","cmd":"headers","reason_key":"unknown|<success>","count":9830}
+{"run":"core","cmd":"headers","reason_key":"unknown|bad png sig","count":4808}
+{"run":"core","cmd":"headers","reason_key":"unknown|unknown image type","count":9479}
+{"run":"shim","cmd":"corpus","subject":"Shim","family":"?","seed":1792087313,"cases":912,"compared":0,"unsupported":0,"divergences":0,"c_crash":912,"c_timeout":0,"c_uninit":0,"uninit_dep":0,"pattern_sampled":0,"rust_panic":0,"rust_clean_after_c_crash":912,"secs":246.7}
+{"run":"shim","cmd":"corpus","subject":"Shim","family":"bmp","seed":1792087313,"cases":279,"compared":27,"unsupported":252,"divergences":0,"c_crash":0,"c_timeout":0,"c_uninit":0,"uninit_dep":0,"pattern_sampled":0,"rust_panic":0,"rust_clean_after_c_crash":0,"secs":246.7}
+{"run":"shim","cmd":"corpus","subject":"Shim","family":"jpeg","seed":1792087313,"cases":36660,"compared":36660,"unsupported":0,"divergences":0,"c_crash":0,"c_timeout":0,"c_uninit":0,"uninit_dep":0,"pattern_sampled":0,"rust_panic":0,"rust_clean_after_c_crash":0,"secs":246.7}
+{"run":"shim","cmd":"corpus","subject":"Shim","family":"png","seed":1792087313,"cases":25947,"compared":25947,"unsupported":0,"divergences":0,"c_crash":0,"c_timeout":0,"c_uninit":0,"uninit_dep":0,"pattern_sampled":0,"rust_panic":0,"rust_clean_after_c_crash":0,"secs":246.7}
+{"run":"shim","cmd":"corpus","subject":"Shim","family":"pnm","seed":1792087313,"cases":744,"compared":72,"unsupported":672,"divergences":0,"c_crash":0,"c_timeout":0,"c_uninit":0,"uninit_dep":0,"pattern_sampled":0,"rust_panic":0,"rust_clean_after_c_crash":0,"secs":246.7}
+{"run":"shim","cmd":"corpus","subject":"Shim","family":"unknown","seed":1792087313,"cases":558,"compared":54,"unsupported":504,"divergences":0,"c_crash":0,"c_timeout":0,"c_uninit":0,"uninit_dep":0,"pattern_sampled":0,"rust_panic":0,"rust_clean_after_c_crash":0,"secs":246.7}
+{"run":"shim","cmd":"corpus","counter":"jpeg_c_compared_sse2_vs_scalar","count":36660}
+{"run":"shim","cmd":"corpus","counter":"jpeg_c_scalar_crash_where_sse2_ok","count":912}
+{"run":"shim","cmd":"corpus","counter":"jpeg_c_sse2_differs_from_scalar","count":3264}
+{"run":"shim","cmd":"corpus","counter":"ub_crash_rust_equals_plain_scalar_build","count":912}
+{"run":"shim","cmd":"corpus","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: -1964784557 + -189256938 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":54,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=2335 file= | rust=clean result: 31x29x3"}
+{"run":"shim","cmd":"corpus","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: -211067 * -10497 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":84,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=1618 file=ccrash_14f2efc708beac23_85.bin | rust=clean result: 8x10x3"}
+{"run":"shim","cmd":"corpus","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: -243472 * -10497 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":54,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=1437 file=ccrash_d60ec4ca2b05cde0_1.bin | rust=clean result: 11x22x3"}
+{"run":"shim","cmd":"corpus","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: -325763 * 12586 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":84,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=2626 file=ccrash_76fe264599142c90_1.bin | rust=clean result: 23x30x3"}
+{"run":"shim","cmd":"corpus","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: 1169068032 - -1453537032 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":54,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=2093 file=ccrash_30387485dbb24d7a_1.bin | rust=clean error: can't merge dc and ac"}
+{"run":"shim","cmd":"corpus","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: 1476009984 + 1595950368 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":84,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=1016 file=ccrash_acc0b07e70a532e6_1.bin | rust=clean result: 25x26x1"}
+{"run":"shim","cmd":"corpus","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: 177022 * 12586 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":54,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=604 file=ccrash_357f1a5970fdfe7c_55.bin | rust=clean result: 1x7x1"}
+{"run":"shim","cmd":"corpus","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: 284167 * -10497 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":54,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=1851 file=ccrash_0c6f210177e9b620_1.bin | rust=clean result: 33x17x3"}
+{"run":"shim","cmd":"corpus","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: 322845 * -8034 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":84,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=1056 file=ccrash_657d90bb77b43350_1.bin | rust=clean error: can't merge dc and ac"}
+{"run":"shim","cmd":"corpus","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: 519278 * 4816 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2502:7","count":84,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=899 file=ccrash_968566cdfddc61a5_1.bin | rust=clean result: 40x18x1"}
+{"run":"shim","cmd":"corpus","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2517:29: runtime error: signed integer overflow: -1538531109 + -642857421 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2517:29","count":54,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=3439 file= | rust=clean result: 36x33x3"}
+{"run":"shim","cmd":"corpus","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2517:29: runtime error: signed integer overflow: 979917799 + 1494230478 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2517:29","count":84,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=3126 file=ccrash_50ecfabd0f727117_85.bin | rust=clean result: 25x20x3"}
+{"run":"shim","cmd":"corpus","crash_signature":"ubsan: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2521:29: runtime error: signed integer overflow: 1303628952 + 1304818377 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2521:29","count":84,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=566 file=ccrash_475fa3663a5e0725_1.bin | rust=clean result: 12x16x1"}
+{"run":"shim","cmd":"corpus","reason_key":"bmp|<success>","count":18}
+{"run":"shim","cmd":"corpus","reason_key":"bmp|bad png sig","count":9}
+{"run":"shim","cmd":"corpus","reason_key":"jpeg|<success>","count":28560}
+{"run":"shim","cmd":"corpus","reason_key":"jpeg|bad png sig","count":1212}
+{"run":"shim","cmd":"corpus","reason_key":"jpeg|can't merge dc and ac","count":2238}
+{"run":"shim","cmd":"corpus","reason_key":"jpeg|no SOF","count":380}
+{"run":"shim","cmd":"corpus","reason_key":"jpeg|only 8-bit","count":62}
+{"run":"shim","cmd":"corpus","reason_key":"jpeg|unknown image type","count":4126}
+{"run":"shim","cmd":"corpus","reason_key":"jpeg|unknown marker","count":82}
+{"run":"shim","cmd":"corpus","reason_key":"png|1/2/4/8/16-bit only","count":156}
+{"run":"shim","cmd":"corpus","reason_key":"png|<success>","count":19505}
+{"run":"shim","cmd":"corpus","reason_key":"png|bad ctype","count":90}
+{"run":"shim","cmd":"corpus","reason_key":"png|bad png sig","count":1793}
+{"run":"shim","cmd":"corpus","reason_key":"png|no IDAT","count":62}
+{"run":"shim","cmd":"corpus","reason_key":"png|outofdata","count":1960}
+{"run":"shim","cmd":"corpus","reason_key":"png|unknown image type","count":2381}
+{"run":"shim","cmd":"corpus","reason_key":"pnm|<success>","count":53}
+{"run":"shim","cmd":"corpus","reason_key":"pnm|bad png sig","count":16}
+{"run":"shim","cmd":"corpus","reason_key":"pnm|unknown image type","count":3}
+{"run":"shim","cmd":"corpus","reason_key":"unknown|<success>","count":18}
+{"run":"shim","cmd":"corpus","reason_key":"unknown|bad png sig","count":18}
+{"run":"shim","cmd":"corpus","reason_key":"unknown|unknown image type","count":18}

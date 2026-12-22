@@ -1,0 +1,11 @@
+== headers (Core) 1.3s
+family        cases   compared unsupported DIVERG  c_crash uninit_dep  PANIC
+bmp             493        493           0      0        0       0/33      0
+gif           18373      18373           0      0        0     0/1121      0
+hdr           20666      20666           0      0        0     0/1217      0
+jpeg          22237      22237           0      0        0     0/1347      0
+pnm            6708       6708           0      0        0      0/455      0
+psd           22265      22265           0      0        0     0/1446      0
+tga            1379       1379           0      0        0       0/93      0
+unknown      107879     107879           0      0        0     0/6788      0
+total 1.3s  OK: zero divergences, zero Rust panics

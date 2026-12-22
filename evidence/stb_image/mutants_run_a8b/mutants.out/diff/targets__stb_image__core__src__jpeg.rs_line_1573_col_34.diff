@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace >= with < in jpeg_load
+@@ -1565,17 +1565,17 @@
+             for i in 0..img_x {
+                 out[i * 2] = cout(0, i);
+                 out[i * 2 + 1] = 255;
+             }
+         }
+     }
+     ctx.out.x = Some(img_x as i32);
+     ctx.out.y = Some(img_y as i32);
+-    ctx.out.comp = Some(if img_n >= 3 { 3 } else { 1 }); // report original components, not output
++    ctx.out.comp = Some(if img_n < /* ~ changed by cargo-mutants ~ */ 3 { 3 } else { 1 }); // report original components, not output
+     Ok(Samples::U8(output))
+ }
+ 
+ /// `stbi__jpeg_test`
+ pub(crate) fn jpeg_test(ctx: &mut Ctx) -> bool {
+     let mut j = Jpeg::new();
+     let r = j.decode_header(ctx, Scan::Type).is_ok();
+     ctx.rewind();

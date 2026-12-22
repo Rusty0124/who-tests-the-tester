@@ -1,0 +1,6 @@
+fuzzcheck 2026-10-20T20:23:52-04:00
+report verdict: criterion 4 passes on measurement
+artifacts: 3
+oom-4333b1d1cf00649b4997412bdc30531f68b40464: OK
+oom-a8bfdb8c6d4f61932d5cbe4c7d8f82298e591112: OK
+slow-unit-8d622564d2eeddb7314e8e01c8b5cee6b30ea589: OK

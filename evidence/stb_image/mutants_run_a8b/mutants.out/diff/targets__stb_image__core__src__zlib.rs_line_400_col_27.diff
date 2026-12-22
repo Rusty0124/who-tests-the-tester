@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/zlib.rs
++++ replace != with == in Zbuf<'a>::parse_uncompressed_block
+@@ -392,17 +392,17 @@
+         self.z_distance.build(&lencodes[hlit..], hdist)?;
+         Ok(())
+     }
+ 
+     /// `stbi__parse_uncompressed_block`
+     fn parse_uncompressed_block(&mut self) -> Result<(), ZFail> {
+         let mut header = [0u8; 8];
+         let b = &mut self.bits;
+-        if b.num_bits & 7 != 0 {
++        if b.num_bits & 7 == /* ~ changed by cargo-mutants ~ */ 0 {
+             b.zreceive((b.num_bits & 7) as u32); // discard
+         }
+         // drain the bit-packed data into header
+         let mut k = 0usize;
+         while b.num_bits > 0 {
+             if k < header.len() {
+                 header[k] = (b.code_buffer & 255) as u8;
+             }

@@ -1,0 +1,12 @@
+/target
+/build
+vendor-src/
+night.log
+**/target/
+__pycache__/
+*.profraw
+evidence/demo/
+evidence/*/divergences/*/
+!evidence/stb_image/divergences/probe_headers/
+targets/stb_image/fuzz/artifacts/
+MEASUREMENT_LOCK

@@ -1,0 +1,23 @@
+--- targets/stb_image/core/src/convert.rs
++++ delete match arm (4, 2) in convert_format
+@@ -176,19 +176,17 @@
+                 .chunks_exact(3)
+                 .for_each(|p| good.push(T::lum(p[0], p[1], p[2]))),
+             (3, 2) => src
+                 .chunks_exact(3)
+                 .for_each(|p| good.extend_from_slice(&[T::lum(p[0], p[1], p[2]), T::OPAQUE])),
+             (4, 1) => src
+                 .chunks_exact(4)
+                 .for_each(|p| good.push(T::lum(p[0], p[1], p[2]))),
+-            (4, 2) => src
+-                .chunks_exact(4)
+-                .for_each(|p| good.extend_from_slice(&[T::lum(p[0], p[1], p[2]), p[3]])),
++             /* ~ changed by cargo-mutants ~ */
+             (4, 3) => src
+                 .chunks_exact(4)
+                 .for_each(|p| good.extend_from_slice(&[p[0], p[1], p[2]])),
+             _ => return ctx.fail("unsupported"),
+         }
+     }
+     Ok(good)
+ }

@@ -1,0 +1,3 @@
+== a8 tagcheck 20261020-121419 ==
+head: b7458c5 A8: report regenerated at freeze
+STOP: previous step speed has not passed for this freeze (missing evidence/stb_image/a8_logs/speed.9e4cd11dc74f.pass)

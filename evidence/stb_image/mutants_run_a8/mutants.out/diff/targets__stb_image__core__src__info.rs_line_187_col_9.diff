@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/info.rs
++++ delete match arm 15 in tga_get_comp
+@@ -179,17 +179,17 @@
+         8 => (1, false),
+         16 => {
+             if is_grey {
+                 (2, false)
+             } else {
+                 (3, true)
+             }
+         }
+-        15 => (3, true),
++         /* ~ changed by cargo-mutants ~ */
+         24 | 32 => (bits_per_pixel / 8, false),
+         _ => (0, false),
+     }
+ }
+ 
+ /// `stbi__tga_info`
+ pub(crate) fn tga_info(ctx: &mut Ctx) -> bool {
+     ctx.get8(); // discard Offset

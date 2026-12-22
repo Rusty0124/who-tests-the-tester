@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace * with + in Jpeg::parse_entropy_coded_data
+@@ -960,17 +960,17 @@
+                 for j in 0..self.img_mcu_y {
+                     for i in 0..self.img_mcu_x {
+                         // scan an interleaved mcu... process scan_n components in order
+                         for k in 0..self.scan_n as usize {
+                             let n = self.order[k];
+                             for y in 0..self.img_comp[n].v {
+                                 for x in 0..self.img_comp[n].h {
+                                     let x2 = (i * self.img_comp[n].h + x) * 8;
+-                                    let y2 = (j * self.img_comp[n].v + y) * 8;
++                                    let y2 = (j + /* ~ changed by cargo-mutants ~ */ self.img_comp[n].v + y) * 8;
+                                     self.decode_block(ctx, &mut data, n)?;
+                                     let w2 = self.img_comp[n].w2;
+                                     idct_block(
+                                         &mut self.img_comp[n].data,
+                                         (w2 * y2 + x2) as usize,
+                                         w2 as usize,
+                                         &data,
+                                     );

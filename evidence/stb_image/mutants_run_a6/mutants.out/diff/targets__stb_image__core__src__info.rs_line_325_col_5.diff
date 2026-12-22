@@ -1,0 +1,65 @@
+--- targets/stb_image/core/src/info.rs
++++ replace pic_info -> bool with true
+@@ -317,61 +317,17 @@
+     }
+     true
+ }
+ 
+ // ------------------------------------------------------------------ PIC
+ 
+ /// `stbi__pic_info`
+ pub(crate) fn pic_info(ctx: &mut Ctx) -> bool {
+-    let is4 = |ctx: &mut Ctx, s: &[u8; 4]| s.iter().all(|&b| ctx.get8() == b);
+-    if !is4(ctx, b"\x53\x80\xF6\x34") {
+-        ctx.rewind();
+-        return false;
+-    }
+-    ctx.skip(88);
+-    let x = ctx.get16be();
+-    let y = ctx.get16be();
+-    ctx.out.x = Some(x);
+-    ctx.out.y = Some(y);
+-    if ctx.at_eof() {
+-        ctx.rewind();
+-        return false;
+-    }
+-    if x != 0 && (1 << 28) / x < y {
+-        ctx.rewind();
+-        return false;
+-    }
+-    ctx.skip(8);
+-    let mut act_comp = 0i32;
+-    let mut num_packets = 0usize;
+-    loop {
+-        if num_packets == 10 {
+-            return false;
+-        }
+-        num_packets += 1;
+-        let chained = ctx.get8();
+-        let size = ctx.get8();
+-        let _ty = ctx.get8();
+-        let channel = ctx.get8();
+-        act_comp |= channel as i32;
+-        if ctx.at_eof() {
+-            ctx.rewind();
+-            return false;
+-        }
+-        if size != 8 {
+-            ctx.rewind();
+-            return false;
+-        }
+-        if chained == 0 {
+-            break;
+-        }
+-    }
+-    ctx.out.comp = Some(if act_comp & 0x10 != 0 { 4 } else { 3 });
+-    true
++    true /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ // ------------------------------------------------------------------ GIF
+ 
+ /// `stbi__gif_header` (info variant: stops before the colour table)
+ pub(crate) fn gif_header_info(ctx: &mut Ctx) -> Res<(i32, i32)> {
+     if ctx.get8() != b'G' || ctx.get8() != b'I' || ctx.get8() != b'F' || ctx.get8() != b'8' {
+         return ctx.fail("not GIF");

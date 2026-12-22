@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/info.rs
++++ replace < with == in tga_info
+@@ -223,17 +223,17 @@
+         0
+     };
+     let tga_w = ctx.get16le();
+     if tga_w < 1 {
+         ctx.rewind();
+         return false; // test width
+     }
+     let tga_h = ctx.get16le();
+-    if tga_h < 1 {
++    if tga_h == /* ~ changed by cargo-mutants ~ */ 1 {
+         ctx.rewind();
+         return false; // test height
+     }
+     let tga_bits_per_pixel = ctx.get8() as i32; // bits per pixel
+     ctx.get8(); // ignore alpha bits
+     let tga_comp = if tga_colormap_bpp != 0 {
+         if tga_bits_per_pixel != 8 && tga_bits_per_pixel != 16 {
+             // when using a colormap, tga_bits_per_pixel is the size of the indexes

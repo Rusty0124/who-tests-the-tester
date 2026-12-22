@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ delete match arm MARKER_NONE in Jpeg::process_marker
+@@ -220,17 +220,17 @@
+             x = ctx.get8(); // consume repeated 0xff fill bytes
+         }
+         x
+     }
+ 
+     /// `stbi__process_marker`
+     pub fn process_marker(&mut self, ctx: &mut Ctx, m: u8) -> Res<()> {
+         match m {
+-            MARKER_NONE => return ctx.fail("expected marker"),
++             /* ~ changed by cargo-mutants ~ */
+             0xDD => {
+                 // DRI - specify restart interval
+                 if ctx.get16be() != 4 {
+                     return ctx.fail("bad DRI len");
+                 }
+                 self.restart_interval = ctx.get16be();
+                 return Ok(());
+             }

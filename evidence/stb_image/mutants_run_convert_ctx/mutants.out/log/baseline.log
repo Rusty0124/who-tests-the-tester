@@ -1,0 +1,31 @@
+
+*** baseline
+
+*** /home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo test --no-run --profile=fastcheck --verbose --package=stb_image-core@0.1.0
+   Compiling stb_image-core v0.1.0 (/tmp/cargo-mutants-overnight-rust-2-Y7D8nY.tmp/targets/stb_image/core)
+     Running `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=40718dad436ea477 -C extra-filename=-92fcb1fe14b63d93 --out-dir /tmp/cargo-mutants-overnight-rust-2-Y7D8nY.tmp/target/fastcheck/deps -C incremental=/tmp/cargo-mutants-overnight-rust-2-Y7D8nY.tmp/target/fastcheck/incremental -L dependency=/tmp/cargo-mutants-overnight-rust-2-Y7D8nY.tmp/target/fastcheck/deps`
+     Running `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=c424a3b506bb6194 -C extra-filename=-d27704e5d823bb86 --out-dir /tmp/cargo-mutants-overnight-rust-2-Y7D8nY.tmp/target/fastcheck/deps -C incremental=/tmp/cargo-mutants-overnight-rust-2-Y7D8nY.tmp/target/fastcheck/incremental -L dependency=/tmp/cargo-mutants-overnight-rust-2-Y7D8nY.tmp/target/fastcheck/deps`
+    Finished `fastcheck` profile [optimized + debuginfo] target(s) in 0.56s
+  Executable `/tmp/cargo-mutants-overnight-rust-2-Y7D8nY.tmp/target/fastcheck/deps/stb_image_core-d27704e5d823bb86`
+
+*** result: Success
+
+*** /home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo test --profile=fastcheck --verbose --package=stb_image-core@0.1.0
+       Fresh stb_image-core v0.1.0 (/tmp/cargo-mutants-overnight-rust-2-Y7D8nY.tmp/targets/stb_image/core)
+    Finished `fastcheck` profile [optimized + debuginfo] target(s) in 0.00s
+     Running `/tmp/cargo-mutants-overnight-rust-2-Y7D8nY.tmp/target/fastcheck/deps/stb_image_core-d27704e5d823bb86`
+
+running 1 test
+test png::tests::paeth_exhaustive ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+   Doc-tests stb_image_core
+     Running `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustdoc --edition=2021 --crate-type lib --color auto --crate-name stb_image_core --test targets/stb_image/core/src/lib.rs --test-run-directory /tmp/cargo-mutants-overnight-rust-2-Y7D8nY.tmp/targets/stb_image/core --extern stb_image_core=/tmp/cargo-mutants-overnight-rust-2-Y7D8nY.tmp/target/fastcheck/deps/libstb_image_core-92fcb1fe14b63d93.rlib -L dependency=/tmp/cargo-mutants-overnight-rust-2-Y7D8nY.tmp/target/fastcheck/deps -C embed-bitcode=no --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' --error-format human`
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+*** result: Success

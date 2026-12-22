@@ -1,0 +1,46 @@
+# a6c_c_oracle (upstream stb_image.h 2c980bb59875, cc -O2 -fwrapv -DSTBI_NO_SIMD), 2026-10-14T21:40:39-04:00
+B01_v3_bpp32_c0.bin                fam=1 ret=1 x=4 y=4 comp=4 reason="" cb_ret=1 cb_consumed=118
+B02_v3_bpp24_c0_offset0.bin        fam=1 ret=1 x=4 y=4 comp=3 reason="" cb_ret=1 cb_consumed=118
+B03_v3_bpp24_c1_rle.bin            fam=1 ret=0 x=-12345 y=-12345 comp=-12345 reason="unknown image type" cb_ret=0 cb_consumed=118
+B04_v3_bpp24_c3.bin                fam=1 ret=0 x=-12345 y=-12345 comp=-12345 reason="unknown image type" cb_ret=0 cb_consumed=128
+B05_v3_bpp16_c3_masks_eq.bin       fam=1 ret=0 x=-12345 y=-12345 comp=-12345 reason="unknown image type" cb_ret=0 cb_consumed=128
+B06_v3_bpp32_c3_masks_eq.bin       fam=1 ret=0 x=-12345 y=-12345 comp=-12345 reason="unknown image type" cb_ret=0 cb_consumed=128
+B07_v3_bpp16_c3_masks_565.bin      fam=1 ret=1 x=4 y=4 comp=3 reason="" cb_ret=1 cb_consumed=128
+B08_v3_bpp16_c3_r_eq_g.bin         fam=1 ret=1 x=4 y=4 comp=3 reason="" cb_ret=1 cb_consumed=128
+B09_v3_bpp16_c3_g_eq_b.bin         fam=1 ret=1 x=4 y=4 comp=3 reason="" cb_ret=1 cb_consumed=128
+B10_v4_bpp24_c0.bin                fam=1 ret=1 x=4 y=4 comp=3 reason="" cb_ret=1 cb_consumed=128
+B11_v5_bpp24_c0.bin                fam=1 ret=1 x=4 y=4 comp=3 reason="" cb_ret=1 cb_consumed=202
+B12_v4_bpp32_c0_filema0.bin        fam=1 ret=1 x=4 y=4 comp=4 reason="" cb_ret=1 cb_consumed=128
+B13b_v4_bpp24_c0_len300.bin        fam=1 ret=1 x=4 y=4 comp=3 reason="" cb_ret=1 cb_consumed=128
+B13_v5_bpp24_c0_len300.bin         fam=1 ret=1 x=4 y=4 comp=3 reason="" cb_ret=1 cb_consumed=256
+B14b_v4_bpp24_cneg_ma_00ff0000.bin fam=1 ret=1 x=4 y=4 comp=4 reason="" cb_ret=1 cb_consumed=128
+B14_v4_bpp24_cneg_ma_ff000000.bin  fam=1 ret=1 x=4 y=4 comp=3 reason="" cb_ret=1 cb_consumed=128
+B15_os2_hsz12_bpp24.bin            fam=1 ret=1 x=4 y=4 comp=3 reason="" cb_ret=1 cb_consumed=90
+B16_v3_offset_neg.bin              fam=1 ret=0 x=-12345 y=-12345 comp=-12345 reason="unknown image type" cb_ret=0 cb_consumed=118
+B17_v2_hsz56_bpp32_c0.bin          fam=1 ret=1 x=4 y=4 comp=4 reason="" cb_ret=1 cb_consumed=128
+B18_v3_bpp16_c0.bin                fam=1 ret=1 x=4 y=4 comp=3 reason="" cb_ret=1 cb_consumed=118
+H01_line1021_then_format.bin       fam=7 ret=1 x=4 y=3 comp=3 reason="" cb_ret=1 cb_consumed=1075
+H01_line1022_then_format.bin       fam=7 ret=1 x=4 y=3 comp=3 reason="" cb_ret=1 cb_consumed=1076
+H01_line1023_then_format.bin       fam=7 ret=1 x=4 y=3 comp=3 reason="" cb_ret=1 cb_consumed=1077
+H01_line1024_then_format.bin       fam=7 ret=1 x=4 y=3 comp=3 reason="" cb_ret=1 cb_consumed=1078
+H01_line1025_then_format.bin       fam=7 ret=1 x=4 y=3 comp=3 reason="" cb_ret=1 cb_consumed=1079
+H02_line1023_format_suffix.bin     fam=7 ret=0 x=-12345 y=-12345 comp=-12345 reason="unknown image type" cb_ret=0 cb_consumed=1076
+H03_y_two_spaces.bin               fam=7 ret=1 x=4 y=3 comp=3 reason="" cb_ret=1 cb_consumed=54
+H04_x_tab.bin                      fam=7 ret=1 x=4 y=3 comp=3 reason="" cb_ret=1 cb_consumed=54
+H05_y_vt_ff_cr.bin                 fam=7 ret=1 x=4 y=3 comp=3 reason="" cb_ret=1 cb_consumed=56
+H06_signs.bin                      fam=7 ret=1 x=-4 y=3 comp=3 reason="" cb_ret=1 cb_consumed=55
+P01_rgba.bin                       fam=4 ret=1 x=8 y=8 comp=4 reason="" cb_ret=1 cb_consumed=124
+P02_rgb.bin                        fam=4 ret=1 x=8 y=8 comp=3 reason="" cb_ret=1 cb_consumed=124
+P03_alpha_only.bin                 fam=4 ret=1 x=8 y=8 comp=4 reason="" cb_ret=1 cb_consumed=124
+P04b_dims_4097x65520.bin           fam=4 ret=1 x=4097 y=65520 comp=3 reason="" cb_ret=1 cb_consumed=124
+P04_dims_65535x4096.bin            fam=4 ret=1 x=65535 y=4096 comp=3 reason="" cb_ret=1 cb_consumed=124
+P05_10_chained_then_end.bin        fam=4 ret=0 x=8 y=8 comp=-12345 reason="unknown image type" cb_ret=0 cb_consumed=164
+P06_9_chained_then_end.bin         fam=4 ret=1 x=8 y=8 comp=4 reason="" cb_ret=1 cb_consumed=160
+P07_no_PICT_tag.bin                fam=9 ret=1 x=8 y=8 comp=4 reason="" cb_ret=1 cb_consumed=124
+T01_rgb24_w1.bin                   fam=8 ret=1 x=1 y=5 comp=3 reason="" cb_ret=1 cb_consumed=82
+T02_rgb24_h1.bin                   fam=8 ret=1 x=5 y=1 comp=3 reason="" cb_ret=1 cb_consumed=82
+T03_grey8_1x1.bin                  fam=8 ret=1 x=1 y=1 comp=1 reason="" cb_ret=1 cb_consumed=82
+T04_cmap_pal24_idx8.bin            fam=8 ret=1 x=4 y=4 comp=3 reason="" cb_ret=1 cb_consumed=82
+T05_cmap_pal24_idx16.bin           fam=8 ret=1 x=4 y=4 comp=3 reason="" cb_ret=1 cb_consumed=82
+T06_cmap_pal24_idx24.bin           fam=9 ret=0 x=-12345 y=-12345 comp=-12345 reason="unknown image type" cb_ret=0 cb_consumed=82
+T07_cmap_pal15_idx8.bin            fam=8 ret=1 x=4 y=4 comp=3 reason="" cb_ret=1 cb_consumed=82

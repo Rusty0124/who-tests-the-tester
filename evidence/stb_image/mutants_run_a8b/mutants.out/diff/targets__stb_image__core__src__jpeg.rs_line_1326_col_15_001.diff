@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace * with / in resample_row_hv_2
+@@ -1318,17 +1318,17 @@
+         return;
+     }
+     let mut t1 = 3 * near[0] as i32 + far[0] as i32;
+     out[0] = div4(t1 + 2);
+     for i in 1..w {
+         let t0 = t1;
+         t1 = 3 * near[i] as i32 + far[i] as i32;
+         out[i * 2 - 1] = div16(3 * t0 + t1 + 8);
+-        out[i * 2] = div16(3 * t1 + t0 + 8);
++        out[i / /* ~ changed by cargo-mutants ~ */ 2] = div16(3 * t1 + t0 + 8);
+     }
+     out[w * 2 - 1] = div4(t1 + 2);
+ }
+ 
+ /// `stbi__resample_row_generic` (nearest neighbour)
+ fn resample_row_generic(out: &mut [u8], near: &[u8], w: usize, hs: usize) {
+     for i in 0..w {
+         for j in 0..hs {

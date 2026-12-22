@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ delete - in Jpeg::huff_decode
+@@ -564,17 +564,17 @@
+             k += 1;
+         }
+         if k == 17 {
+             // error! code not found
+             self.code_bits -= 16;
+             return -1;
+         }
+         if k as i32 > self.code_bits {
+-            return -1;
++            return  /* ~ changed by cargo-mutants ~ */1;
+         }
+         // convert the huffman code to the symbol id
+         let c = ((self.code_buffer >> (32 - k)) & BMASK[k]) as i32 + h.delta[k];
+         if !(0..256).contains(&c) {
+             // symbol id out of bounds!
+             return -1;
+         }
+         let v = h.values[c as usize] as i32;

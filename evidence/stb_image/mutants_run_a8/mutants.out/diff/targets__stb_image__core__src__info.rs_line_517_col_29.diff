@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/info.rs
++++ replace && with || in pnm_skip_whitespace
+@@ -509,17 +509,17 @@
+ 
+ pub(crate) fn pnm_isspace(c: u8) -> bool {
+     matches!(c, b' ' | b'\t' | b'\n' | 0x0b | 0x0c | b'\r')
+ }
+ 
+ /// `stbi__pnm_skip_whitespace`
+ pub(crate) fn pnm_skip_whitespace(ctx: &mut Ctx, c: &mut u8) {
+     loop {
+-        while !ctx.at_eof() && pnm_isspace(*c) {
++        while !ctx.at_eof() || /* ~ changed by cargo-mutants ~ */ pnm_isspace(*c) {
+             *c = ctx.get8();
+         }
+         if ctx.at_eof() || *c != b'#' {
+             break;
+         }
+         while !ctx.at_eof() && *c != b'\n' && *c != b'\r' {
+             *c = ctx.get8();
+         }

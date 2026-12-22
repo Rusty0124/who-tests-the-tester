@@ -1,0 +1,6 @@
+== a8 upstream 20261020-123232 ==
+head: f35e73a A8: speed step outputs (PNG + JPEG benchmarks, r2)
+{"impl":"c","programs":{"png_regress":{"cases":258,"pass":258,"fail":0,"note":"rc=0"},"image_test":{"cases":119,"pass":117,"fail":2,"note":"ok"},"stbi_read_fuzzer":{"cases":300,"pass":300,"fail":0,"note":"ok"},"test_png_paeth":{"cases":0,"pass":0,"fail":0,"note":"no_stbi_calls(standalone_pass)"},"test_image":{"cases":0,"pass":0,"fail":0,"note":"internal(STB_IMAGE_STATIC)"},"test_c_compilation":{"cases":0,"pass":0,"fail":0,"note":"compile_only"}}}
+{"impl":"shim","programs":{"png_regress":{"cases":258,"pass":258,"fail":0,"note":"rc=0"},"image_test":{"cases":119,"pass":106,"fail":13,"note":"ok"},"stbi_read_fuzzer":{"cases":300,"pass":300,"fail":0,"note":"ok"},"test_png_paeth":{"cases":0,"pass":0,"fail":0,"note":"no_stbi_calls(standalone_pass)"},"test_image":{"cases":0,"pass":0,"fail":0,"note":"internal(STB_IMAGE_STATIC)"},"test_c_compilation":{"cases":0,"pass":0,"fail":0,"note":"compile_only"}}}
+upstream gate failed: c/image_test: {'cases': 119, 'pass': 117, 'fail': 2, 'note': 'ok'}; shim/image_test: {'cases': 119, 'pass': 106, 'fail': 13, 'note': 'ok'}
+STOP: upstream gate failed (see evidence/stb_image/a8_logs/upstream-20261020-123232.log)

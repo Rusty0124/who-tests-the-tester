@@ -1,0 +1,3 @@
+== a8 report 20261020-233430 ==
+head: 897bf61 A8: Phase B outputs (run2b, run3b, oomreplayb, speedb)
+STOP: output already exists: evidence/stb_image/a8b_report.txt (refusing to overwrite evidence)

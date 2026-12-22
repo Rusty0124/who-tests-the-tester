@@ -1,0 +1,73 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace idct_block with ()
+@@ -1213,69 +1213,17 @@
+     let t2 = a(t2, a(p2, p3));
+     let t1 = a(t1, a(p2, p4));
+     let t0 = a(t0, a(p1, p3));
+     [x0, x1, x2, x3, t0, t1, t2, t3]
+ }
+ 
+ /// `stbi__idct_block`: writes an 8x8 block at `out[off..]` with row stride `stride`
+ fn idct_block(out: &mut [u8], off: usize, stride: usize, data: &[i16; 64]) {
+-    let mut val = [0i32; 64];
+-    // columns
+-    for i in 0..8 {
+-        let d = |r: usize| data[i + 8 * r] as i32;
+-        if (1..8).all(|r| d(r) == 0) {
+-            // if all zeroes, shortcut
+-            let dcterm = d(0).wrapping_mul(4);
+-            for r in 0..8 {
+-                val[i + 8 * r] = dcterm;
+-            }
+-        } else {
+-            let [x0, x1, x2, x3, t0, t1, t2, t3] =
+-                idct_1d([d(0), d(1), d(2), d(3), d(4), d(5), d(6), d(7)]);
+-            // constants scaled things up by 1<<12; bring them back down, but keep 2 extra bits of precision
+-            let (x0, x1, x2, x3) = (
+-                x0.wrapping_add(512),
+-                x1.wrapping_add(512),
+-                x2.wrapping_add(512),
+-                x3.wrapping_add(512),
+-            );
+-            val[i] = x0.wrapping_add(t3) >> 10;
+-            val[i + 56] = x0.wrapping_sub(t3) >> 10;
+-            val[i + 8] = x1.wrapping_add(t2) >> 10;
+-            val[i + 48] = x1.wrapping_sub(t2) >> 10;
+-            val[i + 16] = x2.wrapping_add(t1) >> 10;
+-            val[i + 40] = x2.wrapping_sub(t1) >> 10;
+-            val[i + 24] = x3.wrapping_add(t0) >> 10;
+-            val[i + 32] = x3.wrapping_sub(t0) >> 10;
+-        }
+-    }
+-    for i in 0..8 {
+-        let v = &val[i * 8..i * 8 + 8];
+-        // no fast case since the first 1D IDCT spread components out
+-        let [x0, x1, x2, x3, t0, t1, t2, t3] =
+-            idct_1d([v[0], v[1], v[2], v[3], v[4], v[5], v[6], v[7]]);
+-        // 1<<17 total scale to remove, plus rounding (0.5 * 1<<17) and the +128 level shift
+-        let bias = 65536i32.wrapping_add(128 << 17);
+-        let (x0, x1, x2, x3) = (
+-            x0.wrapping_add(bias),
+-            x1.wrapping_add(bias),
+-            x2.wrapping_add(bias),
+-            x3.wrapping_add(bias),
+-        );
+-        let o = &mut out[off + i * stride..off + i * stride + 8];
+-        o[0] = clamp(x0.wrapping_add(t3) >> 17);
+-        o[7] = clamp(x0.wrapping_sub(t3) >> 17);
+-        o[1] = clamp(x1.wrapping_add(t2) >> 17);
+-        o[6] = clamp(x1.wrapping_sub(t2) >> 17);
+-        o[2] = clamp(x2.wrapping_add(t1) >> 17);
+-        o[5] = clamp(x2.wrapping_sub(t1) >> 17);
+-        o[3] = clamp(x3.wrapping_add(t0) >> 17);
+-        o[4] = clamp(x3.wrapping_sub(t0) >> 17);
+-    }
++    () /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ #[inline]
+ fn div4(x: i32) -> u8 {
+     (x >> 2) as u8
+ }
+ #[inline]
+ fn div16(x: i32) -> u8 {

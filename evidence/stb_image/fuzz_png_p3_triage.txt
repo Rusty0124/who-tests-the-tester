@@ -1,0 +1,36 @@
+oom-08accb727093 c
+0 0.0 12196
+op=load8 req_comp=4 flip=true unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=3243
+OK family=0 x=-12345 y=-12345 comp=-12345 ret=0 null=true reason=Some("bad huffman code") pixel_bytes=0 fnv=cbf29ce484222325
+
+--
+oom-08accb727093 rust
+0 0.0 12408
+op=load8 req_comp=4 flip=true unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=3243
+OK family=0 x=-12345 y=-12345 comp=-12345 ret=0 null=true reason=Some("bad huffman code") pixel_bytes=0 fnv=cbf29ce484222325
+
+--
+oom-1c1f8ba727d6 c
+0 0.0 12408
+op=loadf req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=609
+OK family=0 x=-12345 y=-12345 comp=-12345 ret=0 null=true reason=Some("unknown image type") pixel_bytes=0 fnv=cbf29ce484222325
+
+--
+oom-1c1f8ba727d6 rust
+0 0.0 12368
+op=loadf req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=609
+OK family=0 x=-12345 y=-12345 comp=-12345 ret=0 null=true reason=Some("unknown image type") pixel_bytes=0 fnv=cbf29ce484222325
+
+--
+oom-954394a8efa4 c
+0 2.87 1779264
+op=load16 req_comp=0 flip=false unprem=true iphone=true mode=cb sched=[] aux=0 aux2=0 len=324
+OK family=8 x=52100 y=8733 comp=4 ret=0 null=true reason=Some("outofmem") pixel_bytes=0 fnv=cbf29ce484222325
+
+--
+oom-954394a8efa4 rust
+0 0.0 12364
+op=load16 req_comp=0 flip=false unprem=true iphone=true mode=cb sched=[] aux=0 aux2=0 len=324
+OK family=8 x=-12345 y=-12345 comp=-12345 ret=0 null=true reason=Some("not translated") pixel_bytes=0 fnv=cbf29ce484222325
+
+--

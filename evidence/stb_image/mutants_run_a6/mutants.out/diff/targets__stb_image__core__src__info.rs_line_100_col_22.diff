@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/info.rs
++++ replace || with && in bmp_parse_header
+@@ -92,17 +92,17 @@
+         if compress == 3 && info.bpp != 16 && info.bpp != 32 {
+             return ctx.fail("bad BMP"); // bitfields requires 16 or 32 bits/pixel
+         }
+         ctx.get32le(); // discard sizeof
+         ctx.get32le(); // discard hres
+         ctx.get32le(); // discard vres
+         ctx.get32le(); // discard colorsused
+         ctx.get32le(); // discard max important
+-        if hsz == 40 || hsz == 56 {
++        if hsz == 40 && /* ~ changed by cargo-mutants ~ */ hsz == 56 {
+             if hsz == 56 {
+                 ctx.get32le();
+                 ctx.get32le();
+                 ctx.get32le();
+                 ctx.get32le();
+             }
+             if info.bpp == 16 || info.bpp == 32 {
+                 if compress == 0 {

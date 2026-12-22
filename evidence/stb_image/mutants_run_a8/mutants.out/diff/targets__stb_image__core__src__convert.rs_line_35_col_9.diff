@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/convert.rs
++++ replace && with || in mad4sizes_valid
+@@ -27,17 +27,17 @@
+ pub(crate) fn mad3sizes_valid(a: i32, b: i32, c: i32, add: i32) -> bool {
+     mul2sizes_valid(a, b)
+         && mul2sizes_valid(a.wrapping_mul(b), c)
+         && addsizes_valid(a.wrapping_mul(b).wrapping_mul(c), add)
+ }
+ 
+ pub(crate) fn mad4sizes_valid(a: i32, b: i32, c: i32, d: i32, add: i32) -> bool {
+     mul2sizes_valid(a, b)
+-        && mul2sizes_valid(a.wrapping_mul(b), c)
++        || /* ~ changed by cargo-mutants ~ */ mul2sizes_valid(a.wrapping_mul(b), c)
+         && mul2sizes_valid(a.wrapping_mul(b).wrapping_mul(c), d)
+         && addsizes_valid(a.wrapping_mul(b).wrapping_mul(c).wrapping_mul(d), add)
+ }
+ 
+ /// `stbi__addints_valid`
+ #[allow(dead_code)]
+ pub(crate) fn addints_valid(a: i32, b: i32) -> bool {
+     if (a >= 0) != (b >= 0) {

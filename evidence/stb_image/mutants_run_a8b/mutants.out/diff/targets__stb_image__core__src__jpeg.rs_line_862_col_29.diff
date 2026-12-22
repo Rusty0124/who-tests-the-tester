@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace <= with > in Jpeg::decode_block_prog_ac
+@@ -854,17 +854,17 @@
+                         // sign bit
+                         s = if self.get_bit(ctx) {
+                             bit as i32
+                         } else {
+                             -(bit as i32)
+                         };
+                     }
+                     // advance by r
+-                    while k <= self.spec_end {
++                    while k > /* ~ changed by cargo-mutants ~ */ self.spec_end {
+                         let zi = DEZIGZAG[k as usize] as usize;
+                         k += 1;
+                         let mut p = data[zi];
+                         if p != 0 {
+                             self.refine(ctx, &mut p, bit);
+                             data[zi] = p;
+                         } else {
+                             if r == 0 {

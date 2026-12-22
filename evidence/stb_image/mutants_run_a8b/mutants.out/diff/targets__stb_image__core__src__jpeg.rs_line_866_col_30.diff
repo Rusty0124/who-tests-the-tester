@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace != with == in Jpeg::decode_block_prog_ac
+@@ -858,17 +858,17 @@
+                             -(bit as i32)
+                         };
+                     }
+                     // advance by r
+                     while k <= self.spec_end {
+                         let zi = DEZIGZAG[k as usize] as usize;
+                         k += 1;
+                         let mut p = data[zi];
+-                        if p != 0 {
++                        if p == /* ~ changed by cargo-mutants ~ */ 0 {
+                             self.refine(ctx, &mut p, bit);
+                             data[zi] = p;
+                         } else {
+                             if r == 0 {
+                                 data[zi] = s as i16;
+                                 break;
+                             }
+                             r -= 1;

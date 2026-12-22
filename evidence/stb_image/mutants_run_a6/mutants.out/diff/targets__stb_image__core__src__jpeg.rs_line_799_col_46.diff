@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace << with >> in Jpeg::decode_block_prog_ac
+@@ -791,17 +791,17 @@
+                     let rs = self.huff_decode(ctx, true, ha);
+                     if rs < 0 {
+                         return ctx.fail("bad huffman code");
+                     }
+                     let s = (rs & 15) as usize;
+                     let r = (rs >> 4) as usize;
+                     if s == 0 {
+                         if r < 15 {
+-                            self.eob_run = 1 << r;
++                            self.eob_run = 1 >> /* ~ changed by cargo-mutants ~ */ r;
+                             if r != 0 {
+                                 self.eob_run += self.get_bits(ctx, r);
+                             }
+                             self.eob_run -= 1;
+                             break;
+                         }
+                         k += 16;
+                     } else {

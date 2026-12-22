@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/png.rs
++++ replace == with != in compute_transparency
+@@ -366,17 +366,17 @@
+         }
+         Samples::U16(p) => {
+             if out_n == 2 {
+                 for px in p.chunks_exact_mut(2).take(pixel_count) {
+                     px[1] = if px[0] == tc16[0] { 0 } else { 65535 };
+                 }
+             } else {
+                 for px in p.chunks_exact_mut(4).take(pixel_count) {
+-                    if px[0] == tc16[0] && px[1] == tc16[1] && px[2] == tc16[2] {
++                    if px[0] == tc16[0] && px[1] == tc16[1] && px[2] != /* ~ changed by cargo-mutants ~ */ tc16[2] {
+                         px[3] = 0;
+                     }
+                 }
+             }
+         }
+     }
+ }
+ 

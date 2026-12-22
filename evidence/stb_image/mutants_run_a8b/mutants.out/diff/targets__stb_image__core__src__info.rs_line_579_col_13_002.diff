@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/info.rs
++++ replace > with >= in pnm_info
+@@ -571,17 +571,17 @@
+         ctx.out.y = Some(y);
+     }
+     if y == 0 {
+         ctx.err("invalid width");
+         return 0;
+     }
+     pnm_skip_whitespace(ctx, &mut c);
+     let maxv = pnm_getinteger(ctx, &mut c); // read max value
+-    if maxv > 65535 {
++    if maxv >= /* ~ changed by cargo-mutants ~ */ 65535 {
+         ctx.err("max value > 65535");
+         0
+     } else if maxv > 255 {
+         16
+     } else {
+         8
+     }
+ }

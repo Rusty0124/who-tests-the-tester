@@ -1,0 +1,82 @@
+
+*** targets/stb_image/core/src/jpeg.rs:467:9: replace Jpeg::decode_header -> Res<()> with Res::new()
+
+*** mutation diff:
+--- targets/stb_image/core/src/jpeg.rs
++++ replace Jpeg::decode_header -> Res<()> with Res::new()
+@@ -459,40 +459,17 @@
+                 c.coeff = vec![0i16; c.w2 as usize * c.h2 as usize];
+             }
+         }
+         Ok(())
+     }
+ 
+     /// `stbi__decode_jpeg_header`
+     pub fn decode_header(&mut self, ctx: &mut Ctx, scan: Scan) -> Res<()> {
+-        self.jfif = false;
+-        self.app14_color_transform = -1; // valid values are 0,1,2
+-        self.marker = MARKER_NONE; // initialize cached marker to empty
+-        let m = self.get_marker(ctx);
+-        if m != 0xd8 {
+-            return ctx.fail("no SOI");
+-        }
+-        if scan == Scan::Type {
+-            return Ok(());
+-        }
+-        let mut m = self.get_marker(ctx);
+-        while !matches!(m, 0xc0..=0xc2) {
+-            self.process_marker(ctx, m)?;
+-            m = self.get_marker(ctx);
+-            while m == MARKER_NONE {
+-                // some files have extra padding after their blocks, so ok, we'll scan
+-                if ctx.at_eof() {
+-                    return ctx.fail("no SOF");
+-                }
+-                m = self.get_marker(ctx);
+-            }
+-        }
+-        self.progressive = m == 0xc2;
+-        self.process_frame_header(ctx, scan)
++        Res::new() /* ~ changed by cargo-mutants ~ */
+     }
+ }
+ 
+ const BMASK: [u32; 17] = [
+     0, 1, 3, 7, 15, 31, 63, 127, 255, 511, 1023, 2047, 4095, 8191, 16383, 32767, 65535,
+ ];
+ const JBIAS: [i32; 16] = [
+     0, -1, -3, -7, -15, -31, -63, -127, -255, -511, -1023, -2047, -4095, -8191, -16383, -32767,
+
+
+*** /home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/cargo test --no-run --profile=fastcheck --verbose --package=stb_image-core@0.1.0 --package=stb_image-harness@0.1.0
+       Fresh adler2 v2.0.1
+       Dirty stb_image-core v0.1.0 (/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/targets/stb_image/core): the file `targets/stb_image/core/src/jpeg.rs` has changed (1792472005.284128940s, 4m 24s after last build at 1792471741.924095483s)
+   Compiling stb_image-core v0.1.0 (/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/targets/stb_image/core)
+       Fresh miniz_oxide v0.8.9
+       Fresh c2r-diff v0.1.0 (/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/c2r-diff)
+     Running `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=9900769cc9272eb7 -C extra-filename=-81619112cd17da4f --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps`
+     Running `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=eb76571cfc81cac2 -C extra-filename=-1cd49660f99cb15f --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps`
+error[E0599]: no variant, associated function, or constant named `new` found for enum `Result<T, E>` in the current scope
+   --> targets/stb_image/core/src/jpeg.rs:467:14
+    |
+467 |         Res::new() /* ~ changed by cargo-mutants ~ */
+    |              ^^^ variant, associated function, or constant not found in `Result<_, Failed>`
+    |
+help: there is a method `ne` with a similar name, but with different arguments
+   --> /home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:275:5
+    |
+275 |     fn ne(&self, other: &Rhs) -> bool {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `stb_image-core` (lib) due to 1 previous error
+
+Caused by:
+  process didn't exit successfully: `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=eb76571cfc81cac2 -C extra-filename=-1cd49660f99cb15f --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps` (exit status: 1)
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `stb_image-core` (lib test) due to 1 previous error
+
+Caused by:
+  process didn't exit successfully: `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=9900769cc9272eb7 -C extra-filename=-81619112cd17da4f --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps` (exit status: 1)
+
+*** result: Failure(101)

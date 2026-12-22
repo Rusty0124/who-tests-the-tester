@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/png.rs
++++ replace == with != in parse_png_file
+@@ -672,17 +672,17 @@
+             }
+             t if t == png_type(b'I', b'E', b'N', b'D') => {
+                 if first {
+                     return ctx.fail("first not IHDR");
+                 }
+                 if scan != Scan::Load {
+                     return Ok(());
+                 }
+-                if idata_limit == 0 {
++                if idata_limit != /* ~ changed by cargo-mutants ~ */ 0 {
+                     return ctx.fail("no IDAT");
+                 }
+                 // initial guess for decoded data size to avoid unnecessary reallocs
+                 let bpl = (ctx.img_x.wrapping_mul(z.depth as u32).wrapping_add(7)) / 8; // bytes per line, per component
+                 let raw_len = bpl
+                     .wrapping_mul(ctx.img_y)
+                     .wrapping_mul(ctx.img_n as u32)
+                     .wrapping_add(ctx.img_y);

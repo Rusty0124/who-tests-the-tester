@@ -1,0 +1,189 @@
+
+*** targets/stb_image/core/src/info.rs:237:40: replace != with == in tga_info
+
+*** mutation diff:
+--- targets/stb_image/core/src/info.rs
++++ replace != with == in tga_info
+@@ -229,17 +229,17 @@
+     }
+     let tga_h = ctx.get16le();
+     if tga_h < 1 {
+         ctx.rewind();
+         return false; // test height
+     }
+     let tga_bits_per_pixel = ctx.get8() as i32; // bits per pixel
+     ctx.get8(); // ignore alpha bits
+-    let tga_comp = if tga_colormap_bpp != 0 {
++    let tga_comp = if tga_colormap_bpp == /* ~ changed by cargo-mutants ~ */ 0 {
+         if tga_bits_per_pixel != 8 && tga_bits_per_pixel != 16 {
+             // when using a colormap, tga_bits_per_pixel is the size of the indexes
+             ctx.rewind();
+             return false;
+         }
+         tga_get_comp(tga_colormap_bpp, false).0
+     } else {
+         tga_get_comp(
+
+
+*** /home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/cargo test --no-run --profile=fastcheck --verbose --package=stb_image-core@0.1.0 --package=stb_image-harness@0.1.0
+       Dirty stb_image-core v0.1.0 (/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/targets/stb_image/core): the file `targets/stb_image/core/src/info.rs` has changed (1792463218.760628540s, 3s after last build at 1792463215.856660321s)
+   Compiling stb_image-core v0.1.0 (/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/targets/stb_image/core)
+       Fresh adler2 v2.0.1
+       Fresh c2r-diff v0.1.0 (/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/c2r-diff)
+       Fresh miniz_oxide v0.8.9
+     Running `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=9900769cc9272eb7 -C extra-filename=-81619112cd17da4f --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps`
+     Running `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=eb76571cfc81cac2 -C extra-filename=-1cd49660f99cb15f --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps`
+       Dirty stb_image-harness v0.1.0 (/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/targets/stb_image/harness): the dependency `stb_image-core` was rebuilt
+   Compiling stb_image-harness v0.1.0 (/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/targets/stb_image/harness)
+     Running `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name sbh --edition=2021 targets/stb_image/harness/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=6db8e101b2ad2830 -C extra-filename=-e92dc3abffab908a --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps --extern c2r_diff=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps/libc2r_diff-591466011f7ac397.rmeta --extern miniz_oxide=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps/libminiz_oxide-600e43230f08f25e.rmeta --extern stb_image_core=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps/libstb_image_core-1cd49660f99cb15f.rmeta`
+     Running `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name sbh --edition=2021 targets/stb_image/harness/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=f6f88eac83f9377d -C extra-filename=-ed2f591cbb0e69d6 --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps --extern c2r_diff=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps/libc2r_diff-591466011f7ac397.rlib --extern miniz_oxide=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps/libminiz_oxide-600e43230f08f25e.rlib --extern stb_image_core=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps/libstb_image_core-1cd49660f99cb15f.rlib`
+     Running `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name diff_smoke --edition=2021 targets/stb_image/harness/tests/diff_smoke.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=5a2f145048d29f7f -C extra-filename=-0160bb9b9c6c28cd --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps --extern c2r_diff=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps/libc2r_diff-591466011f7ac397.rlib --extern miniz_oxide=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps/libminiz_oxide-600e43230f08f25e.rlib --extern stb_image_core=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps/libstb_image_core-1cd49660f99cb15f.rlib --extern sbh=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps/libsbh-e92dc3abffab908a.rlib`
+     Running `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name sbdiff --edition=2021 targets/stb_image/harness/src/bin/sbdiff.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type bin --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=16cc2ba715edcbc2 -C extra-filename=-43b314629afeabd0 --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps --extern c2r_diff=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps/libc2r_diff-591466011f7ac397.rlib --extern miniz_oxide=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps/libminiz_oxide-600e43230f08f25e.rlib --extern stb_image_core=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps/libstb_image_core-1cd49660f99cb15f.rlib --extern sbh=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps/libsbh-e92dc3abffab908a.rlib`
+     Running `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name sbdiff --edition=2021 targets/stb_image/harness/src/bin/sbdiff.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=df84775e7cd5d6e7 -C extra-filename=-5fcd731cd163b077 --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps --extern c2r_diff=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps/libc2r_diff-591466011f7ac397.rlib --extern miniz_oxide=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps/libminiz_oxide-600e43230f08f25e.rlib --extern stb_image_core=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps/libstb_image_core-1cd49660f99cb15f.rlib --extern sbh=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps/libsbh-e92dc3abffab908a.rlib`
+     Running `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name harness_checks --edition=2021 targets/stb_image/harness/tests/harness_checks.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=299e8bdc319d057e -C extra-filename=-d76c0ee171de6b21 --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps --extern c2r_diff=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps/libc2r_diff-591466011f7ac397.rlib --extern miniz_oxide=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps/libminiz_oxide-600e43230f08f25e.rlib --extern stb_image_core=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps/libstb_image_core-1cd49660f99cb15f.rlib --extern sbh=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps/libsbh-e92dc3abffab908a.rlib`
+    Finished `fastcheck` profile [optimized + debuginfo] target(s) in 1.93s
+  Executable `/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps/stb_image_core-81619112cd17da4f`
+  Executable `/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps/sbh-ed2f591cbb0e69d6`
+  Executable `/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps/sbdiff-5fcd731cd163b077`
+  Executable `/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps/diff_smoke-0160bb9b9c6c28cd`
+  Executable `/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps/harness_checks-d76c0ee171de6b21`
+
+*** result: Success
+
+*** /home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/cargo test --profile=fastcheck --verbose --package=stb_image-core@0.1.0 --package=stb_image-harness@0.1.0
+       Fresh adler2 v2.0.1
+       Fresh miniz_oxide v0.8.9
+       Fresh c2r-diff v0.1.0 (/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/c2r-diff)
+       Fresh stb_image-core v0.1.0 (/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/targets/stb_image/core)
+       Fresh stb_image-harness v0.1.0 (/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/targets/stb_image/harness)
+    Finished `fastcheck` profile [optimized + debuginfo] target(s) in 0.00s
+     Running `/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps/stb_image_core-81619112cd17da4f`
+
+running 1 test
+test png::tests::paeth_exhaustive ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running `/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps/sbh-ed2f591cbb0e69d6`
+
+running 2 tests
+test run::a12_tests::failed_load_and_no_loader_are_not_skipped ... ok
+test run::a12_tests::successful_untranslated_loader_is_a_counted_skip ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running `/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps/sbdiff-5fcd731cd163b077`
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running `/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps/diff_smoke-0160bb9b9c6c28cd`
+
+running 14 tests
+test convert_format_matches_c ... ok
+test hdr_ldr_conversion_matches_c ... FAILED
+test header_fixed_vectors_match_c ... FAILED
+test corpus_matches_c ... FAILED
+test ctx_primitives_match_c ... FAILED
+test jpeg_prefixes_match_c ... FAILED
+test zlib_block_alignment_and_exact_fit_match_c ... FAILED
+test all_family_headers_match_c ... FAILED
+test zlib_streams_match_c ... FAILED
+test boundary_dimensions_match_c ... FAILED
+test generated_and_mutated_jpegs_match_scalar_c ... FAILED
+test size_helpers_match_c ... FAILED
+test generated_and_mutated_pngs_match_c ... FAILED
+test truncations_match_c ... FAILED
+
+failures:
+
+---- hdr_ldr_conversion_matches_c stdout ----
+
+thread 'hdr_ldr_conversion_matches_c' (1123199) panicked at targets/stb_image/harness/tests/diff_smoke.rs:36:5:
+hdr: only 152 comparisons
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- header_fixed_vectors_match_c stdout ----
+
+thread 'header_fixed_vectors_match_c' (1123200) panicked at targets/stb_image/harness/tests/diff_smoke.rs:36:5:
+header_fixed: only 103 comparisons
+
+---- corpus_matches_c stdout ----
+
+thread 'corpus_matches_c' (1123195) panicked at targets/stb_image/harness/tests/diff_smoke.rs:36:5:
+corpus: only 57 comparisons
+
+---- ctx_primitives_match_c stdout ----
+
+thread 'ctx_primitives_match_c' (1123196) panicked at targets/stb_image/harness/tests/diff_smoke.rs:36:5:
+ctx: only 713 comparisons
+
+---- jpeg_prefixes_match_c stdout ----
+
+thread 'jpeg_prefixes_match_c' (1123201) panicked at targets/stb_image/harness/tests/diff_smoke.rs:36:5:
+jpegprefix: only 16 comparisons
+
+---- zlib_block_alignment_and_exact_fit_match_c stdout ----
+
+thread 'zlib_block_alignment_and_exact_fit_match_c' (1123356) panicked at targets/stb_image/harness/tests/diff_smoke.rs:36:5:
+zlib2: only 0 comparisons
+
+---- all_family_headers_match_c stdout ----
+
+thread 'all_family_headers_match_c' (1123192) panicked at targets/stb_image/harness/tests/diff_smoke.rs:30:5:
+assertion `left == right` failed: headers: divergences: ["tga | op=info req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=39 | file=div_tga_b6899cb67d4943f2_1.bin | x c=2 rust=-12345; y c=32443 rust=-12345; comp c=3 rust=-12345; ret c=1 rust=0; failure_reason c=Some(\"not BMP\") rust=Some(\"unknown image type\")"]
+  left: 1
+ right: 0
+
+---- zlib_streams_match_c stdout ----
+
+thread 'zlib_streams_match_c' (1123407) panicked at targets/stb_image/harness/tests/diff_smoke.rs:36:5:
+zlib: only 0 comparisons
+
+---- boundary_dimensions_match_c stdout ----
+
+thread 'boundary_dimensions_match_c' (1123193) panicked at targets/stb_image/harness/tests/diff_smoke.rs:36:5:
+dims: only 2 comparisons
+
+---- generated_and_mutated_jpegs_match_scalar_c stdout ----
+
+thread 'generated_and_mutated_jpegs_match_scalar_c' (1123197) panicked at targets/stb_image/harness/tests/diff_smoke.rs:36:5:
+genjpeg: only 11 comparisons
+
+---- size_helpers_match_c stdout ----
+
+thread 'size_helpers_match_c' (1123202) panicked at targets/stb_image/harness/tests/diff_smoke.rs:36:5:
+helpers: only 0 comparisons
+
+---- generated_and_mutated_pngs_match_c stdout ----
+
+thread 'generated_and_mutated_pngs_match_c' (1123198) panicked at targets/stb_image/harness/tests/diff_smoke.rs:36:5:
+gen: only 563 comparisons
+
+---- truncations_match_c stdout ----
+
+thread 'truncations_match_c' (1123203) panicked at targets/stb_image/harness/tests/diff_smoke.rs:36:5:
+trunc: only 129 comparisons
+
+
+failures:
+    all_family_headers_match_c
+    boundary_dimensions_match_c
+    corpus_matches_c
+    ctx_primitives_match_c
+    generated_and_mutated_jpegs_match_scalar_c
+    generated_and_mutated_pngs_match_c
+    hdr_ldr_conversion_matches_c
+    header_fixed_vectors_match_c
+    jpeg_prefixes_match_c
+    size_helpers_match_c
+    truncations_match_c
+    zlib_block_alignment_and_exact_fit_match_c
+    zlib_streams_match_c
+
+test result: FAILED. 1 passed; 13 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.35s
+
+error: test failed, to rerun pass `-p stb_image-harness --test diff_smoke`
+
+*** result: Failure(101)

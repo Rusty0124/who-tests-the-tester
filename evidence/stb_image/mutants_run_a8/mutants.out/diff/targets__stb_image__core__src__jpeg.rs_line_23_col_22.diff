@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace << with >>
+@@ -15,17 +15,17 @@
+     52, 45, 38, 31, 39, 46, 53, 60, 61, 54, 47, 55, 62, 63,
+     // let corrupt input sample past end
+     63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63,
+ ];
+ 
+ /// `stbi__huffman`
+ #[derive(Clone, Copy)]
+ pub(crate) struct Huffman {
+-    pub fast: [u8; 1 << FAST_BITS],
++    pub fast: [u8; 1 >> /* ~ changed by cargo-mutants ~ */ FAST_BITS],
+     pub code: [u16; 256],
+     pub values: [u8; 256],
+     pub size: [u8; 257],
+     pub maxcode: [u32; 18],
+     pub delta: [i32; 17],
+ }
+ 
+ impl Huffman {

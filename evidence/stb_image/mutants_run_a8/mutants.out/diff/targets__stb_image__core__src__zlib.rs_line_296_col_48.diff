@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/zlib.rs
++++ replace && with || in Zbuf<'a>::parse_huffman_block
+@@ -288,17 +288,17 @@
+                     return zerr("bad huffman code");
+                 }
+                 if self.out.len() >= self.limit {
+                     self.zexpand(1)?;
+                 }
+                 self.out.push(z as u8);
+             } else {
+                 if z == 256 {
+-                    if self.bits.hit_zeof_once && self.bits.num_bits < 16 {
++                    if self.bits.hit_zeof_once || /* ~ changed by cargo-mutants ~ */ self.bits.num_bits < 16 {
+                         // consumed some of the 16 padding bits: the stream read past its end
+                         return zerr("unexpected end");
+                     }
+                     return Ok(());
+                 }
+                 if z >= 286 {
+                     return zerr("bad huffman code"); // length codes 286 and 287 must not appear
+                 }

@@ -1,0 +1,46 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ delete match arm 0xDB in Jpeg::process_marker
+@@ -229,42 +229,17 @@
+             0xDD => {
+                 // DRI - specify restart interval
+                 if ctx.get16be() != 4 {
+                     return ctx.fail("bad DRI len");
+                 }
+                 self.restart_interval = ctx.get16be();
+                 return Ok(());
+             }
+-            0xDB => {
+-                // DQT - define quantization table
+-                let mut l = ctx.get16be() - 2;
+-                while l > 0 {
+-                    let q = ctx.get8() as i32;
+-                    let p = q >> 4;
+-                    let sixteen = p != 0;
+-                    let t = (q & 15) as usize;
+-                    if p != 0 && p != 1 {
+-                        return ctx.fail("bad DQT type");
+-                    }
+-                    if t > 3 {
+-                        return ctx.fail("bad DQT table");
+-                    }
+-                    for &z in DEZIGZAG.iter().take(64) {
+-                        let v = if sixteen {
+-                            ctx.get16be()
+-                        } else {
+-                            ctx.get8() as i32
+-                        };
+-                        self.dequant[t][z as usize] = v as u16;
+-                    }
+-                    l -= if sixteen { 129 } else { 65 };
+-                }
+-                return if l == 0 { Ok(()) } else { Err(Failed) };
+-            }
++             /* ~ changed by cargo-mutants ~ */
+             0xC4 => {
+                 // DHT - define huffman table
+                 let mut l = ctx.get16be() - 2;
+                 while l > 0 {
+                     let mut sizes = [0i32; 16];
+                     let mut n = 0i32;
+                     let q = ctx.get8() as i32;
+                     let tc = q >> 4;

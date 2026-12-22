@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace -= with /= in Jpeg::decode_block_prog_ac
+@@ -866,17 +866,17 @@
+                         if p != 0 {
+                             self.refine(ctx, &mut p, bit);
+                             data[zi] = p;
+                         } else {
+                             if r == 0 {
+                                 data[zi] = s as i16;
+                                 break;
+                             }
+-                            r -= 1;
++                            r /= /* ~ changed by cargo-mutants ~ */ 1;
+                         }
+                     }
+                     if k > self.spec_end {
+                         break;
+                     }
+                 }
+             }
+         }

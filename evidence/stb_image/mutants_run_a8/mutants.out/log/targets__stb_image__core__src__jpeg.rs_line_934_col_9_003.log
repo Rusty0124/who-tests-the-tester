@@ -1,0 +1,158 @@
+
+*** targets/stb_image/core/src/jpeg.rs:934:9: replace Jpeg::parse_entropy_coded_data -> Res<()> with Res::from(())
+
+*** mutation diff:
+--- targets/stb_image/core/src/jpeg.rs
++++ replace Jpeg::parse_entropy_coded_data -> Res<()> with Res::from(())
+@@ -926,106 +926,17 @@
+             self.decode_block_prog_ac(ctx, &mut blk, n)
+         };
+         self.img_comp[n].coeff[off..off + 64].copy_from_slice(&blk);
+         r
+     }
+ 
+     /// `stbi__parse_entropy_coded_data`
+     fn parse_entropy_coded_data(&mut self, ctx: &mut Ctx) -> Res<()> {
+-        self.reset();
+-        if !self.progressive {
+-            let mut data = [0i16; 64];
+-            if self.scan_n == 1 {
+-                let n = self.order[0];
+-                // non-interleaved data: one block at a time, in trivial scanline order
+-                let w = (self.img_comp[n].x + 7) >> 3;
+-                let h = (self.img_comp[n].y + 7) >> 3;
+-                for j in 0..h {
+-                    for i in 0..w {
+-                        self.decode_block(ctx, &mut data, n)?;
+-                        let w2 = self.img_comp[n].w2;
+-                        idct_block(
+-                            &mut self.img_comp[n].data,
+-                            (w2 * j * 8 + i * 8) as usize,
+-                            w2 as usize,
+-                            &data,
+-                        );
+-                        // every data block is an MCU, so countdown the restart interval
+-                        if self.restart_stop(ctx) {
+-                            return Ok(());
+-                        }
+-                    }
+-                }
+-            } else {
+-                // interleaved
+-                for j in 0..self.img_mcu_y {
+-                    for i in 0..self.img_mcu_x {
+-                        // scan an interleaved mcu... process scan_n components in order
+-                        for k in 0..self.scan_n as usize {
+-                            let n = self.order[k];
+-                            for y in 0..self.img_comp[n].v {
+-                                for x in 0..self.img_comp[n].h {
+-                                    let x2 = (i * self.img_comp[n].h + x) * 8;
+-                                    let y2 = (j * self.img_comp[n].v + y) * 8;
+-                                    self.decode_block(ctx, &mut data, n)?;
+-                                    let w2 = self.img_comp[n].w2;
+-                                    idct_block(
+-                                        &mut self.img_comp[n].data,
+-                                        (w2 * y2 + x2) as usize,
+-                                        w2 as usize,
+-                                        &data,
+-                                    );
+-                                }
+-                            }
+-                        }
+-                        // after all interleaved components, that's an interleaved MCU
+-                        if self.restart_stop(ctx) {
+-                            return Ok(());
+-                        }
+-                    }
+-                }
+-            }
+-            Ok(())
+-        } else if self.scan_n == 1 {
+-            let n = self.order[0];
+-            let w = (self.img_comp[n].x + 7) >> 3;
+-            let h = (self.img_comp[n].y + 7) >> 3;
+-            for j in 0..h {
+-                for i in 0..w {
+-                    let off = 64 * (i + j * self.img_comp[n].coeff_w) as usize;
+-                    self.prog_block(ctx, n, off, false)?;
+-                    if self.restart_stop(ctx) {
+-                        return Ok(());
+-                    }
+-                }
+-            }
+-            Ok(())
+-        } else {
+-            // interleaved (DC scans only)
+-            for j in 0..self.img_mcu_y {
+-                for i in 0..self.img_mcu_x {
+-                    for k in 0..self.scan_n as usize {
+-                        let n = self.order[k];
+-                        for y in 0..self.img_comp[n].v {
+-                            for x in 0..self.img_comp[n].h {
+-                                let x2 = i * self.img_comp[n].h + x;
+-                                let y2 = j * self.img_comp[n].v + y;
+-                                let off = 64 * (x2 + y2 * self.img_comp[n].coeff_w) as usize;
+-                                self.prog_block(ctx, n, off, true)?;
+-                            }
+-                        }
+-                    }
+-                    if self.restart_stop(ctx) {
+-                        return Ok(());
+-                    }
+-                }
+-            }
+-            Ok(())
+-        }
++        Res::from(()) /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     /// `stbi__jpeg_finish`: dequantize and IDCT the progressive coefficients
+     fn finish(&mut self, ctx: &Ctx) {
+         if !self.progressive {
+             return;
+         }
+         for n in 0..ctx.img_n as usize {
+
+
+*** /home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/cargo test --no-run --profile=fastcheck --verbose --package=stb_image-core@0.1.0 --package=stb_image-harness@0.1.0
+       Dirty stb_image-core v0.1.0 (/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-mR95xc.tmp/targets/stb_image/core): couldn't read metadata for file `target/fastcheck/deps/libstb_image_core-1cd49660f99cb15f.rlib`
+   Compiling stb_image-core v0.1.0 (/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-mR95xc.tmp/targets/stb_image/core)
+       Fresh adler2 v2.0.1
+       Fresh c2r-diff v0.1.0 (/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-mR95xc.tmp/c2r-diff)
+       Fresh miniz_oxide v0.8.9
+     Running `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=9900769cc9272eb7 -C extra-filename=-81619112cd17da4f --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-mR95xc.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-mR95xc.tmp/target/fastcheck/deps`
+     Running `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=eb76571cfc81cac2 -C extra-filename=-1cd49660f99cb15f --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-mR95xc.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-mR95xc.tmp/target/fastcheck/deps`
+error[E0308]: mismatched types
+   --> targets/stb_image/core/src/jpeg.rs:934:19
+    |
+933 |     fn parse_entropy_coded_data(&mut self, ctx: &mut Ctx) -> Res<()> {
+    |                                                              ------- this return type influences the call expression's return type
+934 |         Res::from(()) /* ~ changed by cargo-mutants ~ */
+    |         --------- ^^ expected `Result<(), Failed>`, found `()`
+    |         |
+    |         arguments to this function are incorrect
+    |
+    = note:   expected enum `Result<(), Failed>`
+            found unit type `()`
+note: associated function defined here
+   --> /home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/convert/mod.rs:595:8
+    |
+595 |     fn from(value: T) -> Self;
+    |        ^^^^
+help: try wrapping the expression in `Ok`
+    |
+934 |         Res::from(Ok(())) /* ~ changed by cargo-mutants ~ */
+    |                   +++  +
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `stb_image-core` (lib) due to 1 previous error
+
+Caused by:
+  process didn't exit successfully: `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=eb76571cfc81cac2 -C extra-filename=-1cd49660f99cb15f --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-mR95xc.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-mR95xc.tmp/target/fastcheck/deps` (exit status: 1)
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `stb_image-core` (lib test) due to 1 previous error
+
+Caused by:
+  process didn't exit successfully: `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=9900769cc9272eb7 -C extra-filename=-81619112cd17da4f --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-mR95xc.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-mR95xc.tmp/target/fastcheck/deps` (exit status: 1)
+
+*** result: Failure(101)

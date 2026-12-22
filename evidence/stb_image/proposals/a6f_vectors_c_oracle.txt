@@ -1,0 +1,19 @@
+# a6f_c_oracle (targets/stb_image/upstream/stb_image.h blob 9eedabedc45b3e6fd88fae6f14a160b4d53272ec, cc -O2 -fwrapv -DSTBI_NO_SIMD), 2026-10-15T21:36:06-04:00
+# vectors: proposals/a6f_vectors.py  (cwd: the vector directory; run twice, once per directory)
+H07_hdr_y_neg_overflow.bin     fam=7 info_ret=1 x=4 y=0 comp=3 info_reason="" load_ret=1 lw=4 lh=0 lcomp=3 hash=14650fb0739d0383 load_reason="" cb_cons=73
+H08_hdr_token_len1024.bin      fam=7 info_ret=1 x=1 y=8 comp=3 info_reason="" load_ret=1 lw=1 lh=8 lcomp=3 hash=d852dcb87b6f12a3 load_reason="" cb_cons=1068
+J00_control_dc1_1x1.bin        fam=5 info_ret=1 x=1 y=1 comp=1 info_reason="" load_ret=1 lw=1 lh=1 lcomp=1 hash=44bcabd473cc1e19 load_reason="" cb_cons=128
+J02_dc16_k_eq_codebits.bin     fam=5 info_ret=1 x=1 y=1 comp=1 info_reason="" load_ret=1 lw=1 lh=1 lcomp=1 hash=44bcabd473cc1e19 load_reason="" cb_cons=128
+J03_dc16_code_not_found.bin    fam=5 info_ret=1 x=1 y=1 comp=1 info_reason="" load_ret=0 lw=-1 lh=-1 lcomp=-1 hash=0000000000000000 load_reason="bad huffman code" cb_cons=128
+N01_pnm_x_eq_214748364.bin     fam=6 info_ret=1 x=214748364 y=4 comp=3 info_reason="" load_ret=0 lw=-1 lh=-1 lcomp=-1 hash=0000000000000000 load_reason="too large" cb_cons=27
+N02_pnm_x_gt_214748364.bin     fam=6 info_ret=0 x=0 y=-12345 comp=3 info_reason="unknown image type" load_ret=0 lw=-1 lh=-1 lcomp=-1 hash=0000000000000000 load_reason="invalid width" cb_cons=27
+N03_pnm_x_overflow_panic.bin   fam=6 info_ret=0 x=0 y=-12345 comp=3 info_reason="unknown image type" load_ret=0 lw=-1 lh=-1 lcomp=-1 hash=0000000000000000 load_reason="invalid width" cb_cons=28
+N04_pnm_then_hdr_shift.bin     fam=6 info_ret=0 x=0 y=-12345 comp=3 info_reason="unknown image type" load_ret=0 lw=-1 lh=-1 lcomp=-1 hash=0000000000000000 load_reason="invalid width" cb_cons=66
+H07_hdr_y_neg_overflow.bin     fam=7 info_ret=1 x=4 y=0 comp=3 info_reason="" load_ret=1 lw=4 lh=0 lcomp=3 hash=14650fb0739d0383 load_reason="" cb_cons=73
+H08_hdr_token_len1024.bin      fam=7 info_ret=1 x=1 y=8 comp=3 info_reason="" load_ret=1 lw=1 lh=8 lcomp=3 hash=d852dcb87b6f12a3 load_reason="" cb_cons=1068
+J00_control_dc1_1x1.bin        fam=5 info_ret=1 x=1 y=1 comp=1 info_reason="" load_ret=1 lw=1 lh=1 lcomp=1 hash=44bcabd473cc1e19 load_reason="" cb_cons=128
+J02_dc16_k_eq_codebits.bin     fam=5 info_ret=1 x=1 y=1 comp=1 info_reason="" load_ret=1 lw=1 lh=1 lcomp=1 hash=44bcabd473cc1e19 load_reason="" cb_cons=128
+J03_dc16_code_not_found.bin    fam=5 info_ret=1 x=1 y=1 comp=1 info_reason="" load_ret=0 lw=-1 lh=-1 lcomp=-1 hash=0000000000000000 load_reason="bad huffman code" cb_cons=128
+N01_pnm_x_eq_214748364.bin     fam=6 info_ret=1 x=214748364 y=4 comp=3 info_reason="" load_ret=0 lw=-1 lh=-1 lcomp=-1 hash=0000000000000000 load_reason="too large" cb_cons=27
+N02_pnm_x_gt_214748364.bin     fam=6 info_ret=0 x=0 y=-12345 comp=3 info_reason="unknown image type" load_ret=0 lw=-1 lh=-1 lcomp=-1 hash=0000000000000000 load_reason="invalid width" cb_cons=27
+N04_pnm_then_hdr_shift.bin     fam=6 info_ret=0 x=0 y=-12345 comp=3 info_reason="unknown image type" load_ret=0 lw=-1 lh=-1 lcomp=-1 hash=0000000000000000 load_reason="invalid width" cb_cons=66

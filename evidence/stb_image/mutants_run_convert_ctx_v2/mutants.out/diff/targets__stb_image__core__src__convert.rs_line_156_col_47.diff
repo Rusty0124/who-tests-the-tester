@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/convert.rs
++++ replace * with + in convert_format
+@@ -148,17 +148,17 @@
+             .wrapping_mul(2)) as i64
+     };
+     let good_cap = if ok { malloc_sized::<T>(bytes) } else { None };
+     let Some(mut good) = good_cap else {
+         return ctx.fail("outofmem");
+     };
+     let (xs, ys) = (x as usize, y as usize);
+     for j in 0..ys {
+-        let src = &data[j * xs * inn..(j + 1) * xs * inn];
++        let src = &data[j * xs * inn..(j + 1) + /* ~ changed by cargo-mutants ~ */ xs * inn];
+         match (inn, rc) {
+             (1, 2) => src
+                 .iter()
+                 .for_each(|&s| good.extend_from_slice(&[s, T::OPAQUE])),
+             (1, 3) => src.iter().for_each(|&s| good.extend_from_slice(&[s, s, s])),
+             (1, 4) => src
+                 .iter()
+                 .for_each(|&s| good.extend_from_slice(&[s, s, s, T::OPAQUE])),

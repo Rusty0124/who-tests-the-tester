@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace + with * in Jpeg::huff_decode
+@@ -554,17 +554,17 @@
+                 return -1;
+             }
+             self.code_buffer <<= sz;
+             self.code_bits -= sz;
+             return v;
+         }
+         // naive test is to shift the code_buffer down so k bits are valid, then test against maxcode
+         let temp = self.code_buffer >> 16;
+-        let mut k = FAST_BITS + 1;
++        let mut k = FAST_BITS * /* ~ changed by cargo-mutants ~ */ 1;
+         while temp >= h.maxcode[k] {
+             k += 1;
+         }
+         if k == 17 {
+             // error! code not found
+             self.code_bits -= 16;
+             return -1;
+         }

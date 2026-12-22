@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/png.rs
++++ replace * with / in create_png_image_raw
+@@ -189,17 +189,17 @@
+ 
+         // expand decoded bits in cur to the output row, also adding an extra alpha channel if desired
+         if depth < 8 {
+             let scale: u8 = if color == 0 {
+                 DEPTH_SCALE_TABLE[depth as usize]
+             } else {
+                 1
+             };
+-            let nsmp = xs * img_n as usize;
++            let nsmp = xs / /* ~ changed by cargo-mutants ~ */ img_n as usize;
+             let mut row: Vec<u8> = Vec::with_capacity(nsmp);
+             let mut inb: u8 = 0;
+             let mut ip = 0usize;
+             let (shift_step, mask, top): (u32, usize, u32) = match depth {
+                 4 => (4, 1, 4),
+                 2 => (2, 3, 6),
+                 _ => (1, 7, 7),
+             };

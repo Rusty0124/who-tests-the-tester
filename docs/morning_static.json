@@ -1,0 +1,21 @@
+{
+ "skipped": [
+  "see 'Not run / skipped' above; formats other than those listed as translated are reported as unsupported, never as passes"
+ ],
+ "risks": [
+  "Differential evidence is only as strong as the input generators: structure-aware mutation covers chunk/marker/header fields, but exotic valid-but-rare encodings may never be generated (the fuzzers and mutation score measure this).",
+  "The oracle is the freeze C build: clang -O2 -fwrapv -DSTBI_NO_SIMD with a calloc-initialised heap, plain realloc, and a -ftrivial-auto-var-init=zero stack (F-5); where the C reads uninitialised memory or has UB the Rust picks a defined behaviour, so 'identical' means identical on defined-behaviour inputs.",
+  "The shim copies decoded pixels into malloc'd memory (drop-in free() compatibility) and the core cannot use SIMD (no unsafe): both cost speed relative to the C; see the performance section."
+ ],
+ "next": [
+  "translate the remaining formats (GIF/BMP/TGA, then PSD/HDR/PIC/PNM; each reuses the harness unchanged)",
+  "decide how to disclose the findings in FINDINGS.md upstream (both reported as nothings/stb #2012 and #2013)"
+ ],
+ "pitch": [
+  "Memory-safety bugs in image decoders are a recurring attack surface in games and engines, and stb_image is embedded almost everywhere.",
+  "We translate such C into safe, idiomatic Rust automatically and, more importantly, test behavioural equivalence against the stated equivalence build (clang -O2 -fwrapv -DSTBI_NO_SIMD, zero heap and stack) rather than asking you to trust a model.",
+  "The result links as a drop-in replacement: same symbols, same failure strings, same callback and FILE* semantics, same pixels as the -DSTBI_NO_SIMD scalar build (which differs from the default SSE2 build on 56 of 404 JPEG files, all of them generated), checked byte-for-byte on millions of hostile and generated inputs.",
+  "Every number in the report is generated from raw logs, including a mutation score that measures whether our own tests could notice a bug.",
+  "The method is meant to generalise beyond stb_image; this is the first library. What you get is a Rust crate, a shim, and an evidence pack you can hand to your security reviewer."
+ ]
+}

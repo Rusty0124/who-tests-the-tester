@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace % with + in Jpeg::process_frame_header
+@@ -412,17 +412,17 @@
+             h_max = h_max.max(c.h);
+             v_max = v_max.max(c.v);
+         }
+         // check that plane subsampling factors are integer ratios; our resamplers can't deal with fractional ratios
+         for c in &self.img_comp[..n] {
+             if h_max % c.h != 0 {
+                 return ctx.fail("bad H");
+             }
+-            if v_max % c.v != 0 {
++            if v_max + /* ~ changed by cargo-mutants ~ */ c.v != 0 {
+                 return ctx.fail("bad V");
+             }
+         }
+         // compute interleaved mcu info
+         self.img_h_max = h_max;
+         self.img_v_max = v_max;
+         let (mcu_w, mcu_h) = (h_max * 8, v_max * 8);
+         self.img_mcu_x = ((ctx.img_x as i32) + mcu_w - 1) / mcu_w;

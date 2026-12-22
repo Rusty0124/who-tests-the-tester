@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace > with >= in Jpeg::process_frame_header
+@@ -391,17 +391,17 @@
+             if self.img_comp[i].h == 0 || self.img_comp[i].h > 4 {
+                 return ctx.fail("bad H");
+             }
+             self.img_comp[i].v = q & 15;
+             if self.img_comp[i].v == 0 || self.img_comp[i].v > 4 {
+                 return ctx.fail("bad V");
+             }
+             self.img_comp[i].tq = ctx.get8() as i32;
+-            if self.img_comp[i].tq > 3 {
++            if self.img_comp[i].tq >= /* ~ changed by cargo-mutants ~ */ 3 {
+                 return ctx.fail("bad TQ");
+             }
+         }
+         if scan != Scan::Load {
+             return Ok(());
+         }
+         if !mad3sizes_valid(ctx.img_x as i32, ctx.img_y as i32, ctx.img_n, 0) {
+             return ctx.fail("too large");

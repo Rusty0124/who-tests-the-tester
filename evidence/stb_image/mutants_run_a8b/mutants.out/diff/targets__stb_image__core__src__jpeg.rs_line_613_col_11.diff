@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace &= with |= in Jpeg::get_bits
+@@ -605,17 +605,17 @@
+         if self.code_bits < n as i32 {
+             self.grow_buffer(ctx);
+         }
+         if self.code_bits < n as i32 {
+             return 0;
+         }
+         let mut k = self.code_buffer.rotate_left(n as u32);
+         self.code_buffer = k & !BMASK[n];
+-        k &= BMASK[n];
++        k |= /* ~ changed by cargo-mutants ~ */ BMASK[n];
+         self.code_bits -= n as i32;
+         k as i32
+     }
+ 
+     /// `stbi__jpeg_get_bit`
+     fn get_bit(&mut self, ctx: &mut Ctx) -> bool {
+         if self.code_bits < 1 {
+             self.grow_buffer(ctx);

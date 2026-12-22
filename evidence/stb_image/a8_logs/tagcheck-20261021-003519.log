@@ -1,0 +1,3 @@
+== a8 tagcheck 20261021-003519 ==
+head: f9f9b4d A13: operator approval of A13 and A13.4
+tagcheck: PASS (evidence/stb_image/a8_logs/tagcheck.f9f9b4dcf218.pass)

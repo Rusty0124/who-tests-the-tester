@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/png.rs
++++ replace != with == in png_is16
+@@ -810,17 +810,17 @@
+     png_info_raw(ctx, true).is_some()
+ }
+ 
+ /// `stbi__png_is16`
+ pub(crate) fn png_is16(ctx: &mut Ctx) -> bool {
+     let Some(p) = png_info_raw(ctx, false) else {
+         return false;
+     };
+-    if p.depth != 16 {
++    if p.depth == /* ~ changed by cargo-mutants ~ */ 16 {
+         ctx.rewind();
+         return false;
+     }
+     true
+ }
+ 
+ #[cfg(test)]
+ mod tests {

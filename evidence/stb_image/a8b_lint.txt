@@ -1,0 +1,3 @@
+clean tree exit=0 ; planted violation exit=1
+FAIL core has zero 'unsafe' tokens: 1 occurrences
+SELFTEST PASS: clean tree exit 0, planted violation exit 1 and reported

@@ -1,0 +1,23 @@
+--- targets/stb_image/core/src/convert.rs
++++ replace try_vec -> Option<Vec<T>> with None
+@@ -63,19 +63,17 @@
+         return a <= smin / b;
+     }
+     a >= smin / b
+ }
+ 
+ /// A `malloc(bytes)` that can fail without aborting: an empty vector with that capacity (nothing is touched,
+ /// like an untouched malloc block). `None` = allocation failure.
+ pub(crate) fn try_vec<T>(elems: usize) -> Option<Vec<T>> {
+-    let mut v = Vec::new();
+-    v.try_reserve_exact(elems).ok()?;
+-    Some(v)
++    None /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ /// `stbi__malloc(size)` where `size` is a C `int`-derived value converted to `size_t` (negative => huge => NULL).
+ pub(crate) fn malloc_sized<T>(bytes: i64) -> Option<Vec<T>> {
+     if bytes < 0 {
+         return None;
+     }
+     let sz = std::mem::size_of::<T>().max(1);

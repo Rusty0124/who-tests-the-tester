@@ -1,0 +1,106 @@
+
+*** targets/stb_image/core/src/info.rs:376:5: replace gif_header_info -> Res<(i32, i32)> with Res::from_iter([(-1, 1)])
+
+*** mutation diff:
+--- targets/stb_image/core/src/info.rs
++++ replace gif_header_info -> Res<(i32, i32)> with Res::from_iter([(-1, 1)])
+@@ -368,40 +368,17 @@
+     ctx.out.comp = Some(if act_comp & 0x10 != 0 { 4 } else { 3 });
+     true
+ }
+ 
+ // ------------------------------------------------------------------ GIF
+ 
+ /// `stbi__gif_header` (info variant: stops before the colour table)
+ pub(crate) fn gif_header_info(ctx: &mut Ctx) -> Res<(i32, i32)> {
+-    if ctx.get8() != b'G' || ctx.get8() != b'I' || ctx.get8() != b'F' || ctx.get8() != b'8' {
+-        return ctx.fail("not GIF");
+-    }
+-    let version = ctx.get8();
+-    if version != b'7' && version != b'9' {
+-        return ctx.fail("not GIF");
+-    }
+-    if ctx.get8() != b'a' {
+-        return ctx.fail("not GIF");
+-    }
+-    ctx.err(""); // C: stbi__g_failure_reason = ""
+-    let w = ctx.get16le();
+-    let h = ctx.get16le();
+-    let _flags = ctx.get8();
+-    let _bgindex = ctx.get8();
+-    let _ratio = ctx.get8();
+-    if w as u32 > crate::MAX_DIMENSIONS {
+-        return ctx.fail("too large");
+-    }
+-    if h as u32 > crate::MAX_DIMENSIONS {
+-        return ctx.fail("too large");
+-    }
+-    ctx.out.comp = Some(4); // can't actually tell whether it's 3 or 4 until we parse the comments
+-    Ok((w, h))
++    Res::from_iter([(-1, 1)]) /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ /// `stbi__gif_info`
+ pub(crate) fn gif_info(ctx: &mut Ctx) -> bool {
+     match gif_header_info(ctx) {
+         Ok((w, h)) => {
+             ctx.out.x = Some(w);
+             ctx.out.y = Some(h);
+
+
+*** /home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo test --no-run --profile=fastcheck --verbose --package=stb_image-core@0.1.0 --package=stb_image-harness@0.1.0
+       Dirty stb_image-core v0.1.0 (/tmp/cargo-mutants-overnight-rust-2-clone-nMnota.tmp/targets/stb_image/core): couldn't read metadata for file `target/fastcheck/deps/libstb_image_core-92fcb1fe14b63d93.rlib`
+   Compiling stb_image-core v0.1.0 (/tmp/cargo-mutants-overnight-rust-2-clone-nMnota.tmp/targets/stb_image/core)
+       Fresh adler2 v2.0.1
+     Running `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=40718dad436ea477 -C extra-filename=-92fcb1fe14b63d93 --out-dir /tmp/cargo-mutants-overnight-rust-2-clone-nMnota.tmp/target/fastcheck/deps -C incremental=/tmp/cargo-mutants-overnight-rust-2-clone-nMnota.tmp/target/fastcheck/incremental -L dependency=/tmp/cargo-mutants-overnight-rust-2-clone-nMnota.tmp/target/fastcheck/deps`
+       Fresh miniz_oxide v0.8.9
+     Running `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=c424a3b506bb6194 -C extra-filename=-d27704e5d823bb86 --out-dir /tmp/cargo-mutants-overnight-rust-2-clone-nMnota.tmp/target/fastcheck/deps -C incremental=/tmp/cargo-mutants-overnight-rust-2-clone-nMnota.tmp/target/fastcheck/incremental -L dependency=/tmp/cargo-mutants-overnight-rust-2-clone-nMnota.tmp/target/fastcheck/deps`
+error[E0271]: type mismatch resolving `<[({integer}, {integer}); 1] as IntoIterator>::Item == Result<_, Failed>`
+   --> targets/stb_image/core/src/info.rs:376:20
+    |
+376 |     Res::from_iter([(-1, 1)]) /* ~ changed by cargo-mutants ~ */
+    |     -------------- ^^^^^^^^^ expected `Result<_, Failed>`, found `({integer}, {integer})`
+    |     |
+    |     required by a bound introduced by this call
+    |
+    = note: expected enum `Result<_, Failed>`
+              found tuple `({integer}, {integer})`
+note: required by a bound in `std::iter::FromIterator::from_iter`
+   --> /home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/traits/collect.rs:152:34
+    |
+152 |     fn from_iter<T: IntoIterator<Item = A>>(iter: T) -> Self;
+    |                                  ^^^^^^^^ required by this bound in `FromIterator::from_iter`
+
+error[E0277]: the trait bound `i32: Extend<_>` is not satisfied
+   --> targets/stb_image/core/src/info.rs:376:5
+    |
+376 |     Res::from_iter([(-1, 1)]) /* ~ changed by cargo-mutants ~ */
+    |     ^^^ the trait `Extend<_>` is not implemented for `i32`
+    |
+    = help: the following other types implement trait `Extend<A>`:
+              `()` implements `Extend<()>`
+              `(ExtendT,)` implements `Extend<(T,)>`
+              `(ExA, ExB)` implements `Extend<(A, B)>`
+              `(ExA, ExB, ExC)` implements `Extend<(A, B, C)>`
+              `(ExA, ExB, ExC, ExD)` implements `Extend<(A, B, C, D)>`
+              `(ExA, ExB, ExC, ExD, ExE)` implements `Extend<(A, B, C, D, E)>`
+              `(ExA, ExB, ExC, ExD, ExE, ExF)` implements `Extend<(A, B, C, D, E, F)>`
+              `(ExA, ExB, ExC, ExD, ExE, ExF, ExG)` implements `Extend<(A, B, C, D, E, F, G)>`
+            and 39 others
+    = note: required for `(i32, i32)` to implement `FromIterator<(_, _)>`
+    = note: 1 redundant requirement hidden
+    = note: required for `Result<(i32, i32), Failed>` to implement `FromIterator<Result<(_, _), Failed>>`
+
+Some errors have detailed explanations: E0271, E0277.
+For more information about an error, try `rustc --explain E0271`.
+error: could not compile `stb_image-core` (lib) due to 2 previous errors
+
+Caused by:
+  process didn't exit successfully: `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=40718dad436ea477 -C extra-filename=-92fcb1fe14b63d93 --out-dir /tmp/cargo-mutants-overnight-rust-2-clone-nMnota.tmp/target/fastcheck/deps -C incremental=/tmp/cargo-mutants-overnight-rust-2-clone-nMnota.tmp/target/fastcheck/incremental -L dependency=/tmp/cargo-mutants-overnight-rust-2-clone-nMnota.tmp/target/fastcheck/deps` (exit status: 1)
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `stb_image-core` (lib test) due to 2 previous errors
+
+Caused by:
+  process didn't exit successfully: `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=c424a3b506bb6194 -C extra-filename=-d27704e5d823bb86 --out-dir /tmp/cargo-mutants-overnight-rust-2-clone-nMnota.tmp/target/fastcheck/deps -C incremental=/tmp/cargo-mutants-overnight-rust-2-clone-nMnota.tmp/target/fastcheck/incremental -L dependency=/tmp/cargo-mutants-overnight-rust-2-clone-nMnota.tmp/target/fastcheck/deps` (exit status: 1)
+
+*** result: Failure(101)

@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/png.rs
++++ replace += with -= in create_png_image_raw
+@@ -180,17 +180,17 @@
+             _ => {
+                 // F_AVG_FIRST
+                 cur[..fb].copy_from_slice(&r[..fb]);
+                 for k in fb..nk {
+                     cur[k] = r[k].wrapping_add(cur[k - fb] >> 1);
+                 }
+             }
+         }
+-        rp += nk;
++        rp -= /* ~ changed by cargo-mutants ~ */ nk;
+ 
+         // expand decoded bits in cur to the output row, also adding an extra alpha channel if desired
+         if depth < 8 {
+             let scale: u8 = if color == 0 {
+                 DEPTH_SCALE_TABLE[depth as usize]
+             } else {
+                 1
+             };

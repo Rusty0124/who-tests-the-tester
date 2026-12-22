@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace < with > in Jpeg::process_frame_header
+@@ -345,17 +345,17 @@
+             return Ok(());
+         }
+         ctx.fail("unknown marker")
+     }
+ 
+     /// `stbi__process_frame_header` (header/type scans; the loader's allocation part is added with the loader)
+     pub fn process_frame_header(&mut self, ctx: &mut Ctx, scan: Scan) -> Res<()> {
+         let lf = ctx.get16be();
+-        if lf < 11 {
++        if lf > /* ~ changed by cargo-mutants ~ */ 11 {
+             return ctx.fail("bad SOF len");
+         }
+         let p = ctx.get8();
+         if p != 8 {
+             return ctx.fail("only 8-bit");
+         }
+         ctx.img_y = ctx.get16be() as u32;
+         if ctx.img_y == 0 {

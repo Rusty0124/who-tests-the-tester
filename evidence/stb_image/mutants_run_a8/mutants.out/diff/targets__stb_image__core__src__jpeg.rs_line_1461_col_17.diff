@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ delete match arm (1, 2) in jpeg_load
+@@ -1453,17 +1453,17 @@
+                 (r.line0, r.line1)
+             };
+             let w2 = c.w2 as usize;
+             let w = r.w_lores;
+             let (nr, fr) = (&c.data[near..near + w2], &c.data[far..far + w2]);
+             let dst = &mut rows[k][..];
+             match (r.hs, r.vs) {
+                 (1, 1) => dst[..w].copy_from_slice(&nr[..w]),
+-                (1, 2) => resample_row_v_2(dst, nr, fr, w),
++                 /* ~ changed by cargo-mutants ~ */
+                 (2, 1) => resample_row_h_2(dst, nr, w),
+                 (2, 2) => resample_row_hv_2(dst, nr, fr, w),
+                 _ => resample_row_generic(dst, nr, w, r.hs),
+             }
+             r.ystep += 1;
+             if r.ystep >= r.vs {
+                 r.ystep = 0;
+                 r.line0 = r.line1;

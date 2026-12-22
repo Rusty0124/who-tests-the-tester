@@ -1,0 +1,108 @@
+# make verify-quick TARGET=cjson at f256047, 2026-10-13T18:22:09-04:00; make rc=2 (verify.sh exit 1: pre-existing rustfmt on stb_image harness_checks.rs:57 and the 2 pre-existing anti-cheat FAILs, DEVLOG cJSON scaffold). stamp.txt of this run:
+# f256047d9541245757a3c2455fb29c087ec9e242
+# 2026-10-13T18:21:46-04:00
+tools/verify.sh cjson --quick
+== anti-cheat checks
+anticheat cjson 2026-10-13T18:21:46-04:00
+PASS core forbids unsafe_code
+PASS core has zero 'unsafe' tokens
+PASS core has no extern "C"/#[link]/#[no_mangle]
+PASS core Cargo.toml has no cc/bindgen/libc/-sys deps
+PASS core has no dependencies at all
+PASS core has no #[path]/include! of outside code
+PASS core has no build.rs
+PASS core dep tree free of cc/bindgen/libc
+PASS shim: every unsafe block has // SAFETY:
+PASS core has no raw-pointer types
+PASS core has no std::arch / asm
+PASS core does not reference c2rust output
+PASS harness has no unsafe
+FAIL harness oracle compiled from upstream C: build.rs
+FAIL upstream copy identical to vendor-src: 1 differences
+   ok
+== rustfmt
+Diff in /home/l/overnight-rust-2-clone/targets/stb_image/harness/tests/harness_checks.rs:57:
+             fam.name(),
+             "wire family code {code} names a different family in the core"
+         );
+-        assert_eq!(translated(code as u8), fam.translated(), "family {}", fam.name());
++        assert_eq!(
++            translated(code as u8),
++            fam.translated(),
++            "family {}",
++            fam.name()
++        );
+     }
+     assert!(!translated(255));
+-    assert!(translated(0) && translated(5), "png and jpeg are translated");
++    assert!(
++        translated(0) && translated(5),
++        "png and jpeg are translated"
++    );
+ }
+ 
+ /// C bytes that differ between the zero- and pattern-initialised builds are excluded; nothing else is.
+   FAILED: cargo fmt --all -- --check
+== clippy -D warnings (whole workspace, all targets)
+   ok
+== target evidence runs
+== build (fastcheck profile: opt-level 2, overflow checks ON, debuginfo)
+   ok
+== unit tests (core + harness)
+
+running 4 tests
+....
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 2 tests
+..
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 2 tests
+..
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+
+running 2 tests
+..
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+.
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.26s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   ok
+== ABI inventory (C default build)
+-rw-r--r-- 1 l l 208944 Oct 13 18:21 build/cjson/oracle/impl_asan.o
+-rw-r--r-- 1 l l 114696 Oct 13 18:21 build/cjson/oracle/impl_default.o
+79
+   ok
+   ok
+== differential: Rust core vs sanitized C + -O2 equivalence build (corpus, truncation sweep, generated+mutated)
+   ok
+   ok
+   ok
+== NOT RUN (no family translated, the shim exports nothing; not a pass): ABI check, shim differential, interop
+   ok
+== report
+report/index.html written (325 KiB); criteria: 15 pass, 2 fail, 4 not run; STALE sections: diff_png, diff_jpeg, diff_jpeg_ub, mutation, mutation_a6, clippy, bench; unparseable JSON lines: none
+   ok
+make: *** [Makefile:14: verify-quick] Error 1

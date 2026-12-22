@@ -1,0 +1,25 @@
+--- targets/stb_image/core/src/convert.rs
++++ replace malloc_sized -> Option<Vec<T>> with None
+@@ -70,21 +70,17 @@
+ pub(crate) fn try_vec<T>(elems: usize) -> Option<Vec<T>> {
+     let mut v = Vec::new();
+     v.try_reserve_exact(elems).ok()?;
+     Some(v)
+ }
+ 
+ /// `stbi__malloc(size)` where `size` is a C `int`-derived value converted to `size_t` (negative => huge => NULL).
+ pub(crate) fn malloc_sized<T>(bytes: i64) -> Option<Vec<T>> {
+-    if bytes < 0 {
+-        return None;
+-    }
+-    let sz = std::mem::size_of::<T>().max(1);
+-    try_vec::<T>((bytes as usize) / sz)
++    None /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ /// `stbi__compute_y`
+ #[inline]
+ pub(crate) fn compute_y(r: i32, g: i32, b: i32) -> u8 {
+     (((r * 77) + (g * 150) + (29 * b)) >> 8) as u8
+ }
+ 

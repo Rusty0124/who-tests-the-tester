@@ -1,0 +1,67 @@
+Found 153 mutants to test
+ok       Unmutated baseline in 0s build + 0s test
+ INFO Auto-set test timeout to 730s
+MISSED   targets/stb_image/core/src/formats.rs:91:5: replace pic_is4 -> bool with false in 15s build + 399s test
+MISSED   targets/stb_image/core/src/formats.rs:95:5: replace pic_test_core -> bool with false in 0s build + 371s test
+MISSED   targets/stb_image/core/src/formats.rs:105:5: replace pic_test -> bool with false in 0s build + 368s test
+MISSED   targets/stb_image/core/src/formats.rs:172:22: replace < with <= in tga_test_inner in 1s build + 371s test
+MISSED   targets/stb_image/core/src/formats.rs:175:22: replace < with <= in tga_test_inner in 0s build + 426s test
+MISSED   targets/stb_image/core/src/info.rs:25:5: replace bmp_set_mask_defaults -> bool with true in 0s build + 418s test
+MISSED   targets/stb_image/core/src/info.rs:25:5: replace bmp_set_mask_defaults -> bool with false in 0s build + 417s test
+MISSED   targets/stb_image/core/src/info.rs:25:17: replace == with != in bmp_set_mask_defaults in 1s build + 425s test
+MISSED   targets/stb_image/core/src/info.rs:30:29: replace << with >> in bmp_set_mask_defaults in 1s build + 357s test
+MISSED   targets/stb_image/core/src/info.rs:29:21: replace == with != in bmp_set_mask_defaults in 0s build + 376s test
+MISSED   targets/stb_image/core/src/info.rs:28:17: replace == with != in bmp_set_mask_defaults in 0s build + 380s test
+MISSED   targets/stb_image/core/src/info.rs:31:29: replace << with >> in bmp_set_mask_defaults in 0s build + 362s test
+MISSED   targets/stb_image/core/src/info.rs:33:28: replace == with != in bmp_set_mask_defaults in 0s build + 362s test
+MISSED   targets/stb_image/core/src/info.rs:34:31: replace << with >> in bmp_set_mask_defaults in 0s build + 357s test
+MISSED   targets/stb_image/core/src/info.rs:37:31: replace << with >> in bmp_set_mask_defaults in 1s build + 370s test
+MISSED   targets/stb_image/core/src/info.rs:35:31: replace << with >> in bmp_set_mask_defaults in 1s build + 381s test
+MISSED   targets/stb_image/core/src/info.rs:67:20: replace < with == in bmp_parse_header in 0s build + 364s test
+MISSED   targets/stb_image/core/src/info.rs:67:20: replace < with <= in bmp_parse_header in 0s build + 367s test
+MISSED   targets/stb_image/core/src/info.rs:84:12: replace != with == in bmp_parse_header in 0s build + 376s test
+MISSED   targets/stb_image/core/src/info.rs:86:26: replace || with && in bmp_parse_header in 0s build + 376s test
+MISSED   targets/stb_image/core/src/info.rs:92:38: replace != with == in bmp_parse_header in 0s build + 349s test
+MISSED   targets/stb_image/core/src/info.rs:92:56: replace != with == in bmp_parse_header in 0s build + 347s test
+MISSED   targets/stb_image/core/src/info.rs:100:29: replace == with != in bmp_parse_header in 0s build + 356s test
+MISSED   targets/stb_image/core/src/info.rs:107:31: replace || with && in bmp_parse_header in 0s build + 355s test
+MISSED   targets/stb_image/core/src/info.rs:107:25: replace == with != in bmp_parse_header in 0s build + 345s test
+MISSED   targets/stb_image/core/src/info.rs:107:43: replace == with != in bmp_parse_header in 0s build + 347s test
+MISSED   targets/stb_image/core/src/info.rs:108:29: replace == with != in bmp_parse_header in 0s build + 352s test
+MISSED   targets/stb_image/core/src/info.rs:110:36: replace == with != in bmp_parse_header in 0s build + 351s test
+MISSED   targets/stb_image/core/src/info.rs:114:37: replace += with -= in bmp_parse_header in 0s build + 354s test
+MISSED   targets/stb_image/core/src/info.rs:114:37: replace += with *= in bmp_parse_header in 0s build + 366s test
+MISSED   targets/stb_image/core/src/info.rs:116:43: replace && with || in bmp_parse_header in 0s build + 363s test
+MISSED   targets/stb_image/core/src/info.rs:116:32: replace == with != in bmp_parse_header in 0s build + 362s test
+MISSED   targets/stb_image/core/src/info.rs:116:54: replace == with != in bmp_parse_header in 0s build + 373s test
+MISSED   targets/stb_image/core/src/info.rs:125:27: replace && with || in bmp_parse_header in 0s build + 386s test
+MISSED   targets/stb_image/core/src/info.rs:125:20: replace != with == in bmp_parse_header in 0s build + 362s test
+MISSED   targets/stb_image/core/src/info.rs:125:34: replace != with == in bmp_parse_header in 0s build + 358s test
+MISSED   targets/stb_image/core/src/info.rs:132:25: replace != with == in bmp_parse_header in 0s build + 367s test
+MISSED   targets/stb_image/core/src/info.rs:140:20: replace == with != in bmp_parse_header in 0s build + 384s test
+MISSED   targets/stb_image/core/src/info.rs:154:9: delete field all_a from struct BmpData expression in bmp_info in 0s build + 380s test
+MISSED   targets/stb_image/core/src/info.rs:163:43: replace && with || in bmp_info in 1s build + 387s test
+MISSED   targets/stb_image/core/src/info.rs:163:37: replace == with != in bmp_info in 0s build + 330s test
+MISSED   targets/stb_image/core/src/info.rs:163:54: replace == with != in bmp_info in 0s build + 322s test
+MISSED   targets/stb_image/core/src/info.rs:226:14: replace < with <= in tga_info in 0s build + 318s test
+MISSED   targets/stb_image/core/src/info.rs:231:14: replace < with <= in tga_info in 0s build + 326s test
+MISSED   targets/stb_image/core/src/info.rs:238:36: replace && with || in tga_info in 0s build + 340s test
+MISSED   targets/stb_image/core/src/info.rs:238:31: replace != with == in tga_info in 0s build + 353s test
+MISSED   targets/stb_image/core/src/info.rs:238:58: replace != with == in tga_info in 0s build + 348s test
+MISSED   targets/stb_image/core/src/info.rs:339:32: replace < with <= in pic_info in 0s build + 353s test
+MISSED   targets/stb_image/core/src/info.rs:350:21: replace += with *= in pic_info in 0s build + 363s test
+MISSED   targets/stb_image/core/src/info.rs:355:18: replace |= with &= in pic_info in 0s build + 361s test
+MISSED   targets/stb_image/core/src/info.rs:364:20: replace == with != in pic_info in 0s build + 360s test
+MISSED   targets/stb_image/core/src/info.rs:368:44: replace != with == in pic_info in 0s build + 366s test
+MISSED   targets/stb_image/core/src/info.rs:368:37: replace & with | in pic_info in 0s build + 359s test
+MISSED   targets/stb_image/core/src/info.rs:392:17: replace > with == in gif_header_info in 0s build + 354s test
+MISSED   targets/stb_image/core/src/info.rs:368:37: replace & with ^ in pic_info in 0s build + 362s test
+MISSED   targets/stb_image/core/src/info.rs:392:17: replace > with >= in gif_header_info in 0s build + 349s test
+MISSED   targets/stb_image/core/src/info.rs:395:17: replace > with == in gif_header_info in 0s build + 360s test
+MISSED   targets/stb_image/core/src/info.rs:395:17: replace > with >= in gif_header_info in 0s build + 357s test
+TIMEOUT  targets/stb_image/core/src/info.rs:423:5: replace hdr_gettoken -> Vec<u8> with vec![0] in 1s build + 730s test
+TIMEOUT  targets/stb_image/core/src/info.rs:423:5: replace hdr_gettoken -> Vec<u8> with vec![1] in 0s build + 730s test
+ WARN Unclassified failure for mutant Mutant(Mutant { name: "targets/stb_image/core/src/info.rs:429:19: delete ! in hdr_gettoken", source_file: SourceFile { package: Package { name: "stb_image-core", version: "0.1.0", relative_dir: "targets/stb_image/core", top_sources: ["targets/stb_image/core/src/lib.rs"] }, tree_relative_path: "targets/stb_image/core/src/info.rs", is_top: false }, function: Some(Function { function_name: "hdr_gettoken", return_type: "-> Vec<u8>", span: Span(421, 1, 439, 2) }), span: Span(429, 19, 429, 20), short_replaced: None, replacement: "", genre: UnaryOperator, target: None })
+FAILED   targets/stb_image/core/src/info.rs:429:19: delete ! in hdr_gettoken in 35949s build
+153 mutants tested in 12h: 58 missed, 6 caught, 86 unviable, 2 timeouts
+RC=3

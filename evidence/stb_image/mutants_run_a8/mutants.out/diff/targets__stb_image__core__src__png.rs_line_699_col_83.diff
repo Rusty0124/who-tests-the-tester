@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/png.rs
++++ replace || with && in parse_png_file
+@@ -691,17 +691,17 @@
+                     raw_len as i32,
+                     !is_iphone,
+                     &mut ctx.reason,
+                 ) else {
+                     return Err(Failed); // zlib should set error
+                 };
+                 drop(idata);
+                 let raw_len = expanded.len() as i32 as u32;
+-                if (req_comp == ctx.img_n + 1 && req_comp != 3 && pal_img_n == 0) || has_trans {
++                if (req_comp == ctx.img_n + 1 && req_comp != 3 && pal_img_n == 0) && /* ~ changed by cargo-mutants ~ */ has_trans {
+                     ctx.img_out_n = ctx.img_n + 1;
+                 } else {
+                     ctx.img_out_n = ctx.img_n;
+                 }
+                 let mut out = create_png_image(
+                     ctx,
+                     &expanded,
+                     raw_len,

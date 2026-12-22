@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/png.rs
++++ replace || with && in create_png_image_raw
+@@ -92,17 +92,17 @@
+     let mut out16: Vec<u16> = Vec::new();
+     if out_alloc_ok {
+         if depth == 16 {
+             out16 = try_vec::<u16>(out_samples).unwrap_or_default();
+         } else {
+             out8 = try_vec::<u8>(out_samples).unwrap_or_default();
+         }
+     }
+-    if !out_alloc_ok || (out_samples > 0 && out8.capacity() == 0 && out16.capacity() == 0) {
++    if !out_alloc_ok && /* ~ changed by cargo-mutants ~ */ (out_samples > 0 && out8.capacity() == 0 && out16.capacity() == 0) {
+         return ctx.fail("outofmem");
+     }
+ 
+     if !mad3sizes_valid(img_n, x as i32, depth, 7) {
+         return ctx.fail("too large");
+     }
+     let img_width_bytes: u32 = ((img_n as u32)
+         .wrapping_mul(x)

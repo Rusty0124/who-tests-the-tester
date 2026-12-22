@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace >> with << in idct_block
+@@ -1235,17 +1235,17 @@
+             let (x0, x1, x2, x3) = (
+                 x0.wrapping_add(512),
+                 x1.wrapping_add(512),
+                 x2.wrapping_add(512),
+                 x3.wrapping_add(512),
+             );
+             val[i] = x0.wrapping_add(t3) >> 10;
+             val[i + 56] = x0.wrapping_sub(t3) >> 10;
+-            val[i + 8] = x1.wrapping_add(t2) >> 10;
++            val[i + 8] = x1.wrapping_add(t2) << /* ~ changed by cargo-mutants ~ */ 10;
+             val[i + 48] = x1.wrapping_sub(t2) >> 10;
+             val[i + 16] = x2.wrapping_add(t1) >> 10;
+             val[i + 40] = x2.wrapping_sub(t1) >> 10;
+             val[i + 24] = x3.wrapping_add(t0) >> 10;
+             val[i + 32] = x3.wrapping_sub(t0) >> 10;
+         }
+     }
+     for i in 0..8 {

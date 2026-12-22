@@ -1,0 +1,15 @@
+A6D_START=2026-10-15T01:17:34-04:00 tmpdir=/home/l/.cache/c2r-a6d-scratch
+Found 50 mutants to test
+ok       Unmutated baseline in 0s build + 0s test
+ INFO Auto-set test timeout to 730s
+MISSED   targets/stb_image/core/src/info.rs:154:9: delete field all_a from struct BmpData expression in bmp_info in 6s build + 274s test
+MISSED   targets/stb_image/core/src/info.rs:455:67: replace + with * in strtol10 in 7s build + 277s test
+MISSED   targets/stb_image/core/src/info.rs:461:22: delete - in strtol10 in 4s build + 249s test
+TIMEOUT  targets/stb_image/core/src/info.rs:456:11: replace += with *= in strtol10 in 1s build + 730s test
+TIMEOUT  targets/stb_image/core/src/info.rs:523:44: replace && with || in pnm_skip_whitespace in 2s build + 730s test
+TIMEOUT  targets/stb_image/core/src/info.rs:523:29: replace && with || in pnm_skip_whitespace in 2s build + 730s test
+ERROR interrupted
+ERROR scenario execution internal error err=interrupted phase=Test
+ERROR interrupted
+ERROR scenario execution internal error err=interrupted phase=Test
+Error: interrupted

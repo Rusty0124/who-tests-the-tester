@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/info.rs
++++ delete ! in bmp_parse_header
+@@ -62,17 +62,17 @@
+     info.mr = 0;
+     info.mg = 0;
+     info.mb = 0;
+     info.ma = 0;
+     info.extra_read = 14;
+     if info.offset < 0 {
+         return ctx.fail("bad BMP");
+     }
+-    if !matches!(hsz, 12 | 40 | 56 | 108 | 124) {
++    if  /* ~ changed by cargo-mutants ~ */matches!(hsz, 12 | 40 | 56 | 108 | 124) {
+         return ctx.fail("unknown BMP");
+     }
+     if hsz == 12 {
+         ctx.img_x = ctx.get16le() as u32;
+         ctx.img_y = ctx.get16le() as u32;
+     } else {
+         ctx.img_x = ctx.get32le();
+         ctx.img_y = ctx.get32le();

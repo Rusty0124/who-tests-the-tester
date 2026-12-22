@@ -1,0 +1,177 @@
+
+*** targets/stb_image/core/src/jpeg.rs:420:22: replace % with + in Jpeg::process_frame_header
+
+*** mutation diff:
+--- targets/stb_image/core/src/jpeg.rs
++++ replace % with + in Jpeg::process_frame_header
+@@ -412,17 +412,17 @@
+             h_max = h_max.max(c.h);
+             v_max = v_max.max(c.v);
+         }
+         // check that plane subsampling factors are integer ratios; our resamplers can't deal with fractional ratios
+         for c in &self.img_comp[..n] {
+             if h_max % c.h != 0 {
+                 return ctx.fail("bad H");
+             }
+-            if v_max % c.v != 0 {
++            if v_max + /* ~ changed by cargo-mutants ~ */ c.v != 0 {
+                 return ctx.fail("bad V");
+             }
+         }
+         // compute interleaved mcu info
+         self.img_h_max = h_max;
+         self.img_v_max = v_max;
+         let (mcu_w, mcu_h) = (h_max * 8, v_max * 8);
+         self.img_mcu_x = ((ctx.img_x as i32) + mcu_w - 1) / mcu_w;
+
+
+*** /home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo test --no-run --profile=fastcheck --verbose --package=stb_image-core@0.1.0 --package=stb_image-harness@0.1.0
+       Dirty stb_image-core v0.1.0 (/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/targets/stb_image/core): the file `targets/stb_image/core/src/jpeg.rs` has changed (1791871901.416089812s, 1s after last build at 1791871900.067141278s)
+   Compiling stb_image-core v0.1.0 (/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/targets/stb_image/core)
+     Running `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=40718dad436ea477 -C extra-filename=-92fcb1fe14b63d93 --out-dir /tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/deps -C incremental=/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/incremental -L dependency=/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/deps`
+       Fresh adler2 v2.0.1
+       Fresh miniz_oxide v0.8.9
+     Running `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=c424a3b506bb6194 -C extra-filename=-d27704e5d823bb86 --out-dir /tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/deps -C incremental=/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/incremental -L dependency=/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/deps`
+       Dirty stb_image-harness v0.1.0 (/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/targets/stb_image/harness): the dependency `stb_image-core` was rebuilt
+   Compiling stb_image-harness v0.1.0 (/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/targets/stb_image/harness)
+     Running `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name sbh --edition=2021 targets/stb_image/harness/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=f1d0ff7d4d475072 -C extra-filename=-761e5f2c52a30acf --out-dir /tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/deps -C incremental=/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/incremental -L dependency=/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/deps --extern miniz_oxide=/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/deps/libminiz_oxide-600e43230f08f25e.rmeta --extern stb_image_core=/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/deps/libstb_image_core-92fcb1fe14b63d93.rmeta`
+     Running `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name sbdiff --edition=2021 targets/stb_image/harness/src/bin/sbdiff.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=5a5f46ef771d669c -C extra-filename=-3c3d2498c1dfcae6 --out-dir /tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/deps -C incremental=/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/incremental -L dependency=/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/deps --extern miniz_oxide=/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/deps/libminiz_oxide-600e43230f08f25e.rlib --extern stb_image_core=/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/deps/libstb_image_core-92fcb1fe14b63d93.rlib --extern sbh=/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/deps/libsbh-761e5f2c52a30acf.rlib`
+     Running `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name diff_smoke --edition=2021 targets/stb_image/harness/tests/diff_smoke.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=042cb132b591928e -C extra-filename=-fb37da852316d17e --out-dir /tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/deps -C incremental=/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/incremental -L dependency=/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/deps --extern miniz_oxide=/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/deps/libminiz_oxide-600e43230f08f25e.rlib --extern stb_image_core=/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/deps/libstb_image_core-92fcb1fe14b63d93.rlib --extern sbh=/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/deps/libsbh-761e5f2c52a30acf.rlib`
+     Running `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name sbdiff --edition=2021 targets/stb_image/harness/src/bin/sbdiff.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type bin --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=3114d48221faaaa6 -C extra-filename=-19a816c36b94d25e --out-dir /tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/deps -C incremental=/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/incremental -L dependency=/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/deps --extern miniz_oxide=/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/deps/libminiz_oxide-600e43230f08f25e.rlib --extern stb_image_core=/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/deps/libstb_image_core-92fcb1fe14b63d93.rlib --extern sbh=/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/deps/libsbh-761e5f2c52a30acf.rlib`
+     Running `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name harness_checks --edition=2021 targets/stb_image/harness/tests/harness_checks.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=79a9b42ae113d9de -C extra-filename=-1d957f1b918ca100 --out-dir /tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/deps -C incremental=/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/incremental -L dependency=/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/deps --extern miniz_oxide=/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/deps/libminiz_oxide-600e43230f08f25e.rlib --extern stb_image_core=/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/deps/libstb_image_core-92fcb1fe14b63d93.rlib --extern sbh=/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/deps/libsbh-761e5f2c52a30acf.rlib`
+     Running `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name sbh --edition=2021 targets/stb_image/harness/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=a881bf00a15abe1b -C extra-filename=-1df1c0abb04ef39b --out-dir /tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/deps -C incremental=/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/incremental -L dependency=/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/deps --extern miniz_oxide=/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/deps/libminiz_oxide-600e43230f08f25e.rlib --extern stb_image_core=/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/deps/libstb_image_core-92fcb1fe14b63d93.rlib`
+    Finished `fastcheck` profile [optimized + debuginfo] target(s) in 0.84s
+  Executable `/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/deps/stb_image_core-d27704e5d823bb86`
+  Executable `/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/deps/sbh-1df1c0abb04ef39b`
+  Executable `/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/deps/sbdiff-3c3d2498c1dfcae6`
+  Executable `/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/deps/diff_smoke-fb37da852316d17e`
+  Executable `/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/deps/harness_checks-1d957f1b918ca100`
+
+*** result: Success
+
+*** /home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo test --profile=fastcheck --verbose --package=stb_image-core@0.1.0 --package=stb_image-harness@0.1.0
+       Fresh adler2 v2.0.1
+       Fresh miniz_oxide v0.8.9
+       Fresh stb_image-core v0.1.0 (/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/targets/stb_image/core)
+       Fresh stb_image-harness v0.1.0 (/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/targets/stb_image/harness)
+    Finished `fastcheck` profile [optimized + debuginfo] target(s) in 0.00s
+     Running `/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/deps/stb_image_core-d27704e5d823bb86`
+
+running 1 test
+test png::tests::paeth_exhaustive ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running `/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/deps/sbh-1df1c0abb04ef39b`
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running `/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/deps/sbdiff-3c3d2498c1dfcae6`
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running `/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/deps/diff_smoke-fb37da852316d17e`
+
+running 12 tests
+test boundary_dimensions_match_c ... FAILED
+test ctx_primitives_match_c ... FAILED
+test all_family_headers_match_c ... FAILED
+test zlib_block_alignment_and_exact_fit_match_c ... FAILED
+test corpus_matches_c ... FAILED
+test size_helpers_match_c ... FAILED
+test convert_format_matches_c ... FAILED
+test hdr_ldr_conversion_matches_c ... FAILED
+test zlib_streams_match_c ... FAILED
+test generated_and_mutated_jpegs_match_scalar_c ... FAILED
+test truncations_match_c ... FAILED
+test generated_and_mutated_pngs_match_c ... FAILED
+
+failures:
+
+---- boundary_dimensions_match_c stdout ----
+
+thread 'boundary_dimensions_match_c' (2545315) panicked at targets/stb_image/harness/tests/diff_smoke.rs:36:5:
+dims: only 0 comparisons
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- ctx_primitives_match_c stdout ----
+
+thread 'ctx_primitives_match_c' (2545318) panicked at targets/stb_image/harness/tests/diff_smoke.rs:36:5:
+ctx: only 324 comparisons
+
+---- all_family_headers_match_c stdout ----
+
+thread 'all_family_headers_match_c' (2545314) panicked at targets/stb_image/harness/tests/diff_smoke.rs:36:5:
+headers: only 5 comparisons
+
+---- zlib_block_alignment_and_exact_fit_match_c stdout ----
+
+thread 'zlib_block_alignment_and_exact_fit_match_c' (2545324) panicked at targets/stb_image/harness/tests/diff_smoke.rs:36:5:
+zlib2: only 1138 comparisons
+
+---- corpus_matches_c stdout ----
+
+thread 'corpus_matches_c' (2545317) panicked at targets/stb_image/harness/tests/diff_smoke.rs:36:5:
+corpus: only 162 comparisons
+
+---- size_helpers_match_c stdout ----
+
+thread 'size_helpers_match_c' (2545322) panicked at targets/stb_image/harness/tests/diff_smoke.rs:36:5:
+helpers: only 0 comparisons
+
+---- convert_format_matches_c stdout ----
+
+thread 'convert_format_matches_c' (2545316) panicked at targets/stb_image/harness/tests/diff_smoke.rs:36:5:
+convert: only 249 comparisons
+
+---- hdr_ldr_conversion_matches_c stdout ----
+
+thread 'hdr_ldr_conversion_matches_c' (2545321) panicked at targets/stb_image/harness/tests/diff_smoke.rs:36:5:
+hdr: only 13 comparisons
+
+---- zlib_streams_match_c stdout ----
+
+thread 'zlib_streams_match_c' (2545325) panicked at targets/stb_image/harness/tests/diff_smoke.rs:36:5:
+zlib: only 9 comparisons
+
+---- generated_and_mutated_jpegs_match_scalar_c stdout ----
+
+thread 'generated_and_mutated_jpegs_match_scalar_c' (2545319) panicked at targets/stb_image/harness/tests/diff_smoke.rs:30:5:
+assertion `left == right` failed: genjpeg: divergences: ["jpeg | op=load8 req_comp=0 flip=true unprem=false iphone=true mode=cb sched=[127, 513, 127] aux=0 aux2=0 len=1570 | file=div_jpeg_d9c034b39058eb2b_1.bin | null_result c=false rust=true; x c=9 rust=-12345; y c=15 rust=-12345; comp c=3 rust=-12345; failure_reason c=Some(\"bad png sig\") rust=Some(\"bad V\"); src_pos c=1570 rust=509; pixels len c=405 rust=0 first_diff=None hash c=81f1af4b272a7aa5 rust=cbf29ce484222325", "jpeg | op=load8 req_comp=2 flip=false unprem=true iphone=false mode=mem sched=[] aux=0 aux2=0 len=583 | file=div_jpeg_7cfd94e03a4f40f2_1.bin | null_result c=false rust=true; x c=21 rust=-12345; y c=39 rust=-12345; comp c=1 rust=-12345; failure_reason c=Some(\"bad png sig\") rust=Some(\"bad V\"); pixels len c=1638 rust=0 first_diff=None hash c=5c16d192f7b93998 rust=cbf29ce484222325"]
+  left: 2
+ right: 0
+
+---- truncations_match_c stdout ----
+
+thread 'truncations_match_c' (2545323) panicked at targets/stb_image/harness/tests/diff_smoke.rs:36:5:
+trunc: only 27 comparisons
+
+---- generated_and_mutated_pngs_match_c stdout ----
+
+thread 'generated_and_mutated_pngs_match_c' (2545320) panicked at targets/stb_image/harness/tests/diff_smoke.rs:36:5:
+gen: only 101 comparisons
+
+
+failures:
+    all_family_headers_match_c
+    boundary_dimensions_match_c
+    convert_format_matches_c
+    corpus_matches_c
+    ctx_primitives_match_c
+    generated_and_mutated_jpegs_match_scalar_c
+    generated_and_mutated_pngs_match_c
+    hdr_ldr_conversion_matches_c
+    size_helpers_match_c
+    truncations_match_c
+    zlib_block_alignment_and_exact_fit_match_c
+    zlib_streams_match_c
+
+test result: FAILED. 0 passed; 12 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.39s
+
+error: test failed, to rerun pass `-p stb_image-harness --test diff_smoke`
+
+*** result: Failure(101)

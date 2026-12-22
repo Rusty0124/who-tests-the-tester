@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/convert.rs
++++ replace >= with < in addints_valid
+@@ -35,17 +35,17 @@
+         && mul2sizes_valid(a.wrapping_mul(b), c)
+         && mul2sizes_valid(a.wrapping_mul(b).wrapping_mul(c), d)
+         && addsizes_valid(a.wrapping_mul(b).wrapping_mul(c).wrapping_mul(d), add)
+ }
+ 
+ /// `stbi__addints_valid`
+ #[allow(dead_code)]
+ pub(crate) fn addints_valid(a: i32, b: i32) -> bool {
+-    if (a >= 0) != (b >= 0) {
++    if (a >= 0) != (b < /* ~ changed by cargo-mutants ~ */ 0) {
+         return true;
+     }
+     if a < 0 && b < 0 {
+         return a >= i32::MIN - b;
+     }
+     a <= i32::MAX - b
+ }
+ 

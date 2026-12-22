@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/png.rs
++++ replace png_info -> bool with false
+@@ -802,17 +802,17 @@
+         ctx.out.y = Some(ctx.img_y as i32);
+         ctx.out.comp = Some(ctx.img_n);
+     }
+     Some(p)
+ }
+ 
+ /// `stbi__png_info`
+ pub(crate) fn png_info(ctx: &mut Ctx) -> bool {
+-    png_info_raw(ctx, true).is_some()
++    false /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ /// `stbi__png_is16`
+ pub(crate) fn png_is16(ctx: &mut Ctx) -> bool {
+     let Some(p) = png_info_raw(ctx, false) else {
+         return false;
+     };
+     if p.depth != 16 {

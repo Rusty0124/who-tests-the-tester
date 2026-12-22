@@ -1,0 +1,3 @@
+targets/stb_image/core/src/info.rs:154:9: delete field all_a from struct BmpData expression in bmp_info
+targets/stb_image/core/src/info.rs:427:39: replace - with + in hdr_gettoken
+targets/stb_image/core/src/info.rs:427:39: replace - with / in hdr_gettoken

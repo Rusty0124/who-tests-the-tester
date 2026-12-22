@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ delete ! in jpeg_load
+@@ -1428,17 +1428,17 @@
+             w_lores: img_x.div_ceil(hs),
+             ystep: vs >> 1,
+             ypos: 0,
+             line0: 0,
+             line1: 0,
+         });
+     }
+     // can't error after this so, this is safe
+-    if !mad3sizes_valid(n as i32, img_x as i32, img_y as i32, 1)
++    if  /* ~ changed by cargo-mutants ~ */mad3sizes_valid(n as i32, img_x as i32, img_y as i32, 1)
+         || try_vec::<u8>(n * img_x * img_y + 1).is_none()
+     {
+         return ctx.fail("outofmem");
+     }
+     let mut output = vec![0u8; n * img_x * img_y];
+     // per-component output row: a copy of the resampled row (C returns a pointer into the line buffer or the plane)
+     let mut rows: Vec<Vec<u8>> = vec![vec![0u8; img_x + 3]; decode_n];
+     for j in 0..img_y {

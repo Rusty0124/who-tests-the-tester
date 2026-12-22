@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/png.rs
++++ replace == with != in de_iphone_bytes
+@@ -402,17 +402,17 @@
+             p.extend_from_slice(&palette[n..n + 4]);
+         }
+     }
+     Ok(p)
+ }
+ 
+ /// `stbi__de_iphone` on the raw byte view of the output (C reinterprets even 16-bit output as bytes).
+ fn de_iphone_bytes(p: &mut [u8], pixel_count: usize, out_n: i32, unpremultiply: bool) {
+-    if out_n == 3 {
++    if out_n != /* ~ changed by cargo-mutants ~ */ 3 {
+         // convert bgr to rgb
+         for px in p.chunks_exact_mut(3).take(pixel_count) {
+             px.swap(0, 2);
+         }
+     } else if unpremultiply {
+         // convert bgr to rgb and unpremultiply
+         for px in p.chunks_exact_mut(4).take(pixel_count) {
+             let a = px[3];

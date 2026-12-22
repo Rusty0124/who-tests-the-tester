@@ -1,0 +1,40 @@
+--- targets/stb_image/core/src/info.rs
++++ replace strtol10 -> (i64, usize) with (1, 1)
+@@ -435,36 +435,17 @@
+     if let Some(p) = buffer.iter().position(|&b| b == 0) {
+         buffer.truncate(p);
+     }
+     buffer
+ }
+ 
+ /// C `strtol(s, &end, 10)` on a byte slice: (value as C long, bytes consumed). Saturates like glibc on overflow.
+ pub(crate) fn strtol10(s: &[u8]) -> (i64, usize) {
+-    let mut i = 0;
+-    while i < s.len() && matches!(s[i], b' ' | b'\t' | b'\n' | 0x0b | 0x0c | b'\r') {
+-        i += 1;
+-    }
+-    let mut neg = false;
+-    if i < s.len() && (s[i] == b'+' || s[i] == b'-') {
+-        neg = s[i] == b'-';
+-        i += 1;
+-    }
+-    let ds = i;
+-    let mut v: i128 = 0;
+-    while i < s.len() && s[i].is_ascii_digit() {
+-        v = (v * 10 + (s[i] - b'0') as i128).min(i64::MAX as i128 + 1);
+-        i += 1;
+-    }
+-    if i == ds {
+-        return (0, 0); // no conversion: endptr = start of string
+-    }
+-    let v = if neg { -v } else { v };
+-    (v.clamp(i64::MIN as i128, i64::MAX as i128) as i64, i)
++    (1, 1) /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ /// `stbi__hdr_info`
+ pub(crate) fn hdr_info(ctx: &mut Ctx) -> bool {
+     if !crate::formats::hdr_test(ctx) {
+         ctx.rewind();
+         return false;
+     }

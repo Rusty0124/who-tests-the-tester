@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace >> with << in Jpeg::process_scan_header
+@@ -1086,17 +1086,17 @@
+             if self.img_comp[which].ha > 3 {
+                 return ctx.fail("bad AC huff");
+             }
+             self.order[i] = which;
+         }
+         self.spec_start = ctx.get8() as i32;
+         self.spec_end = ctx.get8() as i32; // should be 63, but might be 0
+         let aa = ctx.get8() as i32;
+-        self.succ_high = aa >> 4;
++        self.succ_high = aa << /* ~ changed by cargo-mutants ~ */ 4;
+         self.succ_low = aa & 15;
+         if self.progressive {
+             if self.spec_start > 63
+                 || self.spec_end > 63
+                 || self.spec_start > self.spec_end
+                 || self.succ_high > 13
+                 || self.succ_low > 13
+             {

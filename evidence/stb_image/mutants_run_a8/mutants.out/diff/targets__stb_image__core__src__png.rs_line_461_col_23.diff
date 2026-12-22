@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/png.rs
++++ replace != with == in check_png_header
+@@ -453,17 +453,17 @@
+         }
+     }
+ }
+ 
+ /// `stbi__check_png_header`
+ fn check_png_header(ctx: &mut Ctx) -> Res<()> {
+     const SIG: [u8; 8] = [137, 80, 78, 71, 13, 10, 26, 10];
+     for &s in &SIG {
+-        if ctx.get8() != s {
++        if ctx.get8() == /* ~ changed by cargo-mutants ~ */ s {
+             return ctx.fail("bad png sig");
+         }
+     }
+     Ok(())
+ }
+ 
+ const fn png_type(a: u8, b: u8, c: u8, d: u8) -> u32 {
+     ((a as u32) << 24) + ((b as u32) << 16) + ((c as u32) << 8) + d as u32

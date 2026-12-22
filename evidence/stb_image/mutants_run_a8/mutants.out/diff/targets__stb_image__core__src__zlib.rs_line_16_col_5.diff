@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/zlib.rs
++++ replace zerr -> Result<T, ZFail> with Ok(Default::default())
+@@ -8,17 +8,17 @@
+ const ZFAST_MASK: u32 = (1 << ZFAST_BITS) - 1;
+ const ZNSYMS: usize = 288;
+ 
+ /// Failure of a zlib step: `Some(msg)` sets the failure reason; `None` fails silently (as C does in a few places).
+ #[derive(Clone, Copy, Debug)]
+ pub(crate) struct ZFail(pub Option<&'static str>);
+ 
+ fn zerr<T>(msg: &'static str) -> Result<T, ZFail> {
+-    Err(ZFail(Some(msg)))
++    Ok(Default::default()) /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ /// `stbi__zhuffman`. Tables persist between blocks (C reuses the struct, so stale `size`/`value`
+ /// entries of an earlier block stay visible); initial contents are zero (C: uninitialised stack).
+ struct ZHuffman {
+     fast: [u16; 1 << ZFAST_BITS],
+     firstcode: [u16; 16],
+     maxcode: [i32; 17],

@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/lib.rs
++++ replace != with == in channels_out
+@@ -80,17 +80,17 @@
+     Family::Unknown
+ }
+ 
+ fn xy(ctx: &Ctx) -> (i32, i32) {
+     (ctx.out.x.unwrap_or(0), ctx.out.y.unwrap_or(0))
+ }
+ 
+ fn channels_out(ctx: &Ctx, req_comp: i32) -> i32 {
+-    if req_comp != 0 {
++    if req_comp == /* ~ changed by cargo-mutants ~ */ 0 {
+         req_comp
+     } else {
+         ctx.out.comp.unwrap_or(0)
+     }
+ }
+ 
+ /// `stbi__load_and_postprocess_8bit`
+ pub fn load_u8(ctx: &mut Ctx, req_comp: i32) -> Option<Vec<u8>> {

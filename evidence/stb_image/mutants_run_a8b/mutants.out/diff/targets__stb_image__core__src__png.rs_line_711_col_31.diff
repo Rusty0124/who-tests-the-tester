@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/png.rs
++++ replace != with == in parse_png_file
+@@ -703,17 +703,17 @@
+                 }
+                 let mut out = create_png_image(
+                     ctx,
+                     &expanded,
+                     raw_len,
+                     ctx.img_out_n,
+                     z.depth,
+                     color,
+-                    interlace != 0,
++                    interlace == /* ~ changed by cargo-mutants ~ */ 0,
+                 )?;
+                 if has_trans {
+                     compute_transparency(ctx, &mut out, tc, tc16, ctx.img_out_n);
+                 }
+                 if is_iphone && ctx.cfg.convert_iphone_png && ctx.img_out_n > 2 {
+                     de_iphone(ctx, &mut out);
+                 }
+                 if pal_img_n != 0 {

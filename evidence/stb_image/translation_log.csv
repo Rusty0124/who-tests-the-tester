@@ -1,0 +1,22 @@
+function,attempt,what_verification_caught,fix
+stbi__context / get8 / skip / getn / refill / at_eof / rewind,1,nothing (callback short-read/EOF sequences matched at attempt 1),-
+stbi__is_16_main / stbi__info_main (png only),1,"differential: src_pos (bytes consumed from a callback source) differed on is_16_bit and on failing info: C's is_16/info try psd/pnm/gif/bmp/pic/hdr/tga after PNG fails and consume callback bytes while rewinding","translated every *_info and *_is16 function now (BMP, GIF, PSD, PIC, PNM, HDR, TGA, JPEG header) instead of stubbing them"
+stbi__zbuild_huffman / zhuffman_decode / fill_bits,1,nothing (30k zlib stream cases incl. damaged streams matched),-
+stbi__zexpand / parse_uncompressed_block / parse_zlib_header,1,nothing,-
+stbi__parse_huffman_block / compute_huffman_codes / parse_zlib,1,nothing,-
+stbi_zlib_decode_* (6 public functions),1,nothing,-
+stbi__paeth,1,nothing (exhaustive 2^24 unit test + 1M differential cases),-
+stbi__create_png_image_raw,1,nothing,-
+stbi__create_png_image (interlaced),1,nothing,-
+stbi__compute_transparency / 16 / expand_png_palette / de_iphone,1,nothing,-
+stbi__parse_png_file / do_png / png_load / png_info / png_is16,1,nothing,-
+stbi__convert_format / convert_format16 / convert_16_to_8 / convert_8_to_16 / vertical_flip,1,nothing,-
+stbi__load_main / load_and_postprocess_* / loadf_main (LDR path),1,nothing,-
+stbi__*_test (png bmp gif psd pic jpeg pnm hdr tga),1,nothing,-
+stbi__jpeg header: process_marker / build_huffman / build_fast_ac / process_frame_header (info path),1,nothing,-
+stbi__ldr_to_hdr / stbi__hdr_to_ldr,1,not exercised yet (HDR not translated; LDR->float path compared in loadf requests),-
+shim: global/thread-local state + loaders + FILE* + callbacks,1,nothing in the differential run; the threaded test shows the C's static "XXXX PNG chunk not known" buffer leaks across threads (C data race) while the shim does not,per-thread buffer in the shim (deliberate fix D-3)
+harness (not translation),1,info/is16/ishdr compared null_result of a pointer that those APIs do not return,null_result only for pointer-returning ops
+harness (not translation),1,zlib requests were classified by the C's image-format detection and therefore skipped,classify zlib ops as their own family
+oracle build (not translation),1,UBSan nonnull-attribute aborts the C on memcpy(NULL,x,0) for zero-length IDAT (benign UB) and hides the rest of the decode,exclude nonnull-attribute from the oracle; recorded as FINDINGS F-1
+harness fault injection (not translation),1,injected Paeth off-by-one: caught by the harness (217 divergences / 30k generated cases),reverted

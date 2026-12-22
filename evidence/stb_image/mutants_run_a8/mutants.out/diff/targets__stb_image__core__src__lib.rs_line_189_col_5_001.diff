@@ -1,0 +1,19 @@
+--- targets/stb_image/core/src/lib.rs
++++ replace is_hdr -> bool with false
+@@ -181,15 +181,15 @@
+ 
+ /// `stbi__is_16_main`
+ pub fn is_16bit(ctx: &mut Ctx) -> bool {
+     png::png_is16(ctx) || info::psd_is16(ctx) || info::pnm_is16(ctx)
+ }
+ 
+ /// `stbi__hdr_test` on a fresh context (`stbi_is_hdr_*`)
+ pub fn is_hdr(ctx: &mut Ctx) -> bool {
+-    formats::hdr_test(ctx)
++    false /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ #[allow(dead_code)]
+ fn _keep(_: Failed) {
+     let _ = (convert_format::<u8>, hdr_to_ldr);
+ }

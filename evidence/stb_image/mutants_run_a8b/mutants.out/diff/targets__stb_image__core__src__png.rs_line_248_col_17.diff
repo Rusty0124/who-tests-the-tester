@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/png.rs
++++ replace == with != in create_png_image_raw
+@@ -240,17 +240,17 @@
+                         be(p[2], p[3]),
+                         be(p[4], p[5]),
+                         0xffff,
+                     ]);
+                 }
+             }
+         }
+     }
+-    Ok(if depth == 16 {
++    Ok(if depth != /* ~ changed by cargo-mutants ~ */ 16 {
+         Samples::U16(out16)
+     } else {
+         Samples::U8(out8)
+     })
+ }
+ 
+ /// `stbi__create_png_image`
+ fn create_png_image(

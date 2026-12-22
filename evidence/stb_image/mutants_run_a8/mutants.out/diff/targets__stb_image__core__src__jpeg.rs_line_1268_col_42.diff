@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace >> with << in idct_block
+@@ -1260,17 +1260,17 @@
+             x1.wrapping_add(bias),
+             x2.wrapping_add(bias),
+             x3.wrapping_add(bias),
+         );
+         let o = &mut out[off + i * stride..off + i * stride + 8];
+         o[0] = clamp(x0.wrapping_add(t3) >> 17);
+         o[7] = clamp(x0.wrapping_sub(t3) >> 17);
+         o[1] = clamp(x1.wrapping_add(t2) >> 17);
+-        o[6] = clamp(x1.wrapping_sub(t2) >> 17);
++        o[6] = clamp(x1.wrapping_sub(t2) << /* ~ changed by cargo-mutants ~ */ 17);
+         o[2] = clamp(x2.wrapping_add(t1) >> 17);
+         o[5] = clamp(x2.wrapping_sub(t1) >> 17);
+         o[3] = clamp(x3.wrapping_add(t0) >> 17);
+         o[4] = clamp(x3.wrapping_sub(t0) >> 17);
+     }
+ }
+ 
+ #[inline]

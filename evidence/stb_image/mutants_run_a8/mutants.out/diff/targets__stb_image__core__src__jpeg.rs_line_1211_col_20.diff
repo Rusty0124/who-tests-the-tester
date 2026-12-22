@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ delete - in idct_1d
+@@ -1203,17 +1203,17 @@
+     let p5 = w(a(p3, p4), 4816);
+     let t0 = w(t0, 1223);
+     let t1 = w(t1, 8410);
+     let t2 = w(t2, 12586);
+     let t3 = w(t3, 6149);
+     let p1 = a(p5, w(p1, -3685));
+     let p2 = a(p5, w(p2, -10497));
+     let p3 = w(p3, -8034);
+-    let p4 = w(p4, -1597);
++    let p4 = w(p4,  /* ~ changed by cargo-mutants ~ */1597);
+     let t3 = a(t3, a(p1, p4));
+     let t2 = a(t2, a(p2, p3));
+     let t1 = a(t1, a(p2, p4));
+     let t0 = a(t0, a(p1, p3));
+     [x0, x1, x2, x3, t0, t1, t2, t3]
+ }
+ 
+ /// `stbi__idct_block`: writes an 8x8 block at `out[off..]` with row stride `stride`

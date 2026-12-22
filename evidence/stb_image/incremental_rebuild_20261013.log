@@ -1,0 +1,4 @@
+# 3 incremental rebuilds after touch targets/stb_image/core/src/png.rs (2026-10-13; date-based timing, /usr/bin/time is absent)
+rebuild 1: 555 ms
+rebuild 2: 13 ms
+rebuild 3: 12 ms

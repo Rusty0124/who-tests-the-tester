@@ -1,0 +1,34 @@
+--- targets/stb_image/core/src/convert.rs
++++ replace vertical_flip with ()
+@@ -224,30 +224,17 @@
+     };
+     let n = (img_len.max(0) as usize).min(orig.len());
+     enlarged.extend(orig[..n].iter().map(|&v| ((v as u16) << 8) + v as u16));
+     Ok(enlarged)
+ }
+ 
+ /// `stbi__vertical_flip` on `T`-typed samples (`channels` samples per pixel).
+ pub(crate) fn vertical_flip<T: Copy>(img: &mut [T], w: i32, h: i32, channels: i32) {
+-    let row_len = (w.max(0) as usize) * (channels.max(0) as usize);
+-    let h = h.max(0) as usize;
+-    if row_len == 0 {
+-        return;
+-    }
+-    for row in 0..(h >> 1) {
+-        let a = row * row_len;
+-        let b = (h - row - 1) * row_len;
+-        if b + row_len > img.len() {
+-            return;
+-        }
+-        let (lo, hi) = img.split_at_mut(b);
+-        lo[a..a + row_len].swap_with_slice(&mut hi[..row_len]);
+-    }
++    () /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ /// `stbi__ldr_to_hdr`
+ pub(crate) fn ldr_to_hdr(ctx: &mut Ctx, data: Vec<u8>, x: i32, y: i32, comp: i32) -> Res<Vec<f32>> {
+     if !mad4sizes_valid(x, y, comp, 4, 0) {
+         return ctx.fail("outofmem");
+     }
+     let Some(mut output) = try_vec::<f32>((x as usize) * (y as usize) * (comp as usize)) else {

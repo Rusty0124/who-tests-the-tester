@@ -1,0 +1,32 @@
+--- targets/stb_image/core/src/formats.rs
++++ replace Family::name -> &'static str with "xyzzy"
+@@ -16,28 +16,17 @@
+     Pnm,
+     Hdr,
+     Tga,
+     Unknown,
+ }
+ 
+ impl Family {
+     pub fn name(self) -> &'static str {
+-        match self {
+-            Family::Png => "png",
+-            Family::Bmp => "bmp",
+-            Family::Gif => "gif",
+-            Family::Psd => "psd",
+-            Family::Pic => "pic",
+-            Family::Jpeg => "jpeg",
+-            Family::Pnm => "pnm",
+-            Family::Hdr => "hdr",
+-            Family::Tga => "tga",
+-            Family::Unknown => "unknown",
+-        }
++        "xyzzy" /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     /// Formats whose decoder has been translated so far.
+     pub fn translated(self) -> bool {
+         matches!(self, Family::Png | Family::Jpeg)
+     }
+ }
+ 

@@ -1,0 +1,23 @@
+--- targets/stb_image/core/src/formats.rs
++++ replace tga_test -> bool with false
+@@ -134,19 +134,17 @@
+     if !r {
+         r = hdr_test_core(ctx, b"#?RGBE\n");
+         ctx.rewind();
+     }
+     r
+ }
+ 
+ pub(crate) fn tga_test(ctx: &mut Ctx) -> bool {
+-    let res = tga_test_inner(ctx);
+-    ctx.rewind();
+-    res
++    false /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ fn tga_test_inner(ctx: &mut Ctx) -> bool {
+     ctx.get8(); // discard Offset
+     let tga_color_type = ctx.get8(); // color type
+     if tga_color_type > 1 {
+         return false; // only RGB or indexed allowed
+     }

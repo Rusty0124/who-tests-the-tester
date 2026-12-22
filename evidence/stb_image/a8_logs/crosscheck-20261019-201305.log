@@ -1,0 +1,3 @@
+== a8 crosscheck 20261019-201305 ==
+head: c1f6472 a8.sh: re-attest existing corpus/OOM evidence instead of stopping
+crosscheck: PASS (evidence/stb_image/a8_logs/crosscheck.9e4cd11dc74f.pass)

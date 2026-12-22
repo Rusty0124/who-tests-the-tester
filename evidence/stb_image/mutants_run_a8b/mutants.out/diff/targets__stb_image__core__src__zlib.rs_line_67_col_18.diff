@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/zlib.rs
++++ replace <<= with >>= in ZHuffman::build
+@@ -59,17 +59,17 @@
+             next_code[i] = code;
+             self.firstcode[i] = code as u16;
+             self.firstsymbol[i] = k as u16;
+             code += sizes[i];
+             if sizes[i] != 0 && code > (1 << i) {
+                 return zerr("bad codelengths");
+             }
+             self.maxcode[i] = code << (16 - i); // preshift for inner loop
+-            code <<= 1;
++            code >>= /* ~ changed by cargo-mutants ~ */ 1;
+             k += sizes[i];
+         }
+         self.maxcode[16] = 0x10000; // sentinel
+         for (i, &s) in sizelist[..num].iter().enumerate() {
+             let s = s as usize;
+             if s != 0 {
+                 let c = next_code[s] - self.firstcode[s] as i32 + self.firstsymbol[s] as i32;
+                 let fastv = ((s << 9) | i) as u16;

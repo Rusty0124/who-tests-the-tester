@@ -1,0 +1,98 @@
+[
+  {
+    "diff": "--- targets/stb_image/core/src/info.rs\n+++ delete field all_a from struct BmpData expression in bmp_info\n@@ -146,17 +146,17 @@\n         }\n     }\n     Ok(())\n }\n \n /// `stbi__bmp_info`\n pub(crate) fn bmp_info(ctx: &mut Ctx) -> bool {\n     let mut info = BmpData {\n-        all_a: 255,\n+         /* ~ changed by cargo-mutants ~ */\n         ..Default::default()\n     };\n     if bmp_parse_header(ctx, &mut info).is_err() {\n         ctx.rewind();\n         return false;\n     }\n     ctx.out.x = Some(ctx.img_x as i32);\n     ctx.out.y = Some(ctx.img_y as i32);\n",
+    "file": "targets/stb_image/core/src/info.rs",
+    "function": {
+      "function_name": "bmp_info",
+      "return_type": "-> bool",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 171
+        },
+        "start": {
+          "column": 1,
+          "line": 151
+        }
+      }
+    },
+    "genre": "StructField",
+    "name": "targets/stb_image/core/src/info.rs:154:9: delete field all_a from struct BmpData expression in bmp_info",
+    "package": "stb_image-core",
+    "replacement": "",
+    "span": {
+      "end": {
+        "column": 20,
+        "line": 154
+      },
+      "start": {
+        "column": 9,
+        "line": 154
+      }
+    }
+  },
+  {
+    "diff": "--- targets/stb_image/core/src/info.rs\n+++ replace - with + in hdr_gettoken\n@@ -419,17 +419,17 @@\n const HDR_BUFLEN: usize = 1024;\n \n /// `stbi__hdr_gettoken`\n pub(crate) fn hdr_gettoken(ctx: &mut Ctx) -> Vec<u8> {\n     let mut buffer = Vec::new();\n     let mut c = ctx.get8();\n     while !ctx.at_eof() && c != b'\\n' {\n         buffer.push(c);\n-        if buffer.len() == HDR_BUFLEN - 1 {\n+        if buffer.len() == HDR_BUFLEN + /* ~ changed by cargo-mutants ~ */ 1 {\n             // flush to end of line\n             while !ctx.at_eof() && ctx.get8() != b'\\n' {}\n             break;\n         }\n         c = ctx.get8();\n     }\n     // C string semantics: a NUL byte inside the token terminates it\n     if let Some(p) = buffer.iter().position(|&b| b == 0) {\n",
+    "file": "targets/stb_image/core/src/info.rs",
+    "function": {
+      "function_name": "hdr_gettoken",
+      "return_type": "-> Vec<u8>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 439
+        },
+        "start": {
+          "column": 1,
+          "line": 421
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "targets/stb_image/core/src/info.rs:427:39: replace - with + in hdr_gettoken",
+    "package": "stb_image-core",
+    "replacement": "+",
+    "span": {
+      "end": {
+        "column": 40,
+        "line": 427
+      },
+      "start": {
+        "column": 39,
+        "line": 427
+      }
+    }
+  },
+  {
+    "diff": "--- targets/stb_image/core/src/info.rs\n+++ replace - with / in hdr_gettoken\n@@ -419,17 +419,17 @@\n const HDR_BUFLEN: usize = 1024;\n \n /// `stbi__hdr_gettoken`\n pub(crate) fn hdr_gettoken(ctx: &mut Ctx) -> Vec<u8> {\n     let mut buffer = Vec::new();\n     let mut c = ctx.get8();\n     while !ctx.at_eof() && c != b'\\n' {\n         buffer.push(c);\n-        if buffer.len() == HDR_BUFLEN - 1 {\n+        if buffer.len() == HDR_BUFLEN / /* ~ changed by cargo-mutants ~ */ 1 {\n             // flush to end of line\n             while !ctx.at_eof() && ctx.get8() != b'\\n' {}\n             break;\n         }\n         c = ctx.get8();\n     }\n     // C string semantics: a NUL byte inside the token terminates it\n     if let Some(p) = buffer.iter().position(|&b| b == 0) {\n",
+    "file": "targets/stb_image/core/src/info.rs",
+    "function": {
+      "function_name": "hdr_gettoken",
+      "return_type": "-> Vec<u8>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 439
+        },
+        "start": {
+          "column": 1,
+          "line": 421
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "targets/stb_image/core/src/info.rs:427:39: replace - with / in hdr_gettoken",
+    "package": "stb_image-core",
+    "replacement": "/",
+    "span": {
+      "end": {
+        "column": 40,
+        "line": 427
+      },
+      "start": {
+        "column": 39,
+        "line": 427
+      }
+    }
+  }
+]

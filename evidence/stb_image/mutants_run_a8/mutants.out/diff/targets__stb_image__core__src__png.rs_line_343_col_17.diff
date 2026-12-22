@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/png.rs
++++ replace == with != in create_png_image
+@@ -335,17 +335,17 @@
+     if !have_final {
+         // cannot happen for a valid image (pass 0 is never empty); keep the shape of the C code
+         if depth == 16 {
+             final16 = <u16 as ZeroVec>::zeroed(total);
+         } else {
+             final8 = <u8 as ZeroVec>::zeroed(total);
+         }
+     }
+-    Ok(if depth == 16 {
++    Ok(if depth != /* ~ changed by cargo-mutants ~ */ 16 {
+         Samples::U16(final16)
+     } else {
+         Samples::U8(final8)
+     })
+ }
+ 
+ /// `stbi__compute_transparency` / `stbi__compute_transparency16`
+ fn compute_transparency(ctx: &Ctx, out: &mut Samples, tc: [u8; 3], tc16: [u16; 3], out_n: i32) {

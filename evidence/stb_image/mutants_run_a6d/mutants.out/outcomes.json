@@ -1,0 +1,3396 @@
+{
+  "outcomes": [
+    {
+      "scenario": "Baseline",
+      "summary": "Success",
+      "log_path": "log/baseline.log",
+      "diff_path": null,
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.601380433,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 0.100853841,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/info.rs:154:9: delete field all_a from struct BmpData expression in bmp_info",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/info.rs",
+          "function": {
+            "function_name": "bmp_info",
+            "return_type": "-> bool",
+            "span": {
+              "start": {
+                "line": 151,
+                "column": 1
+              },
+              "end": {
+                "line": 171,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 154,
+              "column": 9
+            },
+            "end": {
+              "line": 154,
+              "column": 20
+            }
+          },
+          "replacement": "",
+          "genre": "StructField"
+        }
+      },
+      "summary": "MissedMutant",
+      "log_path": "log/targets__stb_image__core__src__info.rs_line_154_col_9.log",
+      "diff_path": "diff/targets__stb_image__core__src__info.rs_line_154_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 5.524228485,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 280.04043169,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/info.rs:455:67: replace + with * in strtol10",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/info.rs",
+          "function": {
+            "function_name": "strtol10",
+            "return_type": "-> (i64, usize)",
+            "span": {
+              "start": {
+                "line": 441,
+                "column": 1
+              },
+              "end": {
+                "line": 463,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 455,
+              "column": 67
+            },
+            "end": {
+              "line": 455,
+              "column": 68
+            }
+          },
+          "replacement": "*",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "MissedMutant",
+      "log_path": "log/targets__stb_image__core__src__info.rs_line_455_col_67.log",
+      "diff_path": "diff/targets__stb_image__core__src__info.rs_line_455_col_67.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 7.184148494,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 280.494057748,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/info.rs:461:22: delete - in strtol10",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/info.rs",
+          "function": {
+            "function_name": "strtol10",
+            "return_type": "-> (i64, usize)",
+            "span": {
+              "start": {
+                "line": 441,
+                "column": 1
+              },
+              "end": {
+                "line": 463,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 461,
+              "column": 22
+            },
+            "end": {
+              "line": 461,
+              "column": 23
+            }
+          },
+          "replacement": "",
+          "genre": "UnaryOperator"
+        }
+      },
+      "summary": "MissedMutant",
+      "log_path": "log/targets__stb_image__core__src__info.rs_line_461_col_22.log",
+      "diff_path": "diff/targets__stb_image__core__src__info.rs_line_461_col_22.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 5.22415744,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 258.381722182,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/info.rs:456:11: replace += with *= in strtol10",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/info.rs",
+          "function": {
+            "function_name": "strtol10",
+            "return_type": "-> (i64, usize)",
+            "span": {
+              "start": {
+                "line": 441,
+                "column": 1
+              },
+              "end": {
+                "line": 463,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 456,
+              "column": 11
+            },
+            "end": {
+              "line": 456,
+              "column": 13
+            }
+          },
+          "replacement": "*=",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "Timeout",
+      "log_path": "log/targets__stb_image__core__src__info.rs_line_456_col_11.log",
+      "diff_path": "diff/targets__stb_image__core__src__info.rs_line_456_col_11.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.654317139,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 730.021108817,
+          "process_status": "Timeout",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/info.rs:523:44: replace && with || in pnm_skip_whitespace",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/info.rs",
+          "function": {
+            "function_name": "pnm_skip_whitespace",
+            "return_type": "",
+            "span": {
+              "start": {
+                "line": 514,
+                "column": 1
+              },
+              "end": {
+                "line": 527,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 523,
+              "column": 44
+            },
+            "end": {
+              "line": 523,
+              "column": 46
+            }
+          },
+          "replacement": "||",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "Timeout",
+      "log_path": "log/targets__stb_image__core__src__info.rs_line_523_col_44.log",
+      "diff_path": "diff/targets__stb_image__core__src__info.rs_line_523_col_44.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 2.012554108,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 730.015540195,
+          "process_status": "Timeout",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/info.rs:523:29: replace && with || in pnm_skip_whitespace",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/info.rs",
+          "function": {
+            "function_name": "pnm_skip_whitespace",
+            "return_type": "",
+            "span": {
+              "start": {
+                "line": 514,
+                "column": 1
+              },
+              "end": {
+                "line": 527,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 523,
+              "column": 29
+            },
+            "end": {
+              "line": 523,
+              "column": 31
+            }
+          },
+          "replacement": "||",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "Timeout",
+      "log_path": "log/targets__stb_image__core__src__info.rs_line_523_col_29.log",
+      "diff_path": "diff/targets__stb_image__core__src__info.rs_line_523_col_29.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 2.565912973,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 730.026076784,
+          "process_status": "Timeout",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/info.rs:523:15: delete ! in pnm_skip_whitespace",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/info.rs",
+          "function": {
+            "function_name": "pnm_skip_whitespace",
+            "return_type": "",
+            "span": {
+              "start": {
+                "line": 514,
+                "column": 1
+              },
+              "end": {
+                "line": 527,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 523,
+              "column": 15
+            },
+            "end": {
+              "line": 523,
+              "column": 16
+            }
+          },
+          "replacement": "",
+          "genre": "UnaryOperator"
+        }
+      },
+      "summary": "Timeout",
+      "log_path": "log/targets__stb_image__core__src__info.rs_line_523_col_15.log",
+      "diff_path": "diff/targets__stb_image__core__src__info.rs_line_523_col_15.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 2.512357851,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 730.011549666,
+          "process_status": "Timeout",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/info.rs:523:35: replace != with == in pnm_skip_whitespace",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/info.rs",
+          "function": {
+            "function_name": "pnm_skip_whitespace",
+            "return_type": "",
+            "span": {
+              "start": {
+                "line": 514,
+                "column": 1
+              },
+              "end": {
+                "line": 527,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 523,
+              "column": 35
+            },
+            "end": {
+              "line": 523,
+              "column": 37
+            }
+          },
+          "replacement": "==",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "Timeout",
+      "log_path": "log/targets__stb_image__core__src__info.rs_line_523_col_35.log",
+      "diff_path": "diff/targets__stb_image__core__src__info.rs_line_523_col_35.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 2.558883807,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 730.028761541,
+          "process_status": "Timeout",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/info.rs:536:30: replace || with && in pnm_getinteger",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/info.rs",
+          "function": {
+            "function_name": "pnm_getinteger",
+            "return_type": "-> i32",
+            "span": {
+              "start": {
+                "line": 529,
+                "column": 1
+              },
+              "end": {
+                "line": 542,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 536,
+              "column": 30
+            },
+            "end": {
+              "line": 536,
+              "column": 32
+            }
+          },
+          "replacement": "&&",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "MissedMutant",
+      "log_path": "log/targets__stb_image__core__src__info.rs_line_536_col_30.log",
+      "diff_path": "diff/targets__stb_image__core__src__info.rs_line_536_col_30.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 2.560255648,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 240.429466427,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/info.rs:523:50: replace != with == in pnm_skip_whitespace",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/info.rs",
+          "function": {
+            "function_name": "pnm_skip_whitespace",
+            "return_type": "",
+            "span": {
+              "start": {
+                "line": 514,
+                "column": 1
+              },
+              "end": {
+                "line": 527,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 523,
+              "column": 50
+            },
+            "end": {
+              "line": 523,
+              "column": 52
+            }
+          },
+          "replacement": "==",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "Timeout",
+      "log_path": "log/targets__stb_image__core__src__info.rs_line_523_col_50.log",
+      "diff_path": "diff/targets__stb_image__core__src__info.rs_line_523_col_50.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 2.511780692,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 730.030758552,
+          "process_status": "Timeout",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/info.rs:536:18: replace > with == in pnm_getinteger",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/info.rs",
+          "function": {
+            "function_name": "pnm_getinteger",
+            "return_type": "-> i32",
+            "span": {
+              "start": {
+                "line": 529,
+                "column": 1
+              },
+              "end": {
+                "line": 542,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 536,
+              "column": 18
+            },
+            "end": {
+              "line": 536,
+              "column": 19
+            }
+          },
+          "replacement": "==",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "MissedMutant",
+      "log_path": "log/targets__stb_image__core__src__info.rs_line_536_col_18.log",
+      "diff_path": "diff/targets__stb_image__core__src__info.rs_line_536_col_18.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 2.566192841,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 290.035261851,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/info.rs:536:18: replace > with >= in pnm_getinteger",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/info.rs",
+          "function": {
+            "function_name": "pnm_getinteger",
+            "return_type": "-> i32",
+            "span": {
+              "start": {
+                "line": 529,
+                "column": 1
+              },
+              "end": {
+                "line": 542,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 536,
+              "column": 18
+            },
+            "end": {
+              "line": 536,
+              "column": 19
+            }
+          },
+          "replacement": ">=",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "MissedMutant",
+      "log_path": "log/targets__stb_image__core__src__info.rs_line_536_col_18_001.log",
+      "diff_path": "diff/targets__stb_image__core__src__info.rs_line_536_col_18_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.703976821,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 282.023710081,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/info.rs:536:67: replace > with == in pnm_getinteger",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/info.rs",
+          "function": {
+            "function_name": "pnm_getinteger",
+            "return_type": "-> i32",
+            "span": {
+              "start": {
+                "line": 529,
+                "column": 1
+              },
+              "end": {
+                "line": 542,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 536,
+              "column": 67
+            },
+            "end": {
+              "line": 536,
+              "column": 68
+            }
+          },
+          "replacement": "==",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "MissedMutant",
+      "log_path": "log/targets__stb_image__core__src__info.rs_line_536_col_67.log",
+      "diff_path": "diff/targets__stb_image__core__src__info.rs_line_536_col_67.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.6539781630000001,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 263.303072079,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/info.rs:536:67: replace > with < in pnm_getinteger",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/info.rs",
+          "function": {
+            "function_name": "pnm_getinteger",
+            "return_type": "-> i32",
+            "span": {
+              "start": {
+                "line": 529,
+                "column": 1
+              },
+              "end": {
+                "line": 542,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 536,
+              "column": 67
+            },
+            "end": {
+              "line": 536,
+              "column": 68
+            }
+          },
+          "replacement": "<",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "MissedMutant",
+      "log_path": "log/targets__stb_image__core__src__info.rs_line_536_col_67_001.log",
+      "diff_path": "diff/targets__stb_image__core__src__info.rs_line_536_col_67_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.705986691,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 260.44738065,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/info.rs:536:67: replace > with >= in pnm_getinteger",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/info.rs",
+          "function": {
+            "function_name": "pnm_getinteger",
+            "return_type": "-> i32",
+            "span": {
+              "start": {
+                "line": 529,
+                "column": 1
+              },
+              "end": {
+                "line": 542,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 536,
+              "column": 67
+            },
+            "end": {
+              "line": 536,
+              "column": 68
+            }
+          },
+          "replacement": ">=",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "MissedMutant",
+      "log_path": "log/targets__stb_image__core__src__info.rs_line_536_col_67_002.log",
+      "diff_path": "diff/targets__stb_image__core__src__info.rs_line_536_col_67_002.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.6540760589999999,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 248.678633938,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/jpeg.rs:95:9: replace Huffman::build_fast_ac with ()",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/jpeg.rs",
+          "function": {
+            "function_name": "Huffman::build_fast_ac",
+            "return_type": "",
+            "span": {
+              "start": {
+                "line": 93,
+                "column": 5
+              },
+              "end": {
+                "line": 118,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 95,
+              "column": 9
+            },
+            "end": {
+              "line": 117,
+              "column": 10
+            }
+          },
+          "replacement": "()",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "MissedMutant",
+      "log_path": "log/targets__stb_image__core__src__jpeg.rs_line_95_col_9.log",
+      "diff_path": "diff/targets__stb_image__core__src__jpeg.rs_line_95_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.756266194,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 248.03122505,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/jpeg.rs:98:21: replace < with == in Huffman::build_fast_ac",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/jpeg.rs",
+          "function": {
+            "function_name": "Huffman::build_fast_ac",
+            "return_type": "",
+            "span": {
+              "start": {
+                "line": 93,
+                "column": 5
+              },
+              "end": {
+                "line": 118,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 98,
+              "column": 21
+            },
+            "end": {
+              "line": 98,
+              "column": 22
+            }
+          },
+          "replacement": "==",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "MissedMutant",
+      "log_path": "log/targets__stb_image__core__src__jpeg.rs_line_98_col_21.log",
+      "diff_path": "diff/targets__stb_image__core__src__jpeg.rs_line_98_col_21.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.653746298,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 260.851711921,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/jpeg.rs:98:21: replace < with > in Huffman::build_fast_ac",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/jpeg.rs",
+          "function": {
+            "function_name": "Huffman::build_fast_ac",
+            "return_type": "",
+            "span": {
+              "start": {
+                "line": 93,
+                "column": 5
+              },
+              "end": {
+                "line": 118,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 98,
+              "column": 21
+            },
+            "end": {
+              "line": 98,
+              "column": 22
+            }
+          },
+          "replacement": ">",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "MissedMutant",
+      "log_path": "log/targets__stb_image__core__src__jpeg.rs_line_98_col_21_001.log",
+      "diff_path": "diff/targets__stb_image__core__src__jpeg.rs_line_98_col_21_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.757033497,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 261.543574432,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/jpeg.rs:98:21: replace < with <= in Huffman::build_fast_ac",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/jpeg.rs",
+          "function": {
+            "function_name": "Huffman::build_fast_ac",
+            "return_type": "",
+            "span": {
+              "start": {
+                "line": 93,
+                "column": 5
+              },
+              "end": {
+                "line": 118,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 98,
+              "column": 21
+            },
+            "end": {
+              "line": 98,
+              "column": 22
+            }
+          },
+          "replacement": "<=",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "MissedMutant",
+      "log_path": "log/targets__stb_image__core__src__jpeg.rs_line_98_col_21_002.log",
+      "diff_path": "diff/targets__stb_image__core__src__jpeg.rs_line_98_col_21_002.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.655171493,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 268.204161095,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/jpeg.rs:101:34: replace & with | in Huffman::build_fast_ac",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/jpeg.rs",
+          "function": {
+            "function_name": "Huffman::build_fast_ac",
+            "return_type": "",
+            "span": {
+              "start": {
+                "line": 93,
+                "column": 5
+              },
+              "end": {
+                "line": 118,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 101,
+              "column": 34
+            },
+            "end": {
+              "line": 101,
+              "column": 35
+            }
+          },
+          "replacement": "|",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "MissedMutant",
+      "log_path": "log/targets__stb_image__core__src__jpeg.rs_line_101_col_34.log",
+      "diff_path": "diff/targets__stb_image__core__src__jpeg.rs_line_101_col_34.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.805582392,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 269.459638837,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/jpeg.rs:109:53: replace << with >> in Huffman::build_fast_ac",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/jpeg.rs",
+          "function": {
+            "function_name": "Huffman::build_fast_ac",
+            "return_type": "",
+            "span": {
+              "start": {
+                "line": 93,
+                "column": 5
+              },
+              "end": {
+                "line": 118,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 109,
+              "column": 53
+            },
+            "end": {
+              "line": 109,
+              "column": 55
+            }
+          },
+          "replacement": ">>",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "MissedMutant",
+      "log_path": "log/targets__stb_image__core__src__jpeg.rs_line_109_col_53.log",
+      "diff_path": "diff/targets__stb_image__core__src__jpeg.rs_line_109_col_53.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.704853629,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 289.887871869,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/jpeg.rs:112:25: delete - in Huffman::build_fast_ac",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/jpeg.rs",
+          "function": {
+            "function_name": "Huffman::build_fast_ac",
+            "return_type": "",
+            "span": {
+              "start": {
+                "line": 93,
+                "column": 5
+              },
+              "end": {
+                "line": 118,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 112,
+              "column": 25
+            },
+            "end": {
+              "line": 112,
+              "column": 26
+            }
+          },
+          "replacement": "",
+          "genre": "UnaryOperator"
+        }
+      },
+      "summary": "MissedMutant",
+      "log_path": "log/targets__stb_image__core__src__jpeg.rs_line_112_col_25.log",
+      "diff_path": "diff/targets__stb_image__core__src__jpeg.rs_line_112_col_25.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.756922721,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 290.542545865,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/jpeg.rs:279:26: replace > with >= in Jpeg::process_marker",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/jpeg.rs",
+          "function": {
+            "function_name": "Jpeg::process_marker",
+            "return_type": "-> Res<()>",
+            "span": {
+              "start": {
+                "line": 225,
+                "column": 5
+              },
+              "end": {
+                "line": 348,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 279,
+              "column": 26
+            },
+            "end": {
+              "line": 279,
+              "column": 27
+            }
+          },
+          "replacement": ">=",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "MissedMutant",
+      "log_path": "log/targets__stb_image__core__src__jpeg.rs_line_279_col_26.log",
+      "diff_path": "diff/targets__stb_image__core__src__jpeg.rs_line_279_col_26.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.6561810430000001,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 269.204892187,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/jpeg.rs:292:27: replace != with == in Jpeg::process_marker",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/jpeg.rs",
+          "function": {
+            "function_name": "Jpeg::process_marker",
+            "return_type": "-> Res<()>",
+            "span": {
+              "start": {
+                "line": 225,
+                "column": 5
+              },
+              "end": {
+                "line": 348,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 292,
+              "column": 27
+            },
+            "end": {
+              "line": 292,
+              "column": 29
+            }
+          },
+          "replacement": "==",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "MissedMutant",
+      "log_path": "log/targets__stb_image__core__src__jpeg.rs_line_292_col_27.log",
+      "diff_path": "diff/targets__stb_image__core__src__jpeg.rs_line_292_col_27.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.754037353,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 269.308977629,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/jpeg.rs:305:18: replace < with <= in Jpeg::process_marker",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/jpeg.rs",
+          "function": {
+            "function_name": "Jpeg::process_marker",
+            "return_type": "-> Res<()>",
+            "span": {
+              "start": {
+                "line": 225,
+                "column": 5
+              },
+              "end": {
+                "line": 348,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 305,
+              "column": 18
+            },
+            "end": {
+              "line": 305,
+              "column": 19
+            }
+          },
+          "replacement": "<=",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "MissedMutant",
+      "log_path": "log/targets__stb_image__core__src__jpeg.rs_line_305_col_18.log",
+      "diff_path": "diff/targets__stb_image__core__src__jpeg.rs_line_305_col_18.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.653523897,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 284.380905571,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/jpeg.rs:368:22: replace > with == in Jpeg::process_frame_header",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/jpeg.rs",
+          "function": {
+            "function_name": "Jpeg::process_frame_header",
+            "return_type": "-> Res<()>",
+            "span": {
+              "start": {
+                "line": 350,
+                "column": 5
+              },
+              "end": {
+                "line": 463,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 368,
+              "column": 22
+            },
+            "end": {
+              "line": 368,
+              "column": 23
+            }
+          },
+          "replacement": "==",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "MissedMutant",
+      "log_path": "log/targets__stb_image__core__src__jpeg.rs_line_368_col_22.log",
+      "diff_path": "diff/targets__stb_image__core__src__jpeg.rs_line_368_col_22.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.755221026,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 281.628389189,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/jpeg.rs:368:22: replace > with >= in Jpeg::process_frame_header",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/jpeg.rs",
+          "function": {
+            "function_name": "Jpeg::process_frame_header",
+            "return_type": "-> Res<()>",
+            "span": {
+              "start": {
+                "line": 350,
+                "column": 5
+              },
+              "end": {
+                "line": 463,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 368,
+              "column": 22
+            },
+            "end": {
+              "line": 368,
+              "column": 23
+            }
+          },
+          "replacement": ">=",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "MissedMutant",
+      "log_path": "log/targets__stb_image__core__src__jpeg.rs_line_368_col_22_001.log",
+      "diff_path": "diff/targets__stb_image__core__src__jpeg.rs_line_368_col_22_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.703486461,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 263.40238092,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/jpeg.rs:371:22: replace > with == in Jpeg::process_frame_header",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/jpeg.rs",
+          "function": {
+            "function_name": "Jpeg::process_frame_header",
+            "return_type": "-> Res<()>",
+            "span": {
+              "start": {
+                "line": 350,
+                "column": 5
+              },
+              "end": {
+                "line": 463,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 371,
+              "column": 22
+            },
+            "end": {
+              "line": 371,
+              "column": 23
+            }
+          },
+          "replacement": "==",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "MissedMutant",
+      "log_path": "log/targets__stb_image__core__src__jpeg.rs_line_371_col_22.log",
+      "diff_path": "diff/targets__stb_image__core__src__jpeg.rs_line_371_col_22.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.755026973,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 264.556331567,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/jpeg.rs:445:17: replace || with && in Jpeg::process_frame_header",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/jpeg.rs",
+          "function": {
+            "function_name": "Jpeg::process_frame_header",
+            "return_type": "-> Res<()>",
+            "span": {
+              "start": {
+                "line": 350,
+                "column": 5
+              },
+              "end": {
+                "line": 463,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 445,
+              "column": 17
+            },
+            "end": {
+              "line": 445,
+              "column": 19
+            }
+          },
+          "replacement": "&&",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "MissedMutant",
+      "log_path": "log/targets__stb_image__core__src__jpeg.rs_line_445_col_17.log",
+      "diff_path": "diff/targets__stb_image__core__src__jpeg.rs_line_445_col_17.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.7045953759999999,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 272.559585801,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/jpeg.rs:445:64: replace + with - in Jpeg::process_frame_header",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/jpeg.rs",
+          "function": {
+            "function_name": "Jpeg::process_frame_header",
+            "return_type": "-> Res<()>",
+            "span": {
+              "start": {
+                "line": 350,
+                "column": 5
+              },
+              "end": {
+                "line": 463,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 445,
+              "column": 64
+            },
+            "end": {
+              "line": 445,
+              "column": 65
+            }
+          },
+          "replacement": "-",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "MissedMutant",
+      "log_path": "log/targets__stb_image__core__src__jpeg.rs_line_445_col_64.log",
+      "diff_path": "diff/targets__stb_image__core__src__jpeg.rs_line_445_col_64.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.755754331,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 267.599422438,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/jpeg.rs:445:48: replace * with + in Jpeg::process_frame_header",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/jpeg.rs",
+          "function": {
+            "function_name": "Jpeg::process_frame_header",
+            "return_type": "-> Res<()>",
+            "span": {
+              "start": {
+                "line": 350,
+                "column": 5
+              },
+              "end": {
+                "line": 463,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 445,
+              "column": 48
+            },
+            "end": {
+              "line": 445,
+              "column": 49
+            }
+          },
+          "replacement": "+",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "MissedMutant",
+      "log_path": "log/targets__stb_image__core__src__jpeg.rs_line_445_col_48.log",
+      "diff_path": "diff/targets__stb_image__core__src__jpeg.rs_line_445_col_48.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 2.958364727,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 305.965175276,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/jpeg.rs:445:64: replace + with * in Jpeg::process_frame_header",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/jpeg.rs",
+          "function": {
+            "function_name": "Jpeg::process_frame_header",
+            "return_type": "-> Res<()>",
+            "span": {
+              "start": {
+                "line": 350,
+                "column": 5
+              },
+              "end": {
+                "line": 463,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 445,
+              "column": 64
+            },
+            "end": {
+              "line": 445,
+              "column": 65
+            }
+          },
+          "replacement": "*",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "MissedMutant",
+      "log_path": "log/targets__stb_image__core__src__jpeg.rs_line_445_col_64_001.log",
+      "diff_path": "diff/targets__stb_image__core__src__jpeg.rs_line_445_col_64_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.703757506,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 354.486919888,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/jpeg.rs:571:21: replace > with >= in Jpeg::huff_decode",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/jpeg.rs",
+          "function": {
+            "function_name": "Jpeg::huff_decode",
+            "return_type": "-> i32",
+            "span": {
+              "start": {
+                "line": 539,
+                "column": 5
+              },
+              "end": {
+                "line": 585,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 571,
+              "column": 21
+            },
+            "end": {
+              "line": 571,
+              "column": 22
+            }
+          },
+          "replacement": ">=",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "MissedMutant",
+      "log_path": "log/targets__stb_image__core__src__jpeg.rs_line_571_col_21.log",
+      "diff_path": "diff/targets__stb_image__core__src__jpeg.rs_line_571_col_21.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.704575481,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 280.967327745,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/jpeg.rs:572:20: delete - in Jpeg::huff_decode",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/jpeg.rs",
+          "function": {
+            "function_name": "Jpeg::huff_decode",
+            "return_type": "-> i32",
+            "span": {
+              "start": {
+                "line": 539,
+                "column": 5
+              },
+              "end": {
+                "line": 585,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 572,
+              "column": 20
+            },
+            "end": {
+              "line": 572,
+              "column": 21
+            }
+          },
+          "replacement": "",
+          "genre": "UnaryOperator"
+        }
+      },
+      "summary": "MissedMutant",
+      "log_path": "log/targets__stb_image__core__src__jpeg.rs_line_572_col_20.log",
+      "diff_path": "diff/targets__stb_image__core__src__jpeg.rs_line_572_col_20.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.704905531,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 269.013429306,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/jpeg.rs:589:27: replace < with <= in Jpeg::extend_receive",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/jpeg.rs",
+          "function": {
+            "function_name": "Jpeg::extend_receive",
+            "return_type": "-> i32",
+            "span": {
+              "start": {
+                "line": 587,
+                "column": 5
+              },
+              "end": {
+                "line": 601,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 589,
+              "column": 27
+            },
+            "end": {
+              "line": 589,
+              "column": 28
+            }
+          },
+          "replacement": "<=",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "MissedMutant",
+      "log_path": "log/targets__stb_image__core__src__jpeg.rs_line_589_col_27.log",
+      "diff_path": "diff/targets__stb_image__core__src__jpeg.rs_line_589_col_27.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.7029903339999999,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 268.356562148,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/jpeg.rs:605:27: replace < with <= in Jpeg::get_bits",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/jpeg.rs",
+          "function": {
+            "function_name": "Jpeg::get_bits",
+            "return_type": "-> i32",
+            "span": {
+              "start": {
+                "line": 603,
+                "column": 5
+              },
+              "end": {
+                "line": 616,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 605,
+              "column": 27
+            },
+            "end": {
+              "line": 605,
+              "column": 28
+            }
+          },
+          "replacement": "<=",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "MissedMutant",
+      "log_path": "log/targets__stb_image__core__src__jpeg.rs_line_605_col_27.log",
+      "diff_path": "diff/targets__stb_image__core__src__jpeg.rs_line_605_col_27.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.7044756479999998,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 269.507418733,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/jpeg.rs:620:27: replace < with == in Jpeg::get_bit",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/jpeg.rs",
+          "function": {
+            "function_name": "Jpeg::get_bit",
+            "return_type": "-> bool",
+            "span": {
+              "start": {
+                "line": 618,
+                "column": 5
+              },
+              "end": {
+                "line": 630,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 620,
+              "column": 27
+            },
+            "end": {
+              "line": 620,
+              "column": 28
+            }
+          },
+          "replacement": "==",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "MissedMutant",
+      "log_path": "log/targets__stb_image__core__src__jpeg.rs_line_620_col_27.log",
+      "diff_path": "diff/targets__stb_image__core__src__jpeg.rs_line_620_col_27.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.705537165,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 269.708463685,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/jpeg.rs:620:27: replace < with <= in Jpeg::get_bit",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/jpeg.rs",
+          "function": {
+            "function_name": "Jpeg::get_bit",
+            "return_type": "-> bool",
+            "span": {
+              "start": {
+                "line": 618,
+                "column": 5
+              },
+              "end": {
+                "line": 630,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 620,
+              "column": 27
+            },
+            "end": {
+              "line": 620,
+              "column": 28
+            }
+          },
+          "replacement": "<=",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "MissedMutant",
+      "log_path": "log/targets__stb_image__core__src__jpeg.rs_line_620_col_27_001.log",
+      "diff_path": "diff/targets__stb_image__core__src__jpeg.rs_line_620_col_27_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.7554006439999998,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 270.661293812,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/jpeg.rs:636:27: replace < with == in Jpeg::decode_block",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/jpeg.rs",
+          "function": {
+            "function_name": "Jpeg::decode_block",
+            "return_type": "-> Res<()>",
+            "span": {
+              "start": {
+                "line": 632,
+                "column": 5
+              },
+              "end": {
+                "line": 706,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 636,
+              "column": 27
+            },
+            "end": {
+              "line": 636,
+              "column": 28
+            }
+          },
+          "replacement": "==",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "MissedMutant",
+      "log_path": "log/targets__stb_image__core__src__jpeg.rs_line_636_col_27.log",
+      "diff_path": "diff/targets__stb_image__core__src__jpeg.rs_line_636_col_27.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.704826991,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 264.958063078,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/jpeg.rs:662:31: replace < with <= in Jpeg::decode_block",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/jpeg.rs",
+          "function": {
+            "function_name": "Jpeg::decode_block",
+            "return_type": "-> Res<()>",
+            "span": {
+              "start": {
+                "line": 632,
+                "column": 5
+              },
+              "end": {
+                "line": 706,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 662,
+              "column": 31
+            },
+            "end": {
+              "line": 662,
+              "column": 32
+            }
+          },
+          "replacement": "<=",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "MissedMutant",
+      "log_path": "log/targets__stb_image__core__src__jpeg.rs_line_662_col_31.log",
+      "diff_path": "diff/targets__stb_image__core__src__jpeg.rs_line_662_col_31.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.755390046,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 269.610325704,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/jpeg.rs:714:27: replace < with <= in Jpeg::decode_block_prog_dc",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/jpeg.rs",
+          "function": {
+            "function_name": "Jpeg::decode_block_prog_dc",
+            "return_type": "-> Res<()>",
+            "span": {
+              "start": {
+                "line": 708,
+                "column": 5
+              },
+              "end": {
+                "line": 746,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 714,
+              "column": 27
+            },
+            "end": {
+              "line": 714,
+              "column": 28
+            }
+          },
+          "replacement": "<=",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "MissedMutant",
+      "log_path": "log/targets__stb_image__core__src__jpeg.rs_line_714_col_27.log",
+      "diff_path": "diff/targets__stb_image__core__src__jpeg.rs_line_714_col_27.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.706447314,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 275.522058921,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/jpeg.rs:773:35: replace < with <= in Jpeg::decode_block_prog_ac",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/jpeg.rs",
+          "function": {
+            "function_name": "Jpeg::decode_block_prog_ac",
+            "return_type": "-> Res<()>",
+            "span": {
+              "start": {
+                "line": 759,
+                "column": 5
+              },
+              "end": {
+                "line": 884,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 773,
+              "column": 35
+            },
+            "end": {
+              "line": 773,
+              "column": 36
+            }
+          },
+          "replacement": "<=",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "MissedMutant",
+      "log_path": "log/targets__stb_image__core__src__jpeg.rs_line_773_col_35.log",
+      "diff_path": "diff/targets__stb_image__core__src__jpeg.rs_line_773_col_35.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.754014745,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 271.671192091,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/jpeg.rs:907:31: replace < with <= in Jpeg::restart_stop",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/jpeg.rs",
+          "function": {
+            "function_name": "Jpeg::restart_stop",
+            "return_type": "-> bool",
+            "span": {
+              "start": {
+                "line": 903,
+                "column": 5
+              },
+              "end": {
+                "line": 917,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 907,
+              "column": 31
+            },
+            "end": {
+              "line": 907,
+              "column": 32
+            }
+          },
+          "replacement": "<=",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "MissedMutant",
+      "log_path": "log/targets__stb_image__core__src__jpeg.rs_line_907_col_31.log",
+      "diff_path": "diff/targets__stb_image__core__src__jpeg.rs_line_907_col_31.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.754506318,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 274.973584787,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/jpeg.rs:1100:35: replace > with >= in Jpeg::process_scan_header",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/jpeg.rs",
+          "function": {
+            "function_name": "Jpeg::process_scan_header",
+            "return_type": "-> Res<()>",
+            "span": {
+              "start": {
+                "line": 1058,
+                "column": 5
+              },
+              "end": {
+                "line": 1115,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 1100,
+              "column": 35
+            },
+            "end": {
+              "line": 1100,
+              "column": 36
+            }
+          },
+          "replacement": ">=",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "MissedMutant",
+      "log_path": "log/targets__stb_image__core__src__jpeg.rs_line_1100_col_35.log",
+      "diff_path": "diff/targets__stb_image__core__src__jpeg.rs_line_1100_col_35.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.7055890219999998,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 275.622448427,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/jpeg.rs:1437:9: replace || with && in jpeg_load",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/jpeg.rs",
+          "function": {
+            "function_name": "jpeg_load",
+            "return_type": "-> Res<Samples>",
+            "span": {
+              "start": {
+                "line": 1387,
+                "column": 1
+              },
+              "end": {
+                "line": 1575,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 1437,
+              "column": 9
+            },
+            "end": {
+              "line": 1437,
+              "column": 11
+            }
+          },
+          "replacement": "&&",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "MissedMutant",
+      "log_path": "log/targets__stb_image__core__src__jpeg.rs_line_1437_col_9.log",
+      "diff_path": "diff/targets__stb_image__core__src__jpeg.rs_line_1437_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.754498874,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 278.123628973,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/jpeg.rs:1437:44: replace + with - in jpeg_load",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/jpeg.rs",
+          "function": {
+            "function_name": "jpeg_load",
+            "return_type": "-> Res<Samples>",
+            "span": {
+              "start": {
+                "line": 1387,
+                "column": 1
+              },
+              "end": {
+                "line": 1575,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 1437,
+              "column": 44
+            },
+            "end": {
+              "line": 1437,
+              "column": 45
+            }
+          },
+          "replacement": "-",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "MissedMutant",
+      "log_path": "log/targets__stb_image__core__src__jpeg.rs_line_1437_col_44.log",
+      "diff_path": "diff/targets__stb_image__core__src__jpeg.rs_line_1437_col_44.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.759035388,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 281.380723671,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/jpeg.rs:1437:44: replace + with * in jpeg_load",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/jpeg.rs",
+          "function": {
+            "function_name": "jpeg_load",
+            "return_type": "-> Res<Samples>",
+            "span": {
+              "start": {
+                "line": 1387,
+                "column": 1
+              },
+              "end": {
+                "line": 1575,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 1437,
+              "column": 44
+            },
+            "end": {
+              "line": 1437,
+              "column": 45
+            }
+          },
+          "replacement": "*",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "MissedMutant",
+      "log_path": "log/targets__stb_image__core__src__jpeg.rs_line_1437_col_44_001.log",
+      "diff_path": "diff/targets__stb_image__core__src__jpeg.rs_line_1437_col_44_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.656392176,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 282.176879748,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/jpeg.rs:1437:36: replace * with + in jpeg_load",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/jpeg.rs",
+          "function": {
+            "function_name": "jpeg_load",
+            "return_type": "-> Res<Samples>",
+            "span": {
+              "start": {
+                "line": 1387,
+                "column": 1
+              },
+              "end": {
+                "line": 1575,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 1437,
+              "column": 36
+            },
+            "end": {
+              "line": 1437,
+              "column": 37
+            }
+          },
+          "replacement": "+",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "MissedMutant",
+      "log_path": "log/targets__stb_image__core__src__jpeg.rs_line_1437_col_36.log",
+      "diff_path": "diff/targets__stb_image__core__src__jpeg.rs_line_1437_col_36.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.7081419979999999,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 278.576177037,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/jpeg.rs:1437:36: replace * with / in jpeg_load",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/jpeg.rs",
+          "function": {
+            "function_name": "jpeg_load",
+            "return_type": "-> Res<Samples>",
+            "span": {
+              "start": {
+                "line": 1387,
+                "column": 1
+              },
+              "end": {
+                "line": 1575,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 1437,
+              "column": 36
+            },
+            "end": {
+              "line": 1437,
+              "column": 37
+            }
+          },
+          "replacement": "/",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "MissedMutant",
+      "log_path": "log/targets__stb_image__core__src__jpeg.rs_line_1437_col_36_001.log",
+      "diff_path": "diff/targets__stb_image__core__src__jpeg.rs_line_1437_col_36_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.653578393,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 279.722565049,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/jpeg.rs:1437:28: replace * with / in jpeg_load",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/jpeg.rs",
+          "function": {
+            "function_name": "jpeg_load",
+            "return_type": "-> Res<Samples>",
+            "span": {
+              "start": {
+                "line": 1387,
+                "column": 1
+              },
+              "end": {
+                "line": 1575,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 1437,
+              "column": 28
+            },
+            "end": {
+              "line": 1437,
+              "column": 29
+            }
+          },
+          "replacement": "/",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "MissedMutant",
+      "log_path": "log/targets__stb_image__core__src__jpeg.rs_line_1437_col_28.log",
+      "diff_path": "diff/targets__stb_image__core__src__jpeg.rs_line_1437_col_28.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.7541019119999999,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 278.265229303,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    }
+  ],
+  "total_mutants": 50,
+  "missed": 44,
+  "caught": 0,
+  "timeout": 6,
+  "unviable": 0,
+  "success": 0,
+  "start_time": "2026-10-15T05:58:21.494135371Z",
+  "end_time": "2026-10-15T08:16:32.981371559Z",
+  "cargo_mutants_version": "27.1.0"
+}

@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/ctx.rs
++++ replace += with -= in Ctx<'a>::getn_extend
+@@ -265,17 +265,17 @@
+                     return false;
+                 }
+                 dst.resize(start + n, 0);
+                 let count = s.read(&mut dst[start + blen..start + n]);
+                 self.pos = self.end;
+                 return count == n - blen;
+             }
+             dst.extend_from_slice(&self.buf[self.pos..self.pos + n]);
+-            self.pos += n;
++            self.pos -= /* ~ changed by cargo-mutants ~ */ n;
+             return true;
+         }
+         if self.pos + n <= self.end {
+             dst.extend_from_slice(&self.mem[self.pos..self.pos + n]);
+             self.pos += n;
+             true
+         } else {
+             false

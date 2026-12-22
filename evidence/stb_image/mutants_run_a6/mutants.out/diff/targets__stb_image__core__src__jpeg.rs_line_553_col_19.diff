@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace > with == in Jpeg::huff_decode
+@@ -545,17 +545,17 @@
+         }
+         // look at the top FAST_BITS and determine what symbol ID it is, if the code is <= FAST_BITS
+         let c = ((self.code_buffer >> (32 - FAST_BITS)) & ((1 << FAST_BITS) - 1)) as usize;
+         let h = self.table(ac, idx);
+         let k = h.fast[c] as usize;
+         if k < 255 {
+             let sz = h.size[k] as i32;
+             let v = h.values[k] as i32;
+-            if sz > self.code_bits {
++            if sz == /* ~ changed by cargo-mutants ~ */ self.code_bits {
+                 return -1;
+             }
+             self.code_buffer <<= sz;
+             self.code_bits -= sz;
+             return v;
+         }
+         // naive test is to shift the code_buffer down so k bits are valid, then test against maxcode
+         let temp = self.code_buffer >> 16;

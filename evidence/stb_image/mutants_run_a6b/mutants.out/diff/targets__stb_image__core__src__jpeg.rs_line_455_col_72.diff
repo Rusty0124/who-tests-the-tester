@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace + with - in Jpeg::process_frame_header
+@@ -447,17 +447,17 @@
+                 return ctx.fail("outofmem");
+             }
+             c.data = vec![0u8; c.w2 as usize * c.h2 as usize];
+             if progressive {
+                 // w2, h2 are multiples of 8 (see above)
+                 c.coeff_w = c.w2 / 8;
+                 // stbi__malloc_mad3(w2, h2, sizeof(short), 15)
+                 if !mad3sizes_valid(c.w2, c.h2, 2, 15)
+-                    || try_vec::<u8>(c.w2 as usize * c.h2 as usize * 2 + 15).is_none()
++                    || try_vec::<u8>(c.w2 as usize * c.h2 as usize * 2 - /* ~ changed by cargo-mutants ~ */ 15).is_none()
+                 {
+                     return ctx.fail("outofmem");
+                 }
+                 c.coeff = vec![0i16; c.w2 as usize * c.h2 as usize];
+             }
+         }
+         Ok(())
+     }

@@ -1,0 +1,1 @@
+[{"directory": "/home/l/overnight-rust-2/targets/stb_image/oracle", "command": "clang -I/home/l/overnight-rust-2/targets/stb_image/upstream -O2 -DSTBI_NO_SIMD -c impl.c -o /tmp/impl_c2rust.o", "file": "/home/l/overnight-rust-2/targets/stb_image/oracle/impl.c"}]

@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ delete ! in Jpeg::decode_block
+@@ -642,17 +642,17 @@
+         }
+         // 0 all the ac values now
+         *data = [0; 64];
+         let diff = if t != 0 {
+             self.extend_receive(ctx, t as usize)
+         } else {
+             0
+         };
+-        if !addints_valid(self.img_comp[b].dc_pred, diff) {
++        if  /* ~ changed by cargo-mutants ~ */addints_valid(self.img_comp[b].dc_pred, diff) {
+             return ctx.fail("bad delta");
+         }
+         let dc = self.img_comp[b].dc_pred + diff;
+         self.img_comp[b].dc_pred = dc;
+         if !mul2shorts_valid(dc, self.dequant[tq][0] as i32) {
+             return ctx.fail("can't merge dc and ac");
+         }
+         data[0] = dc.wrapping_mul(self.dequant[tq][0] as i32) as i16;

@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace > with >= in Jpeg::process_marker
+@@ -232,17 +232,17 @@
+                     return ctx.fail("bad DRI len");
+                 }
+                 self.restart_interval = ctx.get16be();
+                 return Ok(());
+             }
+             0xDB => {
+                 // DQT - define quantization table
+                 let mut l = ctx.get16be() - 2;
+-                while l > 0 {
++                while l >= /* ~ changed by cargo-mutants ~ */ 0 {
+                     let q = ctx.get8() as i32;
+                     let p = q >> 4;
+                     let sixteen = p != 0;
+                     let t = (q & 15) as usize;
+                     if p != 0 && p != 1 {
+                         return ctx.fail("bad DQT type");
+                     }
+                     if t > 3 {

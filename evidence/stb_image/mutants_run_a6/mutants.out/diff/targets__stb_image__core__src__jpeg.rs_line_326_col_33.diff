@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace && with || in Jpeg::process_marker
+@@ -318,17 +318,17 @@
+                     if ctx.get8() != t {
+                         ok = false;
+                     }
+                 }
+                 l -= 5;
+                 if ok {
+                     self.jfif = true;
+                 }
+-            } else if m == 0xEE && l >= 12 {
++            } else if m == 0xEE || /* ~ changed by cargo-mutants ~ */ l >= 12 {
+                 // Adobe APP14 segment
+                 const TAG: [u8; 6] = *b"Adobe\0";
+                 let mut ok = true;
+                 for &t in &TAG {
+                     if ctx.get8() != t {
+                         ok = false;
+                     }
+                 }

@@ -1,0 +1,32 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace Jpeg::extend_receive -> i32 with 1
+@@ -581,28 +581,17 @@
+         // convert the id to a symbol
+         self.code_bits -= k as i32;
+         self.code_buffer <<= k;
+         v
+     }
+ 
+     /// `stbi__extend_receive`
+     fn extend_receive(&mut self, ctx: &mut Ctx, n: usize) -> i32 {
+-        if self.code_bits < n as i32 {
+-            self.grow_buffer(ctx);
+-        }
+-        if self.code_bits < n as i32 {
+-            return 0; // ran out of bits from stream, return 0s instead of continuing
+-        }
+-        let sgn = (self.code_buffer >> 31) as i32; // 0 if MSB clear (positive), 1 if MSB set (negative)
+-        let mut k = self.code_buffer.rotate_left(n as u32);
+-        self.code_buffer = k & !BMASK[n];
+-        k &= BMASK[n];
+-        self.code_bits -= n as i32;
+-        (k as i32).wrapping_add(JBIAS[n] & (sgn - 1))
++        1 /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     /// `stbi__jpeg_get_bits`
+     fn get_bits(&mut self, ctx: &mut Ctx, n: usize) -> i32 {
+         if self.code_bits < n as i32 {
+             self.grow_buffer(ctx);
+         }
+         if self.code_bits < n as i32 {

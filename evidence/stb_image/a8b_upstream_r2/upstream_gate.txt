@@ -1,0 +1,18 @@
+upstream gate (BENCHMARK criterion 2)
+cases C=677 shim=677; C pass=675 fail=2; shim pass=664 fail=13
+C-failing cases (not a shim regression): 2
+  C-FAIL image_test /home/l/overnight-rust-2-clone/targets/stb_image/corpus/libjpeg-turbo-testimages/monkey12.jpg (C=FAIL shim=FAIL)
+  C-FAIL image_test /home/l/overnight-rust-2-clone/targets/stb_image/corpus/libjpeg-turbo-testimages/testimgari.jpg (C=FAIL shim=FAIL)
+translated C-pass/shim-fail: 0
+untranslated C-pass/shim-fail (unsupported): 11
+  UNSUPPORTED image_test /home/l/overnight-rust-2-clone/targets/stb_image/corpus/libjpeg-turbo-testimages/monkey16.pgm (ext=pgm shim=FAIL)
+  UNSUPPORTED image_test /home/l/overnight-rust-2-clone/targets/stb_image/corpus/libjpeg-turbo-testimages/shira_bird8.bmp (ext=bmp shim=FAIL)
+  UNSUPPORTED image_test /home/l/overnight-rust-2-clone/targets/stb_image/corpus/libjpeg-turbo-testimages/testorig.ppm (ext=ppm shim=FAIL)
+  UNSUPPORTED image_test /home/l/overnight-rust-2-clone/targets/stb_image/corpus/libjpeg-turbo-testimages/vgl_6434_0018a.bmp (ext=bmp shim=FAIL)
+  UNSUPPORTED image_test /home/l/overnight-rust-2-clone/targets/stb_image/corpus/libjpeg-turbo-testimages/vgl_6548_0026a.bmp (ext=bmp shim=FAIL)
+  UNSUPPORTED image_test /home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pbm/basi0g16.pgm (ext=pgm shim=FAIL)
+  UNSUPPORTED image_test /home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pbm/basi2c16.ppm (ext=ppm shim=FAIL)
+  UNSUPPORTED image_test /home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pbm/cdfn2c08.ppm (ext=ppm shim=FAIL)
+  UNSUPPORTED image_test /home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pbm/cdun2c08.ppm (ext=ppm shim=FAIL)
+  UNSUPPORTED image_test /home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pbm/comment.pgm (ext=pgm shim=FAIL)
+  UNSUPPORTED image_test /home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pbm/ctfn0g04.pgm (ext=pgm shim=FAIL)

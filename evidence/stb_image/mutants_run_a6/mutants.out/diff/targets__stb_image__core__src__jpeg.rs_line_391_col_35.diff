@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace == with != in Jpeg::process_frame_header
+@@ -383,17 +383,17 @@
+         for i in 0..ctx.img_n as usize {
+             const RGB: [u8; 3] = *b"RGB";
+             self.img_comp[i].id = ctx.get8() as i32;
+             if ctx.img_n == 3 && RGB.get(i).is_some_and(|&c| self.img_comp[i].id == c as i32) {
+                 self.rgb += 1;
+             }
+             let q = ctx.get8() as i32;
+             self.img_comp[i].h = q >> 4;
+-            if self.img_comp[i].h == 0 || self.img_comp[i].h > 4 {
++            if self.img_comp[i].h != /* ~ changed by cargo-mutants ~ */ 0 || self.img_comp[i].h > 4 {
+                 return ctx.fail("bad H");
+             }
+             self.img_comp[i].v = q & 15;
+             if self.img_comp[i].v == 0 || self.img_comp[i].v > 4 {
+                 return ctx.fail("bad V");
+             }
+             self.img_comp[i].tq = ctx.get8() as i32;
+             if self.img_comp[i].tq > 3 {

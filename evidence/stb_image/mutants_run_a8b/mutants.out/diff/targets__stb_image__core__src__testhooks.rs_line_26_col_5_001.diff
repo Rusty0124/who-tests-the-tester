@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/testhooks.rs
++++ replace mul2shorts_valid -> bool with false
+@@ -18,17 +18,17 @@
+ }
+ pub fn mad4sizes_valid(a: i32, b: i32, c: i32, d: i32, add: i32) -> bool {
+     convert::mad4sizes_valid(a, b, c, d, add)
+ }
+ pub fn addints_valid(a: i32, b: i32) -> bool {
+     convert::addints_valid(a, b)
+ }
+ pub fn mul2shorts_valid(a: i32, b: i32) -> bool {
+-    convert::mul2shorts_valid(a, b)
++    false /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ /// `stbi__convert_format` (`None` = failure; the reason is left in `ctx.reason`).
+ pub fn convert_format_u8(
+     ctx: &mut Ctx,
+     data: Vec<u8>,
+     img_n: i32,
+     req_comp: i32,

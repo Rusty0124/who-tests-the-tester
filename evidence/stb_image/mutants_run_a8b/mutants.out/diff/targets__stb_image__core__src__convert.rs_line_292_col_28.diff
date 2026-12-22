@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/convert.rs
++++ replace * with + in hdr_to_ldr
+@@ -284,17 +284,17 @@
+     let (gamma_i, scale_i) = (ctx.cfg.h2l_gamma_i, ctx.cfg.h2l_scale_i);
+     let clamp = |z: f32| -> u8 {
+         let z = if z < 0.0 { 0.0 } else { z };
+         let z = if z > 255.0 { 255.0 } else { z };
+         z as i32 as u8
+     };
+     for px in data
+         .chunks_exact(comp.max(1))
+-        .take((x as usize) * (y as usize))
++        .take((x as usize) + /* ~ changed by cargo-mutants ~ */ (y as usize))
+     {
+         for &v in &px[..n] {
+             let z = ((v * scale_i) as f64).powf(gamma_i as f64) as f32 * 255.0 + 0.5;
+             output.push(clamp(z));
+         }
+         if n < comp {
+             output.push(clamp(px[n] * 255.0 + 0.5));
+         }

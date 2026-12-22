@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/png.rs
++++ replace * with / in parse_png_file
+@@ -565,17 +565,17 @@
+                     }
+                 }
+                 // even with SCAN_header, have to scan to see if we have a tRNS
+             }
+             t if t == png_type(b'P', b'L', b'T', b'E') => {
+                 if first {
+                     return ctx.fail("first not IHDR");
+                 }
+-                if c_length > 256 * 3 {
++                if c_length > 256 / /* ~ changed by cargo-mutants ~ */ 3 {
+                     return ctx.fail("invalid PLTE");
+                 }
+                 pal_len = c_length / 3;
+                 if pal_len * 3 != c_length {
+                     return ctx.fail("invalid PLTE");
+                 }
+                 for i in 0..pal_len as usize {
+                     palette[i * 4] = ctx.get8();

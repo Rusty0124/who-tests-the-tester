@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/info.rs
++++ replace << with >> in pic_info
+@@ -331,17 +331,17 @@
+     let x = ctx.get16be();
+     let y = ctx.get16be();
+     ctx.out.x = Some(x);
+     ctx.out.y = Some(y);
+     if ctx.at_eof() {
+         ctx.rewind();
+         return false;
+     }
+-    if x != 0 && (1 << 28) / x < y {
++    if x != 0 && (1 >> /* ~ changed by cargo-mutants ~ */ 28) / x < y {
+         ctx.rewind();
+         return false;
+     }
+     ctx.skip(8);
+     let mut act_comp = 0i32;
+     let mut num_packets = 0usize;
+     loop {
+         if num_packets == 10 {

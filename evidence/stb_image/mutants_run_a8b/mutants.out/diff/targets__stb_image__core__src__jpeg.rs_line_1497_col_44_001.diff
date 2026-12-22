@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace * with / in jpeg_load
+@@ -1489,17 +1489,17 @@
+                 } else {
+                     ycbcr_to_rgb_row(out, &rows[0], &rows[1], &rows[2], img_x, n);
+                 }
+             } else if img_n == 4 {
+                 if z.app14_color_transform == 0 {
+                     // CMYK
+                     for i in 0..img_x {
+                         let m = cout(3, i);
+-                        let o = &mut out[i * n..];
++                        let o = &mut out[i / /* ~ changed by cargo-mutants ~ */ n..];
+                         o[0] = blinn_8x8(cout(0, i), m);
+                         o[1] = blinn_8x8(cout(1, i), m);
+                         o[2] = blinn_8x8(cout(2, i), m);
+                         if n == 4 {
+                             o[3] = 255;
+                         }
+                     }
+                 } else if z.app14_color_transform == 2 {

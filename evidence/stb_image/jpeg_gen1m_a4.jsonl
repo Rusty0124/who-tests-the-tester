@@ -1,0 +1,41 @@
+{"run":"jpeg_gen1m_a4","cmd":"genjpeg","subject":"Core","family":"?","seed":777,"cases":1,"compared":0,"unsupported":0,"divergences":0,"c_crash":1,"c_timeout":0,"c_uninit":0,"uninit_dep":0,"pattern_sampled":0,"rust_panic":0,"rust_clean_after_c_crash":1,"secs":250.8}
+{"run":"jpeg_gen1m_a4","cmd":"genjpeg","subject":"Core","family":"jpeg","seed":777,"cases":990203,"compared":990181,"unsupported":22,"divergences":0,"c_crash":0,"c_timeout":0,"c_uninit":0,"uninit_dep":5244,"pattern_sampled":60918,"rust_panic":0,"rust_clean_after_c_crash":0,"secs":250.8}
+{"run":"jpeg_gen1m_a4","cmd":"genjpeg","subject":"Core","family":"unknown","seed":777,"cases":9804,"compared":2915,"unsupported":6889,"divergences":0,"c_crash":0,"c_timeout":0,"c_uninit":0,"uninit_dep":0,"pattern_sampled":197,"rust_panic":0,"rust_clean_after_c_crash":0,"secs":250.8}
+{"run":"jpeg_gen1m_a4","cmd":"genjpeg","counter":"cb_prefix_took_untranslated_loader","count":22}
+{"run":"jpeg_gen1m_a4","cmd":"genjpeg","counter":"jpeg_c_compared_sse2_vs_scalar","count":990203}
+{"run":"jpeg_gen1m_a4","cmd":"genjpeg","crash_signature":"assert: worker_release_nosimd: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:1761: unsigned char *stbi__convert_format(unsigned char *, int, int, unsigned int, unsigned int): Assertion `req_comp >= 1 && req_comp <= 4' failed. @ worker_release_nosimd: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:1761: unsigned char *stbi__convert_format(unsigned char *, int, int, unsigned int, unsigned int): Assertion `req_comp >= 1 && req_comp <= 4' failed.","count":1,"example":"op=load8 req_comp=9 flip=false unprem=false iphone=true mode=cb sched=[3, 127, 513, 128, 513] aux=0 aux2=0 len=996 file=ccrash_740c811401ff2d92_1.bin | rust=clean error: not translated"}
+{"run":"jpeg_gen1m_a4","cmd":"genjpeg","reason_key":"jpeg|0 width","count":1196}
+{"run":"jpeg_gen1m_a4","cmd":"genjpeg","reason_key":"jpeg|<success>","count":522156}
+{"run":"jpeg_gen1m_a4","cmd":"genjpeg","reason_key":"jpeg|bad AC huff","count":2331}
+{"run":"jpeg_gen1m_a4","cmd":"genjpeg","reason_key":"jpeg|bad APP len","count":468}
+{"run":"jpeg_gen1m_a4","cmd":"genjpeg","reason_key":"jpeg|bad COM len","count":57}
+{"run":"jpeg_gen1m_a4","cmd":"genjpeg","reason_key":"jpeg|bad DC huff","count":3892}
+{"run":"jpeg_gen1m_a4","cmd":"genjpeg","reason_key":"jpeg|bad DHT header","count":737}
+{"run":"jpeg_gen1m_a4","cmd":"genjpeg","reason_key":"jpeg|bad DNL height","count":5678}
+{"run":"jpeg_gen1m_a4","cmd":"genjpeg","reason_key":"jpeg|bad DNL len","count":1706}
+{"run":"jpeg_gen1m_a4","cmd":"genjpeg","reason_key":"jpeg|bad DQT table","count":188}
+{"run":"jpeg_gen1m_a4","cmd":"genjpeg","reason_key":"jpeg|bad DQT type","count":2631}
+{"run":"jpeg_gen1m_a4","cmd":"genjpeg","reason_key":"jpeg|bad DRI len","count":569}
+{"run":"jpeg_gen1m_a4","cmd":"genjpeg","reason_key":"jpeg|bad H","count":5895}
+{"run":"jpeg_gen1m_a4","cmd":"genjpeg","reason_key":"jpeg|bad SOF len","count":2238}
+{"run":"jpeg_gen1m_a4","cmd":"genjpeg","reason_key":"jpeg|bad SOS","count":13233}
+{"run":"jpeg_gen1m_a4","cmd":"genjpeg","reason_key":"jpeg|bad SOS component count","count":8989}
+{"run":"jpeg_gen1m_a4","cmd":"genjpeg","reason_key":"jpeg|bad SOS len","count":6606}
+{"run":"jpeg_gen1m_a4","cmd":"genjpeg","reason_key":"jpeg|bad TQ","count":4793}
+{"run":"jpeg_gen1m_a4","cmd":"genjpeg","reason_key":"jpeg|bad V","count":2840}
+{"run":"jpeg_gen1m_a4","cmd":"genjpeg","reason_key":"jpeg|bad code lengths","count":403}
+{"run":"jpeg_gen1m_a4","cmd":"genjpeg","reason_key":"jpeg|bad component count","count":1209}
+{"run":"jpeg_gen1m_a4","cmd":"genjpeg","reason_key":"jpeg|bad huffman code","count":24768}
+{"run":"jpeg_gen1m_a4","cmd":"genjpeg","reason_key":"jpeg|bad png sig","count":117312}
+{"run":"jpeg_gen1m_a4","cmd":"genjpeg","reason_key":"jpeg|bad req_comp","count":15608}
+{"run":"jpeg_gen1m_a4","cmd":"genjpeg","reason_key":"jpeg|can't merge dc and ac","count":37777}
+{"run":"jpeg_gen1m_a4","cmd":"genjpeg","reason_key":"jpeg|expected marker","count":25463}
+{"run":"jpeg_gen1m_a4","cmd":"genjpeg","reason_key":"jpeg|no SOF","count":20670}
+{"run":"jpeg_gen1m_a4","cmd":"genjpeg","reason_key":"jpeg|no header height","count":1228}
+{"run":"jpeg_gen1m_a4","cmd":"genjpeg","reason_key":"jpeg|only 8-bit","count":2275}
+{"run":"jpeg_gen1m_a4","cmd":"genjpeg","reason_key":"jpeg|too large","count":29}
+{"run":"jpeg_gen1m_a4","cmd":"genjpeg","reason_key":"jpeg|unknown image type","count":140604}
+{"run":"jpeg_gen1m_a4","cmd":"genjpeg","reason_key":"jpeg|unknown marker","count":16636}
+{"run":"jpeg_gen1m_a4","cmd":"genjpeg","reason_key":"unknown|<success>","count":496}
+{"run":"jpeg_gen1m_a4","cmd":"genjpeg","reason_key":"unknown|bad png sig","count":977}
+{"run":"jpeg_gen1m_a4","cmd":"genjpeg","reason_key":"unknown|unknown image type","count":1442}

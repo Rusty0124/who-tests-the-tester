@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/info.rs
++++ replace - with + in pnm_getinteger
+@@ -525,17 +525,17 @@
+         }
+     }
+ }
+ 
+ /// `stbi__pnm_getinteger`; on overflow the error reason is set and 0 is returned (`return stbi__err(...)`).
+ pub(crate) fn pnm_getinteger(ctx: &mut Ctx, c: &mut u8) -> i32 {
+     let mut value: i32 = 0;
+     while !ctx.at_eof() && c.is_ascii_digit() {
+-        value = value * 10 + (*c - b'0') as i32;
++        value = value * 10 + (*c + /* ~ changed by cargo-mutants ~ */ b'0') as i32;
+         *c = ctx.get8();
+         // C compares the char as signed
+         if value > 214748364 || (value == 214748364 && (*c as i8) > b'7' as i8) {
+             ctx.err("integer parse overflow");
+             return 0;
+         }
+     }
+     value

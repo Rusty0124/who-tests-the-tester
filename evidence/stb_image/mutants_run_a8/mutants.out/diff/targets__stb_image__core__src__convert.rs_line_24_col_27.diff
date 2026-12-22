@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/convert.rs
++++ replace && with || in mad2sizes_valid
+@@ -16,17 +16,17 @@
+     }
+     if b == 0 {
+         return true;
+     }
+     a <= i32::MAX / b
+ }
+ 
+ pub(crate) fn mad2sizes_valid(a: i32, b: i32, add: i32) -> bool {
+-    mul2sizes_valid(a, b) && addsizes_valid(a.wrapping_mul(b), add)
++    mul2sizes_valid(a, b) || /* ~ changed by cargo-mutants ~ */ addsizes_valid(a.wrapping_mul(b), add)
+ }
+ 
+ pub(crate) fn mad3sizes_valid(a: i32, b: i32, c: i32, add: i32) -> bool {
+     mul2sizes_valid(a, b)
+         && mul2sizes_valid(a.wrapping_mul(b), c)
+         && addsizes_valid(a.wrapping_mul(b).wrapping_mul(c), add)
+ }
+ 

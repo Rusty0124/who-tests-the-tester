@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/info.rs
++++ replace > with >= in gif_header_info
+@@ -384,17 +384,17 @@
+         return ctx.fail("not GIF");
+     }
+     ctx.err(""); // C: stbi__g_failure_reason = ""
+     let w = ctx.get16le();
+     let h = ctx.get16le();
+     let _flags = ctx.get8();
+     let _bgindex = ctx.get8();
+     let _ratio = ctx.get8();
+-    if w as u32 > crate::MAX_DIMENSIONS {
++    if w as u32 >= /* ~ changed by cargo-mutants ~ */ crate::MAX_DIMENSIONS {
+         return ctx.fail("too large");
+     }
+     if h as u32 > crate::MAX_DIMENSIONS {
+         return ctx.fail("too large");
+     }
+     ctx.out.comp = Some(4); // can't actually tell whether it's 3 or 4 until we parse the comments
+     Ok((w, h))
+ }

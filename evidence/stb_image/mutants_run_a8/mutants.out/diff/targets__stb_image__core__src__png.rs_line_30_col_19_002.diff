@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/png.rs
++++ replace < with <= in paeth
+@@ -22,17 +22,17 @@
+ const FIRST_ROW_FILTER: [u8; 5] = [F_NONE, F_SUB, F_NONE, F_AVG_FIRST, F_SUB];
+ 
+ const DEPTH_SCALE_TABLE: [u8; 9] = [0, 0xff, 0x55, 0, 0x11, 0, 0, 0, 0x01];
+ 
+ /// `stbi__paeth` (branch-free formulation; equivalent to the PNG-spec reference, see `tests::paeth_exhaustive`)
+ #[inline]
+ pub(crate) fn paeth(a: i32, b: i32, c: i32) -> i32 {
+     let thresh = c * 3 - (a + b);
+-    let lo = if a < b { a } else { b };
++    let lo = if a <= /* ~ changed by cargo-mutants ~ */ b { a } else { b };
+     let hi = if a < b { b } else { a };
+     let t0 = if hi <= thresh { lo } else { c };
+     if thresh <= lo {
+         hi
+     } else {
+         t0
+     }
+ }

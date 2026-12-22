@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace < with <= in Jpeg::decode_block
+@@ -628,17 +628,17 @@
+         self.code_bits -= 1;
+         k & 0x8000_0000 != 0
+     }
+ 
+     /// `stbi__jpeg_decode_block`
+     fn decode_block(&mut self, ctx: &mut Ctx, data: &mut [i16; 64], b: usize) -> Res<()> {
+         let (ha, tq) = (self.img_comp[b].ha as usize, self.img_comp[b].tq as usize);
+         let hd = self.img_comp[b].hd as usize;
+-        if self.code_bits < 16 {
++        if self.code_bits <= /* ~ changed by cargo-mutants ~ */ 16 {
+             self.grow_buffer(ctx);
+         }
+         let t = self.huff_decode(ctx, false, hd);
+         if !(0..=15).contains(&t) {
+             return ctx.fail("bad huffman code");
+         }
+         // 0 all the ac values now
+         *data = [0; 64];

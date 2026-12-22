@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/testhooks.rs
++++ replace convert_format_u8 -> Option<Vec<u8>> with Some(vec![0])
+@@ -30,17 +30,17 @@
+ pub fn convert_format_u8(
+     ctx: &mut Ctx,
+     data: Vec<u8>,
+     img_n: i32,
+     req_comp: i32,
+     x: u32,
+     y: u32,
+ ) -> Option<Vec<u8>> {
+-    convert::convert_format(ctx, data, img_n, req_comp, x, y).ok()
++    Some(vec![0]) /* ~ changed by cargo-mutants ~ */
+ }
+ /// `stbi__convert_format16`
+ pub fn convert_format_u16(
+     ctx: &mut Ctx,
+     data: Vec<u16>,
+     img_n: i32,
+     req_comp: i32,
+     x: u32,

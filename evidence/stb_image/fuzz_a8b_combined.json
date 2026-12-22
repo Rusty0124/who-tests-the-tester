@@ -1,0 +1,24 @@
+{
+ "binary": "targets/stb_image/fuzz/target/x86_64-unknown-linux-gnu/release/fuzz_jpeg",
+ "args": ["-rss_limit_mb=6144", "-runs=1"],
+ "env": "ASAN_OPTIONS=allocator_may_return_null=1:detect_leaks=0:max_allocation_size_mb=3072:malloc_fill_byte=0:max_malloc_fill_size=2147483648",
+ "runs": [
+  {
+   "artifact": "oom-4333b1d1cf00649b4997412bdc30531f68b40464",
+   "maxrss_kib": 8624164,
+   "maxrss_mib": 8422.0,
+   "exit": 71,
+   "signal": 0,
+   "result": "SUMMARY: libFuzzer: out-of-memory"
+  },
+  {
+   "artifact": "oom-a8bfdb8c6d4f61932d5cbe4c7d8f82298e591112",
+   "maxrss_kib": 6429316,
+   "maxrss_mib": 6278.6,
+   "exit": 71,
+   "signal": 0,
+   "result": "SUMMARY: libFuzzer: out-of-memory"
+  }
+ ],
+ "note": "Measured with tools/fuzz_measure/run_one.py; peak RSS is wait4 ru_maxrss. The per-implementation C/core runs in fuzz_a8b_measurements.json are 1.36/0.89 GiB; the combined C+core+ASan fuzz binary exceeds the 6 GB RSS limit."
+}

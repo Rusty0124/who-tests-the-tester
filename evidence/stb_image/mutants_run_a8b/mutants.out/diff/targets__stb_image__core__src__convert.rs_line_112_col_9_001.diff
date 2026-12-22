@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/convert.rs
++++ replace <impl Sample for u16>::lum -> u16 with 1
+@@ -104,17 +104,17 @@
+     fn lum(r: u8, g: u8, b: u8) -> u8 {
+         compute_y(r as i32, g as i32, b as i32)
+     }
+ }
+ impl Sample for u16 {
+     const OPAQUE: u16 = 0xffff;
+     #[inline]
+     fn lum(r: u16, g: u16, b: u16) -> u16 {
+-        compute_y_16(r as i32, g as i32, b as i32)
++        1 /* ~ changed by cargo-mutants ~ */
+     }
+ }
+ 
+ /// `stbi__convert_format` / `stbi__convert_format16`: convert interleaved `img_n` channels to `req_comp`.
+ /// On a bad combination (C: `STBI_ASSERT` abort), we return the "unsupported" error instead (deliberate fix).
+ pub(crate) fn convert_format<T: Sample>(
+     ctx: &mut Ctx,
+     data: Vec<T>,

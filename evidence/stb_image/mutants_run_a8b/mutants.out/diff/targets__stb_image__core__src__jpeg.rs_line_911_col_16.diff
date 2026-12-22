@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ delete ! in Jpeg::restart_stop
+@@ -903,17 +903,17 @@
+     /// the restart-interval countdown shared by all scan loops; `true` = stop parsing this scan (not a restart)
+     fn restart_stop(&mut self, ctx: &mut Ctx) -> bool {
+         self.todo = self.todo.wrapping_sub(1);
+         if self.todo <= 0 {
+             if self.code_bits < 24 {
+                 self.grow_buffer(ctx);
+             }
+             // if it's NOT a restart, then just bail, so we get corrupt data rather than no data
+-            if !is_restart(self.marker) {
++            if  /* ~ changed by cargo-mutants ~ */is_restart(self.marker) {
+                 return true;
+             }
+             self.reset();
+         }
+         false
+     }
+ 
+     /// decode one progressive block in place (the block is moved out while decoded: the decoder borrows `self`)

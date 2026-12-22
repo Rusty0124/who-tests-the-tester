@@ -1,0 +1,92 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace Jpeg::decode_block -> Res<()> with Res::from_iter([()])
+@@ -626,88 +626,17 @@
+         let k = self.code_buffer;
+         self.code_buffer <<= 1;
+         self.code_bits -= 1;
+         k & 0x8000_0000 != 0
+     }
+ 
+     /// `stbi__jpeg_decode_block`
+     fn decode_block(&mut self, ctx: &mut Ctx, data: &mut [i16; 64], b: usize) -> Res<()> {
+-        let (ha, tq) = (self.img_comp[b].ha as usize, self.img_comp[b].tq as usize);
+-        let hd = self.img_comp[b].hd as usize;
+-        if self.code_bits < 16 {
+-            self.grow_buffer(ctx);
+-        }
+-        let t = self.huff_decode(ctx, false, hd);
+-        if !(0..=15).contains(&t) {
+-            return ctx.fail("bad huffman code");
+-        }
+-        // 0 all the ac values now
+-        *data = [0; 64];
+-        let diff = if t != 0 {
+-            self.extend_receive(ctx, t as usize)
+-        } else {
+-            0
+-        };
+-        if !addints_valid(self.img_comp[b].dc_pred, diff) {
+-            return ctx.fail("bad delta");
+-        }
+-        let dc = self.img_comp[b].dc_pred + diff;
+-        self.img_comp[b].dc_pred = dc;
+-        if !mul2shorts_valid(dc, self.dequant[tq][0] as i32) {
+-            return ctx.fail("can't merge dc and ac");
+-        }
+-        data[0] = dc.wrapping_mul(self.dequant[tq][0] as i32) as i16;
+-        // decode AC components, see JPEG spec
+-        let mut k = 1usize;
+-        loop {
+-            if self.code_bits < 16 {
+-                self.grow_buffer(ctx);
+-            }
+-            let c = ((self.code_buffer >> (32 - FAST_BITS)) & ((1 << FAST_BITS) - 1)) as usize;
+-            let r = self.fast_ac[ha][c] as i32;
+-            if r != 0 {
+-                // fast-AC path
+-                k += ((r >> 4) & 15) as usize; // run
+-                let s = r & 15; // combined length
+-                if s > self.code_bits {
+-                    return ctx.fail("bad huffman code");
+-                }
+-                self.code_buffer <<= s;
+-                self.code_bits -= s;
+-                // decode into unzigzag'd location
+-                let zig = DEZIGZAG[k] as usize;
+-                k += 1;
+-                data[zig] = ((r >> 8).wrapping_mul(self.dequant[tq][zig] as i32)) as i16;
+-            } else {
+-                let rs = self.huff_decode(ctx, true, ha);
+-                if rs < 0 {
+-                    return ctx.fail("bad huffman code");
+-                }
+-                let s = (rs & 15) as usize;
+-                let r = (rs >> 4) as usize;
+-                if s == 0 {
+-                    if rs != 0xf0 {
+-                        break; // end block
+-                    }
+-                    k += 16;
+-                } else {
+-                    k += r;
+-                    // decode into unzigzag'd location
+-                    let zig = DEZIGZAG[k] as usize;
+-                    k += 1;
+-                    let v = self.extend_receive(ctx, s);
+-                    data[zig] = v.wrapping_mul(self.dequant[tq][zig] as i32) as i16;
+-                }
+-            }
+-            if k >= 64 {
+-                break;
+-            }
+-        }
+-        Ok(())
++        Res::from_iter([()]) /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     /// `stbi__jpeg_decode_block_prog_dc`
+     fn decode_block_prog_dc(&mut self, ctx: &mut Ctx, data: &mut [i16], b: usize) -> Res<()> {
+         let hd = self.img_comp[b].hd as usize;
+         if self.spec_end != 0 {
+             return ctx.fail("can't merge dc and ac");
+         }

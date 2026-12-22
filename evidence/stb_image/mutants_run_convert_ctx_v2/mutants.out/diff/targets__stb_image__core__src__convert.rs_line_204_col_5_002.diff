@@ -1,0 +1,27 @@
+--- targets/stb_image/core/src/convert.rs
++++ replace convert_16_to_8 -> Res<Vec<u8>> with Res::new(vec![])
+@@ -196,23 +196,17 @@
+ /// `stbi__convert_16_to_8`
+ pub(crate) fn convert_16_to_8(
+     ctx: &mut Ctx,
+     orig: Vec<u16>,
+     w: i32,
+     h: i32,
+     channels: i32,
+ ) -> Res<Vec<u8>> {
+-    let img_len = w.wrapping_mul(h).wrapping_mul(channels);
+-    let Some(mut reduced) = malloc_sized::<u8>(img_len as i64) else {
+-        return ctx.fail("outofmem");
+-    };
+-    let n = (img_len.max(0) as usize).min(orig.len());
+-    reduced.extend(orig[..n].iter().map(|&v| ((v >> 8) & 0xff) as u8));
+-    Ok(reduced)
++    Res::new(vec![]) /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ /// `stbi__convert_8_to_16`
+ pub(crate) fn convert_8_to_16(
+     ctx: &mut Ctx,
+     orig: Vec<u8>,
+     w: i32,
+     h: i32,

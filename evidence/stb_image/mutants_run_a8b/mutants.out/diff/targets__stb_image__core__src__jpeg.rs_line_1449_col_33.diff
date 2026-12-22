@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace >= with < in jpeg_load
+@@ -1441,17 +1441,17 @@
+     let mut output = vec![0u8; n * img_x * img_y];
+     // per-component output row: a copy of the resampled row (C returns a pointer into the line buffer or the plane)
+     let mut rows: Vec<Vec<u8>> = vec![vec![0u8; img_x + 3]; decode_n];
+     for j in 0..img_y {
+         let out = &mut output[n * img_x * j..n * img_x * (j + 1)];
+         for k in 0..decode_n {
+             let r = &mut res[k];
+             let c = &z.img_comp[k];
+-            let y_bot = r.ystep >= (r.vs >> 1);
++            let y_bot = r.ystep < /* ~ changed by cargo-mutants ~ */ (r.vs >> 1);
+             let (near, far) = if y_bot {
+                 (r.line1, r.line0)
+             } else {
+                 (r.line0, r.line1)
+             };
+             let w2 = c.w2 as usize;
+             let w = r.w_lores;
+             let (nr, fr) = (&c.data[near..near + w2], &c.data[far..far + w2]);

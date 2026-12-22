@@ -1,0 +1,32 @@
+--- targets/stb_image/core/src/zlib.rs
++++ replace zlib_decode_malloc_guesssize_headerflag -> Option<Vec<u8>> with None
+@@ -497,28 +497,17 @@
+ /// `stbi_zlib_decode_malloc_guesssize_headerflag` (also the base of the other `_malloc` variants).
+ /// `initial_size` is the C `int`; negative means a failed (huge) malloc. Records the failure reason in `reason`.
+ pub fn zlib_decode_malloc_guesssize_headerflag(
+     input: &[u8],
+     initial_size: i32,
+     parse_header: bool,
+     reason: &mut Option<Reason>,
+ ) -> Option<Vec<u8>> {
+-    if initial_size < 0 {
+-        return None;
+-    }
+-    let out = try_vec::<u8>(initial_size as usize)?;
+-    let mut a = Zbuf::new(input, out, initial_size as usize, true);
+-    match a.parse_zlib(parse_header) {
+-        Ok(()) => Some(a.out),
+-        Err(f) => {
+-            record(reason, f);
+-            None
+-        }
+-    }
++    None /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ /// `stbi_zlib_decode_buffer` / `stbi_zlib_decode_noheader_buffer`: decode into a caller buffer of `olen` bytes.
+ /// Returns the bytes produced (valid even after a failure, as C writes sequentially) and the success flag.
+ pub fn zlib_decode_buffer(
+     input: &[u8],
+     olen: usize,
+     parse_header: bool,

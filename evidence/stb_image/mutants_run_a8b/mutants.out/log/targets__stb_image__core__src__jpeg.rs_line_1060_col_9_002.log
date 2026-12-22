@@ -1,0 +1,113 @@
+
+*** targets/stb_image/core/src/jpeg.rs:1060:9: replace Jpeg::process_scan_header -> Res<()> with Res::new(())
+
+*** mutation diff:
+--- targets/stb_image/core/src/jpeg.rs
++++ replace Jpeg::process_scan_header -> Res<()> with Res::new(())
+@@ -1052,71 +1052,17 @@
+                     );
+                 }
+             }
+         }
+     }
+ 
+     /// `stbi__process_scan_header`
+     fn process_scan_header(&mut self, ctx: &mut Ctx) -> Res<()> {
+-        let ls = ctx.get16be();
+-        self.scan_n = ctx.get8() as i32;
+-        if self.scan_n < 1 || self.scan_n > 4 || self.scan_n > ctx.img_n {
+-            return ctx.fail("bad SOS component count");
+-        }
+-        if ls != 6 + 2 * self.scan_n {
+-            return ctx.fail("bad SOS len");
+-        }
+-        for i in 0..self.scan_n as usize {
+-            let id = ctx.get8() as i32;
+-            let q = ctx.get8() as i32;
+-            let mut which = 0usize;
+-            while which < ctx.img_n as usize {
+-                if self.img_comp[which].id == id {
+-                    break;
+-                }
+-                which += 1;
+-            }
+-            if which == ctx.img_n as usize {
+-                return Err(Failed); // no match
+-            }
+-            self.img_comp[which].hd = q >> 4;
+-            if self.img_comp[which].hd > 3 {
+-                return ctx.fail("bad DC huff");
+-            }
+-            self.img_comp[which].ha = q & 15;
+-            if self.img_comp[which].ha > 3 {
+-                return ctx.fail("bad AC huff");
+-            }
+-            self.order[i] = which;
+-        }
+-        self.spec_start = ctx.get8() as i32;
+-        self.spec_end = ctx.get8() as i32; // should be 63, but might be 0
+-        let aa = ctx.get8() as i32;
+-        self.succ_high = aa >> 4;
+-        self.succ_low = aa & 15;
+-        if self.progressive {
+-            if self.spec_start > 63
+-                || self.spec_end > 63
+-                || self.spec_start > self.spec_end
+-                || self.succ_high > 13
+-                || self.succ_low > 13
+-            {
+-                return ctx.fail("bad SOS");
+-            }
+-        } else {
+-            if self.spec_start != 0 {
+-                return ctx.fail("bad SOS");
+-            }
+-            if self.succ_high != 0 || self.succ_low != 0 {
+-                return ctx.fail("bad SOS");
+-            }
+-            self.spec_end = 63;
+-        }
+-        Ok(())
++        Res::new(()) /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     /// `stbi__skip_jpeg_junk_at_end`
+     fn skip_junk_at_end(&mut self, ctx: &mut Ctx) -> u8 {
+         // some JPEGs have junk at end, skip over it but if we find what looks like a valid marker, resume there
+         while !ctx.at_eof() {
+             let mut x = ctx.get8();
+             while x == 0xff {
+
+
+*** /home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/cargo test --no-run --profile=fastcheck --verbose --package=stb_image-core@0.1.0 --package=stb_image-harness@0.1.0
+       Dirty stb_image-core v0.1.0 (/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/targets/stb_image/core): couldn't read metadata for file `target/fastcheck/deps/libstb_image_core-1cd49660f99cb15f.rlib`
+   Compiling stb_image-core v0.1.0 (/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/targets/stb_image/core)
+       Fresh adler2 v2.0.1
+       Fresh c2r-diff v0.1.0 (/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/c2r-diff)
+       Fresh miniz_oxide v0.8.9
+     Running `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=eb76571cfc81cac2 -C extra-filename=-1cd49660f99cb15f --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps`
+     Running `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=9900769cc9272eb7 -C extra-filename=-81619112cd17da4f --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps`
+error[E0599]: no variant, associated function, or constant named `new` found for enum `Result<T, E>` in the current scope
+    --> targets/stb_image/core/src/jpeg.rs:1060:14
+     |
+1060 |         Res::new(()) /* ~ changed by cargo-mutants ~ */
+     |              ^^^ variant, associated function, or constant not found in `Result<_, Failed>`
+     |
+help: there is a method `ne` with a similar name
+     |
+1060 -         Res::new(()) /* ~ changed by cargo-mutants ~ */
+1060 +         Res::ne(()) /* ~ changed by cargo-mutants ~ */
+     |
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `stb_image-core` (lib) due to 1 previous error
+
+Caused by:
+  process didn't exit successfully: `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=eb76571cfc81cac2 -C extra-filename=-1cd49660f99cb15f --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps` (exit status: 1)
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `stb_image-core` (lib test) due to 1 previous error
+
+Caused by:
+  process didn't exit successfully: `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=9900769cc9272eb7 -C extra-filename=-81619112cd17da4f --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps` (exit status: 1)
+
+*** result: Failure(101)

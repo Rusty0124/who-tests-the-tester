@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/ctx.rs
++++ replace += with *= in Ctx<'a>::get8
+@@ -208,17 +208,17 @@
+         if self.pos < self.end {
+             let b = self.byte(self.pos);
+             self.pos += 1;
+             return b;
+         }
+         if self.read_from_callbacks {
+             self.refill_buffer();
+             let b = self.byte(self.pos);
+-            self.pos += 1;
++            self.pos *= /* ~ changed by cargo-mutants ~ */ 1;
+             return b;
+         }
+         0
+     }
+ 
+     /// `stbi__at_eof`
+     pub fn at_eof(&mut self) -> bool {
+         if let Some(s) = self.src.as_mut() {

@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace <<= with >>= in Jpeg::huff_decode
+@@ -575,17 +575,17 @@
+         let c = ((self.code_buffer >> (32 - k)) & BMASK[k]) as i32 + h.delta[k];
+         if !(0..256).contains(&c) {
+             // symbol id out of bounds!
+             return -1;
+         }
+         let v = h.values[c as usize] as i32;
+         // convert the id to a symbol
+         self.code_bits -= k as i32;
+-        self.code_buffer <<= k;
++        self.code_buffer >>= /* ~ changed by cargo-mutants ~ */ k;
+         v
+     }
+ 
+     /// `stbi__extend_receive`
+     fn extend_receive(&mut self, ctx: &mut Ctx, n: usize) -> i32 {
+         if self.code_bits < n as i32 {
+             self.grow_buffer(ctx);
+         }

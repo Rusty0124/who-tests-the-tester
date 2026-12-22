@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/convert.rs
++++ replace < with == in hdr_to_ldr
+@@ -278,17 +278,17 @@
+     }
+     let Some(mut output) = try_vec::<u8>((x as usize) * (y as usize) * (comp as usize)) else {
+         return ctx.fail("outofmem");
+     };
+     let n = if comp & 1 != 0 { comp } else { comp - 1 } as usize;
+     let comp = comp as usize;
+     let (gamma_i, scale_i) = (ctx.cfg.h2l_gamma_i, ctx.cfg.h2l_scale_i);
+     let clamp = |z: f32| -> u8 {
+-        let z = if z < 0.0 { 0.0 } else { z };
++        let z = if z == /* ~ changed by cargo-mutants ~ */ 0.0 { 0.0 } else { z };
+         let z = if z > 255.0 { 255.0 } else { z };
+         z as i32 as u8
+     };
+     for px in data
+         .chunks_exact(comp.max(1))
+         .take((x as usize) * (y as usize))
+     {
+         for &v in &px[..n] {

@@ -1,0 +1,1 @@
+targets/stb_image/core/src/info\.rs:427:39: replace - with \+ in hdr_gettoken|targets/stb_image/core/src/info\.rs:427:39: replace - with / in hdr_gettoken

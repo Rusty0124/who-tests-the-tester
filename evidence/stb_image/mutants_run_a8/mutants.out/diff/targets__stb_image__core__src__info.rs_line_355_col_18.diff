@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/info.rs
++++ replace |= with &= in pic_info
+@@ -347,17 +347,17 @@
+         if num_packets == 10 {
+             return false;
+         }
+         num_packets += 1;
+         let chained = ctx.get8();
+         let size = ctx.get8();
+         let _ty = ctx.get8();
+         let channel = ctx.get8();
+-        act_comp |= channel as i32;
++        act_comp &= /* ~ changed by cargo-mutants ~ */ channel as i32;
+         if ctx.at_eof() {
+             ctx.rewind();
+             return false;
+         }
+         if size != 8 {
+             ctx.rewind();
+             return false;
+         }

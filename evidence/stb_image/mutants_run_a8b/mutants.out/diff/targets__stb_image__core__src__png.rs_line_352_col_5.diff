@@ -1,0 +1,49 @@
+--- targets/stb_image/core/src/png.rs
++++ replace compute_transparency with ()
+@@ -344,45 +344,17 @@
+         Samples::U16(final16)
+     } else {
+         Samples::U8(final8)
+     })
+ }
+ 
+ /// `stbi__compute_transparency` / `stbi__compute_transparency16`
+ fn compute_transparency(ctx: &Ctx, out: &mut Samples, tc: [u8; 3], tc16: [u16; 3], out_n: i32) {
+-    let pixel_count = (ctx.img_x.wrapping_mul(ctx.img_y)) as usize;
+-    match out {
+-        Samples::U8(p) => {
+-            if out_n == 2 {
+-                for px in p.chunks_exact_mut(2).take(pixel_count) {
+-                    px[1] = if px[0] == tc[0] { 0 } else { 255 };
+-                }
+-            } else {
+-                for px in p.chunks_exact_mut(4).take(pixel_count) {
+-                    if px[0] == tc[0] && px[1] == tc[1] && px[2] == tc[2] {
+-                        px[3] = 0;
+-                    }
+-                }
+-            }
+-        }
+-        Samples::U16(p) => {
+-            if out_n == 2 {
+-                for px in p.chunks_exact_mut(2).take(pixel_count) {
+-                    px[1] = if px[0] == tc16[0] { 0 } else { 65535 };
+-                }
+-            } else {
+-                for px in p.chunks_exact_mut(4).take(pixel_count) {
+-                    if px[0] == tc16[0] && px[1] == tc16[1] && px[2] == tc16[2] {
+-                        px[3] = 0;
+-                    }
+-                }
+-            }
+-        }
+-    }
++    () /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ /// `stbi__expand_png_palette`
+ fn expand_png_palette(
+     ctx: &mut Ctx,
+     orig: &[u8],
+     palette: &[u8; 1024],
+     pal_img_n: i32,

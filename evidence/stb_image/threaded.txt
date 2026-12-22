@@ -1,0 +1,7 @@
+threads=12 iterations=60 files=40 self-inconsistent results=0 reason leaks=1+2
+threads=12 iterations=60 files=40 self-inconsistent results=0 reason leaks=0+0
+files=40 threads=12 iterations=60
+C:    exit=1  reason_leaks_thread_a=1 thread_b=2
+Rust: exit=0 reason_leaks_thread_a=0 thread_b=0
+per-thread digests C vs Rust: IDENTICAL
+RESULT: PASS

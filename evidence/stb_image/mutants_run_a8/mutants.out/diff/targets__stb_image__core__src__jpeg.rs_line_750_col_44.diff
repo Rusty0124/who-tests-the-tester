@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace == with != in Jpeg::refine
+@@ -742,17 +742,17 @@
+                 data[0] = data[0].wrapping_add((1i32 << self.succ_low) as i16);
+             }
+         }
+         Ok(())
+     }
+ 
+     /// refinement of one already-nonzero coefficient (shared by the AC refinement paths)
+     fn refine(&mut self, ctx: &mut Ctx, p: &mut i16, bit: i16) {
+-        if self.get_bit(ctx) && (*p & bit) == 0 {
++        if self.get_bit(ctx) && (*p & bit) != /* ~ changed by cargo-mutants ~ */ 0 {
+             if *p > 0 {
+                 *p = p.wrapping_add(bit);
+             } else {
+                 *p = p.wrapping_sub(bit);
+             }
+         }
+     }
+ 

@@ -1,0 +1,45 @@
+--- targets/stb_image/core/src/lib.rs
++++ replace detect_after_png -> Family with Default::default()
+@@ -48,41 +48,17 @@
+         Family::Unknown => ctx.fail("unknown image type"),
+         Family::Jpeg => jpeg::jpeg_load(ctx, req_comp),
+         f => formats::load_untranslated(ctx, f),
+     }
+ }
+ 
+ fn detect_after_png(ctx: &mut Ctx) -> Family {
+     // the remaining tests in load_main order (PNG already failed and rewound)
+-    if formats::bmp_test(ctx) {
+-        return Family::Bmp;
+-    }
+-    if formats::gif_test(ctx) {
+-        return Family::Gif;
+-    }
+-    if formats::psd_test(ctx) {
+-        return Family::Psd;
+-    }
+-    if formats::pic_test(ctx) {
+-        return Family::Pic;
+-    }
+-    if formats::jpeg_test(ctx) {
+-        return Family::Jpeg;
+-    }
+-    if formats::pnm_test(ctx) {
+-        return Family::Pnm;
+-    }
+-    if formats::hdr_test(ctx) {
+-        return Family::Hdr;
+-    }
+-    if formats::tga_test(ctx) {
+-        return Family::Tga;
+-    }
+-    Family::Unknown
++    Default::default() /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ fn xy(ctx: &Ctx) -> (i32, i32) {
+     (ctx.out.x.unwrap_or(0), ctx.out.y.unwrap_or(0))
+ }
+ 
+ fn channels_out(ctx: &Ctx, req_comp: i32) -> i32 {
+     if req_comp != 0 {

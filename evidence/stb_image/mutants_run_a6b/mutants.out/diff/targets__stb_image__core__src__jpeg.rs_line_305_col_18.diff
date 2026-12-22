@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace < with <= in Jpeg::process_marker
+@@ -297,17 +297,17 @@
+                 }
+                 return if l == 0 { Ok(()) } else { Err(Failed) };
+             }
+             _ => {}
+         }
+         // check for comment block or APP blocks
+         if (0xE0..=0xEF).contains(&m) || m == 0xFE {
+             let mut l = ctx.get16be();
+-            if l < 2 {
++            if l <= /* ~ changed by cargo-mutants ~ */ 2 {
+                 return if m == 0xFE {
+                     ctx.fail("bad COM len")
+                 } else {
+                     ctx.fail("bad APP len")
+                 };
+             }
+             l -= 2;
+             if m == 0xE0 && l >= 5 {

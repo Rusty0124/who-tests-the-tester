@@ -1,0 +1,3 @@
+== a8 trace 20261021-001304 ==
+head: 8093cd2 MORNING from the README loader; tracer restricted to freeze evidence; sha-keyed report/trace/tagcheck
+STOP: tracked files are not clean

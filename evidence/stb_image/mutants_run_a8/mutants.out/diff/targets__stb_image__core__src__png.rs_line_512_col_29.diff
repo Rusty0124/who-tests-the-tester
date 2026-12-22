@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/png.rs
++++ replace != with == in parse_png_file
+@@ -504,17 +504,17 @@
+                 is_iphone = true;
+                 ctx.skip(c_length as i32);
+             }
+             t if t == png_type(b'I', b'H', b'D', b'R') => {
+                 if !first {
+                     return ctx.fail("multiple IHDR");
+                 }
+                 first = false;
+-                if c_length != 13 {
++                if c_length == /* ~ changed by cargo-mutants ~ */ 13 {
+                     return ctx.fail("bad IHDR len");
+                 }
+                 ctx.img_x = ctx.get32be();
+                 ctx.img_y = ctx.get32be();
+                 if ctx.img_y > crate::MAX_DIMENSIONS {
+                     return ctx.fail("too large");
+                 }
+                 if ctx.img_x > crate::MAX_DIMENSIONS {

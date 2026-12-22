@@ -1,0 +1,22 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace jpeg_info -> bool with true
+@@ -1579,18 +1579,10 @@
+     let mut j = Jpeg::new();
+     let r = j.decode_header(ctx, Scan::Type).is_ok();
+     ctx.rewind();
+     r
+ }
+ 
+ /// `stbi__jpeg_info`
+ pub(crate) fn jpeg_info(ctx: &mut Ctx) -> bool {
+-    let mut j = Jpeg::new();
+-    if j.decode_header(ctx, Scan::Header).is_err() {
+-        ctx.rewind();
+-        return false;
+-    }
+-    ctx.out.x = Some(ctx.img_x as i32);
+-    ctx.out.y = Some(ctx.img_y as i32);
+-    ctx.out.comp = Some(if ctx.img_n >= 3 { 3 } else { 1 });
+-    true
++    true /* ~ changed by cargo-mutants ~ */
+ }

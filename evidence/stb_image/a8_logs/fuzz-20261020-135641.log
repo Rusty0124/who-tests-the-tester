@@ -1,0 +1,3 @@
+== a8 fuzz 20261020-135641 ==
+head: d2ce3b7 A8: interop, upstream (criterion-2 gate), threaded outputs
+STOP: tracked files are not clean

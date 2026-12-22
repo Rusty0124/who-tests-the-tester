@@ -1,0 +1,247 @@
+
+*** targets/stb_image/core/src/jpeg.rs:1389:5: replace jpeg_load -> Res<Samples> with Res::from(Default::default())
+
+*** mutation diff:
+--- targets/stb_image/core/src/jpeg.rs
++++ replace jpeg_load -> Res<Samples> with Res::from(Default::default())
+@@ -1381,202 +1381,17 @@
+     ystep: usize,
+     ypos: i32,
+     line0: usize,
+     line1: usize,
+ }
+ 
+ /// `load_jpeg_image` / `stbi__jpeg_load`
+ pub(crate) fn jpeg_load(ctx: &mut Ctx, req_comp: i32) -> Res<Samples> {
+-    let mut z = Jpeg::new();
+-    ctx.img_n = 0; // make cleanup safe
+-                   // validate req_comp
+-    if !(0..=4).contains(&req_comp) {
+-        return ctx.fail("bad req_comp");
+-    }
+-    // load a jpeg image from whichever source, but leave in YCbCr format
+-    z.decode_image(ctx)?;
+-    let img_n = ctx.img_n;
+-    // determine actual number of components to generate
+-    let n = if req_comp != 0 {
+-        req_comp
+-    } else if img_n >= 3 {
+-        3
+-    } else {
+-        1
+-    } as usize;
+-    let is_rgb = img_n == 3 && (z.rgb == 3 || (z.app14_color_transform == 0 && !z.jfif));
+-    let decode_n = if img_n == 3 && n < 3 && !is_rgb {
+-        1
+-    } else {
+-        img_n as usize
+-    };
+-    if decode_n == 0 {
+-        return Err(Failed);
+-    }
+-    let (img_x, img_y) = (ctx.img_x as usize, ctx.img_y as usize);
+-    let mut res: Vec<Resample> = Vec::with_capacity(decode_n);
+-    for k in 0..decode_n {
+-        // allocate line buffer big enough for upsampling off the edges with upsample factor of 4
+-        if try_vec::<u8>(img_x + 3).is_none() {
+-            return ctx.fail("outofmem");
+-        }
+-        z.img_comp[k].linebuf = vec![0u8; img_x + 3];
+-        let hs = (z.img_h_max / z.img_comp[k].h) as usize;
+-        let vs = (z.img_v_max / z.img_comp[k].v) as usize;
+-        res.push(Resample {
+-            hs,
+-            vs,
+-            w_lores: img_x.div_ceil(hs),
+-            ystep: vs >> 1,
+-            ypos: 0,
+-            line0: 0,
+-            line1: 0,
+-        });
+-    }
+-    // can't error after this so, this is safe
+-    if !mad3sizes_valid(n as i32, img_x as i32, img_y as i32, 1)
+-        || try_vec::<u8>(n * img_x * img_y + 1).is_none()
+-    {
+-        return ctx.fail("outofmem");
+-    }
+-    let mut output = vec![0u8; n * img_x * img_y];
+-    // per-component output row: a copy of the resampled row (C returns a pointer into the line buffer or the plane)
+-    let mut rows: Vec<Vec<u8>> = vec![vec![0u8; img_x + 3]; decode_n];
+-    for j in 0..img_y {
+-        let out = &mut output[n * img_x * j..n * img_x * (j + 1)];
+-        for k in 0..decode_n {
+-            let r = &mut res[k];
+-            let c = &z.img_comp[k];
+-            let y_bot = r.ystep >= (r.vs >> 1);
+-            let (near, far) = if y_bot {
+-                (r.line1, r.line0)
+-            } else {
+-                (r.line0, r.line1)
+-            };
+-            let w2 = c.w2 as usize;
+-            let w = r.w_lores;
+-            let (nr, fr) = (&c.data[near..near + w2], &c.data[far..far + w2]);
+-            let dst = &mut rows[k][..];
+-            match (r.hs, r.vs) {
+-                (1, 1) => dst[..w].copy_from_slice(&nr[..w]),
+-                (1, 2) => resample_row_v_2(dst, nr, fr, w),
+-                (2, 1) => resample_row_h_2(dst, nr, w),
+-                (2, 2) => resample_row_hv_2(dst, nr, fr, w),
+-                _ => resample_row_generic(dst, nr, w, r.hs),
+-            }
+-            r.ystep += 1;
+-            if r.ystep >= r.vs {
+-                r.ystep = 0;
+-                r.line0 = r.line1;
+-                r.ypos += 1;
+-                if r.ypos < c.y {
+-                    r.line1 += w2;
+-                }
+-            }
+-        }
+-        let cout = |k: usize, i: usize| rows[k][i];
+-        if n >= 3 {
+-            if img_n == 3 {
+-                if is_rgb {
+-                    for i in 0..img_x {
+-                        let o = &mut out[i * n..];
+-                        o[0] = cout(0, i);
+-                        o[1] = cout(1, i);
+-                        o[2] = cout(2, i);
+-                        if n == 4 {
+-                            o[3] = 255;
+-                        }
+-                    }
+-                } else {
+-                    ycbcr_to_rgb_row(out, &rows[0], &rows[1], &rows[2], img_x, n);
+-                }
+-            } else if img_n == 4 {
+-                if z.app14_color_transform == 0 {
+-                    // CMYK
+-                    for i in 0..img_x {
+-                        let m = cout(3, i);
+-                        let o = &mut out[i * n..];
+-                        o[0] = blinn_8x8(cout(0, i), m);
+-                        o[1] = blinn_8x8(cout(1, i), m);
+-                        o[2] = blinn_8x8(cout(2, i), m);
+-                        if n == 4 {
+-                            o[3] = 255;
+-                        }
+-                    }
+-                } else if z.app14_color_transform == 2 {
+-                    // YCCK
+-                    ycbcr_to_rgb_row(out, &rows[0], &rows[1], &rows[2], img_x, n);
+-                    for i in 0..img_x {
+-                        let m = cout(3, i);
+-                        let o = &mut out[i * n..];
+-                        o[0] = blinn_8x8(255 - o[0], m);
+-                        o[1] = blinn_8x8(255 - o[1], m);
+-                        o[2] = blinn_8x8(255 - o[2], m);
+-                    }
+-                } else {
+-                    // YCbCr + alpha?  Ignore the fourth channel for now
+-                    ycbcr_to_rgb_row(out, &rows[0], &rows[1], &rows[2], img_x, n);
+-                }
+-            } else {
+-                for i in 0..img_x {
+-                    let y = cout(0, i);
+-                    let o = &mut out[i * n..];
+-                    o[0] = y;
+-                    o[1] = y;
+-                    o[2] = y;
+-                    if n == 4 {
+-                        o[3] = 255; // not used if n==3
+-                    }
+-                }
+-            }
+-        } else if is_rgb {
+-            if n == 1 {
+-                for i in 0..img_x {
+-                    out[i] = compute_y(cout(0, i) as i32, cout(1, i) as i32, cout(2, i) as i32);
+-                }
+-            } else {
+-                for i in 0..img_x {
+-                    out[i * 2] = compute_y(cout(0, i) as i32, cout(1, i) as i32, cout(2, i) as i32);
+-                    out[i * 2 + 1] = 255;
+-                }
+-            }
+-        } else if img_n == 4 && z.app14_color_transform == 0 {
+-            for i in 0..img_x {
+-                let m = cout(3, i);
+-                let r = blinn_8x8(cout(0, i), m);
+-                let g = blinn_8x8(cout(1, i), m);
+-                let b = blinn_8x8(cout(2, i), m);
+-                out[i * n] = compute_y(r as i32, g as i32, b as i32);
+-                if n == 2 {
+-                    out[i * n + 1] = 255; // (C writes it for n==1 too, but the next pixel overwrites it)
+-                }
+-            }
+-        } else if img_n == 4 && z.app14_color_transform == 2 {
+-            for i in 0..img_x {
+-                out[i * n] = blinn_8x8(255 - cout(0, i), cout(3, i));
+-                if n == 2 {
+-                    out[i * n + 1] = 255;
+-                }
+-            }
+-        } else if n == 1 {
+-            for i in 0..img_x {
+-                out[i] = cout(0, i);
+-            }
+-        } else {
+-            for i in 0..img_x {
+-                out[i * 2] = cout(0, i);
+-                out[i * 2 + 1] = 255;
+-            }
+-        }
+-    }
+-    ctx.out.x = Some(img_x as i32);
+-    ctx.out.y = Some(img_y as i32);
+-    ctx.out.comp = Some(if img_n >= 3 { 3 } else { 1 }); // report original components, not output
+-    Ok(Samples::U8(output))
++    Res::from(Default::default()) /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ /// `stbi__jpeg_test`
+ pub(crate) fn jpeg_test(ctx: &mut Ctx) -> bool {
+     let mut j = Jpeg::new();
+     let r = j.decode_header(ctx, Scan::Type).is_ok();
+     ctx.rewind();
+     r
+
+
+*** /home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo test --no-run --profile=fastcheck --verbose --package=stb_image-core@0.1.0 --package=stb_image-harness@0.1.0
+       Dirty stb_image-core v0.1.0 (/tmp/cargo-mutants-overnight-rust-2-clone-Ixbb9O.tmp/targets/stb_image/core): couldn't read metadata for file `target/fastcheck/deps/libstb_image_core-92fcb1fe14b63d93.rlib`
+   Compiling stb_image-core v0.1.0 (/tmp/cargo-mutants-overnight-rust-2-clone-Ixbb9O.tmp/targets/stb_image/core)
+     Running `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=40718dad436ea477 -C extra-filename=-92fcb1fe14b63d93 --out-dir /tmp/cargo-mutants-overnight-rust-2-clone-Ixbb9O.tmp/target/fastcheck/deps -C incremental=/tmp/cargo-mutants-overnight-rust-2-clone-Ixbb9O.tmp/target/fastcheck/incremental -L dependency=/tmp/cargo-mutants-overnight-rust-2-clone-Ixbb9O.tmp/target/fastcheck/deps`
+       Fresh adler2 v2.0.1
+       Fresh miniz_oxide v0.8.9
+     Running `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=c424a3b506bb6194 -C extra-filename=-d27704e5d823bb86 --out-dir /tmp/cargo-mutants-overnight-rust-2-clone-Ixbb9O.tmp/target/fastcheck/deps -C incremental=/tmp/cargo-mutants-overnight-rust-2-clone-Ixbb9O.tmp/target/fastcheck/incremental -L dependency=/tmp/cargo-mutants-overnight-rust-2-clone-Ixbb9O.tmp/target/fastcheck/deps`
+warning: unused import: `compute_y`
+ --> targets/stb_image/core/src/jpeg.rs:4:20
+  |
+4 |     addints_valid, compute_y, mad2sizes_valid, mad3sizes_valid, mul2shorts_valid, try_vec,
+  |                    ^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+error[E0277]: the trait bound `Result<Samples, Failed>: Default` is not satisfied
+    --> targets/stb_image/core/src/jpeg.rs:1389:15
+     |
+1389 |     Res::from(Default::default()) /* ~ changed by cargo-mutants ~ */
+     |               ^^^^^^^^^^^^^^^^^^ the trait `Default` is not implemented for `Result<Samples, Failed>`
+
+For more information about this error, try `rustc --explain E0277`.
+warning: `stb_image-core` (lib) generated 1 warning
+error: could not compile `stb_image-core` (lib) due to 1 previous error; 1 warning emitted
+
+Caused by:
+  process didn't exit successfully: `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=40718dad436ea477 -C extra-filename=-92fcb1fe14b63d93 --out-dir /tmp/cargo-mutants-overnight-rust-2-clone-Ixbb9O.tmp/target/fastcheck/deps -C incremental=/tmp/cargo-mutants-overnight-rust-2-clone-Ixbb9O.tmp/target/fastcheck/incremental -L dependency=/tmp/cargo-mutants-overnight-rust-2-clone-Ixbb9O.tmp/target/fastcheck/deps` (exit status: 1)
+warning: build failed, waiting for other jobs to finish...
+warning: `stb_image-core` (lib test) generated 1 warning (1 duplicate)
+error: could not compile `stb_image-core` (lib test) due to 1 previous error; 1 warning emitted
+
+Caused by:
+  process didn't exit successfully: `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=c424a3b506bb6194 -C extra-filename=-d27704e5d823bb86 --out-dir /tmp/cargo-mutants-overnight-rust-2-clone-Ixbb9O.tmp/target/fastcheck/deps -C incremental=/tmp/cargo-mutants-overnight-rust-2-clone-Ixbb9O.tmp/target/fastcheck/incremental -L dependency=/tmp/cargo-mutants-overnight-rust-2-clone-Ixbb9O.tmp/target/fastcheck/deps` (exit status: 1)
+
+*** result: Failure(101)

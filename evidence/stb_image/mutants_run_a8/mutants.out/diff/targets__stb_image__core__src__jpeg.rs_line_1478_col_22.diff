@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace == with != in jpeg_load
+@@ -1470,17 +1470,17 @@
+                 r.ypos += 1;
+                 if r.ypos < c.y {
+                     r.line1 += w2;
+                 }
+             }
+         }
+         let cout = |k: usize, i: usize| rows[k][i];
+         if n >= 3 {
+-            if img_n == 3 {
++            if img_n != /* ~ changed by cargo-mutants ~ */ 3 {
+                 if is_rgb {
+                     for i in 0..img_x {
+                         let o = &mut out[i * n..];
+                         o[0] = cout(0, i);
+                         o[1] = cout(1, i);
+                         o[2] = cout(2, i);
+                         if n == 4 {
+                             o[3] = 255;

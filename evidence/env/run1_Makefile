@@ -1,0 +1,11 @@
+SHELL := /usr/bin/env bash
+TARGET ?= heatshrink
+.PHONY: verify report demo baseline clean-build
+baseline:
+	tools/baseline.sh
+verify:
+	tools/verify.sh $(TARGET)
+report:
+	python3 -I tools/report.py
+demo:
+	tools/demo.sh

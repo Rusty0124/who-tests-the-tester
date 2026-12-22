@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace == with != in Jpeg::grow_buffer
+@@ -503,17 +503,17 @@
+     (0xd0..=0xd7).contains(&m)
+ }
+ 
+ impl Jpeg {
+     /// `stbi__grow_buffer_unsafe`
+     fn grow_buffer(&mut self, ctx: &mut Ctx) {
+         loop {
+             let b = if self.nomore { 0 } else { ctx.get8() as u32 };
+-            if b == 0xff {
++            if b != /* ~ changed by cargo-mutants ~ */ 0xff {
+                 let mut c = ctx.get8();
+                 while c == 0xff {
+                     c = ctx.get8(); // consume fill bytes
+                 }
+                 if c != 0 {
+                     self.marker = c;
+                     self.nomore = true;
+                     return;

@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/png.rs
++++ replace match guard t == png_type(b'I', b'D', b'A', b'T') with false in parse_png_file
+@@ -628,17 +628,17 @@
+                             // non 8-bit images will be larger
+                             *t = ((ctx.get16be() & 255) as u32
+                                 * DEPTH_SCALE_TABLE[z.depth as usize] as u32)
+                                 as u8;
+                         }
+                     }
+                 }
+             }
+-            t if t == png_type(b'I', b'D', b'A', b'T') => {
++            t if false /* ~ changed by cargo-mutants ~ */ => {
+                 if first {
+                     return ctx.fail("first not IHDR");
+                 }
+                 if pal_img_n != 0 && pal_len == 0 {
+                     return ctx.fail("no PLTE");
+                 }
+                 if scan == Scan::Header {
+                     // header scan definitely stops at first IDAT

@@ -1,0 +1,3 @@
+== a8 lock 20261019-200015 ==
+head: 9409f6b A8: hash the 400 generated JPEGs the freeze runs use
+STOP: previous step corpus has not passed for this freeze (missing evidence/stb_image/a8_logs/corpus.9409f6b3fe0d.pass)

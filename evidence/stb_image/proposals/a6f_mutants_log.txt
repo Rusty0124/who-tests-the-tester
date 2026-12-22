@@ -1,0 +1,192 @@
+# A6f triage: mutant checks (scratch copy, hand-applied cargo-mutants token change, rebuilt probe).
+# Driver: proposals/a6f_mutant_check.sh ; mutator: proposals/a6f_mutate.py ; probe: proposals/a6f_rust_probe.rs
+# Scratch root: /home/l/.cache/triage21 ; nothing under the repo's targets/ was touched.
+===== BASELINE (unmutated)
+   Compiling stb_image-core v0.1.0 (/home/l/.cache/triage21/rustprobe/stb_image-core)
+   Compiling triage_probe v0.0.0 (/home/l/.cache/triage21/rustprobe)
+    Finished `release` profile [optimized + debuginfo] target(s) in 0.79s
+probe_rc[baseline]=0
+probe_rc[baseline_panic]=0
+--- baseline (all but N03)
+H07_hdr_y_neg_overflow.bin     fam=7 info_ret=1 x=4 y=0 comp=3 info_reason=Some("not BMP") is16=0 ishdr=1 load_ret=0 llen=-1 lhash=0000000000000000 load_reason=Some("not translated")
+H08_hdr_token_len1024.bin      fam=7 info_ret=1 x=1 y=8 comp=3 info_reason=Some("not BMP") is16=0 ishdr=1 load_ret=0 llen=-1 lhash=0000000000000000 load_reason=Some("not translated")
+J00_control_dc1_1x1.bin        fam=5 info_ret=1 x=1 y=1 comp=1 info_reason=None is16=0 ishdr=0 load_ret=1 llen=1 lhash=44bcabd473cc1e19 load_reason=Some("bad png sig")
+J02_dc16_k_eq_codebits.bin     fam=5 info_ret=1 x=1 y=1 comp=1 info_reason=None is16=0 ishdr=0 load_ret=1 llen=1 lhash=44bcabd473cc1e19 load_reason=Some("bad png sig")
+J03_dc16_code_not_found.bin    fam=5 info_ret=1 x=1 y=1 comp=1 info_reason=None is16=0 ishdr=0 load_ret=0 llen=-1 lhash=0000000000000000 load_reason=Some("bad huffman code")
+N01_pnm_x_eq_214748364.bin     fam=6 info_ret=1 x=214748364 y=4 comp=3 info_reason=Some("not BMP") is16=0 ishdr=0 load_ret=0 llen=-1 lhash=0000000000000000 load_reason=Some("not translated")
+N02_pnm_x_gt_214748364.bin     fam=6 info_ret=0 x=0 y=-12345 comp=3 info_reason=Some("unknown image type") is16=0 ishdr=0 load_ret=0 llen=-1 lhash=0000000000000000 load_reason=Some("not translated")
+N04_pnm_then_hdr_shift.bin     fam=6 info_ret=0 x=0 y=-12345 comp=3 info_reason=Some("unknown image type") is16=0 ishdr=0 load_ret=0 llen=-1 lhash=0000000000000000 load_reason=Some("not translated")
+--- baseline (N03 only)
+N03_pnm_x_overflow_panic.bin   fam=6 info_ret=0 x=0 y=-12345 comp=3 info_reason=Some("unknown image type") is16=0 ishdr=0 load_ret=0 llen=-1 lhash=0000000000000000 load_reason=Some("not translated")
+===== i427_39_plus  info.rs:427  [HDR_BUFLEN - 1] -> [HDR_BUFLEN + 1]
+mutate /home/l/.cache/triage21/rustprobe/stb_image-core/src/info.rs:427  'HDR_BUFLEN - 1' -> 'HDR_BUFLEN + 1'
+   Compiling stb_image-core v0.1.0 (/home/l/.cache/triage21/rustprobe/stb_image-core)
+   Compiling triage_probe v0.0.0 (/home/l/.cache/triage21/rustprobe)
+    Finished `release` profile [optimized + debuginfo] target(s) in 0.78s
+probe_rc[i427_39_plus]=0
+probe_rc[i427_39_plus_panic]=0
+--- diff vs baseline:
+2c2
+< H08_hdr_token_len1024.bin      fam=7 info_ret=1 x=1 y=8 comp=3 info_reason=Some("not BMP") is16=0 ishdr=1 load_ret=0 llen=-1 lhash=0000000000000000 load_reason=Some("not translated")
+---
+> H08_hdr_token_len1024.bin      fam=7 info_ret=1 x=16 y=8 comp=3 info_reason=Some("not BMP") is16=0 ishdr=1 load_ret=0 llen=-1 lhash=0000000000000000 load_reason=Some("not translated")
+--- diff_rc=1
+--- N03 (panic vector):
+N03_pnm_x_overflow_panic.bin   fam=6 info_ret=0 x=0 y=-12345 comp=3 info_reason=Some("unknown image type") is16=0 ishdr=0 load_ret=0 llen=-1 lhash=0000000000000000 load_reason=Some("not translated")
+===== i427_39_div  info.rs:427  [HDR_BUFLEN - 1] -> [HDR_BUFLEN / 1]
+mutate /home/l/.cache/triage21/rustprobe/stb_image-core/src/info.rs:427  'HDR_BUFLEN - 1' -> 'HDR_BUFLEN / 1'
+   Compiling stb_image-core v0.1.0 (/home/l/.cache/triage21/rustprobe/stb_image-core)
+   Compiling triage_probe v0.0.0 (/home/l/.cache/triage21/rustprobe)
+    Finished `release` profile [optimized + debuginfo] target(s) in 0.78s
+probe_rc[i427_39_div]=0
+probe_rc[i427_39_div_panic]=0
+--- diff vs baseline:
+2c2
+< H08_hdr_token_len1024.bin      fam=7 info_ret=1 x=1 y=8 comp=3 info_reason=Some("not BMP") is16=0 ishdr=1 load_ret=0 llen=-1 lhash=0000000000000000 load_reason=Some("not translated")
+---
+> H08_hdr_token_len1024.bin      fam=7 info_ret=1 x=16 y=8 comp=3 info_reason=Some("not BMP") is16=0 ishdr=1 load_ret=0 llen=-1 lhash=0000000000000000 load_reason=Some("not translated")
+--- diff_rc=1
+--- N03 (panic vector):
+N03_pnm_x_overflow_panic.bin   fam=6 info_ret=0 x=0 y=-12345 comp=3 info_reason=Some("unknown image type") is16=0 ishdr=0 load_ret=0 llen=-1 lhash=0000000000000000 load_reason=Some("not translated")
+===== i455_67_star  info.rs:455  [i64::MAX as i128 + 1] -> [i64::MAX as i128 * 1]
+mutate /home/l/.cache/triage21/rustprobe/stb_image-core/src/info.rs:455  'i64::MAX as i128 + 1' -> 'i64::MAX as i128 * 1'
+   Compiling stb_image-core v0.1.0 (/home/l/.cache/triage21/rustprobe/stb_image-core)
+   Compiling triage_probe v0.0.0 (/home/l/.cache/triage21/rustprobe)
+    Finished `release` profile [optimized + debuginfo] target(s) in 0.77s
+probe_rc[i455_67_star]=0
+probe_rc[i455_67_star_panic]=0
+--- diff vs baseline:
+1c1
+< H07_hdr_y_neg_overflow.bin     fam=7 info_ret=1 x=4 y=0 comp=3 info_reason=Some("not BMP") is16=0 ishdr=1 load_ret=0 llen=-1 lhash=0000000000000000 load_reason=Some("not translated")
+---
+> H07_hdr_y_neg_overflow.bin     fam=7 info_ret=1 x=4 y=1 comp=3 info_reason=Some("not BMP") is16=0 ishdr=1 load_ret=0 llen=-1 lhash=0000000000000000 load_reason=Some("not translated")
+--- diff_rc=1
+--- N03 (panic vector):
+N03_pnm_x_overflow_panic.bin   fam=6 info_ret=0 x=0 y=-12345 comp=3 info_reason=Some("unknown image type") is16=0 ishdr=0 load_ret=0 llen=-1 lhash=0000000000000000 load_reason=Some("not translated")
+===== i536_18_eq  info.rs:536  [value > 214748364 ||] -> [value == 214748364 ||]
+mutate /home/l/.cache/triage21/rustprobe/stb_image-core/src/info.rs:536  'value > 214748364 ||' -> 'value == 214748364 ||'
+   Compiling stb_image-core v0.1.0 (/home/l/.cache/triage21/rustprobe/stb_image-core)
+   Compiling triage_probe v0.0.0 (/home/l/.cache/triage21/rustprobe)
+    Finished `release` profile [optimized + debuginfo] target(s) in 0.78s
+probe_rc[i536_18_eq]=0
+probe_rc[i536_18_eq_panic]=0
+--- diff vs baseline:
+6,8c6,8
+< N01_pnm_x_eq_214748364.bin     fam=6 info_ret=1 x=214748364 y=4 comp=3 info_reason=Some("not BMP") is16=0 ishdr=0 load_ret=0 llen=-1 lhash=0000000000000000 load_reason=Some("not translated")
+< N02_pnm_x_gt_214748364.bin     fam=6 info_ret=0 x=0 y=-12345 comp=3 info_reason=Some("unknown image type") is16=0 ishdr=0 load_ret=0 llen=-1 lhash=0000000000000000 load_reason=Some("not translated")
+< N04_pnm_then_hdr_shift.bin     fam=6 info_ret=0 x=0 y=-12345 comp=3 info_reason=Some("unknown image type") is16=0 ishdr=0 load_ret=0 llen=-1 lhash=0000000000000000 load_reason=Some("not translated")
+---
+> N01_pnm_x_eq_214748364.bin     fam=6 info_ret=0 x=0 y=-12345 comp=3 info_reason=Some("unknown image type") is16=0 ishdr=0 load_ret=0 llen=-1 lhash=0000000000000000 load_reason=Some("not translated")
+> N02_pnm_x_gt_214748364.bin     fam=6 info_ret=1 x=214748365 y=4 comp=3 info_reason=Some("not BMP") is16=0 ishdr=0 load_ret=0 llen=-1 lhash=0000000000000000 load_reason=Some("not translated")
+> N04_pnm_then_hdr_shift.bin     fam=6 info_ret=1 x=3 y=2 comp=3 info_reason=Some("invalid width") is16=0 ishdr=0 load_ret=0 llen=-1 lhash=0000000000000000 load_reason=Some("not translated")
+--- diff_rc=1
+--- N03 (panic vector):
+N03_pnm_x_overflow_panic.bin   fam=6 info_ret=0 x=0 y=-12345 comp=3 info_reason=Some("unknown image type") is16=0 ishdr=0 load_ret=0 llen=-1 lhash=0000000000000000 load_reason=Some("not translated")
+===== i536_18_ge  info.rs:536  [value > 214748364 ||] -> [value >= 214748364 ||]
+mutate /home/l/.cache/triage21/rustprobe/stb_image-core/src/info.rs:536  'value > 214748364 ||' -> 'value >= 214748364 ||'
+   Compiling stb_image-core v0.1.0 (/home/l/.cache/triage21/rustprobe/stb_image-core)
+   Compiling triage_probe v0.0.0 (/home/l/.cache/triage21/rustprobe)
+    Finished `release` profile [optimized + debuginfo] target(s) in 0.77s
+probe_rc[i536_18_ge]=0
+probe_rc[i536_18_ge_panic]=0
+--- diff vs baseline:
+6c6
+< N01_pnm_x_eq_214748364.bin     fam=6 info_ret=1 x=214748364 y=4 comp=3 info_reason=Some("not BMP") is16=0 ishdr=0 load_ret=0 llen=-1 lhash=0000000000000000 load_reason=Some("not translated")
+---
+> N01_pnm_x_eq_214748364.bin     fam=6 info_ret=0 x=0 y=-12345 comp=3 info_reason=Some("unknown image type") is16=0 ishdr=0 load_ret=0 llen=-1 lhash=0000000000000000 load_reason=Some("not translated")
+8c8
+< N04_pnm_then_hdr_shift.bin     fam=6 info_ret=0 x=0 y=-12345 comp=3 info_reason=Some("unknown image type") is16=0 ishdr=0 load_ret=0 llen=-1 lhash=0000000000000000 load_reason=Some("not translated")
+---
+> N04_pnm_then_hdr_shift.bin     fam=6 info_ret=1 x=3 y=2 comp=3 info_reason=Some("invalid width") is16=0 ishdr=0 load_ret=0 llen=-1 lhash=0000000000000000 load_reason=Some("not translated")
+--- diff_rc=1
+--- N03 (panic vector):
+N03_pnm_x_overflow_panic.bin   fam=6 info_ret=0 x=0 y=-12345 comp=3 info_reason=Some("unknown image type") is16=0 ishdr=0 load_ret=0 llen=-1 lhash=0000000000000000 load_reason=Some("not translated")
+===== i536_30_and  info.rs:536  [214748364 || (] -> [214748364 && (]
+mutate /home/l/.cache/triage21/rustprobe/stb_image-core/src/info.rs:536  '214748364 || (' -> '214748364 && ('
+   Compiling stb_image-core v0.1.0 (/home/l/.cache/triage21/rustprobe/stb_image-core)
+   Compiling triage_probe v0.0.0 (/home/l/.cache/triage21/rustprobe)
+    Finished `release` profile [optimized + debuginfo] target(s) in 0.79s
+probe_rc[i536_30_and]=0
+probe_rc[i536_30_and_panic]=101
+--- diff vs baseline:
+7,8c7,8
+< N02_pnm_x_gt_214748364.bin     fam=6 info_ret=0 x=0 y=-12345 comp=3 info_reason=Some("unknown image type") is16=0 ishdr=0 load_ret=0 llen=-1 lhash=0000000000000000 load_reason=Some("not translated")
+< N04_pnm_then_hdr_shift.bin     fam=6 info_ret=0 x=0 y=-12345 comp=3 info_reason=Some("unknown image type") is16=0 ishdr=0 load_ret=0 llen=-1 lhash=0000000000000000 load_reason=Some("not translated")
+---
+> N02_pnm_x_gt_214748364.bin     fam=6 info_ret=1 x=214748365 y=4 comp=3 info_reason=Some("not BMP") is16=0 ishdr=0 load_ret=0 llen=-1 lhash=0000000000000000 load_reason=Some("not translated")
+> N04_pnm_then_hdr_shift.bin     fam=6 info_ret=0 x=2147483647 y=0 comp=3 info_reason=Some("unknown image type") is16=0 ishdr=0 load_ret=0 llen=-1 lhash=0000000000000000 load_reason=Some("not translated")
+--- diff_rc=1
+--- N03 (panic vector):
+thread 'main' (3329835) panicked at stb_image-core/src/info.rs:533:17:
+===== i536_67_eq  info.rs:536  [as i8) > b'7'] -> [as i8) == b'7']
+mutate /home/l/.cache/triage21/rustprobe/stb_image-core/src/info.rs:536  "as i8) > b'7'" -> "as i8) == b'7'"
+   Compiling stb_image-core v0.1.0 (/home/l/.cache/triage21/rustprobe/stb_image-core)
+   Compiling triage_probe v0.0.0 (/home/l/.cache/triage21/rustprobe)
+    Finished `release` profile [optimized + debuginfo] target(s) in 0.77s
+probe_rc[i536_67_eq]=0
+probe_rc[i536_67_eq_panic]=101
+--- diff vs baseline:
+8c8
+< N04_pnm_then_hdr_shift.bin     fam=6 info_ret=0 x=0 y=-12345 comp=3 info_reason=Some("unknown image type") is16=0 ishdr=0 load_ret=0 llen=-1 lhash=0000000000000000 load_reason=Some("not translated")
+---
+> N04_pnm_then_hdr_shift.bin     fam=6 info_ret=1 x=3 y=2 comp=3 info_reason=Some("invalid width") is16=0 ishdr=0 load_ret=0 llen=-1 lhash=0000000000000000 load_reason=Some("not translated")
+--- diff_rc=1
+--- N03 (panic vector):
+thread 'main' (3329898) panicked at stb_image-core/src/info.rs:533:17:
+===== i536_67_lt  info.rs:536  [as i8) > b'7'] -> [as i8) < b'7']
+mutate /home/l/.cache/triage21/rustprobe/stb_image-core/src/info.rs:536  "as i8) > b'7'" -> "as i8) < b'7'"
+   Compiling stb_image-core v0.1.0 (/home/l/.cache/triage21/rustprobe/stb_image-core)
+   Compiling triage_probe v0.0.0 (/home/l/.cache/triage21/rustprobe)
+    Finished `release` profile [optimized + debuginfo] target(s) in 0.82s
+probe_rc[i536_67_lt]=0
+probe_rc[i536_67_lt_panic]=101
+--- diff vs baseline:
+6c6
+< N01_pnm_x_eq_214748364.bin     fam=6 info_ret=1 x=214748364 y=4 comp=3 info_reason=Some("not BMP") is16=0 ishdr=0 load_ret=0 llen=-1 lhash=0000000000000000 load_reason=Some("not translated")
+---
+> N01_pnm_x_eq_214748364.bin     fam=6 info_ret=0 x=0 y=-12345 comp=3 info_reason=Some("unknown image type") is16=0 ishdr=0 load_ret=0 llen=-1 lhash=0000000000000000 load_reason=Some("not translated")
+--- diff_rc=1
+--- N03 (panic vector):
+thread 'main' (3329961) panicked at stb_image-core/src/info.rs:533:17:
+===== i536_67_ge  info.rs:536  [as i8) > b'7'] -> [as i8) >= b'7']
+mutate /home/l/.cache/triage21/rustprobe/stb_image-core/src/info.rs:536  "as i8) > b'7'" -> "as i8) >= b'7'"
+   Compiling stb_image-core v0.1.0 (/home/l/.cache/triage21/rustprobe/stb_image-core)
+   Compiling triage_probe v0.0.0 (/home/l/.cache/triage21/rustprobe)
+    Finished `release` profile [optimized + debuginfo] target(s) in 0.78s
+probe_rc[i536_67_ge]=0
+probe_rc[i536_67_ge_panic]=0
+--- diff vs baseline:
+8c8
+< N04_pnm_then_hdr_shift.bin     fam=6 info_ret=0 x=0 y=-12345 comp=3 info_reason=Some("unknown image type") is16=0 ishdr=0 load_ret=0 llen=-1 lhash=0000000000000000 load_reason=Some("not translated")
+---
+> N04_pnm_then_hdr_shift.bin     fam=6 info_ret=1 x=3 y=2 comp=3 info_reason=Some("invalid width") is16=0 ishdr=0 load_ret=0 llen=-1 lhash=0000000000000000 load_reason=Some("not translated")
+--- diff_rc=1
+--- N03 (panic vector):
+N03_pnm_x_overflow_panic.bin   fam=6 info_ret=0 x=0 y=-12345 comp=3 info_reason=Some("unknown image type") is16=0 ishdr=0 load_ret=0 llen=-1 lhash=0000000000000000 load_reason=Some("not translated")
+===== j571_21_ge  jpeg.rs:571  [k as i32 > self.code_bits] -> [k as i32 >= self.code_bits]
+mutate /home/l/.cache/triage21/rustprobe/stb_image-core/src/jpeg.rs:571  'k as i32 > self.code_bits' -> 'k as i32 >= self.code_bits'
+   Compiling stb_image-core v0.1.0 (/home/l/.cache/triage21/rustprobe/stb_image-core)
+   Compiling triage_probe v0.0.0 (/home/l/.cache/triage21/rustprobe)
+    Finished `release` profile [optimized + debuginfo] target(s) in 0.80s
+probe_rc[j571_21_ge]=0
+probe_rc[j571_21_ge_panic]=0
+--- diff vs baseline:
+4c4
+< J02_dc16_k_eq_codebits.bin     fam=5 info_ret=1 x=1 y=1 comp=1 info_reason=None is16=0 ishdr=0 load_ret=1 llen=1 lhash=44bcabd473cc1e19 load_reason=Some("bad png sig")
+---
+> J02_dc16_k_eq_codebits.bin     fam=5 info_ret=1 x=1 y=1 comp=1 info_reason=None is16=0 ishdr=0 load_ret=0 llen=-1 lhash=0000000000000000 load_reason=Some("bad huffman code")
+--- diff_rc=1
+--- N03 (panic vector):
+N03_pnm_x_overflow_panic.bin   fam=6 info_ret=0 x=0 y=-12345 comp=3 info_reason=Some("unknown image type") is16=0 ishdr=0 load_ret=0 llen=-1 lhash=0000000000000000 load_reason=Some("not translated")
+===== j572_20_del  jpeg.rs:572  [return -1;] -> [return 1;]
+mutate /home/l/.cache/triage21/rustprobe/stb_image-core/src/jpeg.rs:572  'return -1;' -> 'return 1;'
+   Compiling stb_image-core v0.1.0 (/home/l/.cache/triage21/rustprobe/stb_image-core)
+   Compiling triage_probe v0.0.0 (/home/l/.cache/triage21/rustprobe)
+    Finished `release` profile [optimized + debuginfo] target(s) in 0.79s
+probe_rc[j572_20_del]=0
+probe_rc[j572_20_del_panic]=0
+--- diff vs baseline:
+--- diff_rc=0
+--- N03 (panic vector):
+N03_pnm_x_overflow_panic.bin   fam=6 info_ret=0 x=0 y=-12345 comp=3 info_reason=Some("unknown image type") is16=0 ishdr=0 load_ret=0 llen=-1 lhash=0000000000000000 load_reason=Some("not translated")
+ALL_DONE 2026-10-15T21:35:44-04:00

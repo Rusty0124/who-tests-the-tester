@@ -1,0 +1,59 @@
+--- targets/stb_image/core/src/info.rs
++++ replace hdr_info -> bool with true
+@@ -459,55 +459,17 @@
+         return (0, 0); // no conversion: endptr = start of string
+     }
+     let v = if neg { -v } else { v };
+     (v.clamp(i64::MIN as i128, i64::MAX as i128) as i64, i)
+ }
+ 
+ /// `stbi__hdr_info`
+ pub(crate) fn hdr_info(ctx: &mut Ctx) -> bool {
+-    if !crate::formats::hdr_test(ctx) {
+-        ctx.rewind();
+-        return false;
+-    }
+-    let mut valid = false;
+-    loop {
+-        let token = hdr_gettoken(ctx);
+-        if token.is_empty() {
+-            break;
+-        }
+-        if token == b"FORMAT=32-bit_rle_rgbe" {
+-            valid = true;
+-        }
+-    }
+-    if !valid {
+-        ctx.rewind();
+-        return false;
+-    }
+-    let token = hdr_gettoken(ctx);
+-    if !token.starts_with(b"-Y ") {
+-        ctx.rewind();
+-        return false;
+-    }
+-    let mut t = &token[3..];
+-    let (v, used) = strtol10(t);
+-    ctx.out.y = Some(v as i32);
+-    t = &t[used..];
+-    while t.first() == Some(&b' ') {
+-        t = &t[1..];
+-    }
+-    if !t.starts_with(b"+X ") {
+-        ctx.rewind();
+-        return false;
+-    }
+-    t = &t[3..];
+-    let (v, _) = strtol10(t);
+-    ctx.out.x = Some(v as i32);
+-    ctx.out.comp = Some(3);
+-    true
++    true /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ // ------------------------------------------------------------------ PNM
+ 
+ pub(crate) fn pnm_isspace(c: u8) -> bool {
+     matches!(c, b' ' | b'\t' | b'\n' | 0x0b | 0x0c | b'\r')
+ }
+ 

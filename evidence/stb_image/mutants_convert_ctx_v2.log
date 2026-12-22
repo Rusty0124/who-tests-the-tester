@@ -1,0 +1,32 @@
+Found 386 mutants to test
+ok       Unmutated baseline in 0s build + 0s test
+ INFO Auto-set test timeout to 90s
+MISSED   targets/stb_image/core/src/convert.rs:46:14: replace && with || in addints_valid in 0s build + 57s test
+MISSED   targets/stb_image/core/src/convert.rs:46:10: replace < with <= in addints_valid in 1s build + 53s test
+MISSED   targets/stb_image/core/src/convert.rs:46:19: replace < with <= in addints_valid in 0s build + 44s test
+MISSED   targets/stb_image/core/src/convert.rs:62:10: replace < with <= in mul2shorts_valid in 1s build + 53s test
+MISSED   targets/stb_image/core/src/convert.rs:78:5: replace malloc_sized -> Option<Vec<T>> with Some(vec![]) in 0s build + 65s test
+MISSED   targets/stb_image/core/src/convert.rs:78:14: replace < with == in malloc_sized in 1s build + 58s test
+MISSED   targets/stb_image/core/src/convert.rs:78:14: replace < with <= in malloc_sized in 0s build + 62s test
+MISSED   targets/stb_image/core/src/convert.rs:82:35: replace / with % in malloc_sized in 1s build + 61s test
+MISSED   targets/stb_image/core/src/convert.rs:82:35: replace / with * in malloc_sized in 0s build + 43s test
+MISSED   targets/stb_image/core/src/convert.rs:129:37: replace || with && in convert_format in 0s build + 59s test
+MISSED   targets/stb_image/core/src/convert.rs:140:29: replace == with != in convert_format in 0s build + 53s test
+MISSED   targets/stb_image/core/src/convert.rs:240:14: replace + with - in vertical_flip in 0s build + 56s test
+MISSED   targets/stb_image/core/src/convert.rs:253:71: replace * with + in ldr_to_hdr in 1s build + 65s test
+MISSED   targets/stb_image/core/src/convert.rs:253:71: replace * with / in ldr_to_hdr in 0s build + 63s test
+MISSED   targets/stb_image/core/src/convert.rs:253:56: replace * with + in ldr_to_hdr in 1s build + 55s test
+MISSED   targets/stb_image/core/src/convert.rs:253:56: replace * with / in ldr_to_hdr in 0s build + 41s test
+MISSED   targets/stb_image/core/src/convert.rs:279:70: replace * with + in hdr_to_ldr in 0s build + 61s test
+MISSED   targets/stb_image/core/src/convert.rs:279:70: replace * with / in hdr_to_ldr in 2s build + 63s test
+MISSED   targets/stb_image/core/src/convert.rs:279:55: replace * with + in hdr_to_ldr in 0s build + 62s test
+MISSED   targets/stb_image/core/src/convert.rs:279:55: replace * with / in hdr_to_ldr in 1s build + 58s test
+MISSED   targets/stb_image/core/src/convert.rs:286:22: replace < with <= in hdr_to_ldr in 0s build + 64s test
+MISSED   targets/stb_image/core/src/convert.rs:287:22: replace > with >= in hdr_to_ldr in 0s build + 57s test
+TIMEOUT  targets/stb_image/core/src/ctx.rs:210:22: replace += with *= in Ctx<'a>::get8 in 0s build + 90s test
+TIMEOUT  targets/stb_image/core/src/ctx.rs:225:16: delete ! in Ctx<'a>::at_eof in 0s build + 90s test
+MISSED   targets/stb_image/core/src/ctx.rs:241:14: replace < with <= in Ctx<'a>::skip in 0s build + 60s test
+MISSED   targets/stb_image/core/src/ctx.rs:248:21: replace < with <= in Ctx<'a>::skip in 0s build + 53s test
+MISSED   targets/stb_image/core/src/ctx.rs:264:38: replace - with + in Ctx<'a>::getn_extend in 0s build + 39s test
+386 mutants tested in 18m: 25 missed, 301 caught, 58 unviable, 2 timeouts
+exit=3 2026-10-08T22:00:00-04:00

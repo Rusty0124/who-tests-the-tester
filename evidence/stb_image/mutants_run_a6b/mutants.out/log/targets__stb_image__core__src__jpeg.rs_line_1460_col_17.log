@@ -1,0 +1,200 @@
+
+*** targets/stb_image/core/src/jpeg.rs:1460:17: delete match arm (1, 1) in jpeg_load
+
+*** mutation diff:
+--- targets/stb_image/core/src/jpeg.rs
++++ delete match arm (1, 1) in jpeg_load
+@@ -1452,17 +1452,17 @@
+             } else {
+                 (r.line0, r.line1)
+             };
+             let w2 = c.w2 as usize;
+             let w = r.w_lores;
+             let (nr, fr) = (&c.data[near..near + w2], &c.data[far..far + w2]);
+             let dst = &mut rows[k][..];
+             match (r.hs, r.vs) {
+-                (1, 1) => dst[..w].copy_from_slice(&nr[..w]),
++                 /* ~ changed by cargo-mutants ~ */
+                 (1, 2) => resample_row_v_2(dst, nr, fr, w),
+                 (2, 1) => resample_row_h_2(dst, nr, w),
+                 (2, 2) => resample_row_hv_2(dst, nr, fr, w),
+                 _ => resample_row_generic(dst, nr, w, r.hs),
+             }
+             r.ystep += 1;
+             if r.ystep >= r.vs {
+                 r.ystep = 0;
+
+
+*** /home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo test --no-run --profile=fastcheck --verbose --package=stb_image-core@0.1.0 --package=stb_image-harness@0.1.0
+       Dirty stb_image-core v0.1.0 (/tmp/cargo-mutants-overnight-rust-2-clone-8DOH7Z.tmp/targets/stb_image/core): couldn't read metadata for file `target/fastcheck/deps/libstb_image_core-92fcb1fe14b63d93.rlib`
+   Compiling stb_image-core v0.1.0 (/tmp/cargo-mutants-overnight-rust-2-clone-8DOH7Z.tmp/targets/stb_image/core)
+       Fresh adler2 v2.0.1
+       Fresh c2r-diff v0.1.0 (/tmp/cargo-mutants-overnight-rust-2-clone-8DOH7Z.tmp/c2r-diff)
+     Running `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=40718dad436ea477 -C extra-filename=-92fcb1fe14b63d93 --out-dir /tmp/cargo-mutants-overnight-rust-2-clone-8DOH7Z.tmp/target/fastcheck/deps -C incremental=/tmp/cargo-mutants-overnight-rust-2-clone-8DOH7Z.tmp/target/fastcheck/incremental -L dependency=/tmp/cargo-mutants-overnight-rust-2-clone-8DOH7Z.tmp/target/fastcheck/deps`
+       Fresh miniz_oxide v0.8.9
+     Running `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=c424a3b506bb6194 -C extra-filename=-d27704e5d823bb86 --out-dir /tmp/cargo-mutants-overnight-rust-2-clone-8DOH7Z.tmp/target/fastcheck/deps -C incremental=/tmp/cargo-mutants-overnight-rust-2-clone-8DOH7Z.tmp/target/fastcheck/incremental -L dependency=/tmp/cargo-mutants-overnight-rust-2-clone-8DOH7Z.tmp/target/fastcheck/deps`
+
+thread 'coordinator' (3364372) panicked at /rustc-dev/b940084d7eb6a299eb4bfeb8e34901bc051e7ac4/compiler/rustc_codegen_ssa/src/back/write.rs:1957:53:
+failed to spawn work thread: Os { code: 11, kind: WouldBlock, message: "Resource temporarily unavailable" }
+stack backtrace:
+   0:     0x7f5dbd91f4a6 - <<std[c29fa2d9dbea2b0e]::sys::backtrace::BacktraceLock>::print::DisplayBacktrace as core[a9090a07a7fa7517]::fmt::Display>::fmt
+   1:     0x7f5dbe00bb4f - core[a9090a07a7fa7517]::fmt::write
+   2:     0x7f5dbf5377ac - <std[c29fa2d9dbea2b0e]::sys::stdio::unix::Stderr as core[a9090a07a7fa7517]::io::write::Write>::write_fmt
+   3:     0x7f5dbd8f290a - std[c29fa2d9dbea2b0e]::panicking::default_hook::{closure#0}
+   4:     0x7f5dbd913753 - std[c29fa2d9dbea2b0e]::panicking::default_hook
+   5:     0x7f5dbc88a66a - std[c29fa2d9dbea2b0e]::panicking::update_hook::<alloc[12ca63220423dfc2]::boxed::Box<rustc_driver_impl[ae84541ad324aac4]::install_ice_hook::{closure#1}>>::{closure#0}
+   6:     0x7f5dbd913bf2 - std[c29fa2d9dbea2b0e]::panicking::panic_with_hook
+   7:     0x7f5dbd8f29c2 - std[c29fa2d9dbea2b0e]::panicking::panic_handler::{closure#0}
+   8:     0x7f5dbd8ea639 - std[c29fa2d9dbea2b0e]::sys::backtrace::__rust_end_short_backtrace::<std[c29fa2d9dbea2b0e]::panicking::panic_handler::{closure#0}, !>
+   9:     0x7f5dbd8f43cd - __rustc[9d087a5ab36ea756]::rust_begin_unwind
+  10:     0x7f5db9cdc66c - core[a9090a07a7fa7517]::panicking::panic_fmt
+  11:     0x7f5db9d223d2 - core[a9090a07a7fa7517]::result::unwrap_failed
+  12:     0x7f5dbf36b69d - rustc_codegen_ssa[d1b350dd30992d02]::back::write::do_thin_lto::<rustc_codegen_llvm[c7a08c8d005b72f8]::LlvmCodegenBackend>
+  13:     0x7f5dbf36ef58 - rustc_codegen_ssa[d1b350dd30992d02]::back::write::start_executing_work::<rustc_codegen_llvm[c7a08c8d005b72f8]::LlvmCodegenBackend>::{closure#3}
+  14:     0x7f5dbf36e01b - std[c29fa2d9dbea2b0e]::sys::backtrace::__rust_begin_short_backtrace::<rustc_codegen_ssa[d1b350dd30992d02]::back::write::start_executing_work<rustc_codegen_llvm[c7a08c8d005b72f8]::LlvmCodegenBackend>::{closure#3}, core[a9090a07a7fa7517]::result::Result<rustc_codegen_ssa[d1b350dd30992d02]::back::write::MaybeLtoModules<rustc_codegen_llvm[c7a08c8d005b72f8]::LlvmCodegenBackend>, ()>>
+  15:     0x7f5dbf364ab1 - <std[c29fa2d9dbea2b0e]::thread::lifecycle::spawn_unchecked<rustc_codegen_ssa[d1b350dd30992d02]::back::write::start_executing_work<rustc_codegen_llvm[c7a08c8d005b72f8]::LlvmCodegenBackend>::{closure#3}, core[a9090a07a7fa7517]::result::Result<rustc_codegen_ssa[d1b350dd30992d02]::back::write::MaybeLtoModules<rustc_codegen_llvm[c7a08c8d005b72f8]::LlvmCodegenBackend>, ()>>::{closure#1} as core[a9090a07a7fa7517]::ops::function::FnOnce<()>>::call_once::{shim:vtable#0}
+  16:     0x7f5dbf364d07 - <std[c29fa2d9dbea2b0e]::sys::thread::unix::Thread>::new::thread_start
+  17:     0x7f5db86acef1 - <unknown>
+  18:     0x7f5db874c05c - <unknown>
+  19:                0x0 - <unknown>
+
+error: the compiler unexpectedly panicked. This is a bug
+
+note: we would appreciate a bug report: https://github.com/rust-lang/rust/issues/new?labels=C-bug%2C+I-ICE%2C+T-compiler&template=ice.md
+
+note: rustc 1.99.0 (b940084d7 2026-09-28) running on x86_64-unknown-linux-gnu
+
+note: compiler flags: -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on -C incremental=[REDACTED]
+
+note: some of the compiler flags provided by cargo are hidden
+
+query stack during panic:
+end of query stack
+
+thread 'rustc' (3364366) panicked at /rustc-dev/b940084d7eb6a299eb4bfeb8e34901bc051e7ac4/compiler/rustc_codegen_ssa/src/back/write.rs:2157:17:
+/rustc-dev/b940084d7eb6a299eb4bfeb8e34901bc051e7ac4/compiler/rustc_codegen_ssa/src/back/write.rs:2157:17: panic during codegen/LLVM phase
+stack backtrace:
+   0:     0x7f5dbd91f4a6 - <<std[c29fa2d9dbea2b0e]::sys::backtrace::BacktraceLock>::print::DisplayBacktrace as core[a9090a07a7fa7517]::fmt::Display>::fmt
+   1:     0x7f5dbe00bb4f - core[a9090a07a7fa7517]::fmt::write
+   2:     0x7f5dbf5377ac - <std[c29fa2d9dbea2b0e]::sys::stdio::unix::Stderr as core[a9090a07a7fa7517]::io::write::Write>::write_fmt
+   3:     0x7f5dbd8f290a - std[c29fa2d9dbea2b0e]::panicking::default_hook::{closure#0}
+   4:     0x7f5dbd913753 - std[c29fa2d9dbea2b0e]::panicking::default_hook
+   5:     0x7f5dbc88a66a - std[c29fa2d9dbea2b0e]::panicking::update_hook::<alloc[12ca63220423dfc2]::boxed::Box<rustc_driver_impl[ae84541ad324aac4]::install_ice_hook::{closure#1}>>::{closure#0}
+   6:     0x7f5dbd913bf2 - std[c29fa2d9dbea2b0e]::panicking::panic_with_hook
+   7:     0x7f5dbce538db - std[c29fa2d9dbea2b0e]::panicking::begin_panic::<alloc[12ca63220423dfc2]::string::String>::{closure#0}
+   8:     0x7f5dbce3e4f6 - std[c29fa2d9dbea2b0e]::sys::backtrace::__rust_end_short_backtrace::<std[c29fa2d9dbea2b0e]::panicking::begin_panic<alloc[12ca63220423dfc2]::string::String>::{closure#0}, !>
+   9:     0x7f5dbce38933 - std[c29fa2d9dbea2b0e]::panicking::begin_panic::<alloc[12ca63220423dfc2]::string::String>
+  10:     0x7f5dbce53cd6 - rustc_middle[6567b349021fd7f2]::util::bug::opt_span_bug_fmt::<rustc_span[dac14ee9561c277c]::span_encoding::Span>::{closure#0}
+  11:     0x7f5dbce540c2 - rustc_middle[6567b349021fd7f2]::ty::context::tls::with_opt::<rustc_middle[6567b349021fd7f2]::util::bug::opt_span_bug_fmt<rustc_span[dac14ee9561c277c]::span_encoding::Span>::{closure#0}, !>::{closure#0}
+  12:     0x7f5dbce3e59b - rustc_middle[6567b349021fd7f2]::ty::context::tls::with_context_opt::<rustc_middle[6567b349021fd7f2]::ty::context::tls::with_opt<rustc_middle[6567b349021fd7f2]::util::bug::opt_span_bug_fmt<rustc_span[dac14ee9561c277c]::span_encoding::Span>::{closure#0}, !>::{closure#0}, !>
+  13:     0x7f5dbae1b904 - rustc_middle[6567b349021fd7f2]::util::bug::bug_fmt
+  14:     0x7f5dbf3c276b - <rustc_codegen_llvm[c7a08c8d005b72f8]::LlvmCodegenBackend as rustc_codegen_ssa[d1b350dd30992d02]::traits::backend::CodegenBackend>::join_codegen
+  15:     0x7f5dbf3c37e0 - <rustc_interface[54b604431f4622cd]::queries::Linker>::link
+  16:     0x7f5dbf333f40 - rustc_interface[54b604431f4622cd]::interface::run_compiler::<(), rustc_driver_impl[ae84541ad324aac4]::run_compiler::{closure#0}>::{closure#2}
+  17:     0x7f5dbf3672a4 - std[c29fa2d9dbea2b0e]::sys::backtrace::__rust_begin_short_backtrace::<rustc_interface[54b604431f4622cd]::util::run_in_thread_with_globals<rustc_interface[54b604431f4622cd]::util::run_in_thread_pool_with_globals<rustc_interface[54b604431f4622cd]::interface::run_compiler<(), rustc_driver_impl[ae84541ad324aac4]::run_compiler::{closure#0}>::{closure#2}, ()>::{closure#0}, ()>::{closure#0}::{closure#0}, ()>
+  18:     0x7f5dbf36706d - <std[c29fa2d9dbea2b0e]::thread::lifecycle::spawn_unchecked<rustc_interface[54b604431f4622cd]::util::run_in_thread_with_globals<rustc_interface[54b604431f4622cd]::util::run_in_thread_pool_with_globals<rustc_interface[54b604431f4622cd]::interface::run_compiler<(), rustc_driver_impl[ae84541ad324aac4]::run_compiler::{closure#0}>::{closure#2}, ()>::{closure#0}, ()>::{closure#0}::{closure#0}, ()>::{closure#1} as core[a9090a07a7fa7517]::ops::function::FnOnce<()>>::call_once::{shim:vtable#0}
+  19:     0x7f5dbf364d07 - <std[c29fa2d9dbea2b0e]::sys::thread::unix::Thread>::new::thread_start
+  20:     0x7f5db86acef1 - <unknown>
+  21:     0x7f5db874c05c - <unknown>
+  22:                0x0 - <unknown>
+
+error: the compiler unexpectedly panicked. This is a bug
+
+note: we would appreciate a bug report: https://github.com/rust-lang/rust/issues/new?labels=C-bug%2C+I-ICE%2C+T-compiler&template=ice.md
+
+note: rustc 1.99.0 (b940084d7 2026-09-28) running on x86_64-unknown-linux-gnu
+
+note: compiler flags: -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on -C incremental=[REDACTED]
+
+note: some of the compiler flags provided by cargo are hidden
+
+query stack during panic:
+end of query stack
+error: could not compile `stb_image-core` (lib test)
+
+Caused by:
+  process didn't exit successfully: `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=c424a3b506bb6194 -C extra-filename=-d27704e5d823bb86 --out-dir /tmp/cargo-mutants-overnight-rust-2-clone-8DOH7Z.tmp/target/fastcheck/deps -C incremental=/tmp/cargo-mutants-overnight-rust-2-clone-8DOH7Z.tmp/target/fastcheck/incremental -L dependency=/tmp/cargo-mutants-overnight-rust-2-clone-8DOH7Z.tmp/target/fastcheck/deps` (exit status: 101)
+warning: build failed, waiting for other jobs to finish...
+
+thread 'coordinator' (3364379) panicked at /rustc-dev/b940084d7eb6a299eb4bfeb8e34901bc051e7ac4/compiler/rustc_codegen_ssa/src/back/write.rs:1957:53:
+failed to spawn work thread: Os { code: 11, kind: WouldBlock, message: "Resource temporarily unavailable" }
+stack backtrace:
+   0:     0x7ff65171f4a6 - <<std[c29fa2d9dbea2b0e]::sys::backtrace::BacktraceLock>::print::DisplayBacktrace as core[a9090a07a7fa7517]::fmt::Display>::fmt
+   1:     0x7ff651e0bb4f - core[a9090a07a7fa7517]::fmt::write
+   2:     0x7ff6533377ac - <std[c29fa2d9dbea2b0e]::sys::stdio::unix::Stderr as core[a9090a07a7fa7517]::io::write::Write>::write_fmt
+   3:     0x7ff6516f290a - std[c29fa2d9dbea2b0e]::panicking::default_hook::{closure#0}
+   4:     0x7ff651713753 - std[c29fa2d9dbea2b0e]::panicking::default_hook
+   5:     0x7ff65068a66a - std[c29fa2d9dbea2b0e]::panicking::update_hook::<alloc[12ca63220423dfc2]::boxed::Box<rustc_driver_impl[ae84541ad324aac4]::install_ice_hook::{closure#1}>>::{closure#0}
+   6:     0x7ff651713bf2 - std[c29fa2d9dbea2b0e]::panicking::panic_with_hook
+   7:     0x7ff6516f29c2 - std[c29fa2d9dbea2b0e]::panicking::panic_handler::{closure#0}
+   8:     0x7ff6516ea639 - std[c29fa2d9dbea2b0e]::sys::backtrace::__rust_end_short_backtrace::<std[c29fa2d9dbea2b0e]::panicking::panic_handler::{closure#0}, !>
+   9:     0x7ff6516f43cd - __rustc[9d087a5ab36ea756]::rust_begin_unwind
+  10:     0x7ff64dadc66c - core[a9090a07a7fa7517]::panicking::panic_fmt
+  11:     0x7ff64db223d2 - core[a9090a07a7fa7517]::result::unwrap_failed
+  12:     0x7ff65316b69d - rustc_codegen_ssa[d1b350dd30992d02]::back::write::do_thin_lto::<rustc_codegen_llvm[c7a08c8d005b72f8]::LlvmCodegenBackend>
+  13:     0x7ff65316ef58 - rustc_codegen_ssa[d1b350dd30992d02]::back::write::start_executing_work::<rustc_codegen_llvm[c7a08c8d005b72f8]::LlvmCodegenBackend>::{closure#3}
+  14:     0x7ff65316e01b - std[c29fa2d9dbea2b0e]::sys::backtrace::__rust_begin_short_backtrace::<rustc_codegen_ssa[d1b350dd30992d02]::back::write::start_executing_work<rustc_codegen_llvm[c7a08c8d005b72f8]::LlvmCodegenBackend>::{closure#3}, core[a9090a07a7fa7517]::result::Result<rustc_codegen_ssa[d1b350dd30992d02]::back::write::MaybeLtoModules<rustc_codegen_llvm[c7a08c8d005b72f8]::LlvmCodegenBackend>, ()>>
+  15:     0x7ff653164ab1 - <std[c29fa2d9dbea2b0e]::thread::lifecycle::spawn_unchecked<rustc_codegen_ssa[d1b350dd30992d02]::back::write::start_executing_work<rustc_codegen_llvm[c7a08c8d005b72f8]::LlvmCodegenBackend>::{closure#3}, core[a9090a07a7fa7517]::result::Result<rustc_codegen_ssa[d1b350dd30992d02]::back::write::MaybeLtoModules<rustc_codegen_llvm[c7a08c8d005b72f8]::LlvmCodegenBackend>, ()>>::{closure#1} as core[a9090a07a7fa7517]::ops::function::FnOnce<()>>::call_once::{shim:vtable#0}
+  16:     0x7ff653164d07 - <std[c29fa2d9dbea2b0e]::sys::thread::unix::Thread>::new::thread_start
+  17:     0x7ff64c4acef1 - <unknown>
+  18:     0x7ff64c54c05c - <unknown>
+  19:                0x0 - <unknown>
+
+error: the compiler unexpectedly panicked. This is a bug
+
+note: we would appreciate a bug report: https://github.com/rust-lang/rust/issues/new?labels=C-bug%2C+I-ICE%2C+T-compiler&template=ice.md
+
+note: rustc 1.99.0 (b940084d7 2026-09-28) running on x86_64-unknown-linux-gnu
+
+note: compiler flags: --crate-type lib -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on -C incremental=[REDACTED]
+
+note: some of the compiler flags provided by cargo are hidden
+
+query stack during panic:
+end of query stack
+
+thread 'rustc' (3364365) panicked at /rustc-dev/b940084d7eb6a299eb4bfeb8e34901bc051e7ac4/compiler/rustc_codegen_ssa/src/back/write.rs:2157:17:
+/rustc-dev/b940084d7eb6a299eb4bfeb8e34901bc051e7ac4/compiler/rustc_codegen_ssa/src/back/write.rs:2157:17: panic during codegen/LLVM phase
+stack backtrace:
+   0:     0x7ff65171f4a6 - <<std[c29fa2d9dbea2b0e]::sys::backtrace::BacktraceLock>::print::DisplayBacktrace as core[a9090a07a7fa7517]::fmt::Display>::fmt
+   1:     0x7ff651e0bb4f - core[a9090a07a7fa7517]::fmt::write
+   2:     0x7ff6533377ac - <std[c29fa2d9dbea2b0e]::sys::stdio::unix::Stderr as core[a9090a07a7fa7517]::io::write::Write>::write_fmt
+   3:     0x7ff6516f290a - std[c29fa2d9dbea2b0e]::panicking::default_hook::{closure#0}
+   4:     0x7ff651713753 - std[c29fa2d9dbea2b0e]::panicking::default_hook
+   5:     0x7ff65068a66a - std[c29fa2d9dbea2b0e]::panicking::update_hook::<alloc[12ca63220423dfc2]::boxed::Box<rustc_driver_impl[ae84541ad324aac4]::install_ice_hook::{closure#1}>>::{closure#0}
+   6:     0x7ff651713bf2 - std[c29fa2d9dbea2b0e]::panicking::panic_with_hook
+   7:     0x7ff650c538db - std[c29fa2d9dbea2b0e]::panicking::begin_panic::<alloc[12ca63220423dfc2]::string::String>::{closure#0}
+   8:     0x7ff650c3e4f6 - std[c29fa2d9dbea2b0e]::sys::backtrace::__rust_end_short_backtrace::<std[c29fa2d9dbea2b0e]::panicking::begin_panic<alloc[12ca63220423dfc2]::string::String>::{closure#0}, !>
+   9:     0x7ff650c38933 - std[c29fa2d9dbea2b0e]::panicking::begin_panic::<alloc[12ca63220423dfc2]::string::String>
+  10:     0x7ff650c53cd6 - rustc_middle[6567b349021fd7f2]::util::bug::opt_span_bug_fmt::<rustc_span[dac14ee9561c277c]::span_encoding::Span>::{closure#0}
+  11:     0x7ff650c540c2 - rustc_middle[6567b349021fd7f2]::ty::context::tls::with_opt::<rustc_middle[6567b349021fd7f2]::util::bug::opt_span_bug_fmt<rustc_span[dac14ee9561c277c]::span_encoding::Span>::{closure#0}, !>::{closure#0}
+  12:     0x7ff650c3e59b - rustc_middle[6567b349021fd7f2]::ty::context::tls::with_context_opt::<rustc_middle[6567b349021fd7f2]::ty::context::tls::with_opt<rustc_middle[6567b349021fd7f2]::util::bug::opt_span_bug_fmt<rustc_span[dac14ee9561c277c]::span_encoding::Span>::{closure#0}, !>::{closure#0}, !>
+  13:     0x7ff64ec1b904 - rustc_middle[6567b349021fd7f2]::util::bug::bug_fmt
+  14:     0x7ff6531c276b - <rustc_codegen_llvm[c7a08c8d005b72f8]::LlvmCodegenBackend as rustc_codegen_ssa[d1b350dd30992d02]::traits::backend::CodegenBackend>::join_codegen
+  15:     0x7ff6531c37e0 - <rustc_interface[54b604431f4622cd]::queries::Linker>::link
+  16:     0x7ff653133f40 - rustc_interface[54b604431f4622cd]::interface::run_compiler::<(), rustc_driver_impl[ae84541ad324aac4]::run_compiler::{closure#0}>::{closure#2}
+  17:     0x7ff6531672a4 - std[c29fa2d9dbea2b0e]::sys::backtrace::__rust_begin_short_backtrace::<rustc_interface[54b604431f4622cd]::util::run_in_thread_with_globals<rustc_interface[54b604431f4622cd]::util::run_in_thread_pool_with_globals<rustc_interface[54b604431f4622cd]::interface::run_compiler<(), rustc_driver_impl[ae84541ad324aac4]::run_compiler::{closure#0}>::{closure#2}, ()>::{closure#0}, ()>::{closure#0}::{closure#0}, ()>
+  18:     0x7ff65316706d - <std[c29fa2d9dbea2b0e]::thread::lifecycle::spawn_unchecked<rustc_interface[54b604431f4622cd]::util::run_in_thread_with_globals<rustc_interface[54b604431f4622cd]::util::run_in_thread_pool_with_globals<rustc_interface[54b604431f4622cd]::interface::run_compiler<(), rustc_driver_impl[ae84541ad324aac4]::run_compiler::{closure#0}>::{closure#2}, ()>::{closure#0}, ()>::{closure#0}::{closure#0}, ()>::{closure#1} as core[a9090a07a7fa7517]::ops::function::FnOnce<()>>::call_once::{shim:vtable#0}
+  19:     0x7ff653164d07 - <std[c29fa2d9dbea2b0e]::sys::thread::unix::Thread>::new::thread_start
+  20:     0x7ff64c4acef1 - <unknown>
+  21:     0x7ff64c54c05c - <unknown>
+  22:                0x0 - <unknown>
+
+error: the compiler unexpectedly panicked. This is a bug
+
+note: we would appreciate a bug report: https://github.com/rust-lang/rust/issues/new?labels=C-bug%2C+I-ICE%2C+T-compiler&template=ice.md
+
+note: rustc 1.99.0 (b940084d7 2026-09-28) running on x86_64-unknown-linux-gnu
+
+note: compiler flags: --crate-type lib -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on -C incremental=[REDACTED]
+
+note: some of the compiler flags provided by cargo are hidden
+
+query stack during panic:
+end of query stack
+error: could not compile `stb_image-core` (lib)
+
+Caused by:
+  process didn't exit successfully: `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=40718dad436ea477 -C extra-filename=-92fcb1fe14b63d93 --out-dir /tmp/cargo-mutants-overnight-rust-2-clone-8DOH7Z.tmp/target/fastcheck/deps -C incremental=/tmp/cargo-mutants-overnight-rust-2-clone-8DOH7Z.tmp/target/fastcheck/incremental -L dependency=/tmp/cargo-mutants-overnight-rust-2-clone-8DOH7Z.tmp/target/fastcheck/deps` (exit status: 101)
+
+*** result: Failure(101)

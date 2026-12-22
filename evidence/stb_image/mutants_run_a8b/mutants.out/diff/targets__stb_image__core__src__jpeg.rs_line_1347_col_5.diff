@@ -1,0 +1,40 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace ycbcr_to_rgb_row with ()
+@@ -1339,36 +1339,17 @@
+ 
+ /// `stbi__float2fixed(x)` for the already-rounded `x * 4096 + 0.5` value
+ const fn float2fixed(v: i32) -> i32 {
+     v << 8
+ }
+ 
+ /// `stbi__YCbCr_to_RGB_row` (writes 3 bytes per pixel, plus the 255 alpha when `step == 4`)
+ fn ycbcr_to_rgb_row(out: &mut [u8], y: &[u8], pcb: &[u8], pcr: &[u8], count: usize, step: usize) {
+-    for i in 0..count {
+-        let y_fixed = ((y[i] as i32) << 20) + (1 << 19); // rounding
+-        let cr = pcr[i] as i32 - 128;
+-        let cb = pcb[i] as i32 - 128;
+-        let mut r = y_fixed.wrapping_add(cr.wrapping_mul(float2fixed(5743)));
+-        let mut g = y_fixed
+-            .wrapping_add(cr.wrapping_mul(-float2fixed(2925)))
+-            .wrapping_add(cb.wrapping_mul(-float2fixed(1410)) & (0xffff0000u32 as i32));
+-        let mut b = y_fixed.wrapping_add(cb.wrapping_mul(float2fixed(7258)));
+-        r >>= 20;
+-        g >>= 20;
+-        b >>= 20;
+-        let o = &mut out[i * step..];
+-        o[0] = clamp(r);
+-        o[1] = clamp(g);
+-        o[2] = clamp(b);
+-        if step >= 4 {
+-            o[3] = 255;
+-        }
+-    }
++    () /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ /// `stbi__blinn_8x8`: fast 0..255 * 0..255 => 0..255 rounded multiplication
+ #[inline]
+ fn blinn_8x8(x: u8, y: u8) -> u8 {
+     let t = x as u32 * y as u32 + 128;
+     ((t + (t >> 8)) >> 8) as u8
+ }

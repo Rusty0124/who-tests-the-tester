@@ -1,0 +1,65 @@
+
+*** targets/stb_image/core/src/lib.rs:43:5: replace load_main -> ctx::Res<Samples> with Res::from_iter([Default::default()])
+
+*** mutation diff:
+--- targets/stb_image/core/src/lib.rs
++++ replace load_main -> ctx::Res<Samples> with Res::from_iter([Default::default()])
+@@ -35,25 +35,17 @@
+ /// Decoded samples as produced by a loader (C: `void*` + `ri.bits_per_channel`).
+ pub enum Samples {
+     U8(Vec<u8>),
+     U16(Vec<u16>),
+ }
+ 
+ fn load_main(ctx: &mut Ctx, req_comp: i32) -> ctx::Res<Samples> {
+     // test the formats with a very explicit header first, then the ones prone to false positives
+-    if formats::png_test_pub(ctx) {
+-        return png::png_load(ctx, req_comp);
+-    }
+-    let fam = detect_after_png(ctx);
+-    match fam {
+-        Family::Unknown => ctx.fail("unknown image type"),
+-        Family::Jpeg => jpeg::jpeg_load(ctx, req_comp),
+-        f => formats::load_untranslated(ctx, f),
+-    }
++    Res::from_iter([Default::default()]) /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ fn detect_after_png(ctx: &mut Ctx) -> Family {
+     // the remaining tests in load_main order (PNG already failed and rewound)
+     if formats::bmp_test(ctx) {
+         return Family::Bmp;
+     }
+     if formats::gif_test(ctx) {
+
+
+*** /home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/cargo test --no-run --profile=fastcheck --verbose --package=stb_image-core@0.1.0 --package=stb_image-harness@0.1.0
+   Compiling stb_image-core v0.1.0 (/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/targets/stb_image/core)
+       Fresh adler2 v2.0.1
+       Fresh c2r-diff v0.1.0 (/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/c2r-diff)
+     Running `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=eb76571cfc81cac2 -C extra-filename=-1cd49660f99cb15f --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps`
+       Fresh miniz_oxide v0.8.9
+     Running `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=9900769cc9272eb7 -C extra-filename=-81619112cd17da4f --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps`
+error[E0433]: cannot find type `Res` in this scope
+  --> targets/stb_image/core/src/lib.rs:43:5
+   |
+43 |     Res::from_iter([Default::default()]) /* ~ changed by cargo-mutants ~ */
+   |     ^^^ use of undeclared type `Res`
+   |
+help: consider importing this type alias
+   |
+24 + use crate::ctx::Res;
+   |
+
+For more information about this error, try `rustc --explain E0433`.
+error: could not compile `stb_image-core` (lib) due to 1 previous error
+
+Caused by:
+  process didn't exit successfully: `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=eb76571cfc81cac2 -C extra-filename=-1cd49660f99cb15f --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps` (exit status: 1)
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `stb_image-core` (lib test) due to 1 previous error
+
+Caused by:
+  process didn't exit successfully: `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=9900769cc9272eb7 -C extra-filename=-81619112cd17da4f --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps` (exit status: 1)
+
+*** result: Failure(101)

@@ -1,0 +1,34 @@
+
+*** targets/stb_image/core/src/jpeg.rs:571:21: replace > with == in Jpeg::huff_decode
+
+*** mutation diff:
+--- targets/stb_image/core/src/jpeg.rs
++++ replace > with == in Jpeg::huff_decode
+@@ -563,17 +563,17 @@
+         while temp >= h.maxcode[k] {
+             k += 1;
+         }
+         if k == 17 {
+             // error! code not found
+             self.code_bits -= 16;
+             return -1;
+         }
+-        if k as i32 > self.code_bits {
++        if k as i32 == /* ~ changed by cargo-mutants ~ */ self.code_bits {
+             return -1;
+         }
+         // convert the huffman code to the symbol id
+         let c = ((self.code_buffer >> (32 - k)) & BMASK[k]) as i32 + h.delta[k];
+         if !(0..256).contains(&c) {
+             // symbol id out of bounds!
+             return -1;
+         }
+
+
+*** /home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo test --no-run --profile=fastcheck --verbose --package=stb_image-core@0.1.0 --package=stb_image-harness@0.1.0
+
+thread 'main' (2143587) panicked at /rust/deps/futures-timer-3.0.4/src/native/delay.rs:126:21:
+timer has gone away
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+*** result: Failure(101)

@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/zlib.rs
++++ replace += with *= in Bits<'_>::decode
+@@ -195,17 +195,17 @@
+     /// `stbi__zhuffman_decode`
+     #[inline]
+     fn decode(&mut self, z: &ZHuffman) -> i32 {
+         if self.num_bits < 16 {
+             if self.zeof() {
+                 if !self.hit_zeof_once {
+                     // first time we hit eof: insert 16 implicit zero bits; consuming any of them is caught later
+                     self.hit_zeof_once = true;
+-                    self.num_bits += 16;
++                    self.num_bits *= /* ~ changed by cargo-mutants ~ */ 16;
+                 } else {
+                     return -1; // stream actually prematurely terminated
+                 }
+             } else {
+                 self.fill_bits();
+             }
+         }
+         let b = z.fast[(self.code_buffer & ZFAST_MASK) as usize] as i32;

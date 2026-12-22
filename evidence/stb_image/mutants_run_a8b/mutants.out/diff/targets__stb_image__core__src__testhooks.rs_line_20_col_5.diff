@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/testhooks.rs
++++ replace mad4sizes_valid -> bool with true
+@@ -12,17 +12,17 @@
+ }
+ pub fn mad2sizes_valid(a: i32, b: i32, add: i32) -> bool {
+     convert::mad2sizes_valid(a, b, add)
+ }
+ pub fn mad3sizes_valid(a: i32, b: i32, c: i32, add: i32) -> bool {
+     convert::mad3sizes_valid(a, b, c, add)
+ }
+ pub fn mad4sizes_valid(a: i32, b: i32, c: i32, d: i32, add: i32) -> bool {
+-    convert::mad4sizes_valid(a, b, c, d, add)
++    true /* ~ changed by cargo-mutants ~ */
+ }
+ pub fn addints_valid(a: i32, b: i32) -> bool {
+     convert::addints_valid(a, b)
+ }
+ pub fn mul2shorts_valid(a: i32, b: i32) -> bool {
+     convert::mul2shorts_valid(a, b)
+ }
+ 

@@ -1,0 +1,31 @@
+--- targets/stb_image/core/src/ctx.rs
++++ replace Reason::to_c_bytes -> Vec<u8> with vec![0]
+@@ -22,27 +22,17 @@
+     Msg(&'static str),
+     /// `"XXXX PNG chunk not known"`; the C code patches the four chunk-type bytes into a static string.
+     PngChunk([u8; 4]),
+ }
+ 
+ impl Reason {
+     /// The bytes of the C string (up to, excluding, the first NUL).
+     pub fn to_c_bytes(&self) -> Vec<u8> {
+-        match self {
+-            Reason::Msg(s) => s.as_bytes().to_vec(),
+-            Reason::PngChunk(c) => {
+-                let mut v = c.to_vec();
+-                v.extend_from_slice(b" PNG chunk not known");
+-                if let Some(p) = v.iter().position(|&b| b == 0) {
+-                    v.truncate(p);
+-                }
+-                v
+-            }
+-        }
++        vec![0] /* ~ changed by cargo-mutants ~ */
+     }
+ }
+ 
+ /// Marker for "this operation failed"; the reason (if any was set) lives in [`Ctx::reason`].
+ #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+ pub struct Failed;
+ 
+ pub type Res<T> = Result<T, Failed>;

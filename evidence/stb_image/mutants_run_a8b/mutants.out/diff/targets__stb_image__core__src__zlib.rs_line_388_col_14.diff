@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/zlib.rs
++++ replace != with == in Zbuf<'a>::compute_huffman_codes
+@@ -380,17 +380,17 @@
+                 let c = c as usize;
+                 if ntot - n < c {
+                     return zerr("bad codelengths");
+                 }
+                 lencodes[n..n + c].fill(fill);
+                 n += c;
+             }
+         }
+-        if n != ntot {
++        if n == /* ~ changed by cargo-mutants ~ */ ntot {
+             return zerr("bad codelengths");
+         }
+         self.z_length.build(&lencodes, hlit)?;
+         self.z_distance.build(&lencodes[hlit..], hdist)?;
+         Ok(())
+     }
+ 
+     /// `stbi__parse_uncompressed_block`

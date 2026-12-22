@@ -1,0 +1,27 @@
+--- targets/stb_image/core/src/formats.rs
++++ replace hdr_test -> bool with false
+@@ -124,23 +124,17 @@
+             return false;
+         }
+     }
+     ctx.rewind();
+     true
+ }
+ 
+ pub(crate) fn hdr_test(ctx: &mut Ctx) -> bool {
+-    let mut r = hdr_test_core(ctx, b"#?RADIANCE\n");
+-    ctx.rewind();
+-    if !r {
+-        r = hdr_test_core(ctx, b"#?RGBE\n");
+-        ctx.rewind();
+-    }
+-    r
++    false /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ pub(crate) fn tga_test(ctx: &mut Ctx) -> bool {
+     let res = tga_test_inner(ctx);
+     ctx.rewind();
+     res
+ }
+ 

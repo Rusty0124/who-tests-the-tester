@@ -1,0 +1,28 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ delete match arm 0xDD in Jpeg::process_marker
+@@ -221,24 +221,17 @@
+         }
+         x
+     }
+ 
+     /// `stbi__process_marker`
+     pub fn process_marker(&mut self, ctx: &mut Ctx, m: u8) -> Res<()> {
+         match m {
+             MARKER_NONE => return ctx.fail("expected marker"),
+-            0xDD => {
+-                // DRI - specify restart interval
+-                if ctx.get16be() != 4 {
+-                    return ctx.fail("bad DRI len");
+-                }
+-                self.restart_interval = ctx.get16be();
+-                return Ok(());
+-            }
++             /* ~ changed by cargo-mutants ~ */
+             0xDB => {
+                 // DQT - define quantization table
+                 let mut l = ctx.get16be() - 2;
+                 while l > 0 {
+                     let q = ctx.get8() as i32;
+                     let p = q >> 4;
+                     let sixteen = p != 0;
+                     let t = (q & 15) as usize;

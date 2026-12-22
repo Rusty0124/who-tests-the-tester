@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace << with >> in Huffman::build_fast_ac
+@@ -86,17 +86,17 @@
+                     self.fast[c + j] = i as u8;
+                 }
+             }
+         }
+         Ok(())
+     }
+ 
+     /// `stbi__build_fast_ac`
+-    pub fn build_fast_ac(&self, fast_ac: &mut [i16; 1 << FAST_BITS]) {
++    pub fn build_fast_ac(&self, fast_ac: &mut [i16; 1 >> /* ~ changed by cargo-mutants ~ */ FAST_BITS]) {
+         for (i, fa) in fast_ac.iter_mut().enumerate() {
+             let fast = self.fast[i];
+             *fa = 0;
+             if fast < 255 {
+                 let rs = self.values[fast as usize] as i32;
+                 let run = (rs >> 4) & 15;
+                 let magbits = rs & 15;
+                 let len = self.size[fast as usize] as i32;

@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/png.rs
++++ replace * with + in create_png_image
+@@ -276,17 +276,17 @@
+             color,
+         );
+     }
+     // de-interlacing
+     if !mad3sizes_valid(ctx.img_x as i32, ctx.img_y as i32, out_bytes, 0) {
+         return ctx.fail("outofmem");
+     }
+     let total = (ctx.img_x as usize) * (ctx.img_y as usize) * (out_n as usize);
+-    if try_vec::<u8>(total * bytes as usize).is_none() {
++    if try_vec::<u8>(total + /* ~ changed by cargo-mutants ~ */ bytes as usize).is_none() {
+         return ctx.fail("outofmem");
+     }
+     let mut final8: Vec<u8> = Vec::new();
+     let mut final16: Vec<u16> = Vec::new();
+     let mut have_final = false;
+     const XORIG: [u32; 7] = [0, 4, 0, 2, 0, 1, 0];
+     const YORIG: [u32; 7] = [0, 0, 4, 0, 2, 0, 1];
+     const XSPC: [u32; 7] = [8, 8, 4, 4, 2, 2, 1];

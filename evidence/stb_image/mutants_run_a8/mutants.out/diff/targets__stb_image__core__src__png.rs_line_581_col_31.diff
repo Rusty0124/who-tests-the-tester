@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/png.rs
++++ replace * with + in parse_png_file
+@@ -573,17 +573,17 @@
+                 if c_length > 256 * 3 {
+                     return ctx.fail("invalid PLTE");
+                 }
+                 pal_len = c_length / 3;
+                 if pal_len * 3 != c_length {
+                     return ctx.fail("invalid PLTE");
+                 }
+                 for i in 0..pal_len as usize {
+-                    palette[i * 4] = ctx.get8();
++                    palette[i + /* ~ changed by cargo-mutants ~ */ 4] = ctx.get8();
+                     palette[i * 4 + 1] = ctx.get8();
+                     palette[i * 4 + 2] = ctx.get8();
+                     palette[i * 4 + 3] = 255;
+                 }
+             }
+             t if t == png_type(b't', b'R', b'N', b'S') => {
+                 if first {
+                     return ctx.fail("first not IHDR");

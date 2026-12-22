@@ -1,0 +1,67 @@
+compiler: gcc
+JPEG files tested: 404  (generated: 400, other: 4)
+SSE2 differs from scalar: 56  (generated: 56, other: 0)
+max per-channel difference over all differing files: 255
+per-file max difference: median 255, 90th pct 255, files with max<=1: 0, max<=4: 0, max>16: 56
+fraction of bytes that differ inside a differing file: median 0.1739, max 0.8030
+shape/status differences (size, channels or fail/ok differs): 0
+files where the scalar build aborts on signed overflow (UB): 13; of those, files that also differ SSE2 vs scalar: 11
+cross-check vs interop_jpeg_sse2.txt: logged 56, ours 56, in both 56, only logged [], only ours []
+
+per-file (name, max diff, fraction bytes differing, scalar-UB-abort rc):
+build/stb_image/gen_corpus/jpeg/gen_0002.jpg 255 0.6118 0 
+build/stb_image/gen_corpus/jpeg/gen_0012.jpg 255 0.1 0 
+build/stb_image/gen_corpus/jpeg/gen_0013.jpg 253 0.047 0 
+build/stb_image/gen_corpus/jpeg/gen_0014.jpg 247 0.0545 0 
+build/stb_image/gen_corpus/jpeg/gen_0019.jpg 255 0.3641 0 
+build/stb_image/gen_corpus/jpeg/gen_0021.jpg 255 0.6821 1 
+build/stb_image/gen_corpus/jpeg/gen_0035.jpg 255 0.803 1 
+build/stb_image/gen_corpus/jpeg/gen_0039.jpg 250 0.0769 0 
+build/stb_image/gen_corpus/jpeg/gen_0042.jpg 255 0.4121 0 
+build/stb_image/gen_corpus/jpeg/gen_0045.jpg 255 0.682 1 
+build/stb_image/gen_corpus/jpeg/gen_0049.jpg 255 0.125 0 
+build/stb_image/gen_corpus/jpeg/gen_0054.jpg 255 0.2829 0 
+build/stb_image/gen_corpus/jpeg/gen_0068.jpg 255 0.1765 0 
+build/stb_image/gen_corpus/jpeg/gen_0071.jpg 46 0.0147 0 
+build/stb_image/gen_corpus/jpeg/gen_0074.jpg 255 0.7326 1 
+build/stb_image/gen_corpus/jpeg/gen_0085.jpg 255 0.4585 1 
+build/stb_image/gen_corpus/jpeg/gen_0098.jpg 255 0.1429 1 
+build/stb_image/gen_corpus/jpeg/gen_0116.jpg 255 0.0303 0 
+build/stb_image/gen_corpus/jpeg/gen_0123.jpg 255 0.1239 0 
+build/stb_image/gen_corpus/jpeg/gen_0124.jpg 255 0.0714 0 
+build/stb_image/gen_corpus/jpeg/gen_0139.jpg 255 0.1854 0 
+build/stb_image/gen_corpus/jpeg/gen_0144.jpg 255 0.0137 0 
+build/stb_image/gen_corpus/jpeg/gen_0147.jpg 255 0.3931 1 
+build/stb_image/gen_corpus/jpeg/gen_0156.jpg 255 0.1024 0 
+build/stb_image/gen_corpus/jpeg/gen_0159.jpg 255 0.0236 0 
+build/stb_image/gen_corpus/jpeg/gen_0166.jpg 255 0.3652 0 
+build/stb_image/gen_corpus/jpeg/gen_0167.jpg 255 0.0473 0 
+build/stb_image/gen_corpus/jpeg/gen_0169.jpg 255 0.1905 0 
+build/stb_image/gen_corpus/jpeg/gen_0173.jpg 255 0.0289 0 
+build/stb_image/gen_corpus/jpeg/gen_0174.jpg 255 0.0053 0 
+build/stb_image/gen_corpus/jpeg/gen_0193.jpg 255 0.0224 0 
+build/stb_image/gen_corpus/jpeg/gen_0195.jpg 255 0.0403 0 
+build/stb_image/gen_corpus/jpeg/gen_0196.jpg 255 0.3216 0 
+build/stb_image/gen_corpus/jpeg/gen_0205.jpg 255 0.0889 0 
+build/stb_image/gen_corpus/jpeg/gen_0213.jpg 255 0.3968 0 
+build/stb_image/gen_corpus/jpeg/gen_0219.jpg 255 0.75 1 
+build/stb_image/gen_corpus/jpeg/gen_0224.jpg 255 0.0565 0 
+build/stb_image/gen_corpus/jpeg/gen_0225.jpg 255 0.1087 0 
+build/stb_image/gen_corpus/jpeg/gen_0226.jpg 62 0.004 0 
+build/stb_image/gen_corpus/jpeg/gen_0232.jpg 255 0.2121 0 
+build/stb_image/gen_corpus/jpeg/gen_0237.jpg 255 0.752 1 
+build/stb_image/gen_corpus/jpeg/gen_0238.jpg 255 0.2238 0 
+build/stb_image/gen_corpus/jpeg/gen_0239.jpg 255 0.1739 0 
+build/stb_image/gen_corpus/jpeg/gen_0244.jpg 255 0.0667 0 
+build/stb_image/gen_corpus/jpeg/gen_0256.jpg 255 0.2534 0 
+build/stb_image/gen_corpus/jpeg/gen_0261.jpg 255 0.2152 0 
+build/stb_image/gen_corpus/jpeg/gen_0276.jpg 255 0.2502 0 
+build/stb_image/gen_corpus/jpeg/gen_0288.jpg 255 0.4948 1 
+build/stb_image/gen_corpus/jpeg/gen_0335.jpg 255 0.0072 0 
+build/stb_image/gen_corpus/jpeg/gen_0343.jpg 255 0.0707 0 
+build/stb_image/gen_corpus/jpeg/gen_0346.jpg 255 0.1429 0 
+build/stb_image/gen_corpus/jpeg/gen_0350.jpg 255 0.1939 0 
+build/stb_image/gen_corpus/jpeg/gen_0385.jpg 255 0.0095 0 
+build/stb_image/gen_corpus/jpeg/gen_0386.jpg 255 0.7442 1 
+build/stb_image/gen_corpus/jpeg/gen_0392.jpg 255 0.2214 0 
+build/stb_image/gen_corpus/jpeg/gen_0399.jpg 255 0.0404 0 

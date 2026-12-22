@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/info.rs
++++ replace == with != in bmp_parse_header
+@@ -84,17 +84,17 @@
+     if hsz != 12 {
+         let compress = ctx.get32le() as i32;
+         if compress == 1 || compress == 2 {
+             return ctx.fail("BMP RLE");
+         }
+         if compress >= 4 {
+             return ctx.fail("BMP JPEG/PNG"); // this includes PNG/JPEG modes
+         }
+-        if compress == 3 && info.bpp != 16 && info.bpp != 32 {
++        if compress != /* ~ changed by cargo-mutants ~ */ 3 && info.bpp != 16 && info.bpp != 32 {
+             return ctx.fail("bad BMP"); // bitfields requires 16 or 32 bits/pixel
+         }
+         ctx.get32le(); // discard sizeof
+         ctx.get32le(); // discard hres
+         ctx.get32le(); // discard vres
+         ctx.get32le(); // discard colorsused
+         ctx.get32le(); // discard max important
+         if hsz == 40 || hsz == 56 {

@@ -1,0 +1,4 @@
+== ctx (Core) 0.1s
+family        cases   compared unsupported DIVERG  c_crash uninit_dep  PANIC
+internal      20000      20000           0      0        0     0/1248      0
+total 0.1s  OK: zero divergences, zero Rust panics

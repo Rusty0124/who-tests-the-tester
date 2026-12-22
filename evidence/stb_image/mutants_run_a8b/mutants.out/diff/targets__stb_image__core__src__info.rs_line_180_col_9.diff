@@ -1,0 +1,27 @@
+--- targets/stb_image/core/src/info.rs
++++ delete match arm 16 in tga_get_comp
+@@ -172,23 +172,17 @@
+ 
+ // ------------------------------------------------------------------ TGA
+ 
+ /// `stbi__tga_get_comp`: (components, is_rgb16)
+ pub(crate) fn tga_get_comp(bits_per_pixel: i32, is_grey: bool) -> (i32, bool) {
+     // only RGB or RGBA (incl. 16bit) or grey allowed
+     match bits_per_pixel {
+         8 => (1, false),
+-        16 => {
+-            if is_grey {
+-                (2, false)
+-            } else {
+-                (3, true)
+-            }
+-        }
++         /* ~ changed by cargo-mutants ~ */
+         15 => (3, true),
+         24 | 32 => (bits_per_pixel / 8, false),
+         _ => (0, false),
+     }
+ }
+ 
+ /// `stbi__tga_info`
+ pub(crate) fn tga_info(ctx: &mut Ctx) -> bool {

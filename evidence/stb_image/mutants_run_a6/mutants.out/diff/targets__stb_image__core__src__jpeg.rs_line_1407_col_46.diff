@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ delete ! in jpeg_load
+@@ -1399,17 +1399,17 @@
+     let n = if req_comp != 0 {
+         req_comp
+     } else if img_n >= 3 {
+         3
+     } else {
+         1
+     } as usize;
+     let is_rgb = img_n == 3 && (z.rgb == 3 || (z.app14_color_transform == 0 && !z.jfif));
+-    let decode_n = if img_n == 3 && n < 3 && !is_rgb {
++    let decode_n = if img_n == 3 && n < 3 &&  /* ~ changed by cargo-mutants ~ */is_rgb {
+         1
+     } else {
+         img_n as usize
+     };
+     if decode_n == 0 {
+         return Err(Failed);
+     }
+     let (img_x, img_y) = (ctx.img_x as usize, ctx.img_y as usize);

@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace * with / in jpeg_load
+@@ -1549,17 +1549,17 @@
+                 if n == 2 {
+                     out[i * n + 1] = 255; // (C writes it for n==1 too, but the next pixel overwrites it)
+                 }
+             }
+         } else if img_n == 4 && z.app14_color_transform == 2 {
+             for i in 0..img_x {
+                 out[i * n] = blinn_8x8(255 - cout(0, i), cout(3, i));
+                 if n == 2 {
+-                    out[i * n + 1] = 255;
++                    out[i / /* ~ changed by cargo-mutants ~ */ n + 1] = 255;
+                 }
+             }
+         } else if n == 1 {
+             for i in 0..img_x {
+                 out[i] = cout(0, i);
+             }
+         } else {
+             for i in 0..img_x {

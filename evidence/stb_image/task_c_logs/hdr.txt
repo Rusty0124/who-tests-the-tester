@@ -1,0 +1,4 @@
+== hdr (Core) 0.2s
+family        cases   compared unsupported DIVERG  c_crash uninit_dep  PANIC
+internal       8014       8014           0      0        0      0/500      0
+total 0.2s  OK: zero divergences, zero Rust panics

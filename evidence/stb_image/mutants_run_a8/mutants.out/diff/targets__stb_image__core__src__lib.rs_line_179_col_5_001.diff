@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/lib.rs
++++ replace info -> bool with false
+@@ -171,17 +171,17 @@
+     if info::tga_info(ctx) {
+         return true;
+     }
+     ctx.fail::<()>("unknown image type").is_ok()
+ }
+ 
+ /// `stbi__info_main`; results in `ctx.out`.
+ pub fn info(ctx: &mut Ctx) -> bool {
+-    info_main(ctx)
++    false /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ /// `stbi__is_16_main`
+ pub fn is_16bit(ctx: &mut Ctx) -> bool {
+     png::png_is16(ctx) || info::psd_is16(ctx) || info::pnm_is16(ctx)
+ }
+ 
+ /// `stbi__hdr_test` on a fresh context (`stbi_is_hdr_*`)

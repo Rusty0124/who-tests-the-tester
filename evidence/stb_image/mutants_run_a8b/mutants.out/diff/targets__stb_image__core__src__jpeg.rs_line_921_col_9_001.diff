@@ -1,0 +1,29 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace Jpeg::prog_block -> Res<()> with Res::from_iter([()])
+@@ -913,25 +913,17 @@
+             }
+             self.reset();
+         }
+         false
+     }
+ 
+     /// decode one progressive block in place (the block is moved out while decoded: the decoder borrows `self`)
+     fn prog_block(&mut self, ctx: &mut Ctx, n: usize, off: usize, dc_only: bool) -> Res<()> {
+-        let mut blk = [0i16; 64];
+-        blk.copy_from_slice(&self.img_comp[n].coeff[off..off + 64]);
+-        let r = if dc_only || self.spec_start == 0 {
+-            self.decode_block_prog_dc(ctx, &mut blk, n)
+-        } else {
+-            self.decode_block_prog_ac(ctx, &mut blk, n)
+-        };
+-        self.img_comp[n].coeff[off..off + 64].copy_from_slice(&blk);
+-        r
++        Res::from_iter([()]) /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     /// `stbi__parse_entropy_coded_data`
+     fn parse_entropy_coded_data(&mut self, ctx: &mut Ctx) -> Res<()> {
+         self.reset();
+         if !self.progressive {
+             let mut data = [0i16; 64];
+             if self.scan_n == 1 {

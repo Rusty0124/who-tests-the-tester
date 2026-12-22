@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ delete ! in jpeg_load
+@@ -1398,17 +1398,17 @@
+     // determine actual number of components to generate
+     let n = if req_comp != 0 {
+         req_comp
+     } else if img_n >= 3 {
+         3
+     } else {
+         1
+     } as usize;
+-    let is_rgb = img_n == 3 && (z.rgb == 3 || (z.app14_color_transform == 0 && !z.jfif));
++    let is_rgb = img_n == 3 && (z.rgb == 3 || (z.app14_color_transform == 0 &&  /* ~ changed by cargo-mutants ~ */z.jfif));
+     let decode_n = if img_n == 3 && n < 3 && !is_rgb {
+         1
+     } else {
+         img_n as usize
+     };
+     if decode_n == 0 {
+         return Err(Failed);
+     }

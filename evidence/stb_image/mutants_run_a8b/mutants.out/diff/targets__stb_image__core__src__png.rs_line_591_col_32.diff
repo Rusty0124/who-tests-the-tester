@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/png.rs
++++ replace != with == in parse_png_file
+@@ -583,17 +583,17 @@
+                     palette[i * 4 + 2] = ctx.get8();
+                     palette[i * 4 + 3] = 255;
+                 }
+             }
+             t if t == png_type(b't', b'R', b'N', b'S') => {
+                 if first {
+                     return ctx.fail("first not IHDR");
+                 }
+-                if idata_limit != 0 {
++                if idata_limit == /* ~ changed by cargo-mutants ~ */ 0 {
+                     return ctx.fail("tRNS after IDAT");
+                 }
+                 if pal_img_n != 0 {
+                     if scan == Scan::Header {
+                         ctx.img_n = 4;
+                         return Ok(());
+                     }
+                     if pal_len == 0 {

@@ -1,0 +1,114 @@
+
+*** targets/stb_image/core/src/jpeg.rs:605:27: replace < with <= in Jpeg::get_bits
+
+*** mutation diff:
+--- targets/stb_image/core/src/jpeg.rs
++++ replace < with <= in Jpeg::get_bits
+@@ -597,17 +597,17 @@
+         self.code_buffer = k & !BMASK[n];
+         k &= BMASK[n];
+         self.code_bits -= n as i32;
+         (k as i32).wrapping_add(JBIAS[n] & (sgn - 1))
+     }
+ 
+     /// `stbi__jpeg_get_bits`
+     fn get_bits(&mut self, ctx: &mut Ctx, n: usize) -> i32 {
+-        if self.code_bits < n as i32 {
++        if self.code_bits <= /* ~ changed by cargo-mutants ~ */ n as i32 {
+             self.grow_buffer(ctx);
+         }
+         if self.code_bits < n as i32 {
+             return 0;
+         }
+         let mut k = self.code_buffer.rotate_left(n as u32);
+         self.code_buffer = k & !BMASK[n];
+         k &= BMASK[n];
+
+
+*** /home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo test --no-run --profile=fastcheck --verbose --package=stb_image-core@0.1.0 --package=stb_image-harness@0.1.0
+       Dirty stb_image-core v0.1.0 (/tmp/cargo-mutants-overnight-rust-2-clone-Hg6gYJ.tmp/targets/stb_image/core): couldn't read metadata for file `target/fastcheck/deps/libstb_image_core-1cd49660f99cb15f.rlib`
+   Compiling stb_image-core v0.1.0 (/tmp/cargo-mutants-overnight-rust-2-clone-Hg6gYJ.tmp/targets/stb_image/core)
+       Fresh adler2 v2.0.1
+       Fresh c2r-diff v0.1.0 (/tmp/cargo-mutants-overnight-rust-2-clone-Hg6gYJ.tmp/c2r-diff)
+     Running `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=eb76571cfc81cac2 -C extra-filename=-1cd49660f99cb15f --out-dir /tmp/cargo-mutants-overnight-rust-2-clone-Hg6gYJ.tmp/target/fastcheck/deps -L dependency=/tmp/cargo-mutants-overnight-rust-2-clone-Hg6gYJ.tmp/target/fastcheck/deps`
+       Fresh miniz_oxide v0.8.9
+     Running `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=9900769cc9272eb7 -C extra-filename=-81619112cd17da4f --out-dir /tmp/cargo-mutants-overnight-rust-2-clone-Hg6gYJ.tmp/target/fastcheck/deps -L dependency=/tmp/cargo-mutants-overnight-rust-2-clone-Hg6gYJ.tmp/target/fastcheck/deps`
+
+thread 'main' (2143705) panicked at /rustc-dev/b940084d7eb6a299eb4bfeb8e34901bc051e7ac4/compiler/rustc_interface/src/util.rs:183:14:
+called `Result::unwrap()` on an `Err` value: Os { code: 11, kind: WouldBlock, message: "Resource temporarily unavailable" }
+stack backtrace:
+   0:     0x7f53e871f4a6 - <<std[c29fa2d9dbea2b0e]::sys::backtrace::BacktraceLock>::print::DisplayBacktrace as core[a9090a07a7fa7517]::fmt::Display>::fmt
+   1:     0x7f53e8e0bb4f - core[a9090a07a7fa7517]::fmt::write
+   2:     0x7f53ea3377ac - <std[c29fa2d9dbea2b0e]::sys::stdio::unix::Stderr as core[a9090a07a7fa7517]::io::write::Write>::write_fmt
+   3:     0x7f53e86f290a - std[c29fa2d9dbea2b0e]::panicking::default_hook::{closure#0}
+   4:     0x7f53e8713753 - std[c29fa2d9dbea2b0e]::panicking::default_hook
+   5:     0x7f53e768a66a - std[c29fa2d9dbea2b0e]::panicking::update_hook::<alloc[12ca63220423dfc2]::boxed::Box<rustc_driver_impl[ae84541ad324aac4]::install_ice_hook::{closure#1}>>::{closure#0}
+   6:     0x7f53e8713bf2 - std[c29fa2d9dbea2b0e]::panicking::panic_with_hook
+   7:     0x7f53e86f29c2 - std[c29fa2d9dbea2b0e]::panicking::panic_handler::{closure#0}
+   8:     0x7f53e86ea639 - std[c29fa2d9dbea2b0e]::sys::backtrace::__rust_end_short_backtrace::<std[c29fa2d9dbea2b0e]::panicking::panic_handler::{closure#0}, !>
+   9:     0x7f53e86f43cd - __rustc[9d087a5ab36ea756]::rust_begin_unwind
+  10:     0x7f53e4adc66c - core[a9090a07a7fa7517]::panicking::panic_fmt
+  11:     0x7f53e4b223d2 - core[a9090a07a7fa7517]::result::unwrap_failed
+  12:     0x7f53ea07f64e - rustc_driver_impl[ae84541ad324aac4]::run_compiler
+  13:     0x7f53ea081e46 - rustc_driver_impl[ae84541ad324aac4]::main
+  14:     0x55acf153fe83 - std[c29fa2d9dbea2b0e]::sys::backtrace::__rust_begin_short_backtrace::<fn() -> std[c29fa2d9dbea2b0e]::process::ExitCode, std[c29fa2d9dbea2b0e]::process::ExitCode>
+  15:     0x55acf153fe79 - <std[c29fa2d9dbea2b0e]::rt::lang_start<std[c29fa2d9dbea2b0e]::process::ExitCode>::{closure#0} as core[a9090a07a7fa7517]::ops::function::FnOnce<()>>::call_once::{shim:vtable#0}
+  16:     0x7f53ea1646cc - std[c29fa2d9dbea2b0e]::rt::lang_start_internal
+  17:     0x55acf157b887 - main
+  18:     0x7f53e3427c8e - <unknown>
+  19:     0x7f53e3427dcb - __libc_start_main
+  20:     0x55acf157b796 - <unknown>
+  21:                0x0 - <unknown>
+
+error: the compiler unexpectedly panicked. This is a bug
+
+note: we would appreciate a bug report: https://github.com/rust-lang/rust/issues/new?labels=C-bug%2C+I-ICE%2C+T-compiler&template=ice.md
+
+note: rustc 1.99.0 (b940084d7 2026-09-28) running on x86_64-unknown-linux-gnu
+
+note: compiler flags: --crate-type lib -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on
+
+note: some of the compiler flags provided by cargo are hidden
+
+query stack during panic:
+end of query stack
+error: could not compile `stb_image-core` (lib)
+
+Caused by:
+  process didn't exit successfully: `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=eb76571cfc81cac2 -C extra-filename=-1cd49660f99cb15f --out-dir /tmp/cargo-mutants-overnight-rust-2-clone-Hg6gYJ.tmp/target/fastcheck/deps -L dependency=/tmp/cargo-mutants-overnight-rust-2-clone-Hg6gYJ.tmp/target/fastcheck/deps` (exit status: 101)
+warning: build failed, waiting for other jobs to finish...
+error: linking with `cc` failed: exit status: 1
+  |
+  = note:  "cc" "-m64" "/tmp/cargo-mutants-overnight-rust-2-clone-Hg6gYJ.tmp/target/fastcheck/deps/rustcvn6AwY/symbols.o" "<2 object files omitted>" "-Wl,--as-needed" "-Wl,-Bstatic" "<sysroot>/lib/rustlib/x86_64-unknown-linux-gnu/lib/{libtest-*,libgetopts-*,librustc_std_workspace_std-*,libstd-*,libpanic_unwind-*,libobject-*,libmemchr-*,libaddr2line-*,libgimli-*,libcfg_if-*,librustc_demangle-*,libstd_detect-*,libhashbrown-*,librustc_std_workspace_alloc-*,libminiz_oxide-*,libadler2-*,libunwind-*,liblibc-*,librustc_std_workspace_core-*,liballoc-*,libcore-*,libcompiler_builtins-*}.rlib" "-Wl,-Bdynamic" "-lgcc_s" "-lutil" "-lrt" "-lpthread" "-lm" "-ldl" "-lc" "-L" "/tmp/cargo-mutants-overnight-rust-2-clone-Hg6gYJ.tmp/target/fastcheck/deps/rustcvn6AwY/raw-dylibs" "-B<sysroot>/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld" "-fuse-ld=lld" "-Wl,--eh-frame-hdr" "-Wl,-z,noexecstack" "-L" "<sysroot>/lib/rustlib/x86_64-unknown-linux-gnu/lib" "-o" "/tmp/cargo-mutants-overnight-rust-2-clone-Hg6gYJ.tmp/target/fastcheck/deps/stb_image_core-81619112cd17da4f" "-Wl,--gc-sections" "-pie" "-Wl,-z,relro,-z,now" "-Wl,-O1" "-nodefaultlibs"
+  = note: some arguments are omitted. use `--verbose` to show all linker arguments
+  = note: terminate called after throwing an instance of 'std::system_error'
+            what():  Resource temporarily unavailable
+          PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace and instructions to reproduce the bug.
+          Stack dump without symbol names (ensure you have llvm-symbolizer in your PATH or set the environment var `LLVM_SYMBOLIZER_PATH` to point to it):
+          0  libLLVM.so.23.1-rust-1.99.0-stable 0x00007f3735b3a39a llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) + 42
+          1  libLLVM.so.23.1-rust-1.99.0-stable 0x00007f3735b3ad1d
+          2  libc.so.6                          0x00007f372f444cb0
+          3  libc.so.6                          0x00007f372f4af22b pthread_kill + 315
+          4  libc.so.6                          0x00007f372f444b88 gsignal + 24
+          5  libc.so.6                          0x00007f372f4257a7 abort + 39
+          6  libLLVM.so.23.1-rust-1.99.0-stable 0x00007f37359d2815 __gnu_cxx::__verbose_terminate_handler() + 245
+          7  libLLVM.so.23.1-rust-1.99.0-stable 0x00007f37359d1f76 __cxxabiv1::__terminate(void (*)()) + 6
+          8  libLLVM.so.23.1-rust-1.99.0-stable 0x00007f37359d1fe1
+          9  libLLVM.so.23.1-rust-1.99.0-stable 0x00007f37359d2135
+          10 libLLVM.so.23.1-rust-1.99.0-stable 0x00007f3734eb5265 std::__throw_system_error(int) + 129
+          11 libLLVM.so.23.1-rust-1.99.0-stable 0x00007f3735a51599
+          12 libLLVM.so.23.1-rust-1.99.0-stable 0x00007f3735ae08bc
+          13 libLLVM.so.23.1-rust-1.99.0-stable 0x00007f3735ae04cf
+          14 libLLVM.so.23.1-rust-1.99.0-stable 0x00007f3735a51300
+          15 libc.so.6                          0x00007f372f4acef1
+          16 libc.so.6                          0x00007f372f54c05c
+          collect2: fatal error: ld terminated with signal 6 [Aborted], core dumped
+          compilation terminated.
+          
+
+error: could not compile `stb_image-core` (lib test) due to 1 previous error
+
+Caused by:
+  process didn't exit successfully: `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=9900769cc9272eb7 -C extra-filename=-81619112cd17da4f --out-dir /tmp/cargo-mutants-overnight-rust-2-clone-Hg6gYJ.tmp/target/fastcheck/deps -L dependency=/tmp/cargo-mutants-overnight-rust-2-clone-Hg6gYJ.tmp/target/fastcheck/deps` (exit status: 1)
+
+*** result: Failure(101)

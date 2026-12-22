@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/png.rs
++++ replace + with * in png_type
+@@ -461,17 +461,17 @@
+         if ctx.get8() != s {
+             return ctx.fail("bad png sig");
+         }
+     }
+     Ok(())
+ }
+ 
+ const fn png_type(a: u8, b: u8, c: u8, d: u8) -> u32 {
+-    ((a as u32) << 24) + ((b as u32) << 16) + ((c as u32) << 8) + d as u32
++    ((a as u32) << 24) + ((b as u32) << 16) * /* ~ changed by cargo-mutants ~ */ ((c as u32) << 8) + d as u32
+ }
+ 
+ pub(crate) struct PngState {
+     pub depth: i32,
+     pub out: Option<Samples>,
+ }
+ 
+ /// `stbi__parse_png_file`

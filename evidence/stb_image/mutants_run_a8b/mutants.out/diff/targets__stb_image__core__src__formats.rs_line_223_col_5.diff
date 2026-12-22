@@ -1,0 +1,14 @@
+--- targets/stb_image/core/src/formats.rs
++++ replace png_test_pub -> bool with true
+@@ -215,10 +215,10 @@
+ }
+ 
+ /// Loader for a family that is not translated yet.
+ pub(crate) fn load_untranslated<T>(ctx: &mut Ctx, _family: Family) -> Res<T> {
+     ctx.fail("not translated")
+ }
+ 
+ pub(crate) fn png_test_pub(ctx: &mut Ctx) -> bool {
+-    crate::png::png_test(ctx)
++    true /* ~ changed by cargo-mutants ~ */
+ }

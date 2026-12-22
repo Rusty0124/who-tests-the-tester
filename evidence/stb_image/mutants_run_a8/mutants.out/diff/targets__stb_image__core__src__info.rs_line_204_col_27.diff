@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/info.rs
++++ replace != with == in tga_info
+@@ -196,17 +196,17 @@
+     let tga_colormap_type = ctx.get8() as i32; // colormap type
+     if tga_colormap_type > 1 {
+         ctx.rewind();
+         return false; // only RGB or indexed allowed
+     }
+     let tga_image_type = ctx.get8() as i32; // image type
+     let tga_colormap_bpp = if tga_colormap_type == 1 {
+         // colormapped (paletted) image
+-        if tga_image_type != 1 && tga_image_type != 9 {
++        if tga_image_type == /* ~ changed by cargo-mutants ~ */ 1 && tga_image_type != 9 {
+             ctx.rewind();
+             return false;
+         }
+         ctx.skip(4); // skip index of first colormap entry and number of entries
+         let sz = ctx.get8() as i32; // check bits per palette color entry
+         if !matches!(sz, 8 | 15 | 16 | 24 | 32) {
+             ctx.rewind();
+             return false;

@@ -1,0 +1,77 @@
+
+*** targets/stb_image/core/src/ctx.rs:130:9: replace Ctx<'a>::from_callbacks -> Ctx<'a> with Default::default()
+
+*** mutation diff:
+--- targets/stb_image/core/src/ctx.rs
++++ replace Ctx<'a>::from_callbacks -> Ctx<'a> with Default::default()
+@@ -122,36 +122,17 @@
+             pos: 0,
+             end: data.len(),
+             orig_end: data.len(),
+         }
+     }
+ 
+     /// `stbi__start_callbacks` (performs the first buffer refill, like C).
+     pub fn from_callbacks(src: &'a mut dyn ByteSource, cfg: Config) -> Ctx<'a> {
+-        let mut c = Ctx {
+-            img_x: 0,
+-            img_y: 0,
+-            img_n: 0,
+-            img_out_n: 0,
+-            cfg,
+-            reason: None,
+-            out: OutParams::default(),
+-            mem: &[],
+-            src: Some(src),
+-            buf: [0; BUFLEN],
+-            read_from_callbacks: true,
+-            callback_already_read: 0,
+-            pos: 0,
+-            end: 0,
+-            orig_end: 0,
+-        };
+-        c.refill_buffer();
+-        c.orig_end = c.end;
+-        c
++        Default::default() /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     /// Record a failure reason (`stbi__err`).
+     #[inline]
+     pub fn err(&mut self, msg: &'static str) {
+         self.reason = Some(Reason::Msg(msg));
+     }
+ 
+
+
+*** /home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo test --no-run --profile=fastcheck --verbose --package=stb_image-core@0.1.0 --package=stb_image-harness@0.1.0
+       Dirty stb_image-core v0.1.0 (/tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/targets/stb_image/core): couldn't read metadata for file `target/fastcheck/deps/libstb_image_core-92fcb1fe14b63d93.rlib`
+   Compiling stb_image-core v0.1.0 (/tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/targets/stb_image/core)
+       Fresh adler2 v2.0.1
+     Running `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=40718dad436ea477 -C extra-filename=-92fcb1fe14b63d93 --out-dir /tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/deps -C incremental=/tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/incremental -L dependency=/tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/deps`
+       Fresh miniz_oxide v0.8.9
+     Running `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=c424a3b506bb6194 -C extra-filename=-d27704e5d823bb86 --out-dir /tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/deps -C incremental=/tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/incremental -L dependency=/tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/deps`
+error[E0277]: the trait bound `Ctx<'a>: Default` is not satisfied
+   --> targets/stb_image/core/src/ctx.rs:130:9
+    |
+130 |         Default::default() /* ~ changed by cargo-mutants ~ */
+    |         ^^^^^^^^^^^^^^^^^^ unsatisfied trait bound
+    |
+help: the trait `Default` is not implemented for `Ctx<'a>`
+   --> targets/stb_image/core/src/ctx.rs:86:1
+    |
+ 86 | pub struct Ctx<'a> {
+    | ^^^^^^^^^^^^^^^^^^
+
+For more information about this error, try `rustc --explain E0277`.
+error: could not compile `stb_image-core` (lib) due to 1 previous error
+
+Caused by:
+  process didn't exit successfully: `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=40718dad436ea477 -C extra-filename=-92fcb1fe14b63d93 --out-dir /tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/deps -C incremental=/tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/incremental -L dependency=/tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/deps` (exit status: 1)
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `stb_image-core` (lib test) due to 1 previous error
+
+Caused by:
+  process didn't exit successfully: `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=c424a3b506bb6194 -C extra-filename=-d27704e5d823bb86 --out-dir /tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/deps -C incremental=/tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/incremental -L dependency=/tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/deps` (exit status: 1)
+
+*** result: Failure(101)

@@ -1,0 +1,31 @@
+--- targets/stb_image/core/src/info.rs
++++ replace gif_info -> bool with false
+@@ -396,27 +396,17 @@
+         return ctx.fail("too large");
+     }
+     ctx.out.comp = Some(4); // can't actually tell whether it's 3 or 4 until we parse the comments
+     Ok((w, h))
+ }
+ 
+ /// `stbi__gif_info`
+ pub(crate) fn gif_info(ctx: &mut Ctx) -> bool {
+-    match gif_header_info(ctx) {
+-        Ok((w, h)) => {
+-            ctx.out.x = Some(w);
+-            ctx.out.y = Some(h);
+-            true
+-        }
+-        Err(Failed) => {
+-            ctx.rewind();
+-            false
+-        }
+-    }
++    false /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ // ------------------------------------------------------------------ HDR
+ 
+ const HDR_BUFLEN: usize = 1024;
+ 
+ /// `stbi__hdr_gettoken`
+ pub(crate) fn hdr_gettoken(ctx: &mut Ctx) -> Vec<u8> {

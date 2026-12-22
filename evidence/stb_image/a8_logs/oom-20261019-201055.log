@@ -1,0 +1,11 @@
+== a8 oom 20261019-201055 ==
+head: c1f6472 a8.sh: re-attest existing corpus/OOM evidence instead of stopping
+oom: reusing existing evidence/stb_image/oom_replay_a8b.jsonl (verify-only; move it aside for a fresh replay)
+grep: warning: stray \ before "
+grep: warning: stray \ before "
+aggregate: {"run":"oom-replay","cmd":"corpus","subject":"Core","family":"unknown","seed":1,"cases":84,"compared":6,"unsupported":78,"divergences":0,"c_crash":0,"c_timeout":0,"c_uninit":0,"uninit_dep":0,"pattern_sampled":0,"rust_panic":0,"rust_clean_after_c_crash":0,"secs":0.0}
+grep: warning: stray \ before "
+grep: warning: stray \ before "
+sample: 
+criterion 4: not reproduced outside the fuzzer (C and Rust agree under the cap)
+oom: PASS (evidence/stb_image/a8_logs/oom.9e4cd11dc74f.pass)

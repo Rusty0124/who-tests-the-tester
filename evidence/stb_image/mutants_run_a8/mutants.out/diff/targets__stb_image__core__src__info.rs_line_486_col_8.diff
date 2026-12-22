@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/info.rs
++++ delete ! in hdr_info
+@@ -478,17 +478,17 @@
+             valid = true;
+         }
+     }
+     if !valid {
+         ctx.rewind();
+         return false;
+     }
+     let token = hdr_gettoken(ctx);
+-    if !token.starts_with(b"-Y ") {
++    if  /* ~ changed by cargo-mutants ~ */token.starts_with(b"-Y ") {
+         ctx.rewind();
+         return false;
+     }
+     let mut t = &token[3..];
+     let (v, used) = strtol10(t);
+     ctx.out.y = Some(v as i32);
+     t = &t[used..];
+     while t.first() == Some(&b' ') {

@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/convert.rs
++++ replace <= with > in addints_valid
+@@ -41,17 +41,17 @@
+ #[allow(dead_code)]
+ pub(crate) fn addints_valid(a: i32, b: i32) -> bool {
+     if (a >= 0) != (b >= 0) {
+         return true;
+     }
+     if a < 0 && b < 0 {
+         return a >= i32::MIN - b;
+     }
+-    a <= i32::MAX - b
++    a > /* ~ changed by cargo-mutants ~ */ i32::MAX - b
+ }
+ 
+ /// `stbi__mul2shorts_valid`
+ #[allow(dead_code)]
+ pub(crate) fn mul2shorts_valid(a: i32, b: i32) -> bool {
+     let (smax, smin) = (i16::MAX as i32, i16::MIN as i32);
+     if b == 0 || b == -1 {
+         return true;

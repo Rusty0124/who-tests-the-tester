@@ -1,0 +1,959 @@
+{
+ "heatshrink": [
+  {
+   "c": "heatshrink_encoder_alloc",
+   "c_file": "heatshrink_encoder.c",
+   "rust": "Encoder::new",
+   "rs_file": "encoder.rs",
+   "rs_name": "new",
+   "proof": null
+  },
+  {
+   "c": "heatshrink_encoder_reset",
+   "c_file": "heatshrink_encoder.c",
+   "rust": "Encoder::reset",
+   "rs_file": "encoder.rs",
+   "rs_name": "reset"
+  },
+  {
+   "c": "heatshrink_encoder_sink",
+   "c_file": "heatshrink_encoder.c",
+   "rust": "Encoder::sink",
+   "rs_file": "encoder.rs",
+   "rs_name": "sink"
+  },
+  {
+   "c": "heatshrink_encoder_poll",
+   "c_file": "heatshrink_encoder.c",
+   "rust": "Encoder::poll",
+   "rs_file": "encoder.rs",
+   "rs_name": "poll"
+  },
+  {
+   "c": "heatshrink_encoder_finish",
+   "c_file": "heatshrink_encoder.c",
+   "rust": "Encoder::finish",
+   "rs_file": "encoder.rs",
+   "rs_name": "finish"
+  },
+  {
+   "c": "st_step_search",
+   "c_file": "heatshrink_encoder.c",
+   "rust": "Encoder::st_step_search",
+   "rs_file": "encoder.rs",
+   "rs_name": "st_step_search"
+  },
+  {
+   "c": "st_yield_tag_bit",
+   "c_file": "heatshrink_encoder.c",
+   "rust": "Encoder::st_yield_tag_bit",
+   "rs_file": "encoder.rs",
+   "rs_name": "st_yield_tag_bit"
+  },
+  {
+   "c": "st_yield_literal",
+   "c_file": "heatshrink_encoder.c",
+   "rust": "Encoder::st_yield_literal",
+   "rs_file": "encoder.rs",
+   "rs_name": "st_yield_literal"
+  },
+  {
+   "c": "st_yield_br_index",
+   "c_file": "heatshrink_encoder.c",
+   "rust": "Encoder::st_yield_br_index",
+   "rs_file": "encoder.rs",
+   "rs_name": "st_yield_br_index"
+  },
+  {
+   "c": "st_yield_br_length",
+   "c_file": "heatshrink_encoder.c",
+   "rust": "Encoder::st_yield_br_length",
+   "rs_file": "encoder.rs",
+   "rs_name": "st_yield_br_length"
+  },
+  {
+   "c": "st_flush_bit_buffer",
+   "c_file": "heatshrink_encoder.c",
+   "rust": "Encoder::st_flush_bit_buffer",
+   "rs_file": "encoder.rs",
+   "rs_name": "st_flush_bit_buffer"
+  },
+  {
+   "c": "do_indexing",
+   "c_file": "heatshrink_encoder.c",
+   "rust": "Encoder::do_indexing",
+   "rs_file": "encoder.rs",
+   "rs_name": "do_indexing"
+  },
+  {
+   "c": "find_longest_match",
+   "c_file": "heatshrink_encoder.c",
+   "rust": "Encoder::find_longest_match",
+   "rs_file": "encoder.rs",
+   "rs_name": "find_longest_match"
+  },
+  {
+   "c": "push_outgoing_bits",
+   "c_file": "heatshrink_encoder.c",
+   "rust": "Encoder::push_outgoing_bits",
+   "rs_file": "encoder.rs",
+   "rs_name": "push_outgoing_bits"
+  },
+  {
+   "c": "push_bits",
+   "c_file": "heatshrink_encoder.c",
+   "rust": "Encoder::push_bits",
+   "rs_file": "encoder.rs",
+   "rs_name": "push_bits"
+  },
+  {
+   "c": "push_literal_byte",
+   "c_file": "heatshrink_encoder.c",
+   "rust": "Encoder::push_literal_byte",
+   "rs_file": "encoder.rs",
+   "rs_name": "push_literal_byte"
+  },
+  {
+   "c": "save_backlog",
+   "c_file": "heatshrink_encoder.c",
+   "rust": "Encoder::save_backlog",
+   "rs_file": "encoder.rs",
+   "rs_name": "save_backlog"
+  },
+  {
+   "c": "heatshrink_decoder_alloc",
+   "c_file": "heatshrink_decoder.c",
+   "rust": "Decoder::new",
+   "rs_file": "decoder.rs",
+   "rs_name": "new"
+  },
+  {
+   "c": "heatshrink_decoder_reset",
+   "c_file": "heatshrink_decoder.c",
+   "rust": "Decoder::reset",
+   "rs_file": "decoder.rs",
+   "rs_name": "reset"
+  },
+  {
+   "c": "heatshrink_decoder_sink",
+   "c_file": "heatshrink_decoder.c",
+   "rust": "Decoder::sink",
+   "rs_file": "decoder.rs",
+   "rs_name": "sink"
+  },
+  {
+   "c": "heatshrink_decoder_poll",
+   "c_file": "heatshrink_decoder.c",
+   "rust": "Decoder::poll",
+   "rs_file": "decoder.rs",
+   "rs_name": "poll"
+  },
+  {
+   "c": "heatshrink_decoder_finish",
+   "c_file": "heatshrink_decoder.c",
+   "rust": "Decoder::finish",
+   "rs_file": "decoder.rs",
+   "rs_name": "finish"
+  },
+  {
+   "c": "st_tag_bit",
+   "c_file": "heatshrink_decoder.c",
+   "rust": "Decoder::st_tag_bit",
+   "rs_file": "decoder.rs",
+   "rs_name": "st_tag_bit"
+  },
+  {
+   "c": "st_yield_literal",
+   "c_file": "heatshrink_decoder.c",
+   "rust": "Decoder::st_yield_literal",
+   "rs_file": "decoder.rs",
+   "rs_name": "st_yield_literal"
+  },
+  {
+   "c": "st_backref_index_msb",
+   "c_file": "heatshrink_decoder.c",
+   "rust": "Decoder::st_backref_index_msb",
+   "rs_file": "decoder.rs",
+   "rs_name": "st_backref_index_msb"
+  },
+  {
+   "c": "st_backref_index_lsb",
+   "c_file": "heatshrink_decoder.c",
+   "rust": "Decoder::st_backref_index_lsb",
+   "rs_file": "decoder.rs",
+   "rs_name": "st_backref_index_lsb"
+  },
+  {
+   "c": "st_backref_count_msb",
+   "c_file": "heatshrink_decoder.c",
+   "rust": "Decoder::st_backref_count_msb",
+   "rs_file": "decoder.rs",
+   "rs_name": "st_backref_count_msb"
+  },
+  {
+   "c": "st_backref_count_lsb",
+   "c_file": "heatshrink_decoder.c",
+   "rust": "Decoder::st_backref_count_lsb",
+   "rs_file": "decoder.rs",
+   "rs_name": "st_backref_count_lsb"
+  },
+  {
+   "c": "st_yield_backref",
+   "c_file": "heatshrink_decoder.c",
+   "rust": "Decoder::st_yield_backref",
+   "rs_file": "decoder.rs",
+   "rs_name": "st_yield_backref"
+  },
+  {
+   "c": "get_bits",
+   "c_file": "heatshrink_decoder.c",
+   "rust": "Decoder::get_bits",
+   "rs_file": "decoder.rs",
+   "rs_name": "get_bits"
+  }
+ ],
+ "cjson": [
+  {
+   "c": "cJSON_GetStringValue",
+   "c_file": "cJSON.c",
+   "rust": "get_string_value",
+   "rs_file": "tree.rs",
+   "rs_name": "get_string_value"
+  },
+  {
+   "c": "cJSON_GetNumberValue",
+   "c_file": "cJSON.c",
+   "rust": "get_number_value",
+   "rs_file": "tree.rs",
+   "rs_name": "get_number_value"
+  },
+  {
+   "c": "case_insensitive_strcmp",
+   "c_file": "cJSON.c",
+   "rust": "case_insensitive_equal",
+   "rs_file": "tree.rs",
+   "rs_name": "case_insensitive_equal"
+  },
+  {
+   "c": "cJSON_strdup",
+   "c_file": "cJSON.c",
+   "rust": "strdup",
+   "rs_file": "tree.rs",
+   "rs_name": "strdup"
+  },
+  {
+   "c": "cJSON_New_Item",
+   "c_file": "cJSON.c",
+   "rust": "new_item",
+   "rs_file": "tree.rs",
+   "rs_name": "new_item"
+  },
+  {
+   "c": "cJSON_Delete",
+   "c_file": "cJSON.c",
+   "rust": "delete",
+   "rs_file": "tree.rs",
+   "rs_name": "delete"
+  },
+  {
+   "c": "parse_number",
+   "c_file": "cJSON.c",
+   "rust": "parse_number",
+   "rs_file": "parse.rs",
+   "rs_name": "parse_number"
+  },
+  {
+   "c": "cJSON_SetNumberHelper",
+   "c_file": "cJSON.c",
+   "rust": "set_number_helper",
+   "rs_file": "tree.rs",
+   "rs_name": "set_number_helper"
+  },
+  {
+   "c": "cJSON_SetValuestring",
+   "c_file": "cJSON.c",
+   "rust": "set_valuestring",
+   "rs_file": "tree.rs",
+   "rs_name": "set_valuestring"
+  },
+  {
+   "c": "ensure",
+   "c_file": "cJSON.c",
+   "rust": "ensure",
+   "rs_file": "print.rs",
+   "rs_name": "ensure"
+  },
+  {
+   "c": "update_offset",
+   "c_file": "cJSON.c",
+   "rust": "update_offset",
+   "rs_file": "print.rs",
+   "rs_name": "update_offset"
+  },
+  {
+   "c": "compare_double",
+   "c_file": "cJSON.c",
+   "rust": "compare_double",
+   "rs_file": "number.rs",
+   "rs_name": "compare_double"
+  },
+  {
+   "c": "print_number",
+   "c_file": "cJSON.c",
+   "rust": "print_number",
+   "rs_file": "print.rs",
+   "rs_name": "print_number"
+  },
+  {
+   "c": "parse_hex4",
+   "c_file": "cJSON.c",
+   "rust": "parse_hex4",
+   "rs_file": "parse.rs",
+   "rs_name": "parse_hex4"
+  },
+  {
+   "c": "utf16_literal_to_utf8",
+   "c_file": "cJSON.c",
+   "rust": "utf16_literal_to_utf8",
+   "rs_file": "parse.rs",
+   "rs_name": "utf16_literal_to_utf8"
+  },
+  {
+   "c": "parse_string",
+   "c_file": "cJSON.c",
+   "rust": "parse_string",
+   "rs_file": "parse.rs",
+   "rs_name": "parse_string"
+  },
+  {
+   "c": "print_string_ptr",
+   "c_file": "cJSON.c",
+   "rust": "print_string_ptr",
+   "rs_file": "print.rs",
+   "rs_name": "print_string_ptr"
+  },
+  {
+   "c": "buffer_skip_whitespace",
+   "c_file": "cJSON.c",
+   "rust": "buffer_skip_whitespace",
+   "rs_file": "parse.rs",
+   "rs_name": "buffer_skip_whitespace"
+  },
+  {
+   "c": "skip_utf8_bom",
+   "c_file": "cJSON.c",
+   "rust": "skip_utf8_bom",
+   "rs_file": "parse.rs",
+   "rs_name": "skip_utf8_bom"
+  },
+  {
+   "c": "cJSON_ParseWithOpts",
+   "c_file": "cJSON.c",
+   "rust": "parse_with_opts",
+   "rs_file": "parse.rs",
+   "rs_name": "parse_with_opts"
+  },
+  {
+   "c": "cJSON_ParseWithLengthOpts",
+   "c_file": "cJSON.c",
+   "rust": "parse_with_length_opts",
+   "rs_file": "parse.rs",
+   "rs_name": "parse_with_length_opts"
+  },
+  {
+   "c": "cJSON_Parse",
+   "c_file": "cJSON.c",
+   "rust": "parse",
+   "rs_file": "parse.rs",
+   "rs_name": "parse"
+  },
+  {
+   "c": "cJSON_ParseWithLength",
+   "c_file": "cJSON.c",
+   "rust": "parse_with_length",
+   "rs_file": "parse.rs",
+   "rs_name": "parse_with_length"
+  },
+  {
+   "c": "print",
+   "c_file": "cJSON.c",
+   "rust": "print",
+   "rs_file": "print.rs",
+   "rs_name": "print"
+  },
+  {
+   "c": "cJSON_Print",
+   "c_file": "cJSON.c",
+   "rust": "print",
+   "rs_file": "print.rs",
+   "rs_name": "print"
+  },
+  {
+   "c": "cJSON_PrintUnformatted",
+   "c_file": "cJSON.c",
+   "rust": "print",
+   "rs_file": "print.rs",
+   "rs_name": "print"
+  },
+  {
+   "c": "cJSON_PrintBuffered",
+   "c_file": "cJSON.c",
+   "rust": "print_buffered",
+   "rs_file": "print.rs",
+   "rs_name": "print_buffered"
+  },
+  {
+   "c": "cJSON_PrintPreallocated",
+   "c_file": "cJSON.c",
+   "rust": "print_preallocated",
+   "rs_file": "print.rs",
+   "rs_name": "print_preallocated"
+  },
+  {
+   "c": "parse_value",
+   "c_file": "cJSON.c",
+   "rust": "parse_value",
+   "rs_file": "parse.rs",
+   "rs_name": "parse_value"
+  },
+  {
+   "c": "print_value",
+   "c_file": "cJSON.c",
+   "rust": "print_value",
+   "rs_file": "print.rs",
+   "rs_name": "print_value"
+  },
+  {
+   "c": "parse_array",
+   "c_file": "cJSON.c",
+   "rust": "parse_array",
+   "rs_file": "parse.rs",
+   "rs_name": "parse_array"
+  },
+  {
+   "c": "print_array",
+   "c_file": "cJSON.c",
+   "rust": "print_array",
+   "rs_file": "print.rs",
+   "rs_name": "print_array"
+  },
+  {
+   "c": "parse_object",
+   "c_file": "cJSON.c",
+   "rust": "parse_object",
+   "rs_file": "parse.rs",
+   "rs_name": "parse_object"
+  },
+  {
+   "c": "print_object",
+   "c_file": "cJSON.c",
+   "rust": "print_object",
+   "rs_file": "print.rs",
+   "rs_name": "print_object"
+  },
+  {
+   "c": "cJSON_GetArraySize",
+   "c_file": "cJSON.c",
+   "rust": "get_array_size",
+   "rs_file": "tree.rs",
+   "rs_name": "get_array_size"
+  },
+  {
+   "c": "get_array_item",
+   "c_file": "cJSON.c",
+   "rust": "get_array_item_idx",
+   "rs_file": "tree.rs",
+   "rs_name": "get_array_item_idx"
+  },
+  {
+   "c": "cJSON_GetArrayItem",
+   "c_file": "cJSON.c",
+   "rust": "get_array_item",
+   "rs_file": "tree.rs",
+   "rs_name": "get_array_item"
+  },
+  {
+   "c": "get_object_item",
+   "c_file": "cJSON.c",
+   "rust": "get_object_item_impl",
+   "rs_file": "tree.rs",
+   "rs_name": "get_object_item_impl"
+  },
+  {
+   "c": "cJSON_GetObjectItem",
+   "c_file": "cJSON.c",
+   "rust": "get_object_item",
+   "rs_file": "tree.rs",
+   "rs_name": "get_object_item"
+  },
+  {
+   "c": "cJSON_GetObjectItemCaseSensitive",
+   "c_file": "cJSON.c",
+   "rust": "get_object_item_case_sensitive",
+   "rs_file": "tree.rs",
+   "rs_name": "get_object_item_case_sensitive"
+  },
+  {
+   "c": "cJSON_HasObjectItem",
+   "c_file": "cJSON.c",
+   "rust": "has_object_item",
+   "rs_file": "tree.rs",
+   "rs_name": "has_object_item"
+  },
+  {
+   "c": "suffix_object",
+   "c_file": "cJSON.c",
+   "rust": "suffix_object",
+   "rs_file": "tree.rs",
+   "rs_name": "suffix_object"
+  },
+  {
+   "c": "create_reference",
+   "c_file": "cJSON.c",
+   "rust": "create_reference",
+   "rs_file": "tree.rs",
+   "rs_name": "create_reference"
+  },
+  {
+   "c": "add_item_to_array",
+   "c_file": "cJSON.c",
+   "rust": "add_item_to_array_impl",
+   "rs_file": "tree.rs",
+   "rs_name": "add_item_to_array_impl"
+  },
+  {
+   "c": "cJSON_AddItemToArray",
+   "c_file": "cJSON.c",
+   "rust": "add_item_to_array",
+   "rs_file": "tree.rs",
+   "rs_name": "add_item_to_array"
+  },
+  {
+   "c": "add_item_to_object",
+   "c_file": "cJSON.c",
+   "rust": "add_item_to_object_impl",
+   "rs_file": "tree.rs",
+   "rs_name": "add_item_to_object_impl"
+  },
+  {
+   "c": "cJSON_AddItemToObject",
+   "c_file": "cJSON.c",
+   "rust": "add_item_to_object",
+   "rs_file": "tree.rs",
+   "rs_name": "add_item_to_object"
+  },
+  {
+   "c": "cJSON_AddItemToObjectCS",
+   "c_file": "cJSON.c",
+   "rust": "add_item_to_object_cs",
+   "rs_file": "tree.rs",
+   "rs_name": "add_item_to_object_cs"
+  },
+  {
+   "c": "cJSON_AddItemReferenceToArray",
+   "c_file": "cJSON.c",
+   "rust": "add_item_reference_to_array",
+   "rs_file": "tree.rs",
+   "rs_name": "add_item_reference_to_array"
+  },
+  {
+   "c": "cJSON_AddItemReferenceToObject",
+   "c_file": "cJSON.c",
+   "rust": "add_item_reference_to_object",
+   "rs_file": "tree.rs",
+   "rs_name": "add_item_reference_to_object"
+  },
+  {
+   "c": "cJSON_AddNullToObject",
+   "c_file": "cJSON.c",
+   "rust": "add_null_to_object",
+   "rs_file": "tree.rs",
+   "rs_name": "add_null_to_object"
+  },
+  {
+   "c": "cJSON_AddTrueToObject",
+   "c_file": "cJSON.c",
+   "rust": "add_true_to_object",
+   "rs_file": "tree.rs",
+   "rs_name": "add_true_to_object"
+  },
+  {
+   "c": "cJSON_AddFalseToObject",
+   "c_file": "cJSON.c",
+   "rust": "add_false_to_object",
+   "rs_file": "tree.rs",
+   "rs_name": "add_false_to_object"
+  },
+  {
+   "c": "cJSON_AddBoolToObject",
+   "c_file": "cJSON.c",
+   "rust": "add_bool_to_object",
+   "rs_file": "tree.rs",
+   "rs_name": "add_bool_to_object"
+  },
+  {
+   "c": "cJSON_AddNumberToObject",
+   "c_file": "cJSON.c",
+   "rust": "add_number_to_object",
+   "rs_file": "tree.rs",
+   "rs_name": "add_number_to_object"
+  },
+  {
+   "c": "cJSON_AddStringToObject",
+   "c_file": "cJSON.c",
+   "rust": "add_string_to_object",
+   "rs_file": "tree.rs",
+   "rs_name": "add_string_to_object"
+  },
+  {
+   "c": "cJSON_AddRawToObject",
+   "c_file": "cJSON.c",
+   "rust": "add_raw_to_object",
+   "rs_file": "tree.rs",
+   "rs_name": "add_raw_to_object"
+  },
+  {
+   "c": "cJSON_AddObjectToObject",
+   "c_file": "cJSON.c",
+   "rust": "add_object_to_object",
+   "rs_file": "tree.rs",
+   "rs_name": "add_object_to_object"
+  },
+  {
+   "c": "cJSON_AddArrayToObject",
+   "c_file": "cJSON.c",
+   "rust": "add_array_to_object",
+   "rs_file": "tree.rs",
+   "rs_name": "add_array_to_object"
+  },
+  {
+   "c": "cJSON_DetachItemViaPointer",
+   "c_file": "cJSON.c",
+   "rust": "detach_item_via_pointer",
+   "rs_file": "tree.rs",
+   "rs_name": "detach_item_via_pointer"
+  },
+  {
+   "c": "cJSON_DetachItemFromArray",
+   "c_file": "cJSON.c",
+   "rust": "detach_item_from_array",
+   "rs_file": "tree.rs",
+   "rs_name": "detach_item_from_array"
+  },
+  {
+   "c": "cJSON_DeleteItemFromArray",
+   "c_file": "cJSON.c",
+   "rust": "delete_item_from_array",
+   "rs_file": "tree.rs",
+   "rs_name": "delete_item_from_array"
+  },
+  {
+   "c": "cJSON_DetachItemFromObject",
+   "c_file": "cJSON.c",
+   "rust": "detach_item_from_object",
+   "rs_file": "tree.rs",
+   "rs_name": "detach_item_from_object"
+  },
+  {
+   "c": "cJSON_DetachItemFromObjectCaseSensitive",
+   "c_file": "cJSON.c",
+   "rust": "detach_item_from_object_case_sensitive",
+   "rs_file": "tree.rs",
+   "rs_name": "detach_item_from_object_case_sensitive"
+  },
+  {
+   "c": "cJSON_DeleteItemFromObject",
+   "c_file": "cJSON.c",
+   "rust": "delete_item_from_object",
+   "rs_file": "tree.rs",
+   "rs_name": "delete_item_from_object"
+  },
+  {
+   "c": "cJSON_DeleteItemFromObjectCaseSensitive",
+   "c_file": "cJSON.c",
+   "rust": "delete_item_from_object_case_sensitive",
+   "rs_file": "tree.rs",
+   "rs_name": "delete_item_from_object_case_sensitive"
+  },
+  {
+   "c": "cJSON_InsertItemInArray",
+   "c_file": "cJSON.c",
+   "rust": "insert_item_in_array",
+   "rs_file": "tree.rs",
+   "rs_name": "insert_item_in_array"
+  },
+  {
+   "c": "cJSON_ReplaceItemViaPointer",
+   "c_file": "cJSON.c",
+   "rust": "replace_item_via_pointer",
+   "rs_file": "tree.rs",
+   "rs_name": "replace_item_via_pointer"
+  },
+  {
+   "c": "cJSON_ReplaceItemInArray",
+   "c_file": "cJSON.c",
+   "rust": "replace_item_in_array",
+   "rs_file": "tree.rs",
+   "rs_name": "replace_item_in_array"
+  },
+  {
+   "c": "replace_item_in_object",
+   "c_file": "cJSON.c",
+   "rust": "replace_item_in_object_impl",
+   "rs_file": "tree.rs",
+   "rs_name": "replace_item_in_object_impl"
+  },
+  {
+   "c": "cJSON_ReplaceItemInObject",
+   "c_file": "cJSON.c",
+   "rust": "replace_item_in_object",
+   "rs_file": "tree.rs",
+   "rs_name": "replace_item_in_object"
+  },
+  {
+   "c": "cJSON_ReplaceItemInObjectCaseSensitive",
+   "c_file": "cJSON.c",
+   "rust": "replace_item_in_object_case_sensitive",
+   "rs_file": "tree.rs",
+   "rs_name": "replace_item_in_object_case_sensitive"
+  },
+  {
+   "c": "cJSON_CreateNull",
+   "c_file": "cJSON.c",
+   "rust": "create_null",
+   "rs_file": "tree.rs",
+   "rs_name": "create_null"
+  },
+  {
+   "c": "cJSON_CreateTrue",
+   "c_file": "cJSON.c",
+   "rust": "create_true",
+   "rs_file": "tree.rs",
+   "rs_name": "create_true"
+  },
+  {
+   "c": "cJSON_CreateFalse",
+   "c_file": "cJSON.c",
+   "rust": "create_false",
+   "rs_file": "tree.rs",
+   "rs_name": "create_false"
+  },
+  {
+   "c": "cJSON_CreateBool",
+   "c_file": "cJSON.c",
+   "rust": "create_bool",
+   "rs_file": "tree.rs",
+   "rs_name": "create_bool"
+  },
+  {
+   "c": "cJSON_CreateNumber",
+   "c_file": "cJSON.c",
+   "rust": "create_number",
+   "rs_file": "tree.rs",
+   "rs_name": "create_number"
+  },
+  {
+   "c": "cJSON_CreateString",
+   "c_file": "cJSON.c",
+   "rust": "create_string",
+   "rs_file": "tree.rs",
+   "rs_name": "create_string"
+  },
+  {
+   "c": "cJSON_CreateStringReference",
+   "c_file": "cJSON.c",
+   "rust": "create_string_reference",
+   "rs_file": "tree.rs",
+   "rs_name": "create_string_reference"
+  },
+  {
+   "c": "cJSON_CreateObjectReference",
+   "c_file": "cJSON.c",
+   "rust": "create_object_reference",
+   "rs_file": "tree.rs",
+   "rs_name": "create_object_reference"
+  },
+  {
+   "c": "cJSON_CreateArrayReference",
+   "c_file": "cJSON.c",
+   "rust": "create_array_reference",
+   "rs_file": "tree.rs",
+   "rs_name": "create_array_reference"
+  },
+  {
+   "c": "cJSON_CreateRaw",
+   "c_file": "cJSON.c",
+   "rust": "create_raw",
+   "rs_file": "tree.rs",
+   "rs_name": "create_raw"
+  },
+  {
+   "c": "cJSON_CreateArray",
+   "c_file": "cJSON.c",
+   "rust": "create_array",
+   "rs_file": "tree.rs",
+   "rs_name": "create_array"
+  },
+  {
+   "c": "cJSON_CreateObject",
+   "c_file": "cJSON.c",
+   "rust": "create_object",
+   "rs_file": "tree.rs",
+   "rs_name": "create_object"
+  },
+  {
+   "c": "cJSON_CreateIntArray",
+   "c_file": "cJSON.c",
+   "rust": "create_int_array",
+   "rs_file": "tree.rs",
+   "rs_name": "create_int_array"
+  },
+  {
+   "c": "cJSON_CreateFloatArray",
+   "c_file": "cJSON.c",
+   "rust": "create_float_array",
+   "rs_file": "tree.rs",
+   "rs_name": "create_float_array"
+  },
+  {
+   "c": "cJSON_CreateDoubleArray",
+   "c_file": "cJSON.c",
+   "rust": "create_double_array",
+   "rs_file": "tree.rs",
+   "rs_name": "create_double_array"
+  },
+  {
+   "c": "cJSON_CreateStringArray",
+   "c_file": "cJSON.c",
+   "rust": "create_string_array",
+   "rs_file": "tree.rs",
+   "rs_name": "create_string_array"
+  },
+  {
+   "c": "cJSON_Duplicate",
+   "c_file": "cJSON.c",
+   "rust": "duplicate",
+   "rs_file": "tree.rs",
+   "rs_name": "duplicate"
+  },
+  {
+   "c": "cJSON_Duplicate_rec",
+   "c_file": "cJSON.c",
+   "rust": "duplicate_rec",
+   "rs_file": "tree.rs",
+   "rs_name": "duplicate_rec"
+  },
+  {
+   "c": "skip_oneline_comment",
+   "c_file": "cJSON.c",
+   "rust": "minify",
+   "rs_file": "minify.rs",
+   "rs_name": "minify"
+  },
+  {
+   "c": "skip_multiline_comment",
+   "c_file": "cJSON.c",
+   "rust": "minify",
+   "rs_file": "minify.rs",
+   "rs_name": "minify"
+  },
+  {
+   "c": "minify_string",
+   "c_file": "cJSON.c",
+   "rust": "minify",
+   "rs_file": "minify.rs",
+   "rs_name": "minify"
+  },
+  {
+   "c": "cJSON_Minify",
+   "c_file": "cJSON.c",
+   "rust": "minify",
+   "rs_file": "minify.rs",
+   "rs_name": "minify"
+  },
+  {
+   "c": "cJSON_IsInvalid",
+   "c_file": "cJSON.c",
+   "rust": "is_invalid",
+   "rs_file": "tree.rs",
+   "rs_name": "is_invalid"
+  },
+  {
+   "c": "cJSON_IsFalse",
+   "c_file": "cJSON.c",
+   "rust": "is_false",
+   "rs_file": "tree.rs",
+   "rs_name": "is_false"
+  },
+  {
+   "c": "cJSON_IsTrue",
+   "c_file": "cJSON.c",
+   "rust": "is_true",
+   "rs_file": "tree.rs",
+   "rs_name": "is_true"
+  },
+  {
+   "c": "cJSON_IsBool",
+   "c_file": "cJSON.c",
+   "rust": "is_bool",
+   "rs_file": "tree.rs",
+   "rs_name": "is_bool"
+  },
+  {
+   "c": "cJSON_IsNull",
+   "c_file": "cJSON.c",
+   "rust": "is_null",
+   "rs_file": "tree.rs",
+   "rs_name": "is_null"
+  },
+  {
+   "c": "cJSON_IsNumber",
+   "c_file": "cJSON.c",
+   "rust": "is_number",
+   "rs_file": "tree.rs",
+   "rs_name": "is_number"
+  },
+  {
+   "c": "cJSON_IsString",
+   "c_file": "cJSON.c",
+   "rust": "is_string",
+   "rs_file": "tree.rs",
+   "rs_name": "is_string"
+  },
+  {
+   "c": "cJSON_IsArray",
+   "c_file": "cJSON.c",
+   "rust": "is_array",
+   "rs_file": "tree.rs",
+   "rs_name": "is_array"
+  },
+  {
+   "c": "cJSON_IsObject",
+   "c_file": "cJSON.c",
+   "rust": "is_object",
+   "rs_file": "tree.rs",
+   "rs_name": "is_object"
+  },
+  {
+   "c": "cJSON_IsRaw",
+   "c_file": "cJSON.c",
+   "rust": "is_raw",
+   "rs_file": "tree.rs",
+   "rs_name": "is_raw"
+  },
+  {
+   "c": "cJSON_Compare",
+   "c_file": "cJSON.c",
+   "rust": "compare",
+   "rs_file": "tree.rs",
+   "rs_name": "compare"
+  },
+  {
+   "c": "print_string",
+   "c_file": "cJSON.c",
+   "rust": "print_string_ptr",
+   "rs_file": "print.rs",
+   "rs_name": "print_string_ptr"
+  }
+ ]
+}

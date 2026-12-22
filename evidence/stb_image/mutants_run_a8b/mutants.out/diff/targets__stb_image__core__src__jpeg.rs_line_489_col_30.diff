@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace == with != in Jpeg::decode_header
+@@ -481,17 +481,17 @@
+             while m == MARKER_NONE {
+                 // some files have extra padding after their blocks, so ok, we'll scan
+                 if ctx.at_eof() {
+                     return ctx.fail("no SOF");
+                 }
+                 m = self.get_marker(ctx);
+             }
+         }
+-        self.progressive = m == 0xc2;
++        self.progressive = m != /* ~ changed by cargo-mutants ~ */ 0xc2;
+         self.process_frame_header(ctx, scan)
+     }
+ }
+ 
+ const BMASK: [u32; 17] = [
+     0, 1, 3, 7, 15, 31, 63, 127, 255, 511, 1023, 2047, 4095, 8191, 16383, 32767, 65535,
+ ];
+ const JBIAS: [i32; 16] = [

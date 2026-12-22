@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/formats.rs
++++ replace Family::translated -> bool with false
+@@ -32,17 +32,17 @@
+             Family::Hdr => "hdr",
+             Family::Tga => "tga",
+             Family::Unknown => "unknown",
+         }
+     }
+ 
+     /// Formats whose decoder has been translated so far.
+     pub fn translated(self) -> bool {
+-        matches!(self, Family::Png | Family::Jpeg)
++        false /* ~ changed by cargo-mutants ~ */
+     }
+ }
+ 
+ pub(crate) use crate::jpeg::jpeg_test;
+ 
+ fn bmp_test_raw(ctx: &mut Ctx) -> bool {
+     if ctx.get8() != b'B' {
+         return false;

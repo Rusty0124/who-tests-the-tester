@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/png.rs
++++ replace >= with < in parse_png_file
+@@ -715,17 +715,17 @@
+                 }
+                 if is_iphone && ctx.cfg.convert_iphone_png && ctx.img_out_n > 2 {
+                     de_iphone(ctx, &mut out);
+                 }
+                 if pal_img_n != 0 {
+                     // pal_img_n == 3 or 4
+                     ctx.img_n = pal_img_n; // record the actual colors we had
+                     ctx.img_out_n = pal_img_n;
+-                    if req_comp >= 3 {
++                    if req_comp < /* ~ changed by cargo-mutants ~ */ 3 {
+                         ctx.img_out_n = req_comp;
+                     }
+                     let Samples::U8(orig) = &out else {
+                         return Err(Failed);
+                     };
+                     let expanded_pal = expand_png_palette(ctx, orig, &palette, ctx.img_out_n)?;
+                     out = Samples::U8(expanded_pal);
+                 } else if has_trans {

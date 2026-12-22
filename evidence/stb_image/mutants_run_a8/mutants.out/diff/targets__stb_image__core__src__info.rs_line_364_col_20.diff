@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/info.rs
++++ replace == with != in pic_info
+@@ -356,17 +356,17 @@
+         if ctx.at_eof() {
+             ctx.rewind();
+             return false;
+         }
+         if size != 8 {
+             ctx.rewind();
+             return false;
+         }
+-        if chained == 0 {
++        if chained != /* ~ changed by cargo-mutants ~ */ 0 {
+             break;
+         }
+     }
+     ctx.out.comp = Some(if act_comp & 0x10 != 0 { 4 } else { 3 });
+     true
+ }
+ 
+ // ------------------------------------------------------------------ GIF

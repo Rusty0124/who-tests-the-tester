@@ -1,0 +1,23 @@
+# a6d vectors: byte-level JPEGs built by evidence/stb_image/proposals/a6d_vectors.py
+# C oracle: evidence/stb_image/proposals/a6d_c_oracle.c, built from targets/stb_image/upstream/stb_image.h
+#   cc -O2 -fwrapv -DSTBI_NO_SIMD -I targets/stb_image/upstream a6d_c_oracle.c -o /tmp/a6d_c_oracle -lm
+# run: /tmp/a6d_c_oracle /tmp/a6d_vectors/*.bin
+# fields: name fam info(ret,x,y,comp,reason) load(ret,w,h,comp,fnv64(pixels),reason)
+# generated 2026-10-15T09:43:23-04:00
+jam_app0_len2.bin            fam=5 info_ret=1 x=1 y=1 comp=1 info_reason="" load_ret=1 lw=1 lh=1 lcomp=1 hash=44bcabd473cc1e19 load_reason=""
+jam_base_1x1.bin             fam=5 info_ret=1 x=1 y=1 comp=1 info_reason="" load_ret=1 lw=1 lh=1 lcomp=1 hash=44bcabd473cc1e19 load_reason=""
+jam_dc16_code_not_found.bin  fam=5 info_ret=1 x=1 y=1 comp=1 info_reason="" load_ret=0 lw=-1 lh=-1 lcomp=-1 hash=0000000000000000 load_reason="bad huffman code"
+jam_dc16_k_eq_codebits.bin   fam=5 info_ret=1 x=1 y=1 comp=1 info_reason="" load_ret=1 lw=1 lh=1 lcomp=1 hash=44bcabd473cc1e19 load_reason=""
+jam_dht_n256.bin             fam=5 info_ret=1 x=1 y=1 comp=1 info_reason="" load_ret=1 lw=1 lh=1 lcomp=1 hash=44bcabd473cc1e19 load_reason=""
+jam_dims_65535.bin           fam=5 info_ret=1 x=65535 y=65535 comp=1 info_reason="" load_ret=0 lw=-1 lh=-1 lcomp=-1 hash=0000000000000000 load_reason="too large"
+jam_prog_refine_drain.bin    fam=5 info_ret=1 x=1 y=1 comp=1 info_reason="" load_ret=1 lw=1 lh=1 lcomp=1 hash=44bd2bd473ccf799 load_reason=""
+jam_prog_succ13.bin          fam=5 info_ret=1 x=1 y=1 comp=1 info_reason="" load_ret=1 lw=1 lh=1 lcomp=1 hash=44bd24d473ccebb4 load_reason=""
+# sha256 of each vector:
+34fb19f66a38a48674dee363b9fc8e001a9738b1cd7239aa8dd4ba2d642fcb9f  jam_app0_len2.bin
+5fd3bc76dc9268dac560ea1573dc88acae72ef69ab8fd729a4be8ab9cf29f048  jam_base_1x1.bin
+946d2e145b16a12c09bea9ff113bd8e242ea8996965152e8f019917ffa7ba6ee  jam_dc16_code_not_found.bin
+e706f18a3b427ff532503497becc99bb924a64b5650612900ecac8a9e810fc69  jam_dc16_k_eq_codebits.bin
+f166769e27b851806789bd06ba660ac77984cc8161313bf7da017c030c62460f  jam_dht_n256.bin
+a0bd6b0a65830668f81bba81c5e9db24f42730ff107af10ec57b5ccdd9e59ae1  jam_dims_65535.bin
+e5fca6df2e5e5ed6afd5d86cce4d50961d0415cc86ab9fe54fffbcb9f191fc59  jam_prog_refine_drain.bin
+b6ba70ad8e597e0d710a6ccb156623d6bf58a4e7937222b0c3505f6957769fc4  jam_prog_succ13.bin

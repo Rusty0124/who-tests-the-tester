@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/png.rs
++++ replace == with != in create_png_image_raw
+@@ -86,17 +86,17 @@
+     let mut width = x as i32;
+ 
+     // a->out = malloc_mad3(x, y, output_bytes, 0)
+     let out_alloc_ok = mad3sizes_valid(x as i32, y as i32, output_bytes, 0);
+     let out_samples = (x as usize) * (y as usize) * (out_n as usize);
+     let mut out8: Vec<u8> = Vec::new();
+     let mut out16: Vec<u16> = Vec::new();
+     if out_alloc_ok {
+-        if depth == 16 {
++        if depth != /* ~ changed by cargo-mutants ~ */ 16 {
+             out16 = try_vec::<u16>(out_samples).unwrap_or_default();
+         } else {
+             out8 = try_vec::<u8>(out_samples).unwrap_or_default();
+         }
+     }
+     if !out_alloc_ok || (out_samples > 0 && out8.capacity() == 0 && out16.capacity() == 0) {
+         return ctx.fail("outofmem");
+     }

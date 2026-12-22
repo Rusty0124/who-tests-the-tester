@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/png.rs
++++ replace & with ^ in create_png_image_raw
+@@ -131,17 +131,17 @@
+     }
+     let fb = filter_bytes as usize;
+     let nk = (width as usize) * fb;
+     let xs = x as usize;
+     let mut rp = 0usize;
+ 
+     for j in 0..y {
+         let (lo, hi) = filter_buf.split_at_mut(iwb);
+-        let (cur, prior): (&mut [u8], &mut [u8]) = if j & 1 == 0 { (lo, hi) } else { (hi, lo) };
++        let (cur, prior): (&mut [u8], &mut [u8]) = if j ^ /* ~ changed by cargo-mutants ~ */ 1 == 0 { (lo, hi) } else { (hi, lo) };
+         let mut filter = raw[rp];
+         rp += 1;
+         if filter > 4 {
+             return ctx.fail("invalid filter");
+         }
+         // if first row, use special filter that doesn't sample previous row
+         if j == 0 {
+             filter = FIRST_ROW_FILTER[filter as usize];

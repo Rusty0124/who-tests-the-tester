@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ delete ! in jpeg_load
+@@ -1384,17 +1384,17 @@
+     line1: usize,
+ }
+ 
+ /// `load_jpeg_image` / `stbi__jpeg_load`
+ pub(crate) fn jpeg_load(ctx: &mut Ctx, req_comp: i32) -> Res<Samples> {
+     let mut z = Jpeg::new();
+     ctx.img_n = 0; // make cleanup safe
+                    // validate req_comp
+-    if !(0..=4).contains(&req_comp) {
++    if  /* ~ changed by cargo-mutants ~ */(0..=4).contains(&req_comp) {
+         return ctx.fail("bad req_comp");
+     }
+     // load a jpeg image from whichever source, but leave in YCbCr format
+     z.decode_image(ctx)?;
+     let img_n = ctx.img_n;
+     // determine actual number of components to generate
+     let n = if req_comp != 0 {
+         req_comp

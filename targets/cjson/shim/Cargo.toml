@@ -1,0 +1,13 @@
+[package]
+name = "cjson-shim"
+version = "0.1.0"
+edition = "2021"
+description = "C-ABI drop-in replacement for cJSON's public API, backed by the safe Rust core"
+
+[lib]
+name = "cjson_shim"
+path = "src/lib.rs"
+crate-type = ["staticlib", "rlib"]
+
+[dependencies]
+cjson-core = { path = "../core" }

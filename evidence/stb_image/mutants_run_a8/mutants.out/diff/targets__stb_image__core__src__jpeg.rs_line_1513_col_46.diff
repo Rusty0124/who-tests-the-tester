@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace - with + in jpeg_load
+@@ -1505,17 +1505,17 @@
+                 } else if z.app14_color_transform == 2 {
+                     // YCCK
+                     ycbcr_to_rgb_row(out, &rows[0], &rows[1], &rows[2], img_x, n);
+                     for i in 0..img_x {
+                         let m = cout(3, i);
+                         let o = &mut out[i * n..];
+                         o[0] = blinn_8x8(255 - o[0], m);
+                         o[1] = blinn_8x8(255 - o[1], m);
+-                        o[2] = blinn_8x8(255 - o[2], m);
++                        o[2] = blinn_8x8(255 + /* ~ changed by cargo-mutants ~ */ o[2], m);
+                     }
+                 } else {
+                     // YCbCr + alpha?  Ignore the fourth channel for now
+                     ycbcr_to_rgb_row(out, &rows[0], &rows[1], &rows[2], img_x, n);
+                 }
+             } else {
+                 for i in 0..img_x {
+                     let y = cout(0, i);

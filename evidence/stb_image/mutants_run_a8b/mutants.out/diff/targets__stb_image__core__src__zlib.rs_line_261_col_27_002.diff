@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/zlib.rs
++++ replace < with <= in Zbuf<'a>::zexpand
+@@ -253,17 +253,17 @@
+     /// `stbi__zexpand`: make room for `n` more bytes
+     fn zexpand(&mut self, n: usize) -> Result<(), ZFail> {
+         if !self.expandable {
+             return zerr("output buffer limit");
+         }
+         let cur = self.out.len() as u32;
+         let mut limit = self.limit as u32;
+         let n32 = n as u32;
+-        if u32::MAX - cur < n32 {
++        if u32::MAX - cur <= /* ~ changed by cargo-mutants ~ */ n32 {
+             return zerr("outofmem");
+         }
+         if limit == 0 {
+             // C loops forever here (`limit *= 2` stays 0): deliberate fix, start from 1.
+             limit = 1;
+         }
+         while cur.wrapping_add(n32) > limit {
+             if limit > u32::MAX / 2 {

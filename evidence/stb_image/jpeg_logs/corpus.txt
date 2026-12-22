@@ -1,0 +1,18 @@
+== corpus (Core) 3.0s
+family        cases   compared unsupported DIVERG  c_crash uninit_dep  PANIC
+bmp             252         18         234      0        0        0/0      0
+jpeg          33936      33936           0   3570        0     6/1910      0
+png           23436      23436           0      0        0     0/1466      0
+pnm             672         48         624      0        0        0/4      0
+unknown         504         36         468      0        0        0/0      0
+  DIVERGENCE: jpeg | op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=1205 | file=div_jpeg_b7690fa77c8bcd1e_1.bin | pixels len c=729 rust=729 first_diff=Some(3) hash c=c5b0b6824f512e2f rust=9f49a5dc518c290c
+  DIVERGENCE: jpeg | op=load8 req_comp=0 flip=true unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=1205 | file=div_jpeg_b7690fa77c8bcd1e_2.bin | pixels len c=729 rust=729 first_diff=Some(0) hash c=379e8faf85b9b1d3 rust=ad59ad01535c6124
+  DIVERGENCE: jpeg | op=load8 req_comp=1 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=1205 | file=div_jpeg_b7690fa77c8bcd1e_3.bin | pixels len c=243 rust=243 first_diff=Some(8) hash c=91728efc85ef6350 rust=c18ace04ed4fd70c
+  DIVERGENCE: jpeg | op=load8 req_comp=1 flip=true unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=1205 | file=div_jpeg_b7690fa77c8bcd1e_4.bin | pixels len c=243 rust=243 first_diff=Some(36) hash c=7426c4b5ead2770c rust=d89e5bcb1dcc82a4
+  DIVERGENCE: jpeg | op=load8 req_comp=2 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=1205 | file=div_jpeg_b7690fa77c8bcd1e_5.bin | pixels len c=486 rust=486 first_diff=Some(16) hash c=c4390767fc735831 rust=70ab6bd0543bf447
+  DIVERGENCE: jpeg | op=load8 req_comp=2 flip=true unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=1205 | file=div_jpeg_b7690fa77c8bcd1e_6.bin | pixels len c=486 rust=486 first_diff=Some(72) hash c=941a27a734324811 rust=dc1ee363b782d9a7
+  DIVERGENCE: jpeg | op=load8 req_comp=3 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=1205 | file=div_jpeg_b7690fa77c8bcd1e_7.bin | pixels len c=729 rust=729 first_diff=Some(3) hash c=c5b0b6824f512e2f rust=9f49a5dc518c290c
+  DIVERGENCE: jpeg | op=load8 req_comp=3 flip=true unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=1205 | file=div_jpeg_b7690fa77c8bcd1e_8.bin | pixels len c=729 rust=729 first_diff=Some(0) hash c=379e8faf85b9b1d3 rust=ad59ad01535c6124
+  DIVERGENCE: jpeg | op=load8 req_comp=4 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=1205 | file=div_jpeg_b7690fa77c8bcd1e_9.bin | pixels len c=972 rust=972 first_diff=Some(4) hash c=e43f95cee8b09682 rust=17261f059056ceeb
+  DIVERGENCE: jpeg | op=load8 req_comp=4 flip=true unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=1205 | file=div_jpeg_b7690fa77c8bcd1e_10.bin | pixels len c=972 rust=972 first_diff=Some(0) hash c=5d500b97b86b3ac6 rust=f31be626ada745f7
+total 3.0s  FAILURES

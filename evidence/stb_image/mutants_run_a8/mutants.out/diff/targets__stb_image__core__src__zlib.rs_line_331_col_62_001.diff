@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/zlib.rs
++++ replace + with * in Zbuf<'a>::parse_huffman_block
+@@ -323,17 +323,17 @@
+                     self.zexpand(len)?;
+                 }
+                 let start = self.out.len() - dist;
+                 if dist == 1 {
+                     let v = self.out[start];
+                     let n = self.out.len() + len;
+                     self.out.resize(n, v); // run of one byte; common in images
+                 } else if dist >= len {
+-                    self.out.extend_from_within(start..start + len);
++                    self.out.extend_from_within(start..start * /* ~ changed by cargo-mutants ~ */ len);
+                 } else {
+                     for i in 0..len {
+                         let b = self.out[start + i];
+                         self.out.push(b);
+                     }
+                 }
+             }
+         }

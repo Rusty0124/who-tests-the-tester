@@ -1,0 +1,619 @@
+{
+ "caught": 342,
+ "missed": 28,
+ "unviable": 31,
+ "timeout": 3,
+ "score": 0.9249329758713136,
+ "score_excl_timeouts": 0.9243243243243243,
+ "score_definition": "(caught + timeout) / (caught + timeout + missed); unviable excluded",
+ "by_function": {
+  "load_main": {
+   "caught": 0,
+   "missed": 0,
+   "unviable": 1,
+   "timeout": 0
+  },
+  "?": {
+   "caught": 2,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "xy": {
+   "caught": 3,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "channels_out": {
+   "caught": 2,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "load_f32": {
+   "caught": 2,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "load_u8": {
+   "caught": 1,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "load_u16": {
+   "caught": 1,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "is_16bit": {
+   "caught": 1,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "info_main": {
+   "caught": 1,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "info": {
+   "caught": 1,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "is_hdr": {
+   "caught": 1,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "addsizes_valid": {
+   "caught": 3,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "mul2sizes_valid": {
+   "caught": 4,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "mad2sizes_valid": {
+   "caught": 1,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "mad3sizes_valid": {
+   "caught": 1,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "mad4sizes_valid": {
+   "caught": 2,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "addints_valid": {
+   "caught": 6,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "mul2shorts_valid": {
+   "caught": 7,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "try_vec": {
+   "caught": 1,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "malloc_sized": {
+   "caught": 1,
+   "missed": 2,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "compute_y": {
+   "caught": 4,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "compute_y_16": {
+   "caught": 4,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "<impl Sample for u8>::lum": {
+   "caught": 1,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "<impl Sample for u16>::lum": {
+   "caught": 1,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "convert_format": {
+   "caught": 8,
+   "missed": 1,
+   "unviable": 2,
+   "timeout": 0
+  },
+  "convert_16_to_8": {
+   "caught": 1,
+   "missed": 0,
+   "unviable": 4,
+   "timeout": 0
+  },
+  "convert_8_to_16": {
+   "caught": 1,
+   "missed": 0,
+   "unviable": 3,
+   "timeout": 0
+  },
+  "vertical_flip": {
+   "caught": 6,
+   "missed": 1,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "ldr_to_hdr": {
+   "caught": 4,
+   "missed": 2,
+   "unviable": 4,
+   "timeout": 0
+  },
+  "hdr_to_ldr": {
+   "caught": 8,
+   "missed": 3,
+   "unviable": 3,
+   "timeout": 0
+  },
+  "Reason::to_c_bytes": {
+   "caught": 1,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "Ctx<'a>::from_callbacks": {
+   "caught": 0,
+   "missed": 0,
+   "unviable": 1,
+   "timeout": 0
+  },
+  "Ctx<'a>::fail": {
+   "caught": 0,
+   "missed": 0,
+   "unviable": 1,
+   "timeout": 0
+  },
+  "Ctx<'a>::unread": {
+   "caught": 2,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "Ctx<'a>::byte": {
+   "caught": 1,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "Ctx<'a>::rewind": {
+   "caught": 1,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "Ctx<'a>::get8": {
+   "caught": 3,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "Ctx<'a>::skip": {
+   "caught": 4,
+   "missed": 1,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "Ctx<'a>::getn_extend": {
+   "caught": 9,
+   "missed": 1,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "Ctx<'a>::getn": {
+   "caught": 7,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "Ctx<'a>::get16be": {
+   "caught": 2,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "Ctx<'a>::get32be": {
+   "caught": 1,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "Ctx<'a>::get16le": {
+   "caught": 2,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "Ctx<'a>::get32le": {
+   "caught": 1,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "Ctx<'a>::bytes_read_so_far": {
+   "caught": 1,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "paeth": {
+   "caught": 3,
+   "missed": 2,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "<impl ZeroVec for u8>::zeroed": {
+   "caught": 1,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "<impl ZeroVec for u16>::zeroed": {
+   "caught": 1,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "alpha_expand8": {
+   "caught": 2,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "create_png_image_raw": {
+   "caught": 30,
+   "missed": 4,
+   "unviable": 1,
+   "timeout": 0
+  },
+  "Ctx<'a>::at_eof": {
+   "caught": 0,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 1
+  },
+  "create_png_image": {
+   "caught": 17,
+   "missed": 2,
+   "unviable": 2,
+   "timeout": 0
+  },
+  "compute_transparency": {
+   "caught": 5,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "expand_png_palette": {
+   "caught": 4,
+   "missed": 0,
+   "unviable": 3,
+   "timeout": 0
+  },
+  "de_iphone_bytes": {
+   "caught": 7,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "de_iphone": {
+   "caught": 1,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "check_png_header": {
+   "caught": 0,
+   "missed": 0,
+   "unviable": 1,
+   "timeout": 0
+  },
+  "png_type": {
+   "caught": 4,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "parse_png_file": {
+   "caught": 58,
+   "missed": 1,
+   "unviable": 1,
+   "timeout": 1
+  },
+  "png_load": {
+   "caught": 1,
+   "missed": 0,
+   "unviable": 1,
+   "timeout": 0
+  },
+  "png_test": {
+   "caught": 1,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "png_info_raw": {
+   "caught": 0,
+   "missed": 0,
+   "unviable": 1,
+   "timeout": 0
+  },
+  "png_is16": {
+   "caught": 1,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "zerr": {
+   "caught": 0,
+   "missed": 0,
+   "unviable": 1,
+   "timeout": 0
+  },
+  "ZHuffman::build": {
+   "caught": 10,
+   "missed": 1,
+   "unviable": 1,
+   "timeout": 1
+  },
+  "bit_reverse": {
+   "caught": 3,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "Bits<'_>::zeof": {
+   "caught": 1,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "Bits<'_>::zget8": {
+   "caught": 2,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "Bits<'_>::fill_bits": {
+   "caught": 2,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "Bits<'_>::zreceive": {
+   "caught": 5,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "Bits<'_>::decode_slowpath": {
+   "caught": 7,
+   "missed": 1,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "Bits<'_>::decode": {
+   "caught": 6,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "Zbuf<'a>::zexpand": {
+   "caught": 1,
+   "missed": 5,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "Zbuf<'a>::parse_huffman_block": {
+   "caught": 14,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "Zbuf<'a>::compute_huffman_codes": {
+   "caught": 13,
+   "missed": 1,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "Zbuf<'a>::parse_uncompressed_block": {
+   "caught": 17,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "Zbuf<'a>::parse_zlib_header": {
+   "caught": 5,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "Zbuf<'a>::parse_zlib": {
+   "caught": 2,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "zlib_decode_malloc_guesssize_headerflag": {
+   "caught": 2,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "zlib_decode_buffer": {
+   "caught": 2,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  }
+ },
+ "survivors": [
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:82:35",
+   "name": "targets/stb_image/core/src/convert.rs:82:35: replace / with * in malloc_sized"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:78:5",
+   "name": "targets/stb_image/core/src/convert.rs:78:5: replace malloc_sized -> Option<Vec<T>> with Some(vec![])"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:129:37",
+   "name": "targets/stb_image/core/src/convert.rs:129:37: replace || with && in convert_format"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:240:14",
+   "name": "targets/stb_image/core/src/convert.rs:240:14: replace + with - in vertical_flip"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:253:56",
+   "name": "targets/stb_image/core/src/convert.rs:253:56: replace * with / in ldr_to_hdr"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:253:71",
+   "name": "targets/stb_image/core/src/convert.rs:253:71: replace * with + in ldr_to_hdr"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:286:22",
+   "name": "targets/stb_image/core/src/convert.rs:286:22: replace < with <= in hdr_to_ldr"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:279:55",
+   "name": "targets/stb_image/core/src/convert.rs:279:55: replace * with + in hdr_to_ldr"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:287:22",
+   "name": "targets/stb_image/core/src/convert.rs:287:22: replace > with >= in hdr_to_ldr"
+  },
+  {
+   "loc": "targets/stb_image/core/src/ctx.rs:248:21",
+   "name": "targets/stb_image/core/src/ctx.rs:248:21: replace < with <= in Ctx<'a>::skip"
+  },
+  {
+   "loc": "targets/stb_image/core/src/ctx.rs:264:38",
+   "name": "targets/stb_image/core/src/ctx.rs:264:38: replace - with + in Ctx<'a>::getn_extend"
+  },
+  {
+   "loc": "targets/stb_image/core/src/png.rs:30:19",
+   "name": "targets/stb_image/core/src/png.rs:30:19: replace < with <= in paeth"
+  },
+  {
+   "loc": "targets/stb_image/core/src/png.rs:31:19",
+   "name": "targets/stb_image/core/src/png.rs:31:19: replace < with <= in paeth"
+  },
+  {
+   "loc": "targets/stb_image/core/src/png.rs:90:36",
+   "name": "targets/stb_image/core/src/png.rs:90:36: replace * with + in create_png_image_raw"
+  },
+  {
+   "loc": "targets/stb_image/core/src/png.rs:100:22",
+   "name": "targets/stb_image/core/src/png.rs:100:22: replace || with && in create_png_image_raw"
+  },
+  {
+   "loc": "targets/stb_image/core/src/png.rs:100:38",
+   "name": "targets/stb_image/core/src/png.rs:100:38: replace > with >= in create_png_image_raw"
+  },
+  {
+   "loc": "targets/stb_image/core/src/png.rs:122:62",
+   "name": "targets/stb_image/core/src/png.rs:122:62: replace * with / in create_png_image_raw"
+  },
+  {
+   "loc": "targets/stb_image/core/src/png.rs:266:27",
+   "name": "targets/stb_image/core/src/png.rs:266:27: replace * with / in create_png_image"
+  },
+  {
+   "loc": "targets/stb_image/core/src/png.rs:337:18",
+   "name": "targets/stb_image/core/src/png.rs:337:18: replace == with != in create_png_image"
+  },
+  {
+   "loc": "targets/stb_image/core/src/png.rs:658:51",
+   "name": "targets/stb_image/core/src/png.rs:658:51: replace > with < in parse_png_file"
+  },
+  {
+   "loc": "targets/stb_image/core/src/zlib.rs:75:39",
+   "name": "targets/stb_image/core/src/zlib.rs:75:39: replace | with ^ in ZHuffman::build"
+  },
+  {
+   "loc": "targets/stb_image/core/src/zlib.rs:188:20",
+   "name": "targets/stb_image/core/src/zlib.rs:188:20: delete - in Bits<'_>::decode_slowpath"
+  },
+  {
+   "loc": "targets/stb_image/core/src/zlib.rs:261:27",
+   "name": "targets/stb_image/core/src/zlib.rs:261:27: replace < with <= in Zbuf<'a>::zexpand"
+  },
+  {
+   "loc": "targets/stb_image/core/src/zlib.rs:264:18",
+   "name": "targets/stb_image/core/src/zlib.rs:264:18: replace == with != in Zbuf<'a>::zexpand"
+  },
+  {
+   "loc": "targets/stb_image/core/src/zlib.rs:268:37",
+   "name": "targets/stb_image/core/src/zlib.rs:268:37: replace > with >= in Zbuf<'a>::zexpand"
+  },
+  {
+   "loc": "targets/stb_image/core/src/zlib.rs:269:22",
+   "name": "targets/stb_image/core/src/zlib.rs:269:22: replace > with >= in Zbuf<'a>::zexpand"
+  },
+  {
+   "loc": "targets/stb_image/core/src/zlib.rs:272:19",
+   "name": "targets/stb_image/core/src/zlib.rs:272:19: replace *= with += in Zbuf<'a>::zexpand"
+  },
+  {
+   "loc": "targets/stb_image/core/src/zlib.rs:348:43",
+   "name": "targets/stb_image/core/src/zlib.rs:348:43: replace + with * in Zbuf<'a>::compute_huffman_codes"
+  }
+ ],
+ "timeouts": [
+  {
+   "loc": "targets/stb_image/core/src/ctx.rs:225:16",
+   "name": "targets/stb_image/core/src/ctx.rs:225:16: delete ! in Ctx<'a>::at_eof"
+  },
+  {
+   "loc": "targets/stb_image/core/src/png.rs:636:18",
+   "name": "targets/stb_image/core/src/png.rs:636:18: replace match guard t == png_type(b'I', b'D', b'A', b'T') with true in parse_png_file"
+  },
+  {
+   "loc": "targets/stb_image/core/src/zlib.rs:82:32",
+   "name": "targets/stb_image/core/src/zlib.rs:82:32: replace << with >> in ZHuffman::build"
+  }
+ ]
+}

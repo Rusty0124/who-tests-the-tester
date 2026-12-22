@@ -1,0 +1,73 @@
+# Mirrors `make verify-quick` on a fresh machine, so a push cannot quietly break the gates.
+# UNTESTED: written 2026-10-16 and never executed - this host has no container or CI runner.
+# Treat the first run as part of the M2 clean-clone test: expect it to expose missing steps.
+name: verify
+on:
+  push:
+    branches: [main, review]
+  workflow_dispatch:
+jobs:
+  verify-quick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: LLVM tools (llvm-objcopy is required by the bench build script)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y llvm
+          if ! command -v llvm-objcopy; then
+            for v in 20 19 18 17 16; do
+              if [ -x "/usr/lib/llvm-$v/bin/llvm-objcopy" ]; then
+                sudo ln -sf "/usr/lib/llvm-$v/bin/llvm-objcopy" /usr/local/bin/llvm-objcopy
+                break
+              fi
+            done
+          fi
+          llvm-objcopy --version
+      - name: toolchain and C compiler
+        run: |
+          rustup toolchain install 1.99.0 --profile minimal --component rustfmt,clippy
+          rustup default 1.99.0
+          clang --version
+          cargo --version; rustc --version
+      - name: corpus manifest (SHA-256)
+        run: tools/check_corpus.sh
+      - name: anti-cheat, planted violation then clean tree
+        run: tools/anticheat_selftest.sh
+      - name: rustfmt
+        run: cargo fmt --all -- --check
+      - name: clippy (all targets, -D warnings)
+        run: cargo clippy --workspace --all-targets -q -- -D warnings
+      - name: differential test suite
+        run: cargo test --profile fastcheck -p stb_image-harness -p stb_image-core
+      - name: interop (Rust shim vs original C)
+        run: make interop
+      - name: report regenerates from evidence
+        run: make report
+      - name: README and report match the evidence (the pre-push check, on every push)
+        run: |
+          python3 -I tools/readme_gen.py
+          python3 -I tools/report.py
+          if ! git diff --quiet -- README.md report/index.html; then
+            echo "docs drifted from evidence:"
+            git diff --stat -- README.md report/index.html
+            exit 1
+          fi
+      - name: upload the report and the stamp
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: report
+          path: |
+            report/index.html
+            evidence/stb_image/stamp.txt
+            evidence/stb_image/anticheat.txt
+# Notes for whoever turns this on:
+#  * `make verify-quick` is deliberately NOT the CI step. It regenerates evidence files in place, which a CI
+#    run should not do to a repo it does not own; the steps above assert the same gates read-only.
+#  * The mutation campaigns are not here: the A6 family alone is 2 h for 109 mutants, and the roadmap's
+#    'at most two heavy jobs at once' rule is about the 64 GB box, not a shared runner.
+#  * Private repos get a limited free Actions allowance - check the quota before enabling.

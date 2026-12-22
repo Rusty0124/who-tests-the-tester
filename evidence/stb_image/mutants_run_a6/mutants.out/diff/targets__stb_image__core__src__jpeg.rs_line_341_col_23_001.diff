@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace -= with /= in Jpeg::process_marker
+@@ -333,17 +333,17 @@
+                     }
+                 }
+                 l -= 6;
+                 if ok {
+                     ctx.get8(); // version
+                     ctx.get16be(); // flags0
+                     ctx.get16be(); // flags1
+                     self.app14_color_transform = ctx.get8() as i32; // color transform
+-                    l -= 6;
++                    l /= /* ~ changed by cargo-mutants ~ */ 6;
+                 }
+             }
+             ctx.skip(l);
+             return Ok(());
+         }
+         ctx.fail("unknown marker")
+     }
+ 

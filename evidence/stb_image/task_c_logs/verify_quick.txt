@@ -1,0 +1,912 @@
+tools/verify.sh stb_image --quick
+== anti-cheat checks
+anticheat stb_image 2026-10-08T21:22:29-04:00
+PASS core forbids unsafe_code
+PASS core has zero 'unsafe' tokens
+PASS core has no extern "C"/#[link]/#[no_mangle]
+PASS core Cargo.toml has no cc/bindgen/libc/-sys deps
+PASS core has no dependencies at all
+PASS core has no #[path]/include! of outside code
+PASS core has no build.rs
+PASS core dep tree free of cc/bindgen/libc
+PASS shim: every unsafe block has // SAFETY:
+PASS core has no raw-pointer types
+PASS core has no std::arch / asm
+PASS core does not reference c2rust output
+PASS harness has no unsafe
+FAIL harness oracle compiled from upstream C: build.rs
+PASS upstream copy identical to vendor-src
+   ok
+== rustfmt
+Diff in /home/l/overnight-rust-2/targets/stb_image/bench/build.rs:5:
+ fn main() {
+     let root = PathBuf::from(std::env::var("CARGO_MANIFEST_DIR").unwrap()).join("..");
+     let out = PathBuf::from(std::env::var("OUT_DIR").unwrap());
+[31m-    println!("cargo:rerun-if-changed={}", root.join("oracle/impl.c").display());
+[m[31m-    let syms: Vec<String> = std::fs::read_to_string(root.join("../../evidence/stb_image/abi_inventory.txt")).unwrap().split_whitespace().map(String::from).collect();
+[m[31m-    for (pre, flags) in [("c2_", vec!["-O2"]), ("c3_", vec!["-O3"]), ("cn_", vec!["-O2", "-DSTBI_NO_SIMD"])] {
+[m[32m+    println!(
+[m[32m+        "cargo:rerun-if-changed={}",
+[m[32m+        root.join("oracle/impl.c").display()
+[m[32m+    );
+[m[32m+    let syms: Vec<String> =
+[m[32m+        std::fs::read_to_string(root.join("../../evidence/stb_image/abi_inventory.txt"))
+[m[32m+            .unwrap()
+[m[32m+            .split_whitespace()
+[m[32m+            .map(String::from)
+[m[32m+            .collect();
+[m[32m+    for (pre, flags) in [
+[m[32m+        ("c2_", vec!["-O2"]),
+[m[32m+        ("c3_", vec!["-O3"]),
+[m[32m+        ("cn_", vec!["-O2", "-DSTBI_NO_SIMD"]),
+[m[32m+    ] {
+[m         let obj = out.join(format!("{pre}raw.o"));
+         let mut cmd = Command::new("clang");
+[31m-        cmd.args(&flags).args(["-w", "-fno-strict-aliasing", "-c"]).arg(format!("-I{}", root.join("upstream").display())).arg(root.join("oracle/impl.c")).arg("-o").arg(&obj);
+[m[32m+        cmd.args(&flags)
+[m[32m+            .args(["-w", "-fno-strict-aliasing", "-c"])
+[m[32m+            .arg(format!("-I{}", root.join("upstream").display()))
+[m[32m+            .arg(root.join("oracle/impl.c"))
+[m[32m+            .arg("-o")
+[m[32m+            .arg(&obj);
+[m         assert!(cmd.status().unwrap().success());
+         let map = out.join(format!("{pre}map.txt"));
+[31m-        std::fs::write(&map, syms.iter().map(|s| format!("{s} {pre}{s}\n")).collect::<String>()).unwrap();
+[m[32m+        std::fs::write(
+[m[32m+            &map,
+[m[32m+            syms.iter()
+[m[32m+                .map(|s| format!("{s} {pre}{s}\n"))
+[m[32m+                .collect::<String>(),
+[m[32m+        )
+[m[32m+        .unwrap();
+[m         let obj2 = out.join(format!("{pre}impl.o"));
+[31m-        assert!(Command::new("llvm-objcopy").arg(format!("--redefine-syms={}", map.display())).arg(&obj).arg(&obj2).status().unwrap().success());
+[m[32m+        assert!(Command::new("llvm-objcopy")
+[m[32m+            .arg(format!("--redefine-syms={}", map.display()))
+[m[32m+            .arg(&obj)
+[m[32m+            .arg(&obj2)
+[m[32m+            .status()
+[m[32m+            .unwrap()
+[m[32m+            .success());
+[m         let lib = out.join(format!("lib{pre}impl.a"));
+         let _ = std::fs::remove_file(&lib);
+[31m-        assert!(Command::new("ar").arg("crs").arg(&lib).arg(&obj2).status().unwrap().success());
+[m[32m+        assert!(Command::new("ar")
+[m[32m+            .arg("crs")
+[m[32m+            .arg(&lib)
+[m[32m+            .arg(&obj2)
+[m[32m+            .status()
+[m[32m+            .unwrap()
+[m[32m+            .success());
+[m         println!("cargo:rustc-link-lib=static={pre}impl");
+     }
+     println!("cargo:rustc-link-search=native={}", out.display());
+Diff in /home/l/overnight-rust-2/targets/stb_image/bench/src/main.rs:11:
+     macro_rules! decl {
+         ($pre:ident, $load:ident, $free:ident) => {
+             extern "C" {
+[31m-                fn $load(buf: *const u8, len: c_int, x: *mut c_int, y: *mut c_int, comp: *mut c_int, req: c_int) -> *mut u8;
+[m[32m+                fn $load(
+[m[32m+                    buf: *const u8,
+[m[32m+                    len: c_int,
+[m[32m+                    x: *mut c_int,
+[m[32m+                    y: *mut c_int,
+[m[32m+                    comp: *mut c_int,
+[m[32m+                    req: c_int,
+[m[32m+                ) -> *mut u8;
+[m                 fn $free(p: *mut c_void);
+             }
+             pub mod $pre {
+Diff in /home/l/overnight-rust-2/targets/stb_image/bench/src/main.rs:21:
+                     // SAFETY: `d` is a valid buffer of d.len() bytes; x/y/n are valid out-pointers; the returned pointer
+                     // (NULL or malloc'd by the C library) is released with the matching free function exactly once.
+                     unsafe {
+[31m-                        let p = super::$load(d.as_ptr(), d.len() as i32, &mut x, &mut y, &mut n, req);
+[m[31m-                        let r = if p.is_null() { 0 } else { x as usize * y as usize * (if req == 0 { n } else { req }) as usize };
+[m[32m+                        let p =
+[m[32m+                            super::$load(d.as_ptr(), d.len() as i32, &mut x, &mut y, &mut n, req);
+[m[32m+                        let r = if p.is_null() {
+[m[32m+                            0
+[m[32m+                        } else {
+[m[32m+                            x as usize * y as usize * (if req == 0 { n } else { req }) as usize
+[m[32m+                        };
+[m                         super::$free(p as *mut _);
+                         r
+                     }
+Diff in /home/l/overnight-rust-2/targets/stb_image/bench/src/main.rs:44:
+     let (mut x, mut y, mut n) = (0, 0, 0);
+     // SAFETY: valid buffer + out-pointers; the shim returns NULL or a malloc'd block which `stbi_image_free` releases.
+     unsafe {
+[31m-        let p = stb_image_shim::stbi_load_from_memory(d.as_ptr(), d.len() as i32, &mut x, &mut y, &mut n, req);
+[m[31m-        let r = if p.is_null() { 0 } else { x as usize * y as usize * (if req == 0 { n } else { req }) as usize };
+[m[32m+        let p = stb_image_shim::stbi_load_from_memory(
+[m[32m+            d.as_ptr(),
+[m[32m+            d.len() as i32,
+[m[32m+            &mut x,
+[m[32m+            &mut y,
+[m[32m+            &mut n,
+[m[32m+            req,
+[m[32m+        );
+[m[32m+        let r = if p.is_null() {
+[m[32m+            0
+[m[32m+        } else {
+[m[32m+            x as usize * y as usize * (if req == 0 { n } else { req }) as usize
+[m[32m+        };
+[m         stb_image_shim::stbi_image_free(p as *mut _);
+         r
+     }
+Diff in /home/l/overnight-rust-2/targets/stb_image/bench/src/main.rs:83:
+     let mut v = vec![];
+     let root = sbh::corpus::repo_root();
+     for f in ["map_01", "map_02", "map_03", "atari_8bit_font_revised"] {
+[31m-        if let Ok(d) = std::fs::read(root.join(format!("targets/stb_image/upstream/data/{f}.png"))) {
+[m[31m-            v.push(Img { name: format!("upstream/{f}.png"), group: "png", data: d, req: 0 });
+[m[32m+        if let Ok(d) = std::fs::read(root.join(format!("targets/stb_image/upstream/data/{f}.png")))
+[m[32m+        {
+[m[32m+            v.push(Img {
+[m[32m+                name: format!("upstream/{f}.png"),
+[m[32m+                group: "png",
+[m[32m+                data: d,
+[m[32m+                req: 0,
+[m[32m+            });
+[m         }
+     }
+     let mut rng = Rng::new(42);
+Diff in /home/l/overnight-rust-2/targets/stb_image/bench/src/main.rs:91:
+     for (name, color, depth, interlace, filter, level, style, w, h, req) in [
+[31m-        ("rgba8_1024_f5_smooth", 6u8, 8u8, false, 5u8, 6u8, 1u8, 1024u32, 1024u32, 0),
+[m[32m+        (
+[m[32m+            "rgba8_1024_f5_smooth",
+[m[32m+            6u8,
+[m[32m+            8u8,
+[m[32m+            false,
+[m[32m+            5u8,
+[m[32m+            6u8,
+[m[32m+            1u8,
+[m[32m+            1024u32,
+[m[32m+            1024u32,
+[m[32m+            0,
+[m[32m+        ),
+[m         ("rgb8_1024_noise", 2, 8, false, 5, 6, 0, 1024, 1024, 0),
+         ("rgb8_1024_to_rgba", 2, 8, false, 5, 6, 1, 1024, 1024, 4),
+         ("gray8_2048", 0, 8, false, 4, 6, 1, 2048, 2048, 0),
+Diff in /home/l/overnight-rust-2/targets/stb_image/bench/src/main.rs:100:
+         ("rgb8_stored_blocks", 2, 8, false, 0, 0, 1, 512, 512, 0),
+         ("small_32x32_rgba", 6, 8, false, 5, 6, 0, 32, 32, 0),
+     ] {
+[31m-        let spec = pnggen::PngSpec { w, h, color, depth, interlace, filter, palette_n: 200, oob_index: false, trns: false, idat_chunks: 1, level, iphone: false, style, extra_chunks: 0 };
+[m[31m-        v.push(Img { name: name.into(), group: "png", data: pnggen::build(&mut rng, &spec), req });
+[m[32m+        let spec = pnggen::PngSpec {
+[m[32m+            w,
+[m[32m+            h,
+[m[32m+            color,
+[m[32m+            depth,
+[m[32m+            interlace,
+[m[32m+            filter,
+[m[32m+            palette_n: 200,
+[m[32m+            oob_index: false,
+[m[32m+            trns: false,
+[m[32m+            idat_chunks: 1,
+[m[32m+            level,
+[m[32m+            iphone: false,
+[m[32m+            style,
+[m[32m+            extra_chunks: 0,
+[m[32m+        };
+[m[32m+        v.push(Img {
+[m[32m+            name: name.into(),
+[m[32m+            group: "png",
+[m[32m+            data: pnggen::build(&mut rng, &spec),
+[m[32m+            req,
+[m[32m+        });
+[m     }
+     v
+ }
+Diff in /home/l/overnight-rust-2/targets/stb_image/bench/src/main.rs:108:
+ 
+ fn main() {
+     let imgs = images();
+[31m-    if let Some(dir) = std::env::args().nth(2).filter(|_| std::env::args().nth(1).as_deref() == Some("--dump-images")) {
+[m[32m+    if let Some(dir) = std::env::args()
+[m[32m+        .nth(2)
+[m[32m+        .filter(|_| std::env::args().nth(1).as_deref() == Some("--dump-images"))
+[m[32m+    {
+[m         std::fs::create_dir_all(&dir).unwrap();
+         for im in &imgs {
+             std::fs::write(format!("{dir}/{}.png", im.name.replace('/', "_")), &im.data).unwrap();
+Diff in /home/l/overnight-rust-2/targets/stb_image/bench/src/main.rs:115:
+         }
+         return;
+     }
+[31m-    println!("{:<26} {:>9} {:>11} {:>11} {:>11} {:>11} {:>8} {:>8}", "image", "bytes", "C -O2 (ns)", "C -O3 (ns)", "core (ns)", "shim (ns)", "core/O2", "shim/O2");
+[m[32m+    println!(
+[m[32m+        "{:<26} {:>9} {:>11} {:>11} {:>11} {:>11} {:>8} {:>8}",
+[m[32m+        "image",
+[m[32m+        "bytes",
+[m[32m+        "C -O2 (ns)",
+[m[32m+        "C -O3 (ns)",
+[m[32m+        "core (ns)",
+[m[32m+        "shim (ns)",
+[m[32m+        "core/O2",
+[m[32m+        "shim/O2"
+[m[32m+    );
+[m     let mut json = vec![];
+     let mut ratios: std::collections::BTreeMap<&str, Vec<f64>> = Default::default();
+     for im in &imgs {
+Diff in /home/l/overnight-rust-2/targets/stb_image/bench/src/main.rs:122:
+         // sanity: all implementations agree on the output size
+         let r0 = c::o2::load(&im.data, im.req);
+[31m-        assert_eq!(r0, rust_core(&im.data, im.req), "core size mismatch on {}", im.name);
+[m[31m-        assert_eq!(r0, rust_shim(&im.data, im.req), "shim size mismatch on {}", im.name);
+[m[32m+        assert_eq!(
+[m[32m+            r0,
+[m[32m+            rust_core(&im.data, im.req),
+[m[32m+            "core size mismatch on {}",
+[m[32m+            im.name
+[m[32m+        );
+[m[32m+        assert_eq!(
+[m[32m+            r0,
+[m[32m+            rust_shim(&im.data, im.req),
+[m[32m+            "shim size mismatch on {}",
+[m[32m+            im.name
+[m[32m+        );
+[m         let d = &im.data;
+         let (o2, o3, ns, core_t, shim_t) = (
+             median_ns(&|| c::o2::load(d, im.req)),
+Diff in /home/l/overnight-rust-2/targets/stb_image/bench/src/main.rs:131:
+             median_ns(&|| rust_core(d, im.req)),
+             median_ns(&|| rust_shim(d, im.req)),
+         );
+[31m-        println!("{:<26} {:>9} {:>11.0} {:>11.0} {:>11.0} {:>11.0} {:>7.2}x {:>7.2}x", im.name, im.data.len(), o2, o3, core_t, shim_t, core_t / o2, shim_t / o2);
+[m[32m+        println!(
+[m[32m+            "{:<26} {:>9} {:>11.0} {:>11.0} {:>11.0} {:>11.0} {:>7.2}x {:>7.2}x",
+[m[32m+            im.name,
+[m[32m+            im.data.len(),
+[m[32m+            o2,
+[m[32m+            o3,
+[m[32m+            core_t,
+[m[32m+            shim_t,
+[m[32m+            core_t / o2,
+[m[32m+            shim_t / o2
+[m[32m+        );
+[m         ratios.entry(im.group).or_default().push(core_t / o2);
+         json.push(format!(
+             "{{\"name\":\"{}\",\"group\":\"{}\",\"bytes\":{},\"c_o2_ns\":{:.0},\"c_o3_ns\":{:.0},\"c_nosimd_ns\":{:.0},\"core_ns\":{:.0},\"shim_ns\":{:.0},\"ratio\":{:.4},\"ratio_vs_o3\":{:.4},\"shim_ratio\":{:.4}}}",
+Diff in /home/l/overnight-rust-2/targets/stb_image/core/src/convert.rs:138:
+         true
+     };
+     let bytes: i64 = if esz == 1 {
+[31m-        (req_comp as i64).wrapping_mul(x as i64).wrapping_mul(y as i64)
+[m[32m+        (req_comp as i64)
+[m[32m+            .wrapping_mul(x as i64)
+[m[32m+            .wrapping_mul(y as i64)
+[m     } else {
+         ((req_comp as u32)
+             .wrapping_mul(x)
+Diff in /home/l/overnight-rust-2/targets/stb_image/core/src/testhooks.rs:27:
+ }
+ 
+ /// `stbi__convert_format` (`None` = failure; the reason is left in `ctx.reason`).
+[31m-pub fn convert_format_u8(ctx: &mut Ctx, data: Vec<u8>, img_n: i32, req_comp: i32, x: u32, y: u32) -> Option<Vec<u8>> {
+[m[32m+pub fn convert_format_u8(
+[m[32m+    ctx: &mut Ctx,
+[m[32m+    data: Vec<u8>,
+[m[32m+    img_n: i32,
+[m[32m+    req_comp: i32,
+[m[32m+    x: u32,
+[m[32m+    y: u32,
+[m[32m+) -> Option<Vec<u8>> {
+[m     convert::convert_format(ctx, data, img_n, req_comp, x, y).ok()
+ }
+ /// `stbi__convert_format16`
+Diff in /home/l/overnight-rust-2/targets/stb_image/core/src/testhooks.rs:34:
+[31m-pub fn convert_format_u16(ctx: &mut Ctx, data: Vec<u16>, img_n: i32, req_comp: i32, x: u32, y: u32) -> Option<Vec<u16>> {
+[m[32m+pub fn convert_format_u16(
+[m[32m+    ctx: &mut Ctx,
+[m[32m+    data: Vec<u16>,
+[m[32m+    img_n: i32,
+[m[32m+    req_comp: i32,
+[m[32m+    x: u32,
+[m[32m+    y: u32,
+[m[32m+) -> Option<Vec<u16>> {
+[m     convert::convert_format(ctx, data, img_n, req_comp, x, y).ok()
+ }
+ /// `stbi__hdr_to_ldr`
+Diff in /home/l/overnight-rust-2/targets/stb_image/harness/src/bin/sbdiff.rs:19:
+ 
+ impl Args {
+     fn opts(&self) -> Opts {
+[31m-        Opts { subject: self.subject, cases: self.cases, seed: self.seed, threads: self.threads, label: self.label.clone(), pattern_every: self.pattern_every }
+[m[32m+        Opts {
+[m[32m+            subject: self.subject,
+[m[32m+            cases: self.cases,
+[m[32m+            seed: self.seed,
+[m[32m+            threads: self.threads,
+[m[32m+            label: self.label.clone(),
+[m[32m+            pattern_every: self.pattern_every,
+[m[32m+        }
+[m     }
+ }
+ 
+Diff in /home/l/overnight-rust-2/targets/stb_image/harness/src/bin/sbdiff.rs:212:
+         let path = std::env::args().nth(2).expect("replay <file>");
+         let data = std::fs::read(&path).expect("read");
+         let mut rng = sbh::rng::Rng::new(1);
+[31m-        let mut w = sbh::oracle::Worker::new(sbh::oracle::Kind::AsanZero, "replay").expect("worker");
+[m[32m+        let mut w =
+[m[32m+            sbh::oracle::Worker::new(sbh::oracle::Kind::AsanZero, "replay").expect("worker");
+[m         for rq in sbh::cases::corpus_requests(&data, &mut rng) {
+             let c = w.run(&rq);
+             let r = sbh::subject::run_core(&rq);
+Diff in /home/l/overnight-rust-2/targets/stb_image/harness/src/driver.rs:152:
+                 }
+             }
+         }),
+[31m-        "helpers" | "ctx" | "convert" | "hdr" | "dims" | "zlib2" | "headers" if a.subject != SubjectKind::Core => Stats::default(),
+[m[32m+        "helpers" | "ctx" | "convert" | "hdr" | "dims" | "zlib2" | "headers"
+[m[32m+            if a.subject != SubjectKind::Core =>
+[m[32m+        {
+[m[32m+            Stats::default()
+[m[32m+        }
+[m         "helpers" => parallel(a, "helpers", move |t, r| {
+             if t != 0 {
+                 return;
+Diff in /home/l/overnight-rust-2/targets/stb_image/harness/src/driver.rs:216:
+         }
+     }
+ }
+[31m-
+[m 
+Diff in /home/l/overnight-rust-2/targets/stb_image/harness/src/internal.rs:8:
+ use crate::rng::Rng;
+ 
+ const EDGE: [i32; 40] = [
+[31m-    0, 1, -1, 2, 3, 4, 5, 7, 8, 255, 256, 257, 32766, 32767, 32768, 32769, -32767, -32768, -32769, 46340, 46341, 65535,
+[m[31m-    65536, 65537, 1 << 30, (1 << 30) - 1, (1 << 30) + 1, i32::MAX, i32::MAX - 1, i32::MAX / 2, i32::MAX / 2 + 1,
+[m[31m-    i32::MAX / 3, i32::MAX / 3 + 1, i32::MIN, i32::MIN + 1, i32::MIN / 2, -(1 << 30), 1 << 24, 1 << 16, 1 << 15,
+[m[32m+    0,
+[m[32m+    1,
+[m[32m+    -1,
+[m[32m+    2,
+[m[32m+    3,
+[m[32m+    4,
+[m[32m+    5,
+[m[32m+    7,
+[m[32m+    8,
+[m[32m+    255,
+[m[32m+    256,
+[m[32m+    257,
+[m[32m+    32766,
+[m[32m+    32767,
+[m[32m+    32768,
+[m[32m+    32769,
+[m[32m+    -32767,
+[m[32m+    -32768,
+[m[32m+    -32769,
+[m[32m+    46340,
+[m[32m+    46341,
+[m[32m+    65535,
+[m[32m+    65536,
+[m[32m+    65537,
+[m[32m+    1 << 30,
+[m[32m+    (1 << 30) - 1,
+[m[32m+    (1 << 30) + 1,
+[m[32m+    i32::MAX,
+[m[32m+    i32::MAX - 1,
+[m[32m+    i32::MAX / 2,
+[m[32m+    i32::MAX / 2 + 1,
+[m[32m+    i32::MAX / 3,
+[m[32m+    i32::MAX / 3 + 1,
+[m[32m+    i32::MIN,
+[m[32m+    i32::MIN + 1,
+[m[32m+    i32::MIN / 2,
+[m[32m+    -(1 << 30),
+[m[32m+    1 << 24,
+[m[32m+    1 << 16,
+[m[32m+    1 << 15,
+[m ];
+ 
+ fn helper_req(which: i32, args: &[i32]) -> Request {
+Diff in /home/l/overnight-rust-2/targets/stb_image/harness/src/internal.rs:40:
+             }
+         }
+     }
+[31m-    let small = [0, 1, 2, 7, 255, 65535, 65536, 1 << 30, i32::MAX, i32::MIN, -1, 46341, 1 << 15, 1 << 16];
+[m[32m+    let small = [
+[m[32m+        0,
+[m[32m+        1,
+[m[32m+        2,
+[m[32m+        7,
+[m[32m+        255,
+[m[32m+        65535,
+[m[32m+        65536,
+[m[32m+        1 << 30,
+[m[32m+        i32::MAX,
+[m[32m+        i32::MIN,
+[m[32m+        -1,
+[m[32m+        46341,
+[m[32m+        1 << 15,
+[m[32m+        1 << 16,
+[m[32m+    ];
+[m     for &a in &small {
+         for &b in &small {
+             for &c in &small {
+Diff in /home/l/overnight-rust-2/targets/stb_image/harness/src/internal.rs:53:
+     for _ in 0..30_000 {
+         let mut a = [0i32; 5];
+         for x in a.iter_mut() {
+[31m-            *x = if rng.chance(2, 3) { *rng.pick(&EDGE) } else { rng.next_u64() as i32 >> rng.below(31) };
+[m[32m+            *x = if rng.chance(2, 3) {
+[m[32m+                *rng.pick(&EDGE)
+[m[32m+            } else {
+[m[32m+                rng.next_u64() as i32 >> rng.below(31)
+[m[32m+            };
+[m         }
+         v.push(helper_req(4, &a));
+         v.push(helper_req(3, &a[..4]));
+Diff in /home/l/overnight-rust-2/targets/stb_image/harness/src/internal.rs:168:
+ pub fn hdr_requests(rng: &mut Rng) -> Vec<Request> {
+     let mut v = vec![];
+     for _ in 0..4000 {
+[31m-        let (x, y, comp) = (1 + rng.below(6) as i32, 1 + rng.below(5) as i32, 1 + rng.below(4) as i32);
+[m[32m+        let (x, y, comp) = (
+[m[32m+            1 + rng.below(6) as i32,
+[m[32m+            1 + rng.below(5) as i32,
+[m[32m+            1 + rng.below(4) as i32,
+[m[32m+        );
+[m         let n = (x * y * comp) as usize;
+         let mut f = vec![];
+         for i in 0..n {
+Diff in /home/l/overnight-rust-2/targets/stb_image/harness/src/internal.rs:181:
+                 4 => 1.0 / 255.0,
+                 _ => (rng.below(3000) as f32) / 1000.0,
+             };
+[31m-            let val = if alpha && rng.chance(1, 4) { -base } else { base };
+[m[32m+            let val = if alpha && rng.chance(1, 4) {
+[m[32m+                -base
+[m[32m+            } else {
+[m[32m+                base
+[m[32m+            };
+[m             f.extend_from_slice(&val.to_le_bytes());
+         }
+         let mut r = Request::new(OP_H2L, f);
+Diff in /home/l/overnight-rust-2/targets/stb_image/harness/src/internal.rs:198:
+         v.push(l);
+     }
+     // size overflow: C returns NULL "outofmem" before reading the data
+[31m-    for (x, y, comp) in [(65536, 65536, 1), (1 << 30, 2, 1), (46341, 46341, 1), (1 << 29, 1, 4), (1 << 29, 2, 2), (-1, 1, 1), (1, -5, 3)] {
+[m[32m+    for (x, y, comp) in [
+[m[32m+        (65536, 65536, 1),
+[m[32m+        (1 << 30, 2, 1),
+[m[32m+        (46341, 46341, 1),
+[m[32m+        (1 << 29, 1, 4),
+[m[32m+        (1 << 29, 2, 2),
+[m[32m+        (-1, 1, 1),
+[m[32m+        (1, -5, 3),
+[m[32m+    ] {
+[m         for op in [OP_H2L, OP_L2H] {
+             let mut r = Request::new(op, vec![0; 16]);
+             r.aux = x;
+Diff in /home/l/overnight-rust-2/targets/stb_image/harness/src/internal.rs:215:
+ pub fn dims_requests(rng: &mut Rng) -> Vec<Request> {
+     let mut v = vec![];
+     let t: u64 = 1 << 30;
+[31m-    let widths: [u64; 14] = [1, 2, 3, 4, 5, 7, 8, 16, 256, 1024, 32768, 65536, 1 << 20, 1 << 24];
+[m[31m-    let push_png = |v: &mut Vec<Request>, rng: &mut Rng, w: u32, h: u32, depth: u8, color: u8, il: u8, idat: Option<Vec<u8>>| {
+[m[32m+    let widths: [u64; 14] = [
+[m[32m+        1,
+[m[32m+        2,
+[m[32m+        3,
+[m[32m+        4,
+[m[32m+        5,
+[m[32m+        7,
+[m[32m+        8,
+[m[32m+        16,
+[m[32m+        256,
+[m[32m+        1024,
+[m[32m+        32768,
+[m[32m+        65536,
+[m[32m+        1 << 20,
+[m[32m+        1 << 24,
+[m[32m+    ];
+[m[32m+    let push_png = |v: &mut Vec<Request>,
+[m[32m+                    rng: &mut Rng,
+[m[32m+                    w: u32,
+[m[32m+                    h: u32,
+[m[32m+                    depth: u8,
+[m[32m+                    color: u8,
+[m[32m+                    il: u8,
+[m[32m+                    idat: Option<Vec<u8>>| {
+[m         let mut p = pnggen::SIG.to_vec();
+[31m-        p.extend(pnggen::chunk(b"IHDR", &pnggen::ihdr(w, h, depth, color, 0, 0, il)));
+[m[32m+        p.extend(pnggen::chunk(
+[m[32m+            b"IHDR",
+[m[32m+            &pnggen::ihdr(w, h, depth, color, 0, 0, il),
+[m[32m+        ));
+[m         if color == 3 {
+             let pal: Vec<u8> = (0..(3 * (1 << depth.min(8)))).map(|_| rng.byte()).collect();
+             p.extend(pnggen::chunk(b"PLTE", &pal));
+Diff in /home/l/overnight-rust-2/targets/stb_image/harness/src/internal.rs:247:
+                     _ => (6, *rng.pick(&[8, 16])),
+                 };
+                 let il = rng.below(2) as u8;
+[31m-                let idat = if rng.chance(1, 2) { Some(pnggen::compress(&[0u8; 64], 6, true)) } else { None };
+[m[32m+                let idat = if rng.chance(1, 2) {
+[m[32m+                    Some(pnggen::compress(&[0u8; 64], 6, true))
+[m[32m+                } else {
+[m[32m+                    None
+[m[32m+                };
+[m                 push_png(&mut v, rng, w as u32, h as u32, depth, color, il, idat);
+             }
+         }
+Diff in /home/l/overnight-rust-2/targets/stb_image/harness/src/internal.rs:261:
+         }
+     }
+     // beyond STBI_MAX_DIMENSIONS and zero dimensions
+[31m-    for (w, h) in [(1u32 << 24, 1u32), ((1 << 24) + 1, 1), (1, (1 << 24) + 1), (0, 5), (5, 0), (u32::MAX, 1), (1 << 31, 1 << 31)] {
+[m[32m+    for (w, h) in [
+[m[32m+        (1u32 << 24, 1u32),
+[m[32m+        ((1 << 24) + 1, 1),
+[m[32m+        (1, (1 << 24) + 1),
+[m[32m+        (0, 5),
+[m[32m+        (5, 0),
+[m[32m+        (u32::MAX, 1),
+[m[32m+        (1 << 31, 1 << 31),
+[m[32m+    ] {
+[m         push_png(&mut v, rng, w, h, 8, 2, 0, None);
+     }
+     // IDAT chunk length at the 1<<30 limit (data absent: "outofdata" vs "IDAT size limit")
+Diff in /home/l/overnight-rust-2/targets/stb_image/harness/src/internal.rs:268:
+[31m-    for len in [(1u64 << 30) - 1, 1 << 30, (1 << 30) + 1, 0xffff_ffff, 0x8000_0000, 4096, 4097, 0] {
+[m[32m+    for len in [
+[m[32m+        (1u64 << 30) - 1,
+[m[32m+        1 << 30,
+[m[32m+        (1 << 30) + 1,
+[m[32m+        0xffff_ffff,
+[m[32m+        0x8000_0000,
+[m[32m+        4096,
+[m[32m+        4097,
+[m[32m+        0,
+[m[32m+    ] {
+[m         let mut p = pnggen::SIG.to_vec();
+         p.extend(pnggen::chunk(b"IHDR", &pnggen::ihdr(2, 2, 8, 0, 0, 0, 0)));
+         p.extend_from_slice(&(len as u32).to_be_bytes());
+Diff in /home/l/overnight-rust-2/targets/stb_image/harness/src/internal.rs:287:
+ }
+ impl Bits {
+     fn new() -> Self {
+[31m-        Bits { out: vec![], acc: 0, n: 0 }
+[m[32m+        Bits {
+[m[32m+            out: vec![],
+[m[32m+            acc: 0,
+[m[32m+            n: 0,
+[m[32m+        }
+[m     }
+     fn put(&mut self, v: u32, bits: u32) {
+         self.acc |= (v as u64) << self.n;
+Diff in /home/l/overnight-rust-2/targets/stb_image/harness/src/internal.rs:330:
+                 b.align();
+                 let len = rng.below(40) as u32;
+                 b.put(len, 16);
+[31m-                let nlen = if rng.chance(1, 40) { rng.below(65536) as u32 } else { !len & 0xffff };
+[m[32m+                let nlen = if rng.chance(1, 40) {
+[m[32m+                    rng.below(65536) as u32
+[m[32m+                } else {
+[m[32m+                    !len & 0xffff
+[m[32m+                };
+[m                 b.put(nlen, 16);
+                 for _ in 0..len {
+                     b.put(rng.byte() as u32, 8);
+Diff in /home/l/overnight-rust-2/targets/stb_image/harness/src/internal.rs:366:
+                 let hclen = rng.below(16) as u32;
+                 b.put(hclen, 4);
+                 for _ in 0..(hclen + 4) {
+[31m-                    let l = if rng.chance(1, 2) { 0 } else { rng.below(8) as u32 };
+[m[32m+                    let l = if rng.chance(1, 2) {
+[m[32m+                        0
+[m[32m+                    } else {
+[m[32m+                        rng.below(8) as u32
+[m[32m+                    };
+[m                     b.put(l, 3);
+                 }
+                 for _ in 0..rng.below(400) {
+Diff in /home/l/overnight-rust-2/targets/stb_image/harness/src/internal.rs:410:
+         h.extend_from_slice(&[0, 0, 0, 0]);
+         z = h;
+     }
+[31m-    let op = if rng.chance(1, 2) { OP_ZLIB } else { OP_ZLIB_BUF };
+[m[32m+    let op = if rng.chance(1, 2) {
+[m[32m+        OP_ZLIB
+[m[32m+    } else {
+[m[32m+        OP_ZLIB_BUF
+[m[32m+    };
+[m     let mut r = Request::new(op, z);
+     r.aux = match rng.below(5) {
+         0 if empty_case || op == OP_ZLIB_BUF => 0,
+Diff in /home/l/overnight-rust-2/targets/stb_image/harness/src/internal.rs:433:
+     let be16 = |v: &mut Vec<u8>, x: u32| v.extend_from_slice(&(x as u16).to_be_bytes());
+     match rng.below(8) {
+         0 => {
+[31m-            v.extend_from_slice(if rng.chance(1, 2) { b"#?RADIANCE\n" } else { b"#?RGBE\n" });
+[m[32m+            v.extend_from_slice(if rng.chance(1, 2) {
+[m[32m+                b"#?RADIANCE\n"
+[m[32m+            } else {
+[m[32m+                b"#?RGBE\n"
+[m[32m+            });
+[m             if rng.chance(3, 4) {
+                 v.extend_from_slice(b"FORMAT=32-bit_rle_rgbe\n");
+             }
+Diff in /home/l/overnight-rust-2/targets/stb_image/harness/src/internal.rs:440:
+             v.push(b'\n');
+[31m-            let (a, b) = (if rng.chance(1, 4) { "+Y" } else { "-Y" }, if rng.chance(1, 4) { "-X" } else { "+X" });
+[m[31m-            v.extend_from_slice(format!("{a} {} {b} {}\n", rng.below(70000), rng.below(70000)).as_bytes());
+[m[32m+            let (a, b) = (
+[m[32m+                if rng.chance(1, 4) { "+Y" } else { "-Y" },
+[m[32m+                if rng.chance(1, 4) { "-X" } else { "+X" },
+[m[32m+            );
+[m[32m+            v.extend_from_slice(
+[m[32m+                format!("{a} {} {b} {}\n", rng.below(70000), rng.below(70000)).as_bytes(),
+[m[32m+            );
+[m             v.extend((0..rng.below(20)).map(|_| rng.byte()));
+         }
+         1 => {
+Diff in /home/l/overnight-rust-2/targets/stb_image/harness/src/internal.rs:446:
+[31m-            v.extend_from_slice(if rng.chance(1, 2) { b"GIF89a" } else { b"GIF87a" });
+[m[32m+            v.extend_from_slice(if rng.chance(1, 2) {
+[m[32m+                b"GIF89a"
+[m[32m+            } else {
+[m[32m+                b"GIF87a"
+[m[32m+            });
+[m             v.extend_from_slice(&(rng.below(70000) as u16).to_le_bytes());
+             v.extend_from_slice(&(rng.below(70000) as u16).to_le_bytes());
+             v.extend((0..rng.below(30)).map(|_| rng.byte()));
+Diff in /home/l/overnight-rust-2/targets/stb_image/harness/src/internal.rs:450:
+         }
+         2 => {
+             v.extend_from_slice(b"8BPS");
+[31m-            be16(&mut v, if rng.chance(9, 10) { 1 } else { rng.below(4) as u32 });
+[m[32m+            be16(
+[m[32m+                &mut v,
+[m[32m+                if rng.chance(9, 10) {
+[m[32m+                    1
+[m[32m+                } else {
+[m[32m+                    rng.below(4) as u32
+[m[32m+                },
+[m[32m+            );
+[m             v.extend_from_slice(&[0; 6]);
+             be16(&mut v, rng.below(60) as u32);
+             v.extend_from_slice(&(rng.below(1 << 20) as u32).to_be_bytes());
+Diff in /home/l/overnight-rust-2/targets/stb_image/harness/src/internal.rs:484:
+         6 => {
+             let t = *rng.pick(&[b"P1", b"P2", b"P3", b"P4", b"P5", b"P6", b"P7"]);
+             v.extend_from_slice(t);
+[31m-            v.extend_from_slice(format!("\n# c\n{} {}\n{}\n", rng.below(70000), rng.below(70000), *rng.pick(&[1u32, 255, 256, 65535, 65536, 0])).as_bytes());
+[m[32m+            v.extend_from_slice(
+[m[32m+                format!(
+[m[32m+                    "\n# c\n{} {}\n{}\n",
+[m[32m+                    rng.below(70000),
+[m[32m+                    rng.below(70000),
+[m[32m+                    *rng.pick(&[1u32, 255, 256, 65535, 65536, 0])
+[m[32m+                )
+[m[32m+                .as_bytes(),
+[m[32m+            );
+[m             v.extend((0..rng.below(20)).map(|_| rng.byte()));
+         }
+         _ => {
+Diff in /home/l/overnight-rust-2/targets/stb_image/harness/src/run.rs:22:
+     pub fn new(kind: SubjectKind, tag: &str) -> Subj {
+         let shim = match kind {
+             SubjectKind::Shim => Some(Worker::new(Kind::Shim, tag).expect("spawn shim worker")),
+[31m-            SubjectKind::C2rust => Some(Worker::new(Kind::C2rust, tag).expect("spawn c2rust worker")),
+[m[32m+            SubjectKind::C2rust => {
+[m[32m+                Some(Worker::new(Kind::C2rust, tag).expect("spawn c2rust worker"))
+[m[32m+            }
+[m             SubjectKind::Core => None,
+         };
+         Subj { kind, shim }
+Diff in /home/l/overnight-rust-2/targets/stb_image/harness/src/subject.rs:299:
+                     None => o.null_result = true,
+                 }
+             } else {
+[31m-                let p16: Vec<u16> = px.chunks_exact(2).map(|b| u16::from_le_bytes([b[0], b[1]])).collect();
+[m[32m+                let p16: Vec<u16> = px
+[m[32m+                    .chunks_exact(2)
+[m[32m+                    .map(|b| u16::from_le_bytes([b[0], b[1]]))
+[m[32m+                    .collect();
+[m                 match th::convert_format_u16(&mut ctx, p16, req.aux, req.aux2, x, y) {
+                     Some(r) => o.data = u16_bytes(&r),
+                     None => o.null_result = true,
+Diff in /home/l/overnight-rust-2/targets/stb_image/harness/src/subject.rs:307:
+             }
+         }
+         OP_H2L => {
+[31m-            let f: Vec<f32> = data.chunks_exact(4).map(|b| f32::from_le_bytes([b[0], b[1], b[2], b[3]])).collect();
+[m[32m+            let f: Vec<f32> = data
+[m[32m+                .chunks_exact(4)
+[m[32m+                .map(|b| f32::from_le_bytes([b[0], b[1], b[2], b[3]]))
+[m[32m+                .collect();
+[m             match th::hdr_to_ldr(&mut ctx, &f, req.aux, req.aux2, req.req_comp as i32) {
+                 Some(r) => o.data = r,
+                 None => o.null_result = true,
+Diff in /home/l/overnight-rust-2/targets/stb_image/harness/src/subject.rs:314:
+             }
+         }
+[31m-        _ => match th::ldr_to_hdr(&mut ctx, data.to_vec(), req.aux, req.aux2, req.req_comp as i32) {
+[m[32m+        _ => match th::ldr_to_hdr(
+[m[32m+            &mut ctx,
+[m[32m+            data.to_vec(),
+[m[32m+            req.aux,
+[m[32m+            req.aux2,
+[m[32m+            req.req_comp as i32,
+[m[32m+        ) {
+[m             Some(r) => o.data = f32_bytes(&r),
+             None => o.null_result = true,
+         },
+Diff in /home/l/overnight-rust-2/targets/stb_image/harness/tests/diff_smoke.rs:6:
+ use std::sync::Arc;
+ 
+ fn opts() -> Opts {
+[31m-    Opts { subject: SubjectKind::Core, cases: 30_000, seed: 12345, threads: 4, label: "test".into(), pattern_every: 0 }
+[m[32m+    Opts {
+[m[32m+        subject: SubjectKind::Core,
+[m[32m+        cases: 30_000,
+[m[32m+        seed: 12345,
+[m[32m+        threads: 4,
+[m[32m+        label: "test".into(),
+[m[32m+        pattern_every: 0,
+[m[32m+    }
+[m }
+ 
+ fn check(cmd: &str, min_compared: u64) {
+Diff in /home/l/overnight-rust-2/targets/stb_image/harness/tests/diff_smoke.rs:15:
+     let s = run_cmd(&opts(), cmd, corpus);
+     let t = s.total();
+     assert_eq!(t.rust_panic, 0, "{cmd}: Rust panics: {:?}", s.panic_samples);
+[31m-    assert_eq!(t.divergences, 0, "{cmd}: divergences: {:?}", s.divergence_samples.iter().take(3).collect::<Vec<_>>());
+[m[31m-    assert!(t.compared >= min_compared, "{cmd}: only {} comparisons", t.compared);
+[m[32m+    assert_eq!(
+[m[32m+        t.divergences,
+[m[32m+        0,
+[m[32m+        "{cmd}: divergences: {:?}",
+[m[32m+        s.divergence_samples.iter().take(3).collect::<Vec<_>>()
+[m[32m+    );
+[m[32m+    assert!(
+[m[32m+        t.compared >= min_compared,
+[m[32m+        "{cmd}: only {} comparisons",
+[m[32m+        t.compared
+[m[32m+    );
+[m }
+ 
+ #[test]
+   FAILED: cargo fmt --all -- --check
+== clippy -D warnings (whole workspace, all targets)
+error: using `chunks_exact` with a constant chunk size
+   --> targets/stb_image/harness/src/subject.rs:254:30
+    |
+254 |             for st in script.chunks_exact(2) {
+    |                              ^^^^^^^^^^^^^^^ help: consider using `as_chunks` instead: `as_chunks::<2>().0`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#chunks_exact_to_as_chunks
+    = note: `-D clippy::chunks-exact-to-as-chunks` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::chunks_exact_to_as_chunks)]`
+
+error: call to `std::mem::drop` with a value that does not implement `Drop`. Dropping such a type only extends its contained lifetimes
+   --> targets/stb_image/harness/src/subject.rs:288:13
+    |
+288 |             drop(c);
+    |             ^^^^^^^
+    |
+note: argument has type `stb_image_core::Ctx<'_>`
+   --> targets/stb_image/harness/src/subject.rs:288:18
+    |
+288 |             drop(c);
+    |                  ^
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#drop_non_drop
+    = note: `-D clippy::drop-non-drop` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::drop_non_drop)]`
+
+error: using `chunks_exact` with a constant chunk size
+   --> targets/stb_image/harness/src/subject.rs:302:40
+    |
+302 |                 let p16: Vec<u16> = px.chunks_exact(2).map(|b| u16::from_le_bytes([b[0], b[1]])).collect();
+    |                                        ^^^^^^^^^^^^^^^ help: consider using `as_chunks` instead: `as_chunks::<2>().0.iter()`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#chunks_exact_to_as_chunks
+
+error: using `chunks_exact` with a constant chunk size
+   --> targets/stb_image/harness/src/subject.rs:310:36
+    |
+310 |             let f: Vec<f32> = data.chunks_exact(4).map(|b| f32::from_le_bytes([b[0], b[1], b[2], b[3]])).collect();
+    |                                    ^^^^^^^^^^^^^^^ help: consider using `as_chunks` instead: `as_chunks::<4>().0.iter()`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#chunks_exact_to_as_chunks
+
+error: could not compile `stb_image-harness` (lib test) due to 4 previous errors
+error: could not compile `stb_image-harness` (lib) due to 4 previous errors
+   FAILED: cargo clippy --workspace --all-targets -q -- -D warnings
+== target evidence runs
+== build (fastcheck profile: opt-level 2, overflow checks ON, debuginfo)
+   ok
+   ok
+== unit tests (core + harness)
+
+running 1 test
+.
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 11 tests
+...........
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 30.07s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   ok
+== differential: Rust core vs sanitized C (corpus, truncation sweep, zlib, generated+mutated)
+   ok
+   ok
+   ok
+   ok
+== differential: internal helpers, Ctx primitives, convert_format, HDR/LDR, boundary dims, zlib alignment, all-family headers
+   ok
+   ok
+   ok
+   ok
+   ok
+   ok
+   ok
+== differential: Rust SHIM (C ABI, incl. FILE*) vs sanitized C
+   ok
+   ok
+   ok
+   ok
+== upstream tests: original C, then Rust shim
+{"impl":"c","programs":{"png_regress":{"cases":258,"pass":258,"fail":0,"note":"rc=0"},"image_test":{"cases":119,"pass":117,"fail":2,"note":"ok"},"stbi_read_fuzzer":{"cases":300,"pass":300,"fail":0,"note":"ok"},"test_png_paeth":{"cases":0,"pass":0,"fail":0,"note":"no_stbi_calls(standalone_pass)"},"test_image":{"cases":0,"pass":0,"fail":0,"note":"internal(STB_IMAGE_STATIC)"},"test_c_compilation":{"cases":0,"pass":0,"fail":0,"note":"compile_only"}}}
+   ok
+{"impl":"shim","programs":{"png_regress":{"cases":258,"pass":258,"fail":0,"note":"rc=0"},"image_test":{"cases":119,"pass":104,"fail":15,"note":"ok"},"stbi_read_fuzzer":{"cases":300,"pass":300,"fail":0,"note":"ok"},"test_png_paeth":{"cases":0,"pass":0,"fail":0,"note":"no_stbi_calls(standalone_pass)"},"test_image":{"cases":0,"pass":0,"fail":0,"note":"internal(STB_IMAGE_STATIC)"},"test_c_compilation":{"cases":0,"pass":0,"fail":0,"note":"compile_only"}}}
+   ok
+== ABI inventory
+abi: 43/43 symbols exported by the shim
+RESULT: PASS
+   ok
+== interop (harness-independent)
+nm: C build has 81 stbi__ decoder symbols; shim build has 0 stbi__ symbols, 149 stb_image_core symbols, exports stbi_load_from_memory=1
+nm-check: PASS
+interop: files=700 byte-identical=279 different=0 unsupported(not translated)=421 translated_families=png 
+  family bmp: 3 files, 0 identical
+  family unknown: 6 files, 0 identical
+  family pnm: 8 files, 0 identical
+  family png: 279 files, 279 identical
+  family jpeg: 404 files, 0 identical
+RESULT: PASS
+   ok
+== threaded differential
+files=40 threads=12 iterations=60
+C:    exit=1  reason_leaks_thread_a=3 thread_b=3
+Rust: exit=0 reason_leaks_thread_a=0 thread_b=0
+per-thread digests C vs Rust: IDENTICAL
+RESULT: PASS
+   ok
+   ok
+== report
+report/index.html written (223 KiB); criteria: 8 pass, 4 fail, 4 not run
+   ok
+make: *** [Makefile:14: verify-quick] Error 1
+exit=2

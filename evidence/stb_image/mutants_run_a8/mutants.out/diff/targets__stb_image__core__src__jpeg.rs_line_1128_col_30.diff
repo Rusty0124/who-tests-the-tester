@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace && with || in Jpeg::skip_junk_at_end
+@@ -1120,17 +1120,17 @@
+         while !ctx.at_eof() {
+             let mut x = ctx.get8();
+             while x == 0xff {
+                 // might be a marker
+                 if ctx.at_eof() {
+                     return MARKER_NONE;
+                 }
+                 x = ctx.get8();
+-                if x != 0x00 && x != 0xff {
++                if x != 0x00 || /* ~ changed by cargo-mutants ~ */ x != 0xff {
+                     // not a stuffed zero or lead-in to another marker, looks like an actual marker
+                     return x;
+                 }
+             }
+         }
+         MARKER_NONE
+     }
+ 

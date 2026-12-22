@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace != with == in Jpeg::get_marker
+@@ -202,17 +202,17 @@
+             img_v_max: 0,
+             img_mcu_x: 0,
+             img_mcu_y: 0,
+         })
+     }
+ 
+     /// `stbi__get_marker`
+     pub fn get_marker(&mut self, ctx: &mut Ctx) -> u8 {
+-        if self.marker != MARKER_NONE {
++        if self.marker == /* ~ changed by cargo-mutants ~ */ MARKER_NONE {
+             let x = self.marker;
+             self.marker = MARKER_NONE;
+             return x;
+         }
+         let mut x = ctx.get8();
+         if x != 0xff {
+             return MARKER_NONE;
+         }

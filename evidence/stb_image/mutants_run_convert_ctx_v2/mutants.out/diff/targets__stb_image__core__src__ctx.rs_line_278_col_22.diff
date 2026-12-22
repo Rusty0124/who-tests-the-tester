@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/ctx.rs
++++ replace += with -= in Ctx<'a>::getn_extend
+@@ -270,17 +270,17 @@
+                 return count == n - blen;
+             }
+             dst.extend_from_slice(&self.buf[self.pos..self.pos + n]);
+             self.pos += n;
+             return true;
+         }
+         if self.pos + n <= self.end {
+             dst.extend_from_slice(&self.mem[self.pos..self.pos + n]);
+-            self.pos += n;
++            self.pos -= /* ~ changed by cargo-mutants ~ */ n;
+             true
+         } else {
+             false
+         }
+     }
+ 
+     /// `stbi__getn` into a fixed slice.
+     pub fn getn(&mut self, dst: &mut [u8]) -> bool {

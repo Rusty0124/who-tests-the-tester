@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/zlib.rs
++++ replace += with *= in Zbuf<'a>::compute_huffman_codes
+@@ -377,17 +377,17 @@
+                 } else {
+                     c = self.bits.zreceive(7) as i32 + 11; // c == 18
+                 }
+                 let c = c as usize;
+                 if ntot - n < c {
+                     return zerr("bad codelengths");
+                 }
+                 lencodes[n..n + c].fill(fill);
+-                n += c;
++                n *= /* ~ changed by cargo-mutants ~ */ c;
+             }
+         }
+         if n != ntot {
+             return zerr("bad codelengths");
+         }
+         self.z_length.build(&lencodes, hlit)?;
+         self.z_distance.build(&lencodes[hlit..], hdist)?;
+         Ok(())

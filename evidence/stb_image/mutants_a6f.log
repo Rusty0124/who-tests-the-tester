@@ -1,0 +1,49 @@
+A6F_START=2026-10-15T14:47:59-04:00 runner=systemd-run tmpdir=/home/l/.cache/c2r-a6f-scratch selection=109
+Found 109 mutants to test
+ok       Unmutated baseline in 0s build + 0s test
+ INFO Auto-set test timeout to 730s
+MISSED   targets/stb_image/core/src/info.rs:30:29: replace << with >> in bmp_set_mask_defaults in 2s build + 288s test
+MISSED   targets/stb_image/core/src/info.rs:31:29: replace << with >> in bmp_set_mask_defaults in 6s build + 292s test
+MISSED   targets/stb_image/core/src/info.rs:34:31: replace << with >> in bmp_set_mask_defaults in 1s build + 282s test
+MISSED   targets/stb_image/core/src/info.rs:35:31: replace << with >> in bmp_set_mask_defaults in 3s build + 277s test
+MISSED   targets/stb_image/core/src/info.rs:114:37: replace += with *= in bmp_parse_header in 5s build + 304s test
+MISSED   targets/stb_image/core/src/info.rs:114:37: replace += with -= in bmp_parse_header in 2s build + 321s test
+MISSED   targets/stb_image/core/src/info.rs:154:9: delete field all_a from struct BmpData expression in bmp_info in 2s build + 331s test
+MISSED   targets/stb_image/core/src/info.rs:392:17: replace > with == in gif_header_info in 1s build + 337s test
+MISSED   targets/stb_image/core/src/info.rs:392:17: replace > with >= in gif_header_info in 1s build + 322s test
+MISSED   targets/stb_image/core/src/info.rs:395:17: replace > with == in gif_header_info in 1s build + 317s test
+MISSED   targets/stb_image/core/src/info.rs:395:17: replace > with >= in gif_header_info in 1s build + 299s test
+MISSED   targets/stb_image/core/src/info.rs:427:39: replace - with + in hdr_gettoken in 1s build + 300s test
+MISSED   targets/stb_image/core/src/info.rs:427:39: replace - with / in hdr_gettoken in 1s build + 287s test
+TIMEOUT  targets/stb_image/core/src/info.rs:429:33: replace && with || in hdr_gettoken in 1s build + 730s test
+TIMEOUT  targets/stb_image/core/src/info.rs:445:11: replace += with *= in strtol10 in 2s build + 730s test
+MISSED   targets/stb_image/core/src/info.rs:455:67: replace + with * in strtol10 in 2s build + 267s test
+MISSED   targets/stb_image/core/src/info.rs:536:30: replace || with && in pnm_getinteger in 1s build + 277s test
+MISSED   targets/stb_image/core/src/info.rs:536:18: replace > with == in pnm_getinteger in 1s build + 278s test
+MISSED   targets/stb_image/core/src/info.rs:536:18: replace > with >= in pnm_getinteger in 1s build + 282s test
+MISSED   targets/stb_image/core/src/info.rs:536:67: replace > with == in pnm_getinteger in 1s build + 290s test
+MISSED   targets/stb_image/core/src/info.rs:536:67: replace > with < in pnm_getinteger in 1s build + 285s test
+MISSED   targets/stb_image/core/src/info.rs:536:67: replace > with >= in pnm_getinteger in 1s build + 286s test
+MISSED   targets/stb_image/core/src/jpeg.rs:368:22: replace > with == in Jpeg::process_frame_header in 3s build + 275s test
+MISSED   targets/stb_image/core/src/jpeg.rs:368:22: replace > with >= in Jpeg::process_frame_header in 4s build + 280s test
+MISSED   targets/stb_image/core/src/jpeg.rs:445:17: replace || with && in Jpeg::process_frame_header in 1s build + 282s test
+MISSED   targets/stb_image/core/src/jpeg.rs:371:22: replace > with == in Jpeg::process_frame_header in 1s build + 296s test
+MISSED   targets/stb_image/core/src/jpeg.rs:445:64: replace + with - in Jpeg::process_frame_header in 2s build + 306s test
+MISSED   targets/stb_image/core/src/jpeg.rs:445:64: replace + with * in Jpeg::process_frame_header in 5s build + 310s test
+MISSED   targets/stb_image/core/src/jpeg.rs:445:48: replace * with + in Jpeg::process_frame_header in 1s build + 533s test
+MISSED   targets/stb_image/core/src/jpeg.rs:571:21: replace > with >= in Jpeg::huff_decode in 4s build + 528s test
+MISSED   targets/stb_image/core/src/jpeg.rs:572:20: delete - in Jpeg::huff_decode in 1s build + 298s test
+MISSED   targets/stb_image/core/src/jpeg.rs:589:27: replace < with <= in Jpeg::extend_receive in 4s build + 305s test
+MISSED   targets/stb_image/core/src/jpeg.rs:605:27: replace < with <= in Jpeg::get_bits in 1s build + 290s test
+MISSED   targets/stb_image/core/src/jpeg.rs:636:27: replace < with == in Jpeg::decode_block in 1s build + 284s test
+MISSED   targets/stb_image/core/src/jpeg.rs:714:27: replace < with <= in Jpeg::decode_block_prog_dc in 1s build + 279s test
+MISSED   targets/stb_image/core/src/jpeg.rs:773:35: replace < with <= in Jpeg::decode_block_prog_ac in 4s build + 279s test
+MISSED   targets/stb_image/core/src/jpeg.rs:907:31: replace < with <= in Jpeg::restart_stop in 1s build + 267s test
+MISSED   targets/stb_image/core/src/jpeg.rs:1437:9: replace || with && in jpeg_load in 2s build + 270s test
+MISSED   targets/stb_image/core/src/jpeg.rs:1437:44: replace + with - in jpeg_load in 1s build + 258s test
+MISSED   targets/stb_image/core/src/jpeg.rs:1437:44: replace + with * in jpeg_load in 1s build + 259s test
+MISSED   targets/stb_image/core/src/jpeg.rs:1437:36: replace * with + in jpeg_load in 1s build + 264s test
+MISSED   targets/stb_image/core/src/jpeg.rs:1437:36: replace * with / in jpeg_load in 1s build + 265s test
+MISSED   targets/stb_image/core/src/jpeg.rs:1437:28: replace * with / in jpeg_load in 1s build + 256s test
+109 mutants tested in 2h: 41 missed, 66 caught, 2 timeouts
+A6F_EXIT=3 A6F_END=2026-10-15T16:48:38-04:00

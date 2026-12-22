@@ -1,0 +1,29 @@
+--- targets/stb_image/core/src/lib.rs
++++ replace load_main -> ctx::Res<Samples> with Res::new()
+@@ -35,25 +35,17 @@
+ /// Decoded samples as produced by a loader (C: `void*` + `ri.bits_per_channel`).
+ pub enum Samples {
+     U8(Vec<u8>),
+     U16(Vec<u16>),
+ }
+ 
+ fn load_main(ctx: &mut Ctx, req_comp: i32) -> ctx::Res<Samples> {
+     // test the formats with a very explicit header first, then the ones prone to false positives
+-    if formats::png_test_pub(ctx) {
+-        return png::png_load(ctx, req_comp);
+-    }
+-    let fam = detect_after_png(ctx);
+-    match fam {
+-        Family::Unknown => ctx.fail("unknown image type"),
+-        Family::Jpeg => jpeg::jpeg_load(ctx, req_comp),
+-        f => formats::load_untranslated(ctx, f),
+-    }
++    Res::new() /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ fn detect_after_png(ctx: &mut Ctx) -> Family {
+     // the remaining tests in load_main order (PNG already failed and rewound)
+     if formats::bmp_test(ctx) {
+         return Family::Bmp;
+     }
+     if formats::gif_test(ctx) {

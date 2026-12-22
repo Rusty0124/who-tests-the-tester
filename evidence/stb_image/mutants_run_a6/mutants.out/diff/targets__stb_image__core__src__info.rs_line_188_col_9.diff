@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/info.rs
++++ delete match arm 24 | 32 in tga_get_comp
+@@ -180,17 +180,17 @@
+         16 => {
+             if is_grey {
+                 (2, false)
+             } else {
+                 (3, true)
+             }
+         }
+         15 => (3, true),
+-        24 | 32 => (bits_per_pixel / 8, false),
++         /* ~ changed by cargo-mutants ~ */
+         _ => (0, false),
+     }
+ }
+ 
+ /// `stbi__tga_info`
+ pub(crate) fn tga_info(ctx: &mut Ctx) -> bool {
+     ctx.get8(); // discard Offset
+     let tga_colormap_type = ctx.get8() as i32; // colormap type

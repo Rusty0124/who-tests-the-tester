@@ -1,0 +1,38 @@
+
+*** targets/stb_image/core/src/jpeg.rs:553:19: replace > with >= in Jpeg::huff_decode
+
+*** mutation diff:
+--- targets/stb_image/core/src/jpeg.rs
++++ replace > with >= in Jpeg::huff_decode
+@@ -545,17 +545,17 @@
+         }
+         // look at the top FAST_BITS and determine what symbol ID it is, if the code is <= FAST_BITS
+         let c = ((self.code_buffer >> (32 - FAST_BITS)) & ((1 << FAST_BITS) - 1)) as usize;
+         let h = self.table(ac, idx);
+         let k = h.fast[c] as usize;
+         if k < 255 {
+             let sz = h.size[k] as i32;
+             let v = h.values[k] as i32;
+-            if sz > self.code_bits {
++            if sz >= /* ~ changed by cargo-mutants ~ */ self.code_bits {
+                 return -1;
+             }
+             self.code_buffer <<= sz;
+             self.code_bits -= sz;
+             return v;
+         }
+         // naive test is to shift the code_buffer down so k bits are valid, then test against maxcode
+         let temp = self.code_buffer >> 16;
+
+
+*** /home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo test --no-run --profile=fastcheck --verbose --package=stb_image-core@0.1.0 --package=stb_image-harness@0.1.0
+       Dirty stb_image-core v0.1.0 (/tmp/cargo-mutants-overnight-rust-2-clone-Hg6gYJ.tmp/targets/stb_image/core): couldn't read metadata for file `target/fastcheck/deps/libstb_image_core-1cd49660f99cb15f.rlib`
+   Compiling stb_image-core v0.1.0 (/tmp/cargo-mutants-overnight-rust-2-clone-Hg6gYJ.tmp/targets/stb_image/core)
+       Fresh adler2 v2.0.1
+       Fresh c2r-diff v0.1.0 (/tmp/cargo-mutants-overnight-rust-2-clone-Hg6gYJ.tmp/c2r-diff)
+
+thread 'main' (2143551) panicked at /rustc/b940084d7eb6a299eb4bfeb8e34901bc051e7ac4/library/std/src/thread/scoped.rs:206:46:
+failed to spawn thread: Os { code: 11, kind: WouldBlock, message: "Resource temporarily unavailable" }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+*** result: Failure(101)

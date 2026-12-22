@@ -1,0 +1,2 @@
+README.md written: 46 lines
+report/index.html written (394 KiB); criteria: 14 pass, 3 fail, 4 not run; STALE sections: diff_png, diff_jpeg, diff_jpeg_ub, fuzz_png, fuzz_jpeg, mutation, mutation_a6, clippy; unparseable JSON lines: none

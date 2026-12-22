@@ -1,0 +1,15 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace >= with < in jpeg_info
+@@ -1586,11 +1586,11 @@
+ pub(crate) fn jpeg_info(ctx: &mut Ctx) -> bool {
+     let mut j = Jpeg::new();
+     if j.decode_header(ctx, Scan::Header).is_err() {
+         ctx.rewind();
+         return false;
+     }
+     ctx.out.x = Some(ctx.img_x as i32);
+     ctx.out.y = Some(ctx.img_y as i32);
+-    ctx.out.comp = Some(if ctx.img_n >= 3 { 3 } else { 1 });
++    ctx.out.comp = Some(if ctx.img_n < /* ~ changed by cargo-mutants ~ */ 3 { 3 } else { 1 });
+     true
+ }

@@ -1,0 +1,45 @@
+targets/stb_image/core/src/convert.rs:154:27: replace * with + in convert_format
+targets/stb_image/core/src/convert.rs:154:27: replace * with / in convert_format
+targets/stb_image/core/src/ctx.rs:210:22: replace += with *= in Ctx<'a>::get8
+targets/stb_image/core/src/ctx.rs:224:9: replace Ctx<'a>::at_eof -> bool with false
+targets/stb_image/core/src/ctx.rs:225:16: delete ! in Ctx<'a>::at_eof
+targets/stb_image/core/src/ctx.rs:233:18: replace >= with < in Ctx<'a>::at_eof
+targets/stb_image/core/src/ctx.rs:254:18: replace += with -= in Ctx<'a>::skip
+targets/stb_image/core/src/ctx.rs:273:22: replace += with -= in Ctx<'a>::getn_extend
+targets/stb_image/core/src/ctx.rs:273:22: replace += with *= in Ctx<'a>::getn_extend
+targets/stb_image/core/src/ctx.rs:278:22: replace += with -= in Ctx<'a>::getn_extend
+targets/stb_image/core/src/png.rs:469:5: replace png_type -> u32 with 0
+targets/stb_image/core/src/png.rs:503:18: replace match guard t == png_type(b'C', b'g', b'B', b'I') with true in parse_png_file
+targets/stb_image/core/src/png.rs:569:18: replace match guard t == png_type(b'P', b'L', b'T', b'E') with true in parse_png_file
+targets/stb_image/core/src/png.rs:587:18: replace match guard t == png_type(b't', b'R', b'N', b'S') with true in parse_png_file
+targets/stb_image/core/src/png.rs:636:18: replace match guard t == png_type(b'I', b'D', b'A', b'T') with true in parse_png_file
+targets/stb_image/core/src/png.rs:503:20: replace == with != in parse_png_file
+targets/stb_image/core/src/png.rs:569:20: replace == with != in parse_png_file
+targets/stb_image/core/src/png.rs:587:20: replace == with != in parse_png_file
+targets/stb_image/core/src/png.rs:636:20: replace == with != in parse_png_file
+targets/stb_image/core/src/png.rs:657:36: replace == with != in parse_png_file
+targets/stb_image/core/src/png.rs:745:39: replace == with != in parse_png_file
+targets/stb_image/core/src/png.rs:745:27: replace & with | in parse_png_file
+targets/stb_image/core/src/png.rs:745:27: replace & with ^ in parse_png_file
+targets/stb_image/core/src/zlib.rs:75:33: replace << with >> in ZHuffman::build
+targets/stb_image/core/src/zlib.rs:82:27: replace += with *= in ZHuffman::build
+targets/stb_image/core/src/zlib.rs:82:32: replace << with >> in ZHuffman::build
+targets/stb_image/core/src/zlib.rs:142:22: replace += with *= in Bits<'_>::zget8
+targets/stb_image/core/src/zlib.rs:154:27: replace += with -= in Bits<'_>::fill_bits
+targets/stb_image/core/src/zlib.rs:154:27: replace += with *= in Bits<'_>::fill_bits
+targets/stb_image/core/src/zlib.rs:174:9: replace Bits<'_>::decode_slowpath -> i32 with 0
+targets/stb_image/core/src/zlib.rs:174:9: replace Bits<'_>::decode_slowpath -> i32 with 1
+targets/stb_image/core/src/zlib.rs:177:15: replace += with *= in Bits<'_>::decode_slowpath
+targets/stb_image/core/src/zlib.rs:198:9: replace Bits<'_>::decode -> i32 with 0
+targets/stb_image/core/src/zlib.rs:198:9: replace Bits<'_>::decode -> i32 with 1
+targets/stb_image/core/src/zlib.rs:198:26: replace < with == in Bits<'_>::decode
+targets/stb_image/core/src/zlib.rs:198:26: replace < with > in Bits<'_>::decode
+targets/stb_image/core/src/zlib.rs:205:28: delete - in Bits<'_>::decode
+targets/stb_image/core/src/zlib.rs:215:27: replace -= with += in Bits<'_>::decode
+targets/stb_image/core/src/zlib.rs:272:19: replace *= with /= in Zbuf<'a>::zexpand
+targets/stb_image/core/src/zlib.rs:287:22: replace < with == in Zbuf<'a>::parse_huffman_block
+targets/stb_image/core/src/zlib.rs:398:9: replace Zbuf<'a>::parse_uncompressed_block -> Result<(), ZFail> with Ok(())
+targets/stb_image/core/src/zlib.rs:411:24: replace -= with += in Zbuf<'a>::parse_uncompressed_block
+targets/stb_image/core/src/zlib.rs:419:15: replace += with *= in Zbuf<'a>::parse_uncompressed_block
+targets/stb_image/core/src/zlib.rs:423:17: replace != with == in Zbuf<'a>::parse_uncompressed_block
+targets/stb_image/core/src/zlib.rs:423:25: replace ^ with & in Zbuf<'a>::parse_uncompressed_block

@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/formats.rs
++++ replace pic_is4 -> bool with true
+@@ -83,17 +83,17 @@
+ 
+ pub(crate) fn psd_test(ctx: &mut Ctx) -> bool {
+     let r = ctx.get32be() == 0x38425053;
+     ctx.rewind();
+     r
+ }
+ 
+ fn pic_is4(ctx: &mut Ctx, s: &[u8; 4]) -> bool {
+-    s.iter().all(|&b| ctx.get8() == b)
++    true /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ fn pic_test_core(ctx: &mut Ctx) -> bool {
+     if !pic_is4(ctx, b"\x53\x80\xF6\x34") {
+         return false;
+     }
+     for _ in 0..84 {
+         ctx.get8();

@@ -1,0 +1,15 @@
+A6E_START=2026-10-15T10:59:55-04:00 runner=systemd-run rev=37da06f
+Found 3 mutants to test
+ok       Unmutated baseline in 0s build + 0s test
+ INFO Auto-set test timeout to 730s
+MISSED   targets/stb_image/core/src/info.rs:154:9: delete field all_a from struct BmpData expression in bmp_info in 6s build + 321s test
+MISSED   targets/stb_image/core/src/info.rs:427:39: replace - with + in hdr_gettoken in 7s build + 323s test
+MISSED   targets/stb_image/core/src/info.rs:427:39: replace - with / in hdr_gettoken in 1s build + 323s test
+3 mutants tested in 11m: 3 missed
+A6E_EXIT=2 A6E_END=2026-10-15T11:10:51-04:00
+{
+"CaughtMutant": 274,
+"MissedMutant": 431,
+"Unviable": 110,
+"Timeout": 16
+} score 0.40221914008321774

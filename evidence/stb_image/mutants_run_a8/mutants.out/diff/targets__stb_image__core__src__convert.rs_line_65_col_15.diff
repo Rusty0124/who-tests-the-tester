@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/convert.rs
++++ replace / with % in mul2shorts_valid
+@@ -57,17 +57,17 @@
+         return true;
+     }
+     if (a >= 0) == (b >= 0) {
+         return a <= smax / b;
+     }
+     if b < 0 {
+         return a <= smin / b;
+     }
+-    a >= smin / b
++    a >= smin % /* ~ changed by cargo-mutants ~ */ b
+ }
+ 
+ /// A `malloc(bytes)` that can fail without aborting: an empty vector with that capacity (nothing is touched,
+ /// like an untouched malloc block). `None` = allocation failure.
+ pub(crate) fn try_vec<T>(elems: usize) -> Option<Vec<T>> {
+     let mut v = Vec::new();
+     v.try_reserve_exact(elems).ok()?;
+     Some(v)

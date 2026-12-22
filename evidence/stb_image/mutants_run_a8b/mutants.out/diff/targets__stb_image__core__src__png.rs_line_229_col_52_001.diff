@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/png.rs
++++ replace * with / in create_png_image_raw
+@@ -221,17 +221,17 @@
+                 out8.extend_from_slice(&cur[..xs * img_n as usize]);
+             } else {
+                 alpha_expand8(&mut out8, cur, xs, img_n);
+             }
+         } else {
+             // 16: convert from big-endian to native
+             let be = |a: u8, b: u8| ((a as u16) << 8) | b as u16;
+             if img_n == out_n {
+-                for p in cur[..xs * img_n as usize * 2].chunks_exact(2) {
++                for p in cur[..xs * img_n as usize / /* ~ changed by cargo-mutants ~ */ 2].chunks_exact(2) {
+                     out16.push(be(p[0], p[1]));
+                 }
+             } else if img_n == 1 {
+                 for p in cur[..xs * 2].chunks_exact(2) {
+                     out16.extend_from_slice(&[be(p[0], p[1]), 0xffff]);
+                 }
+             } else {
+                 for p in cur[..xs * 6].chunks_exact(6) {

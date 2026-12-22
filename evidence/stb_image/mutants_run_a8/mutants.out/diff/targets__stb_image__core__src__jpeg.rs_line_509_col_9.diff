@@ -1,0 +1,40 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace Jpeg::grow_buffer with ()
+@@ -501,36 +501,17 @@
+ #[inline]
+ fn is_restart(m: u8) -> bool {
+     (0xd0..=0xd7).contains(&m)
+ }
+ 
+ impl Jpeg {
+     /// `stbi__grow_buffer_unsafe`
+     fn grow_buffer(&mut self, ctx: &mut Ctx) {
+-        loop {
+-            let b = if self.nomore { 0 } else { ctx.get8() as u32 };
+-            if b == 0xff {
+-                let mut c = ctx.get8();
+-                while c == 0xff {
+-                    c = ctx.get8(); // consume fill bytes
+-                }
+-                if c != 0 {
+-                    self.marker = c;
+-                    self.nomore = true;
+-                    return;
+-                }
+-            }
+-            // (C: `b << (24 - code_bits)`; the shift count is always in 0..=24 here)
+-            self.code_buffer |= b.wrapping_shl((24 - self.code_bits) as u32);
+-            self.code_bits += 8;
+-            if self.code_bits > 24 {
+-                break;
+-            }
+-        }
++        () /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     fn table(&self, ac: bool, idx: usize) -> &Huffman {
+         if ac {
+             &self.huff_ac[idx]
+         } else {
+             &self.huff_dc[idx]
+         }

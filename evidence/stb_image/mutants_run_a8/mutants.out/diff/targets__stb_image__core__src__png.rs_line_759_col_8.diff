@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/png.rs
++++ delete ! in png_load
+@@ -751,17 +751,17 @@
+         }
+         // end of PNG chunk, read and skip CRC
+         ctx.get32be();
+     }
+ }
+ 
+ /// `stbi__png_load` / `stbi__do_png`
+ pub(crate) fn png_load(ctx: &mut Ctx, req_comp: i32) -> Res<Samples> {
+-    if !(0..=4).contains(&req_comp) {
++    if  /* ~ changed by cargo-mutants ~ */(0..=4).contains(&req_comp) {
+         return ctx.fail("bad req_comp");
+     }
+     let mut p = PngState {
+         depth: 0,
+         out: None,
+     };
+     parse_png_file(ctx, &mut p, Scan::Load, req_comp)?;
+     let mut result = p.out.take().ok_or(Failed)?;

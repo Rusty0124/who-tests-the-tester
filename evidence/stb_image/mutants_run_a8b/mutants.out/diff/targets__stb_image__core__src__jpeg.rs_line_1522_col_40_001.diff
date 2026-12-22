@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace * with / in jpeg_load
+@@ -1514,17 +1514,17 @@
+                     }
+                 } else {
+                     // YCbCr + alpha?  Ignore the fourth channel for now
+                     ycbcr_to_rgb_row(out, &rows[0], &rows[1], &rows[2], img_x, n);
+                 }
+             } else {
+                 for i in 0..img_x {
+                     let y = cout(0, i);
+-                    let o = &mut out[i * n..];
++                    let o = &mut out[i / /* ~ changed by cargo-mutants ~ */ n..];
+                     o[0] = y;
+                     o[1] = y;
+                     o[2] = y;
+                     if n == 4 {
+                         o[3] = 255; // not used if n==3
+                     }
+                 }
+             }

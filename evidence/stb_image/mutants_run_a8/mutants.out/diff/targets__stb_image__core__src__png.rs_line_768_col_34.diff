@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/png.rs
++++ replace != with == in png_load
+@@ -760,17 +760,17 @@
+         return ctx.fail("bad req_comp");
+     }
+     let mut p = PngState {
+         depth: 0,
+         out: None,
+     };
+     parse_png_file(ctx, &mut p, Scan::Load, req_comp)?;
+     let mut result = p.out.take().ok_or(Failed)?;
+-    if req_comp != 0 && req_comp != ctx.img_out_n {
++    if req_comp != 0 && req_comp == /* ~ changed by cargo-mutants ~ */ ctx.img_out_n {
+         let (inn, x, y) = (ctx.img_out_n, ctx.img_x, ctx.img_y);
+         let r = match result {
+             Samples::U8(v) => convert_format(ctx, v, inn, req_comp, x, y).map(Samples::U8),
+             Samples::U16(v) => convert_format(ctx, v, inn, req_comp, x, y).map(Samples::U16),
+         };
+         ctx.img_out_n = req_comp;
+         result = r?;
+     }

@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace < with <= in Jpeg::huff_decode
+@@ -542,17 +542,17 @@
+     fn huff_decode(&mut self, ctx: &mut Ctx, ac: bool, idx: usize) -> i32 {
+         if self.code_bits < 16 {
+             self.grow_buffer(ctx);
+         }
+         // look at the top FAST_BITS and determine what symbol ID it is, if the code is <= FAST_BITS
+         let c = ((self.code_buffer >> (32 - FAST_BITS)) & ((1 << FAST_BITS) - 1)) as usize;
+         let h = self.table(ac, idx);
+         let k = h.fast[c] as usize;
+-        if k < 255 {
++        if k <= /* ~ changed by cargo-mutants ~ */ 255 {
+             let sz = h.size[k] as i32;
+             let v = h.values[k] as i32;
+             if sz > self.code_bits {
+                 return -1;
+             }
+             self.code_buffer <<= sz;
+             self.code_bits -= sz;
+             return v;

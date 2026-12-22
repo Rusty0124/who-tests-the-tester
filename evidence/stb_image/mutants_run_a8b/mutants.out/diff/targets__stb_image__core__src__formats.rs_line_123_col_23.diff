@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/formats.rs
++++ replace != with == in hdr_test_core
+@@ -115,17 +115,17 @@
+         ctx.rewind();
+         return false;
+     }
+     true
+ }
+ 
+ fn hdr_test_core(ctx: &mut Ctx, signature: &[u8]) -> bool {
+     for &c in signature {
+-        if ctx.get8() != c {
++        if ctx.get8() == /* ~ changed by cargo-mutants ~ */ c {
+             return false;
+         }
+     }
+     ctx.rewind();
+     true
+ }
+ 
+ pub(crate) fn hdr_test(ctx: &mut Ctx) -> bool {

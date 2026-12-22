@@ -1,0 +1,8 @@
+generic c2r-diff/src             1000  (compare.rs 24, corpus.rs 59, driver.rs 93, lib.rs 14, oracle.rs 201, protocol.rs 31, report.rs 123, rng.rs 40, run.rs 239, stats.rs 82, subject.rs 37, target.rs 57)
+generic c2r-diff/tests (mock)     229
+stb_image plug-in glue            601  (compare.rs 80, corpus.rs 21, lib.rs 20, oracle.rs 40, plugin.rs 87, protocol.rs 173, rng.rs 1, run.rs 179)
+stb_image in-process subject      315
+stb_image case generators        3085  (cases.rs 196, driver.rs 323, internal.rs 645, jpeggen.rs 1158, pnggen.rs 633, simd.rs 130)
+stb_image sbdiff CLI              326
+generic share of differential code: 1000/5327 = 18.8 %
+generic vs plug-in glue (what a second target writes besides its subject adapter and generators): 1000 vs 601

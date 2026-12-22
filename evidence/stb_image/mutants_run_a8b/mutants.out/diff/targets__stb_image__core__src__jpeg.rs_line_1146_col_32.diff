@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace == with != in Jpeg::decode_image
+@@ -1138,17 +1138,17 @@
+     fn decode_image(&mut self, ctx: &mut Ctx) -> Res<()> {
+         self.restart_interval = 0;
+         self.decode_header(ctx, Scan::Load)?;
+         let mut m = self.get_marker(ctx);
+         while m != 0xd9 {
+             if m == 0xda {
+                 self.process_scan_header(ctx)?;
+                 self.parse_entropy_coded_data(ctx)?;
+-                if self.marker == MARKER_NONE {
++                if self.marker != /* ~ changed by cargo-mutants ~ */ MARKER_NONE {
+                     self.marker = self.skip_junk_at_end(ctx);
+                     // if we reach eof without hitting a marker, get_marker() below fails and we eventually return
+                 }
+                 m = self.get_marker(ctx);
+                 if is_restart(m) {
+                     m = self.get_marker(ctx);
+                 }
+             } else if m == 0xdc {

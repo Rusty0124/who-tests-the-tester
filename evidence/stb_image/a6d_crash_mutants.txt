@@ -1,0 +1,49 @@
+targets/stb_image/core/src/info.rs:455:67: replace + with * in strtol10
+targets/stb_image/core/src/info.rs:456:11: replace += with *= in strtol10
+targets/stb_image/core/src/info.rs:461:22: delete - in strtol10
+targets/stb_image/core/src/info.rs:523:44: replace && with || in pnm_skip_whitespace
+targets/stb_image/core/src/info.rs:523:29: replace && with || in pnm_skip_whitespace
+targets/stb_image/core/src/info.rs:523:15: delete ! in pnm_skip_whitespace
+targets/stb_image/core/src/info.rs:523:35: replace != with == in pnm_skip_whitespace
+targets/stb_image/core/src/info.rs:523:50: replace != with == in pnm_skip_whitespace
+targets/stb_image/core/src/info.rs:536:30: replace || with && in pnm_getinteger
+targets/stb_image/core/src/info.rs:536:18: replace > with == in pnm_getinteger
+targets/stb_image/core/src/info.rs:536:18: replace > with >= in pnm_getinteger
+targets/stb_image/core/src/info.rs:536:67: replace > with == in pnm_getinteger
+targets/stb_image/core/src/info.rs:536:67: replace > with < in pnm_getinteger
+targets/stb_image/core/src/info.rs:536:67: replace > with >= in pnm_getinteger
+targets/stb_image/core/src/jpeg.rs:95:9: replace Huffman::build_fast_ac with ()
+targets/stb_image/core/src/jpeg.rs:98:21: replace < with == in Huffman::build_fast_ac
+targets/stb_image/core/src/jpeg.rs:98:21: replace < with > in Huffman::build_fast_ac
+targets/stb_image/core/src/jpeg.rs:98:21: replace < with <= in Huffman::build_fast_ac
+targets/stb_image/core/src/jpeg.rs:101:34: replace & with | in Huffman::build_fast_ac
+targets/stb_image/core/src/jpeg.rs:109:53: replace << with >> in Huffman::build_fast_ac
+targets/stb_image/core/src/jpeg.rs:112:25: delete - in Huffman::build_fast_ac
+targets/stb_image/core/src/jpeg.rs:279:26: replace > with >= in Jpeg::process_marker
+targets/stb_image/core/src/jpeg.rs:292:27: replace != with == in Jpeg::process_marker
+targets/stb_image/core/src/jpeg.rs:305:18: replace < with <= in Jpeg::process_marker
+targets/stb_image/core/src/jpeg.rs:368:22: replace > with == in Jpeg::process_frame_header
+targets/stb_image/core/src/jpeg.rs:368:22: replace > with >= in Jpeg::process_frame_header
+targets/stb_image/core/src/jpeg.rs:371:22: replace > with == in Jpeg::process_frame_header
+targets/stb_image/core/src/jpeg.rs:445:17: replace || with && in Jpeg::process_frame_header
+targets/stb_image/core/src/jpeg.rs:445:64: replace + with - in Jpeg::process_frame_header
+targets/stb_image/core/src/jpeg.rs:445:64: replace + with * in Jpeg::process_frame_header
+targets/stb_image/core/src/jpeg.rs:445:48: replace * with + in Jpeg::process_frame_header
+targets/stb_image/core/src/jpeg.rs:571:21: replace > with >= in Jpeg::huff_decode
+targets/stb_image/core/src/jpeg.rs:572:20: delete - in Jpeg::huff_decode
+targets/stb_image/core/src/jpeg.rs:589:27: replace < with <= in Jpeg::extend_receive
+targets/stb_image/core/src/jpeg.rs:620:27: replace < with == in Jpeg::get_bit
+targets/stb_image/core/src/jpeg.rs:620:27: replace < with <= in Jpeg::get_bit
+targets/stb_image/core/src/jpeg.rs:636:27: replace < with == in Jpeg::decode_block
+targets/stb_image/core/src/jpeg.rs:605:27: replace < with <= in Jpeg::get_bits
+targets/stb_image/core/src/jpeg.rs:662:31: replace < with <= in Jpeg::decode_block
+targets/stb_image/core/src/jpeg.rs:714:27: replace < with <= in Jpeg::decode_block_prog_dc
+targets/stb_image/core/src/jpeg.rs:773:35: replace < with <= in Jpeg::decode_block_prog_ac
+targets/stb_image/core/src/jpeg.rs:907:31: replace < with <= in Jpeg::restart_stop
+targets/stb_image/core/src/jpeg.rs:1100:35: replace > with >= in Jpeg::process_scan_header
+targets/stb_image/core/src/jpeg.rs:1437:44: replace + with - in jpeg_load
+targets/stb_image/core/src/jpeg.rs:1437:44: replace + with * in jpeg_load
+targets/stb_image/core/src/jpeg.rs:1437:9: replace || with && in jpeg_load
+targets/stb_image/core/src/jpeg.rs:1437:36: replace * with + in jpeg_load
+targets/stb_image/core/src/jpeg.rs:1437:36: replace * with / in jpeg_load
+targets/stb_image/core/src/jpeg.rs:1437:28: replace * with / in jpeg_load

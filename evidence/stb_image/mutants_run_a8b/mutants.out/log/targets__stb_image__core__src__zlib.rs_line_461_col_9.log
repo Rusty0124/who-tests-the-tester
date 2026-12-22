@@ -1,0 +1,553 @@
+
+*** targets/stb_image/core/src/zlib.rs:461:9: replace Zbuf<'a>::parse_zlib -> Result<(), ZFail> with Ok(())
+
+*** mutation diff:
+--- targets/stb_image/core/src/zlib.rs
++++ replace Zbuf<'a>::parse_zlib -> Result<(), ZFail> with Ok(())
+@@ -453,43 +453,17 @@
+         if cm != 8 {
+             return zerr("bad compression");
+         }
+         Ok(())
+     }
+ 
+     /// `stbi__parse_zlib`
+     pub fn parse_zlib(&mut self, parse_header: bool) -> Result<(), ZFail> {
+-        if parse_header {
+-            self.parse_zlib_header()?;
+-        }
+-        self.bits.num_bits = 0;
+-        self.bits.code_buffer = 0;
+-        self.bits.hit_zeof_once = false;
+-        loop {
+-            let fin = self.bits.zreceive(1);
+-            let ty = self.bits.zreceive(2);
+-            if ty == 0 {
+-                self.parse_uncompressed_block()?;
+-            } else if ty == 3 {
+-                return Err(ZFail(None));
+-            } else {
+-                if ty == 1 {
+-                    // use fixed code lengths
+-                    self.z_length.build(&zdefault_length(), ZNSYMS)?;
+-                    self.z_distance.build(&[5u8; 32], 32)?;
+-                } else {
+-                    self.compute_huffman_codes()?;
+-                }
+-                self.parse_huffman_block()?;
+-            }
+-            if fin != 0 {
+-                return Ok(());
+-            }
+-        }
++        Ok(()) /* ~ changed by cargo-mutants ~ */
+     }
+ }
+ 
+ fn record(reason: &mut Option<Reason>, f: ZFail) {
+     if let Some(m) = f.0 {
+         *reason = Some(Reason::Msg(m));
+     }
+ }
+
+
+*** /home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/cargo test --no-run --profile=fastcheck --verbose --package=stb_image-core@0.1.0 --package=stb_image-harness@0.1.0
+       Dirty stb_image-core v0.1.0 (/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/targets/stb_image/core): the file `targets/stb_image/core/src/zlib.rs` has changed (1792490001.681859225s, 5s after last build at 1792489996.449875302s)
+   Compiling stb_image-core v0.1.0 (/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/targets/stb_image/core)
+       Fresh adler2 v2.0.1
+       Fresh miniz_oxide v0.8.9
+       Fresh c2r-diff v0.1.0 (/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/c2r-diff)
+     Running `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=9900769cc9272eb7 -C extra-filename=-81619112cd17da4f --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps`
+     Running `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=eb76571cfc81cac2 -C extra-filename=-1cd49660f99cb15f --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps`
+warning: unused variable: `parse_header`
+   --> targets/stb_image/core/src/zlib.rs:460:34
+    |
+460 |     pub fn parse_zlib(&mut self, parse_header: bool) -> Result<(), ZFail> {
+    |                                  ^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_parse_header`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `ZFAST_MASK` is never used
+ --> targets/stb_image/core/src/zlib.rs:8:7
+  |
+8 | const ZFAST_MASK: u32 = (1 << ZFAST_BITS) - 1;
+  |       ^^^^^^^^^^
+  |
+  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `zerr` is never used
+  --> targets/stb_image/core/src/zlib.rs:15:4
+   |
+15 | fn zerr<T>(msg: &'static str) -> Result<T, ZFail> {
+   |    ^^^^
+
+warning: fields `fast`, `firstcode`, `maxcode`, `firstsymbol`, `size`, and `value` are never read
+  --> targets/stb_image/core/src/zlib.rs:22:5
+   |
+21 | struct ZHuffman {
+   |        -------- fields in this struct
+22 |     fast: [u16; 1 << ZFAST_BITS],
+   |     ^^^^
+23 |     firstcode: [u16; 16],
+   |     ^^^^^^^^^
+24 |     maxcode: [i32; 17],
+   |     ^^^^^^^
+25 |     firstsymbol: [u16; 16],
+   |     ^^^^^^^^^^^
+26 |     size: [u8; ZNSYMS],
+   |     ^^^^
+27 |     value: [u16; ZNSYMS],
+   |     ^^^^^
+
+warning: method `build` is never used
+  --> targets/stb_image/core/src/zlib.rs:43:8
+   |
+30 | impl ZHuffman {
+   | ------------- method in this implementation
+...
+43 |     fn build(&mut self, sizelist: &[u8], num: usize) -> Result<(), ZFail> {
+   |        ^^^^^
+
+warning: function `bit_reverse` is never used
+  --> targets/stb_image/core/src/zlib.rs:94:4
+   |
+94 | fn bit_reverse(v: u32, bits: u32) -> u32 {
+   |    ^^^^^^^^^^^
+
+warning: constant `ZLENGTH_BASE` is never used
+  --> targets/stb_image/core/src/zlib.rs:98:7
+   |
+98 | const ZLENGTH_BASE: [i32; 31] = [
+   |       ^^^^^^^^^^^^
+
+warning: constant `ZLENGTH_EXTRA` is never used
+   --> targets/stb_image/core/src/zlib.rs:102:7
+    |
+102 | const ZLENGTH_EXTRA: [u32; 31] = [
+    |       ^^^^^^^^^^^^^
+
+warning: constant `ZDIST_BASE` is never used
+   --> targets/stb_image/core/src/zlib.rs:105:7
+    |
+105 | const ZDIST_BASE: [i32; 32] = [
+    |       ^^^^^^^^^^
+
+warning: constant `ZDIST_EXTRA` is never used
+   --> targets/stb_image/core/src/zlib.rs:109:7
+    |
+109 | const ZDIST_EXTRA: [u32; 32] = [
+    |       ^^^^^^^^^^^
+
+warning: function `zdefault_length` is never used
+   --> targets/stb_image/core/src/zlib.rs:114:4
+    |
+114 | fn zdefault_length() -> [u8; ZNSYMS] {
+    |    ^^^^^^^^^^^^^^^
+
+warning: fields `input`, `pos`, `num_bits`, `hit_zeof_once`, and `code_buffer` are never read
+   --> targets/stb_image/core/src/zlib.rs:123:5
+    |
+122 | struct Bits<'a> {
+    |        ---- fields in this struct
+123 |     input: &'a [u8],
+    |     ^^^^^
+124 |     pos: usize,
+    |     ^^^
+125 |     num_bits: i32,
+    |     ^^^^^^^^
+126 |     hit_zeof_once: bool,
+    |     ^^^^^^^^^^^^^
+127 |     code_buffer: u32,
+    |     ^^^^^^^^^^^
+
+warning: methods `zeof`, `zget8`, `fill_bits`, `zreceive`, `decode_slowpath`, and `decode` are never used
+   --> targets/stb_image/core/src/zlib.rs:132:8
+    |
+130 | impl Bits<'_> {
+    | ------------- methods in this implementation
+131 |     #[inline]
+132 |     fn zeof(&self) -> bool {
+    |        ^^^^
+...
+137 |     fn zget8(&mut self) -> u8 {
+    |        ^^^^^
+...
+147 |     fn fill_bits(&mut self) {
+    |        ^^^^^^^^^
+...
+162 |     fn zreceive(&mut self, n: u32) -> u32 {
+    |        ^^^^^^^^
+...
+172 |     fn decode_slowpath(&mut self, z: &ZHuffman) -> i32 {
+    |        ^^^^^^^^^^^^^^^
+...
+197 |     fn decode(&mut self, z: &ZHuffman) -> i32 {
+    |        ^^^^^^
+
+warning: fields `bits`, `limit`, `expandable`, `z_length`, and `z_distance` are never read
+   --> targets/stb_image/core/src/zlib.rs:224:5
+    |
+223 | pub(crate) struct Zbuf<'a> {
+    |                   ---- fields in this struct
+224 |     bits: Bits<'a>,
+    |     ^^^^
+...
+228 |     limit: usize,
+    |     ^^^^^
+229 |     expandable: bool,
+    |     ^^^^^^^^^^
+230 |     z_length: Box<ZHuffman>,
+    |     ^^^^^^^^
+231 |     z_distance: Box<ZHuffman>,
+    |     ^^^^^^^^^^
+
+warning: methods `zexpand`, `parse_huffman_block`, `compute_huffman_codes`, `parse_uncompressed_block`, and `parse_zlib_header` are never used
+   --> targets/stb_image/core/src/zlib.rs:254:8
+    |
+234 | impl<'a> Zbuf<'a> {
+    | ----------------- methods in this implementation
+...
+254 |     fn zexpand(&mut self, n: usize) -> Result<(), ZFail> {
+    |        ^^^^^^^
+...
+283 |     fn parse_huffman_block(&mut self) -> Result<(), ZFail> {
+    |        ^^^^^^^^^^^^^^^^^^^
+...
+343 |     fn compute_huffman_codes(&mut self) -> Result<(), ZFail> {
+    |        ^^^^^^^^^^^^^^^^^^^^^
+...
+397 |     fn parse_uncompressed_block(&mut self) -> Result<(), ZFail> {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^
+...
+439 |     fn parse_zlib_header(&mut self) -> Result<(), ZFail> {
+    |        ^^^^^^^^^^^^^^^^^
+
+       Dirty stb_image-harness v0.1.0 (/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/targets/stb_image/harness): the dependency `stb_image-core` was rebuilt
+   Compiling stb_image-harness v0.1.0 (/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/targets/stb_image/harness)
+     Running `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name sbh --edition=2021 targets/stb_image/harness/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=6db8e101b2ad2830 -C extra-filename=-e92dc3abffab908a --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps --extern c2r_diff=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps/libc2r_diff-591466011f7ac397.rmeta --extern miniz_oxide=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps/libminiz_oxide-600e43230f08f25e.rmeta --extern stb_image_core=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps/libstb_image_core-1cd49660f99cb15f.rmeta`
+warning: `stb_image-core` (lib test) generated 15 warnings (run `cargo fix --lib -p stb_image-core --tests` to apply 1 suggestion)
+warning: `stb_image-core` (lib) generated 15 warnings (15 duplicates)
+     Running `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name sbh --edition=2021 targets/stb_image/harness/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=f6f88eac83f9377d -C extra-filename=-ed2f591cbb0e69d6 --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps --extern c2r_diff=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps/libc2r_diff-591466011f7ac397.rlib --extern miniz_oxide=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps/libminiz_oxide-600e43230f08f25e.rlib --extern stb_image_core=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps/libstb_image_core-1cd49660f99cb15f.rlib`
+     Running `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name harness_checks --edition=2021 targets/stb_image/harness/tests/harness_checks.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=299e8bdc319d057e -C extra-filename=-d76c0ee171de6b21 --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps --extern c2r_diff=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps/libc2r_diff-591466011f7ac397.rlib --extern miniz_oxide=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps/libminiz_oxide-600e43230f08f25e.rlib --extern stb_image_core=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps/libstb_image_core-1cd49660f99cb15f.rlib --extern sbh=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps/libsbh-e92dc3abffab908a.rlib`
+     Running `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name sbdiff --edition=2021 targets/stb_image/harness/src/bin/sbdiff.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=df84775e7cd5d6e7 -C extra-filename=-5fcd731cd163b077 --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps --extern c2r_diff=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps/libc2r_diff-591466011f7ac397.rlib --extern miniz_oxide=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps/libminiz_oxide-600e43230f08f25e.rlib --extern stb_image_core=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps/libstb_image_core-1cd49660f99cb15f.rlib --extern sbh=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps/libsbh-e92dc3abffab908a.rlib`
+     Running `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name diff_smoke --edition=2021 targets/stb_image/harness/tests/diff_smoke.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=5a2f145048d29f7f -C extra-filename=-0160bb9b9c6c28cd --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps --extern c2r_diff=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps/libc2r_diff-591466011f7ac397.rlib --extern miniz_oxide=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps/libminiz_oxide-600e43230f08f25e.rlib --extern stb_image_core=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps/libstb_image_core-1cd49660f99cb15f.rlib --extern sbh=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps/libsbh-e92dc3abffab908a.rlib`
+     Running `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name sbdiff --edition=2021 targets/stb_image/harness/src/bin/sbdiff.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type bin --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=16cc2ba715edcbc2 -C extra-filename=-43b314629afeabd0 --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps --extern c2r_diff=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps/libc2r_diff-591466011f7ac397.rlib --extern miniz_oxide=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps/libminiz_oxide-600e43230f08f25e.rlib --extern stb_image_core=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps/libstb_image_core-1cd49660f99cb15f.rlib --extern sbh=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps/libsbh-e92dc3abffab908a.rlib`
+    Finished `fastcheck` profile [optimized + debuginfo] target(s) in 4.32s
+  Executable `/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps/stb_image_core-81619112cd17da4f`
+  Executable `/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps/sbh-ed2f591cbb0e69d6`
+  Executable `/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps/sbdiff-5fcd731cd163b077`
+  Executable `/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps/diff_smoke-0160bb9b9c6c28cd`
+  Executable `/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps/harness_checks-d76c0ee171de6b21`
+
+*** result: Success
+
+*** /home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/cargo test --profile=fastcheck --verbose --package=stb_image-core@0.1.0 --package=stb_image-harness@0.1.0
+warning: unused variable: `parse_header`
+   --> targets/stb_image/core/src/zlib.rs:460:34
+    |
+460 |     pub fn parse_zlib(&mut self, parse_header: bool) -> Result<(), ZFail> {
+    |                                  ^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_parse_header`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `ZFAST_MASK` is never used
+ --> targets/stb_image/core/src/zlib.rs:8:7
+  |
+8 | const ZFAST_MASK: u32 = (1 << ZFAST_BITS) - 1;
+  |       ^^^^^^^^^^
+  |
+  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `zerr` is never used
+  --> targets/stb_image/core/src/zlib.rs:15:4
+   |
+15 | fn zerr<T>(msg: &'static str) -> Result<T, ZFail> {
+   |    ^^^^
+
+warning: fields `fast`, `firstcode`, `maxcode`, `firstsymbol`, `size`, and `value` are never read
+  --> targets/stb_image/core/src/zlib.rs:22:5
+   |
+21 | struct ZHuffman {
+   |        -------- fields in this struct
+22 |     fast: [u16; 1 << ZFAST_BITS],
+   |     ^^^^
+23 |     firstcode: [u16; 16],
+   |     ^^^^^^^^^
+24 |     maxcode: [i32; 17],
+   |     ^^^^^^^
+25 |     firstsymbol: [u16; 16],
+   |     ^^^^^^^^^^^
+26 |     size: [u8; ZNSYMS],
+   |     ^^^^
+27 |     value: [u16; ZNSYMS],
+   |     ^^^^^
+
+warning: method `build` is never used
+  --> targets/stb_image/core/src/zlib.rs:43:8
+   |
+30 | impl ZHuffman {
+   | ------------- method in this implementation
+...
+43 |     fn build(&mut self, sizelist: &[u8], num: usize) -> Result<(), ZFail> {
+   |        ^^^^^
+
+warning: function `bit_reverse` is never used
+  --> targets/stb_image/core/src/zlib.rs:94:4
+   |
+94 | fn bit_reverse(v: u32, bits: u32) -> u32 {
+   |    ^^^^^^^^^^^
+
+warning: constant `ZLENGTH_BASE` is never used
+  --> targets/stb_image/core/src/zlib.rs:98:7
+   |
+98 | const ZLENGTH_BASE: [i32; 31] = [
+   |       ^^^^^^^^^^^^
+
+warning: constant `ZLENGTH_EXTRA` is never used
+   --> targets/stb_image/core/src/zlib.rs:102:7
+    |
+102 | const ZLENGTH_EXTRA: [u32; 31] = [
+    |       ^^^^^^^^^^^^^
+
+warning: constant `ZDIST_BASE` is never used
+   --> targets/stb_image/core/src/zlib.rs:105:7
+    |
+105 | const ZDIST_BASE: [i32; 32] = [
+    |       ^^^^^^^^^^
+
+warning: constant `ZDIST_EXTRA` is never used
+   --> targets/stb_image/core/src/zlib.rs:109:7
+    |
+109 | const ZDIST_EXTRA: [u32; 32] = [
+    |       ^^^^^^^^^^^
+
+warning: function `zdefault_length` is never used
+   --> targets/stb_image/core/src/zlib.rs:114:4
+    |
+114 | fn zdefault_length() -> [u8; ZNSYMS] {
+    |    ^^^^^^^^^^^^^^^
+
+warning: fields `input`, `pos`, `num_bits`, `hit_zeof_once`, and `code_buffer` are never read
+   --> targets/stb_image/core/src/zlib.rs:123:5
+    |
+122 | struct Bits<'a> {
+    |        ---- fields in this struct
+123 |     input: &'a [u8],
+    |     ^^^^^
+124 |     pos: usize,
+    |     ^^^
+125 |     num_bits: i32,
+    |     ^^^^^^^^
+126 |     hit_zeof_once: bool,
+    |     ^^^^^^^^^^^^^
+127 |     code_buffer: u32,
+    |     ^^^^^^^^^^^
+
+warning: methods `zeof`, `zget8`, `fill_bits`, `zreceive`, `decode_slowpath`, and `decode` are never used
+   --> targets/stb_image/core/src/zlib.rs:132:8
+    |
+130 | impl Bits<'_> {
+    | ------------- methods in this implementation
+131 |     #[inline]
+132 |     fn zeof(&self) -> bool {
+    |        ^^^^
+...
+137 |     fn zget8(&mut self) -> u8 {
+    |        ^^^^^
+...
+147 |     fn fill_bits(&mut self) {
+    |        ^^^^^^^^^
+...
+162 |     fn zreceive(&mut self, n: u32) -> u32 {
+    |        ^^^^^^^^
+...
+172 |     fn decode_slowpath(&mut self, z: &ZHuffman) -> i32 {
+    |        ^^^^^^^^^^^^^^^
+...
+197 |     fn decode(&mut self, z: &ZHuffman) -> i32 {
+    |        ^^^^^^
+
+warning: fields `bits`, `limit`, `expandable`, `z_length`, and `z_distance` are never read
+   --> targets/stb_image/core/src/zlib.rs:224:5
+    |
+223 | pub(crate) struct Zbuf<'a> {
+    |                   ---- fields in this struct
+224 |     bits: Bits<'a>,
+    |     ^^^^
+...
+228 |     limit: usize,
+    |     ^^^^^
+229 |     expandable: bool,
+    |     ^^^^^^^^^^
+230 |     z_length: Box<ZHuffman>,
+    |     ^^^^^^^^
+231 |     z_distance: Box<ZHuffman>,
+    |     ^^^^^^^^^^
+
+warning: methods `zexpand`, `parse_huffman_block`, `compute_huffman_codes`, `parse_uncompressed_block`, and `parse_zlib_header` are never used
+   --> targets/stb_image/core/src/zlib.rs:254:8
+    |
+234 | impl<'a> Zbuf<'a> {
+    | ----------------- methods in this implementation
+...
+254 |     fn zexpand(&mut self, n: usize) -> Result<(), ZFail> {
+    |        ^^^^^^^
+...
+283 |     fn parse_huffman_block(&mut self) -> Result<(), ZFail> {
+    |        ^^^^^^^^^^^^^^^^^^^
+...
+343 |     fn compute_huffman_codes(&mut self) -> Result<(), ZFail> {
+    |        ^^^^^^^^^^^^^^^^^^^^^
+...
+397 |     fn parse_uncompressed_block(&mut self) -> Result<(), ZFail> {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^
+...
+439 |     fn parse_zlib_header(&mut self) -> Result<(), ZFail> {
+    |        ^^^^^^^^^^^^^^^^^
+
+warning: `stb_image-core` (lib) generated 15 warnings (run `cargo fix --lib -p stb_image-core` to apply 1 suggestion)
+       Fresh adler2 v2.0.1
+       Fresh c2r-diff v0.1.0 (/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/c2r-diff)
+       Fresh stb_image-core v0.1.0 (/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/targets/stb_image/core)
+warning: `stb_image-core` (lib test) generated 15 warnings (15 duplicates)
+       Fresh miniz_oxide v0.8.9
+       Fresh stb_image-harness v0.1.0 (/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/targets/stb_image/harness)
+    Finished `fastcheck` profile [optimized + debuginfo] target(s) in 0.04s
+     Running `/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps/stb_image_core-81619112cd17da4f`
+
+running 1 test
+test png::tests::paeth_exhaustive ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+     Running `/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps/sbh-ed2f591cbb0e69d6`
+
+running 2 tests
+test run::a12_tests::failed_load_and_no_loader_are_not_skipped ... ok
+test run::a12_tests::successful_untranslated_loader_is_a_counted_skip ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running `/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps/sbdiff-5fcd731cd163b077`
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running `/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps/diff_smoke-0160bb9b9c6c28cd`
+
+running 14 tests
+test convert_format_matches_c ... FAILED
+test ctx_primitives_match_c ... FAILED
+test header_fixed_vectors_match_c ... FAILED
+test size_helpers_match_c ... FAILED
+test all_family_headers_match_c ... FAILED
+test jpeg_prefixes_match_c ... FAILED
+test boundary_dimensions_match_c ... FAILED
+test hdr_ldr_conversion_matches_c ... FAILED
+test zlib_block_alignment_and_exact_fit_match_c ... FAILED
+test zlib_streams_match_c ... FAILED
+test corpus_matches_c ... FAILED
+test generated_and_mutated_jpegs_match_scalar_c ... FAILED
+test truncations_match_c ... FAILED
+test generated_and_mutated_pngs_match_c ... FAILED
+
+failures:
+
+---- convert_format_matches_c stdout ----
+
+thread 'convert_format_matches_c' (3735809) panicked at targets/stb_image/harness/tests/diff_smoke.rs:36:5:
+convert: only 35 comparisons
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- ctx_primitives_match_c stdout ----
+
+thread 'ctx_primitives_match_c' (3735811) panicked at targets/stb_image/harness/tests/diff_smoke.rs:36:5:
+ctx: only 44 comparisons
+
+---- header_fixed_vectors_match_c stdout ----
+
+thread 'header_fixed_vectors_match_c' (3735815) panicked at targets/stb_image/harness/tests/diff_smoke.rs:36:5:
+header_fixed: only 0 comparisons
+
+---- size_helpers_match_c stdout ----
+
+thread 'size_helpers_match_c' (3735817) panicked at targets/stb_image/harness/tests/diff_smoke.rs:36:5:
+helpers: only 0 comparisons
+
+---- all_family_headers_match_c stdout ----
+
+thread 'all_family_headers_match_c' (3735807) panicked at targets/stb_image/harness/tests/diff_smoke.rs:36:5:
+headers: only 0 comparisons
+
+---- jpeg_prefixes_match_c stdout ----
+
+thread 'jpeg_prefixes_match_c' (3735816) panicked at targets/stb_image/harness/tests/diff_smoke.rs:36:5:
+jpegprefix: only 0 comparisons
+
+---- boundary_dimensions_match_c stdout ----
+
+thread 'boundary_dimensions_match_c' (3735808) panicked at targets/stb_image/harness/tests/diff_smoke.rs:36:5:
+dims: only 0 comparisons
+
+---- hdr_ldr_conversion_matches_c stdout ----
+
+thread 'hdr_ldr_conversion_matches_c' (3735814) panicked at targets/stb_image/harness/tests/diff_smoke.rs:36:5:
+hdr: only 0 comparisons
+
+---- zlib_block_alignment_and_exact_fit_match_c stdout ----
+
+thread 'zlib_block_alignment_and_exact_fit_match_c' (3735925) panicked at targets/stb_image/harness/tests/diff_smoke.rs:36:5:
+zlib2: only 0 comparisons
+
+---- zlib_streams_match_c stdout ----
+
+thread 'zlib_streams_match_c' (3735944) panicked at targets/stb_image/harness/tests/diff_smoke.rs:36:5:
+zlib: only 0 comparisons
+
+---- corpus_matches_c stdout ----
+
+thread 'corpus_matches_c' (3735810) panicked at targets/stb_image/harness/tests/diff_smoke.rs:30:5:
+assertion `left == right` failed: corpus: divergences: ["png | op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=2855 | file=div_png_c864df0f2f09cdee_1.bin | null_result c=false rust=true; x c=32 rust=-12345; y c=32 rust=-12345; comp c=2 rust=-12345; failure_reason c=None rust=Some(\"not enough pixels\"); pixels len c=2048 rust=0 first_diff=None hash c=297ba10e06a892a5 rust=cbf29ce484222325", "png | op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=4180 | file=div_png_2a31b8a13a400eee_1.bin | null_result c=false rust=true; x c=32 rust=-12345; y c=32 rust=-12345; comp c=4 rust=-12345; failure_reason c=None rust=Some(\"not enough pixels\"); pixels len c=4096 rust=0 first_diff=None hash c=1c3a480c49c2c715 rust=cbf29ce484222325", "png | op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=595 | file=div_png_e5dbed646c48bfb2_1.bin | null_result c=false rust=true; x c=32 rust=-12345; y c=32 rust=-12345; comp c=3 rust=-12345; failure_reason c=None rust=Some(\"not enough pixels\"); pixels len c=3072 rust=0 first_diff=None hash c=51c143bea37a5cb5 rust=cbf29ce484222325"]
+  left: 4
+ right: 0
+
+---- generated_and_mutated_jpegs_match_scalar_c stdout ----
+
+thread 'generated_and_mutated_jpegs_match_scalar_c' (3735812) panicked at targets/stb_image/harness/tests/diff_smoke.rs:36:5:
+genjpeg: only 0 comparisons
+
+---- truncations_match_c stdout ----
+
+thread 'truncations_match_c' (3735818) panicked at targets/stb_image/harness/tests/diff_smoke.rs:36:5:
+trunc: only 468 comparisons
+
+---- generated_and_mutated_pngs_match_c stdout ----
+
+thread 'generated_and_mutated_pngs_match_c' (3735813) panicked at targets/stb_image/harness/tests/diff_smoke.rs:30:5:
+assertion `left == right` failed: gen: divergences: ["png | op=load16 req_comp=4 flip=false unprem=true iphone=false mode=mem sched=[] aux=0 aux2=0 len=350 | file=div_png_5d62a70ebcacb57a_1.bin | failure_reason c=Some(\"zlib corrupt\") rust=Some(\"not enough pixels\")", "png | op=load8 req_comp=1 flip=false unprem=false iphone=true mode=mem sched=[] aux=0 aux2=0 len=239 | file=div_png_3ce7c642076f1377_1.bin | null_result c=false rust=true; x c=25 rust=-12345; y c=1 rust=-12345; comp c=3 rust=-12345; failure_reason c=None rust=Some(\"not enough pixels\"); pixels len c=25 rust=0 first_diff=None hash c=651e1d542edb4d3f rust=cbf29ce484222325", "png | op=load8 req_comp=3 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=294 | file=div_png_9ba498a8bce0afc9_1.bin | null_result c=false rust=true; x c=18 rust=-12345; y c=2 rust=-12345; comp c=4 rust=-12345; failure_reason c=None rust=Some(\"not enough pixels\"); pixels len c=108 rust=0 first_diff=None hash c=e18d4d91f7e92d4d rust=cbf29ce484222325"]
+  left: 4
+ right: 0
+
+
+failures:
+    all_family_headers_match_c
+    boundary_dimensions_match_c
+    convert_format_matches_c
+    corpus_matches_c
+    ctx_primitives_match_c
+    generated_and_mutated_jpegs_match_scalar_c
+    generated_and_mutated_pngs_match_c
+    hdr_ldr_conversion_matches_c
+    header_fixed_vectors_match_c
+    jpeg_prefixes_match_c
+    size_helpers_match_c
+    truncations_match_c
+    zlib_block_alignment_and_exact_fit_match_c
+    zlib_streams_match_c
+
+test result: FAILED. 0 passed; 14 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.54s
+
+error: test failed, to rerun pass `-p stb_image-harness --test diff_smoke`
+
+*** result: Failure(101)

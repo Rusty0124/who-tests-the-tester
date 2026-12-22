@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace + with * in Jpeg::parse_entropy_coded_data
+@@ -1004,17 +1004,17 @@
+             for j in 0..self.img_mcu_y {
+                 for i in 0..self.img_mcu_x {
+                     for k in 0..self.scan_n as usize {
+                         let n = self.order[k];
+                         for y in 0..self.img_comp[n].v {
+                             for x in 0..self.img_comp[n].h {
+                                 let x2 = i * self.img_comp[n].h + x;
+                                 let y2 = j * self.img_comp[n].v + y;
+-                                let off = 64 * (x2 + y2 * self.img_comp[n].coeff_w) as usize;
++                                let off = 64 * (x2 * /* ~ changed by cargo-mutants ~ */ y2 * self.img_comp[n].coeff_w) as usize;
+                                 self.prog_block(ctx, n, off, true)?;
+                             }
+                         }
+                     }
+                     if self.restart_stop(ctx) {
+                         return Ok(());
+                     }
+                 }

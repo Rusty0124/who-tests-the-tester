@@ -1,0 +1,48 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace Jpeg::finish with ()
+@@ -1020,44 +1020,17 @@
+                 }
+             }
+             Ok(())
+         }
+     }
+ 
+     /// `stbi__jpeg_finish`: dequantize and IDCT the progressive coefficients
+     fn finish(&mut self, ctx: &Ctx) {
+-        if !self.progressive {
+-            return;
+-        }
+-        for n in 0..ctx.img_n as usize {
+-            let w = (self.img_comp[n].x + 7) >> 3;
+-            let h = (self.img_comp[n].y + 7) >> 3;
+-            let tq = self.img_comp[n].tq as usize;
+-            let w2 = self.img_comp[n].w2;
+-            for j in 0..h {
+-                for i in 0..w {
+-                    let off = 64 * (i + j * self.img_comp[n].coeff_w) as usize;
+-                    let mut blk = [0i16; 64];
+-                    for (t, d) in blk.iter_mut().enumerate() {
+-                        // data[i] *= dequant[i] (short *= unsigned short: computed in int, truncated to short)
+-                        *d = (self.img_comp[n].coeff[off + t] as i32)
+-                            .wrapping_mul(self.dequant[tq][t] as i32)
+-                            as i16;
+-                    }
+-                    self.img_comp[n].coeff[off..off + 64].copy_from_slice(&blk);
+-                    idct_block(
+-                        &mut self.img_comp[n].data,
+-                        (w2 * j * 8 + i * 8) as usize,
+-                        w2 as usize,
+-                        &blk,
+-                    );
+-                }
+-            }
+-        }
++        () /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     /// `stbi__process_scan_header`
+     fn process_scan_header(&mut self, ctx: &mut Ctx) -> Res<()> {
+         let ls = ctx.get16be();
+         self.scan_n = ctx.get8() as i32;
+         if self.scan_n < 1 || self.scan_n > 4 || self.scan_n > ctx.img_n {
+             return ctx.fail("bad SOS component count");

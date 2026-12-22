@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace -= with += in Jpeg::process_marker
+@@ -251,17 +251,17 @@
+                     for &z in DEZIGZAG.iter().take(64) {
+                         let v = if sixteen {
+                             ctx.get16be()
+                         } else {
+                             ctx.get8() as i32
+                         };
+                         self.dequant[t][z as usize] = v as u16;
+                     }
+-                    l -= if sixteen { 129 } else { 65 };
++                    l += /* ~ changed by cargo-mutants ~ */ if sixteen { 129 } else { 65 };
+                 }
+                 return if l == 0 { Ok(()) } else { Err(Failed) };
+             }
+             0xC4 => {
+                 // DHT - define huffman table
+                 let mut l = ctx.get16be() - 2;
+                 while l > 0 {
+                     let mut sizes = [0i32; 16];

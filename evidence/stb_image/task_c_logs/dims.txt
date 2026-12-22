@@ -1,0 +1,4 @@
+== dims (Core) 14.2s
+family        cases   compared unsupported DIVERG  c_crash uninit_dep  PANIC
+png             420        420           0      0        0       0/26      0
+total 14.2s  OK: zero divergences, zero Rust panics

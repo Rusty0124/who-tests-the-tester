@@ -1,0 +1,59 @@
+--- targets/stb_image/core/src/info.rs
++++ replace pnm_info -> i32 with 1
+@@ -538,55 +538,15 @@
+             return 0;
+         }
+     }
+     value
+ }
+ 
+ /// `stbi__pnm_info`: returns 0 (failure), 8 or 16 (bits per channel; "success" values), as in C.
+ pub(crate) fn pnm_info(ctx: &mut Ctx, write_out: bool) -> i32 {
+-    ctx.rewind();
+-    // Get identifier
+-    let p = ctx.get8();
+-    let t = ctx.get8();
+-    if p != b'P' || (t != b'5' && t != b'6') {
+-        ctx.rewind();
+-        return 0;
+-    }
+-    let comp = if t == b'6' { 3 } else { 1 }; // '5' is 1-component .pgm; '6' is 3-component .ppm
+-    if write_out {
+-        ctx.out.comp = Some(comp);
+-    }
+-    let mut c = ctx.get8();
+-    pnm_skip_whitespace(ctx, &mut c);
+-    let x = pnm_getinteger(ctx, &mut c); // read width
+-    if write_out {
+-        ctx.out.x = Some(x);
+-    }
+-    if x == 0 {
+-        ctx.err("invalid width");
+-        return 0;
+-    }
+-    pnm_skip_whitespace(ctx, &mut c);
+-    let y = pnm_getinteger(ctx, &mut c); // read height
+-    if write_out {
+-        ctx.out.y = Some(y);
+-    }
+-    if y == 0 {
+-        ctx.err("invalid width");
+-        return 0;
+-    }
+-    pnm_skip_whitespace(ctx, &mut c);
+-    let maxv = pnm_getinteger(ctx, &mut c); // read max value
+-    if maxv > 65535 {
+-        ctx.err("max value > 65535");
+-        0
+-    } else if maxv > 255 {
+-        16
+-    } else {
+-        8
+-    }
++    1 /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ /// `stbi__pnm_is16`
+ pub(crate) fn pnm_is16(ctx: &mut Ctx) -> bool {
+     pnm_info(ctx, false) == 16
+ }

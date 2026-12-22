@@ -1,0 +1,23 @@
+--- targets/stb_image/core/src/png.rs
++++ replace png_test -> bool with true
+@@ -777,19 +777,17 @@
+     ctx.out.x = Some(ctx.img_x as i32);
+     ctx.out.y = Some(ctx.img_y as i32);
+     ctx.out.comp = Some(ctx.img_n);
+     Ok(result)
+ }
+ 
+ /// `stbi__png_test`
+ pub(crate) fn png_test(ctx: &mut Ctx) -> bool {
+-    let r = check_png_header(ctx).is_ok();
+-    ctx.rewind();
+-    r
++    true /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ /// `stbi__png_info_raw`; returns the parse state (for the depth) on success.
+ fn png_info_raw(ctx: &mut Ctx, want_out: bool) -> Option<PngState> {
+     let mut p = PngState {
+         depth: 0,
+         out: None,
+     };

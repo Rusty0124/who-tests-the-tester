@@ -1,0 +1,4 @@
+== a8 report 20261021-003517 ==
+head: f9f9b4d A13: operator approval of A13 and A13.4
+report: commit README.md, MORNING.md and report/index.html before tagcheck
+report: PASS (evidence/stb_image/a8_logs/report.f9f9b4dcf218.pass)

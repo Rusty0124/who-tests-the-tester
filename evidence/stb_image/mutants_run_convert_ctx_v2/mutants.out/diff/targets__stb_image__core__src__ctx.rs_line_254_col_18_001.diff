@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/ctx.rs
++++ replace += with *= in Ctx<'a>::skip
+@@ -246,17 +246,17 @@
+         if let Some(s) = self.src.as_mut() {
+             let blen = self.end - self.pos;
+             if blen < n {
+                 self.pos = self.end;
+                 s.skip((n - blen) as i32);
+                 return;
+             }
+         }
+-        self.pos += n;
++        self.pos *= /* ~ changed by cargo-mutants ~ */ n;
+     }
+ 
+     /// `stbi__getn`, appending the `n` bytes to `dst`. On failure `dst` may hold partial data.
+     pub fn getn_extend(&mut self, dst: &mut Vec<u8>, n: usize) -> bool {
+         if let Some(s) = self.src.as_mut() {
+             let blen = self.end - self.pos;
+             if blen < n {
+                 let start = dst.len();

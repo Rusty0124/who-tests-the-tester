@@ -1,0 +1,158 @@
+{
+ "flags": "C: clang -O2 / -O3 single TU, no LTO; Rust: opt-level=3 lto=fat codegen-units=1 panic=abort (profile bench), no target-cpu=native on either side",
+ "results": [
+  {
+   "name": "upstream/map_01.png",
+   "ratio": 1.0567,
+   "c_ns": 2447049,
+   "core_ns": 2585866,
+   "shim_ratio": 1.0628,
+   "ratio_vs_o3": 1.0591
+  },
+  {
+   "name": "upstream/map_02.png",
+   "ratio": 1.107,
+   "c_ns": 233202,
+   "core_ns": 258145,
+   "shim_ratio": 1.1808,
+   "ratio_vs_o3": 1.1041
+  },
+  {
+   "name": "upstream/map_03.png",
+   "ratio": 1.0974,
+   "c_ns": 447333,
+   "core_ns": 490901,
+   "shim_ratio": 1.1348,
+   "ratio_vs_o3": 1.1015
+  },
+  {
+   "name": "upstream/atari_8bit_font_revised.png",
+   "ratio": 1.0627,
+   "c_ns": 6353,
+   "core_ns": 6751,
+   "shim_ratio": 1.0811,
+   "ratio_vs_o3": 1.1183
+  },
+  {
+   "name": "rgba8_1024_f5_smooth",
+   "ratio": 1.5015,
+   "c_ns": 1981350,
+   "core_ns": 2975049,
+   "shim_ratio": 1.5474,
+   "ratio_vs_o3": 1.4994
+  },
+  {
+   "name": "rgb8_1024_noise",
+   "ratio": 1.3142,
+   "c_ns": 1516086,
+   "core_ns": 1992476,
+   "shim_ratio": 1.3506,
+   "ratio_vs_o3": 1.3198
+  },
+  {
+   "name": "rgb8_1024_to_rgba",
+   "ratio": 1.2879,
+   "c_ns": 2215646,
+   "core_ns": 2853449,
+   "shim_ratio": 1.3312,
+   "ratio_vs_o3": 1.2941
+  },
+  {
+   "name": "gray8_2048",
+   "ratio": 1.1953,
+   "c_ns": 10196244,
+   "core_ns": 12187542,
+   "shim_ratio": 1.2032,
+   "ratio_vs_o3": 1.1903
+  },
+  {
+   "name": "rgba16_512",
+   "ratio": 1.4057,
+   "c_ns": 2140128,
+   "core_ns": 3008406,
+   "shim_ratio": 1.4189,
+   "ratio_vs_o3": 1.4194
+  },
+  {
+   "name": "rgb8_interlaced_768",
+   "ratio": 1.0408,
+   "c_ns": 2525919,
+   "core_ns": 2628875,
+   "shim_ratio": 1.0524,
+   "ratio_vs_o3": 1.2126
+  },
+  {
+   "name": "palette8_1024",
+   "ratio": 0.9674,
+   "c_ns": 5084104,
+   "core_ns": 4918282,
+   "shim_ratio": 0.985,
+   "ratio_vs_o3": 0.9713
+  },
+  {
+   "name": "gray1_2048",
+   "ratio": 1.5597,
+   "c_ns": 3866015,
+   "core_ns": 6029801,
+   "shim_ratio": 1.6034,
+   "ratio_vs_o3": 1.564
+  },
+  {
+   "name": "rgb8_stored_blocks",
+   "ratio": 0.9925,
+   "c_ns": 44490,
+   "core_ns": 44155,
+   "shim_ratio": 1.2803,
+   "ratio_vs_o3": 0.9872
+  },
+  {
+   "name": "small_32x32_rgba",
+   "ratio": 1.5847,
+   "c_ns": 1614,
+   "core_ns": 2558,
+   "shim_ratio": 1.5947,
+   "ratio_vs_o3": 1.5875
+  }
+ ],
+ "groups": {
+  "png": {
+   "ratio": 1.1953
+  }
+ },
+ "ext_shim_ratios": {
+  "rgb8_stored_blocks": 1.024594791597641,
+  "rgb8_1024_noise": 1.256034204601621,
+  "small_32x32_rgba": 1.7119901112484548,
+  "rgb8_1024_to_rgba": 1.9723687991609382,
+  "upstream_map_01.png": 1.0266067381388717,
+  "gray8_2048": 1.1568957243732994,
+  "upstream_map_02.png": 1.2213605102559026,
+  "rgba16_512": 1.4636800783696844,
+  "upstream_map_03.png": 1.1333974053090128,
+  "rgb8_interlaced_768": 1.2361244323920977,
+  "upstream_atari_8bit_font_revised.png": 1.0945630420280186,
+  "palette8_1024": 1.2540700842770944,
+  "gray1_2048": 1.8545130942393397,
+  "rgba8_1024_f5_smooth": 1.4716329085131203
+ },
+ "ext_shim_geomean": 1.3193559534820167,
+ "ext_c2rust_ratios": {
+  "rgb8_stored_blocks": 1.0003419256510504,
+  "rgb8_1024_noise": 0.9688210103392867,
+  "small_32x32_rgba": 1.0352286773794808,
+  "rgb8_1024_to_rgba": 1.1322097799276065,
+  "upstream_map_01.png": 1.011949965348428,
+  "gray8_2048": 1.0258042286086864,
+  "upstream_map_02.png": 0.9868046170928841,
+  "rgba16_512": 1.032157945056446,
+  "upstream_map_03.png": 0.983327844650102,
+  "rgb8_interlaced_768": 0.9912777206504627,
+  "upstream_atari_8bit_font_revised.png": 0.986324216144096,
+  "palette8_1024": 0.9833089177841624,
+  "gray1_2048": 0.9795494306802615,
+  "rgba8_1024_f5_smooth": 1.4022046665930625
+ },
+ "ext_c2rust_geomean": 1.0322514791855955,
+ "core_geomean": 1.2098030565551143,
+ "core_median": 1.1953
+}

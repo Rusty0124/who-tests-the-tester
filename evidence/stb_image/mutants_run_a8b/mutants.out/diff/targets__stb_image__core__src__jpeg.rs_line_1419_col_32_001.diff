@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace + with * in jpeg_load
+@@ -1411,17 +1411,17 @@
+     };
+     if decode_n == 0 {
+         return Err(Failed);
+     }
+     let (img_x, img_y) = (ctx.img_x as usize, ctx.img_y as usize);
+     let mut res: Vec<Resample> = Vec::with_capacity(decode_n);
+     for k in 0..decode_n {
+         // allocate line buffer big enough for upsampling off the edges with upsample factor of 4
+-        if try_vec::<u8>(img_x + 3).is_none() {
++        if try_vec::<u8>(img_x * /* ~ changed by cargo-mutants ~ */ 3).is_none() {
+             return ctx.fail("outofmem");
+         }
+         z.img_comp[k].linebuf = vec![0u8; img_x + 3];
+         let hs = (z.img_h_max / z.img_comp[k].h) as usize;
+         let vs = (z.img_v_max / z.img_comp[k].v) as usize;
+         res.push(Resample {
+             hs,
+             vs,

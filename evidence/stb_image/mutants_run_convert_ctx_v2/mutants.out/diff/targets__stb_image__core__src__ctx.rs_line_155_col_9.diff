@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/ctx.rs
++++ replace Ctx<'a>::err with ()
+@@ -147,17 +147,17 @@
+         c.refill_buffer();
+         c.orig_end = c.end;
+         c
+     }
+ 
+     /// Record a failure reason (`stbi__err`).
+     #[inline]
+     pub fn err(&mut self, msg: &'static str) {
+-        self.reason = Some(Reason::Msg(msg));
++        () /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     /// `stbi__err` + failure.
+     #[inline]
+     pub fn fail<T>(&mut self, msg: &'static str) -> Res<T> {
+         self.reason = Some(Reason::Msg(msg));
+         Err(Failed)
+     }

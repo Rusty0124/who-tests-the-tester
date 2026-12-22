@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/png.rs
++++ replace / with * in de_iphone_bytes
+@@ -415,17 +415,17 @@
+     } else if unpremultiply {
+         // convert bgr to rgb and unpremultiply
+         for px in p.chunks_exact_mut(4).take(pixel_count) {
+             let a = px[3];
+             let t = px[0];
+             if a != 0 {
+                 let half = a / 2;
+                 let (a, half) = (a as i32, half as i32);
+-                px[0] = ((px[2] as i32 * 255 + half) / a) as u8;
++                px[0] = ((px[2] as i32 * 255 + half) * /* ~ changed by cargo-mutants ~ */ a) as u8;
+                 px[1] = ((px[1] as i32 * 255 + half) / a) as u8;
+                 px[2] = ((t as i32 * 255 + half) / a) as u8;
+             } else {
+                 px[0] = px[2];
+                 px[2] = t;
+             }
+         }
+     } else {

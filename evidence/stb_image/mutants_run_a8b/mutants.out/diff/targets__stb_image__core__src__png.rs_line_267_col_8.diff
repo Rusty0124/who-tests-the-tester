@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/png.rs
++++ delete ! in create_png_image
+@@ -259,17 +259,17 @@
+     image_data_len: u32,
+     out_n: i32,
+     depth: i32,
+     color: i32,
+     interlaced: bool,
+ ) -> Res<Samples> {
+     let bytes: i32 = if depth == 16 { 2 } else { 1 };
+     let out_bytes = out_n * bytes;
+-    if !interlaced {
++    if  /* ~ changed by cargo-mutants ~ */interlaced {
+         return create_png_image_raw(
+             ctx,
+             image_data,
+             image_data_len,
+             out_n,
+             ctx.img_x,
+             ctx.img_y,
+             depth,

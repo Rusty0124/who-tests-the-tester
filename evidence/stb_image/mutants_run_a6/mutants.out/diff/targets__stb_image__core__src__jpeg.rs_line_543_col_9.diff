@@ -1,0 +1,62 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace Jpeg::huff_decode -> i32 with 0
+@@ -535,58 +535,17 @@
+             &self.huff_dc[idx]
+         }
+     }
+ 
+     /// `stbi__jpeg_huff_decode`. (The C `STBI_ASSERT` that re-derives the code from the symbol id is not
+     /// reproduced: it only fires on inconsistent tables, and the Rust returns the same value the C does when
+     /// built without assertions.)
+     fn huff_decode(&mut self, ctx: &mut Ctx, ac: bool, idx: usize) -> i32 {
+-        if self.code_bits < 16 {
+-            self.grow_buffer(ctx);
+-        }
+-        // look at the top FAST_BITS and determine what symbol ID it is, if the code is <= FAST_BITS
+-        let c = ((self.code_buffer >> (32 - FAST_BITS)) & ((1 << FAST_BITS) - 1)) as usize;
+-        let h = self.table(ac, idx);
+-        let k = h.fast[c] as usize;
+-        if k < 255 {
+-            let sz = h.size[k] as i32;
+-            let v = h.values[k] as i32;
+-            if sz > self.code_bits {
+-                return -1;
+-            }
+-            self.code_buffer <<= sz;
+-            self.code_bits -= sz;
+-            return v;
+-        }
+-        // naive test is to shift the code_buffer down so k bits are valid, then test against maxcode
+-        let temp = self.code_buffer >> 16;
+-        let mut k = FAST_BITS + 1;
+-        while temp >= h.maxcode[k] {
+-            k += 1;
+-        }
+-        if k == 17 {
+-            // error! code not found
+-            self.code_bits -= 16;
+-            return -1;
+-        }
+-        if k as i32 > self.code_bits {
+-            return -1;
+-        }
+-        // convert the huffman code to the symbol id
+-        let c = ((self.code_buffer >> (32 - k)) & BMASK[k]) as i32 + h.delta[k];
+-        if !(0..256).contains(&c) {
+-            // symbol id out of bounds!
+-            return -1;
+-        }
+-        let v = h.values[c as usize] as i32;
+-        // convert the id to a symbol
+-        self.code_bits -= k as i32;
+-        self.code_buffer <<= k;
+-        v
++        0 /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     /// `stbi__extend_receive`
+     fn extend_receive(&mut self, ctx: &mut Ctx, n: usize) -> i32 {
+         if self.code_bits < n as i32 {
+             self.grow_buffer(ctx);
+         }
+         if self.code_bits < n as i32 {

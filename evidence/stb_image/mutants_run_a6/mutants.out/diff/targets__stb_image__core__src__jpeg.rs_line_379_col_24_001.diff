@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace * with / in Jpeg::process_frame_header
+@@ -371,17 +371,17 @@
+         if ctx.img_x > crate::MAX_DIMENSIONS {
+             return ctx.fail("too large");
+         }
+         let c = ctx.get8() as i32;
+         if c != 3 && c != 1 && c != 4 {
+             return ctx.fail("bad component count");
+         }
+         ctx.img_n = c;
+-        if lf != 8 + 3 * ctx.img_n {
++        if lf != 8 + 3 / /* ~ changed by cargo-mutants ~ */ ctx.img_n {
+             return ctx.fail("bad SOF len");
+         }
+         self.rgb = 0;
+         for i in 0..ctx.img_n as usize {
+             const RGB: [u8; 3] = *b"RGB";
+             self.img_comp[i].id = ctx.get8() as i32;
+             if ctx.img_n == 3 && RGB.get(i).is_some_and(|&c| self.img_comp[i].id == c as i32) {
+                 self.rgb += 1;

@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/png.rs
++++ replace > with >= in parse_png_file
+@@ -540,17 +540,17 @@
+                 if comp != 0 {
+                     return ctx.fail("bad comp method");
+                 }
+                 let filter = ctx.get8();
+                 if filter != 0 {
+                     return ctx.fail("bad filter method");
+                 }
+                 interlace = ctx.get8();
+-                if interlace > 1 {
++                if interlace >= /* ~ changed by cargo-mutants ~ */ 1 {
+                     return ctx.fail("bad interlace method");
+                 }
+                 if ctx.img_x == 0 || ctx.img_y == 0 {
+                     return ctx.fail("0-pixel image");
+                 }
+                 if pal_img_n == 0 {
+                     ctx.img_n =
+                         (if color & 2 != 0 { 3 } else { 1 }) + (if color & 4 != 0 { 1 } else { 0 });

@@ -1,0 +1,7 @@
+artifact: evidence/stb_image/oom/oom-6b0c7bc3
+decoded: op=0 (load8) req_comp=2 flags=0 mode=0
+oracle: SB_ORACLE=releasenosimd; ulimit -v 2097152
+
+op=load8 req_comp=2 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=831
+  C   : fam=5 x=-12345 y=-12345 comp=-12345 ret=0 null=true reason=Some("outofmem") src_pos=-1 data_len=0 data_hash=cbf29ce484222325
+  Rust: fam=5 x=-12345 y=-12345 comp=-12345 ret=0 null=true reason=Some("outofmem") src_pos=-1 data_len=0 data_hash=cbf29ce484222325

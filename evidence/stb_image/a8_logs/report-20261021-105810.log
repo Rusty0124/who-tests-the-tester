@@ -1,0 +1,4 @@
+== a8 report 20261021-105810 ==
+head: 3a15923 REPORTS: record the pre-tag generator and doc fixes
+report: commit README.md, MORNING.md and report/index.html before tagcheck
+report: PASS (evidence/stb_image/a8_logs/report.3a15923ffabe.pass)

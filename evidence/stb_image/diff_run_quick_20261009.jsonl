@@ -1,0 +1,966 @@
+{"run":"core","cmd":"corpus","subject":"Core","family":"?","seed":1791531797,"cases":894,"compared":0,"unsupported":0,"divergences":0,"c_crash":894,"c_timeout":0,"c_uninit":0,"uninit_dep":0,"pattern_sampled":0,"rust_panic":0,"rust_clean_after_c_crash":894,"secs":257.0}
+{"run":"core","cmd":"corpus","subject":"Core","family":"bmp","seed":1791531797,"cases":252,"compared":18,"unsupported":234,"divergences":0,"c_crash":0,"c_timeout":0,"c_uninit":0,"uninit_dep":0,"pattern_sampled":18,"rust_panic":0,"rust_clean_after_c_crash":0,"secs":257.0}
+{"run":"core","cmd":"corpus","subject":"Core","family":"jpeg","seed":1791531797,"cases":33042,"compared":33042,"unsupported":0,"divergences":0,"c_crash":0,"c_timeout":0,"c_uninit":0,"uninit_dep":30,"pattern_sampled":33042,"rust_panic":0,"rust_clean_after_c_crash":0,"secs":257.0}
+{"run":"core","cmd":"corpus","subject":"Core","family":"png","seed":1791531797,"cases":23436,"compared":23436,"unsupported":0,"divergences":0,"c_crash":0,"c_timeout":0,"c_uninit":0,"uninit_dep":0,"pattern_sampled":23436,"rust_panic":0,"rust_clean_after_c_crash":0,"secs":257.0}
+{"run":"core","cmd":"corpus","subject":"Core","family":"pnm","seed":1791531797,"cases":672,"compared":48,"unsupported":624,"divergences":0,"c_crash":0,"c_timeout":0,"c_uninit":0,"uninit_dep":0,"pattern_sampled":48,"rust_panic":0,"rust_clean_after_c_crash":0,"secs":257.0}
+{"run":"core","cmd":"corpus","subject":"Core","family":"unknown","seed":1791531797,"cases":504,"compared":36,"unsupported":468,"divergences":0,"c_crash":0,"c_timeout":0,"c_uninit":0,"uninit_dep":0,"pattern_sampled":36,"rust_panic":0,"rust_clean_after_c_crash":0,"secs":257.0}
+{"run":"core","cmd":"corpus","counter":"jpeg_c_compared_sse2_vs_scalar","count":33042}
+{"run":"core","cmd":"corpus","counter":"jpeg_c_scalar_crash_where_sse2_ok","count":894}
+{"run":"core","cmd":"corpus","counter":"jpeg_c_sse2_differs_from_scalar","count":3036}
+{"run":"core","cmd":"corpus","counter":"ub_crash_rust_equals_plain_scalar_build","count":894}
+{"run":"core","cmd":"corpus","crash_signature":"ubsan: /home/l/overnight-rust-2/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: -1964784557 + -189256938 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2/targets/stb_image/upstream/stb_image.h:2502:7","count":78,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=2335 file= | rust=clean result: 31x29x3"}
+{"run":"core","cmd":"corpus","crash_signature":"ubsan: /home/l/overnight-rust-2/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: -211067 * -10497 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2/targets/stb_image/upstream/stb_image.h:2502:7","count":78,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=1618 file= | rust=clean result: 8x10x3"}
+{"run":"core","cmd":"corpus","crash_signature":"ubsan: /home/l/overnight-rust-2/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: -243472 * -10497 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2/targets/stb_image/upstream/stb_image.h:2502:7","count":48,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=1437 file=ccrash_d60ec4ca2b05cde0_1.bin | rust=clean result: 11x22x3"}
+{"run":"core","cmd":"corpus","crash_signature":"ubsan: /home/l/overnight-rust-2/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: -325763 * 12586 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2/targets/stb_image/upstream/stb_image.h:2502:7","count":78,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=2626 file=ccrash_76fe264599142c90_1.bin | rust=clean result: 23x30x3"}
+{"run":"core","cmd":"corpus","crash_signature":"ubsan: /home/l/overnight-rust-2/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: 1169068032 - -1453537032 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2/targets/stb_image/upstream/stb_image.h:2502:7","count":48,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=2093 file= | rust=clean error: can't merge dc and ac"}
+{"run":"core","cmd":"corpus","crash_signature":"ubsan: /home/l/overnight-rust-2/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: 1476009984 + 1595950368 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2/targets/stb_image/upstream/stb_image.h:2502:7","count":78,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=1016 file= | rust=clean result: 25x26x1"}
+{"run":"core","cmd":"corpus","crash_signature":"ubsan: /home/l/overnight-rust-2/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: 177022 * 12586 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2/targets/stb_image/upstream/stb_image.h:2502:7","count":78,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=604 file=ccrash_357f1a5970fdfe7c_49.bin | rust=clean result: 1x7x1"}
+{"run":"core","cmd":"corpus","crash_signature":"ubsan: /home/l/overnight-rust-2/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: 284167 * -10497 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2/targets/stb_image/upstream/stb_image.h:2502:7","count":48,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=1851 file=ccrash_0c6f210177e9b620_1.bin | rust=clean result: 33x17x3"}
+{"run":"core","cmd":"corpus","crash_signature":"ubsan: /home/l/overnight-rust-2/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: 322845 * -8034 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2/targets/stb_image/upstream/stb_image.h:2502:7","count":78,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=1056 file= | rust=clean error: can't merge dc and ac"}
+{"run":"core","cmd":"corpus","crash_signature":"ubsan: /home/l/overnight-rust-2/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: 519278 * 4816 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2/targets/stb_image/upstream/stb_image.h:2502:7","count":78,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=899 file=ccrash_968566cdfddc61a5_49.bin | rust=clean result: 40x18x1"}
+{"run":"core","cmd":"corpus","crash_signature":"ubsan: /home/l/overnight-rust-2/targets/stb_image/upstream/stb_image.h:2517:29: runtime error: signed integer overflow: -1538531109 + -642857421 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2/targets/stb_image/upstream/stb_image.h:2517:29","count":78,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=3439 file= | rust=clean result: 36x33x3"}
+{"run":"core","cmd":"corpus","crash_signature":"ubsan: /home/l/overnight-rust-2/targets/stb_image/upstream/stb_image.h:2517:29: runtime error: signed integer overflow: 979917799 + 1494230478 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2/targets/stb_image/upstream/stb_image.h:2517:29","count":78,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=3126 file=ccrash_50ecfabd0f727117_79.bin | rust=clean result: 25x20x3"}
+{"run":"core","cmd":"corpus","crash_signature":"ubsan: /home/l/overnight-rust-2/targets/stb_image/upstream/stb_image.h:2521:29: runtime error: signed integer overflow: 1303628952 + 1304818377 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2/targets/stb_image/upstream/stb_image.h:2521:29","count":48,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=566 file=ccrash_475fa3663a5e0725_1.bin | rust=clean result: 12x16x1"}
+{"run":"core","cmd":"corpus","reason_key":"bmp|<success>","count":12}
+{"run":"core","cmd":"corpus","reason_key":"bmp|bad png sig","count":6}
+{"run":"core","cmd":"corpus","reason_key":"jpeg|<success>","count":25607}
+{"run":"core","cmd":"corpus","reason_key":"jpeg|bad APP len","count":20}
+{"run":"core","cmd":"corpus","reason_key":"jpeg|bad png sig","count":808}
+{"run":"core","cmd":"corpus","reason_key":"jpeg|can't merge dc and ac","count":2042}
+{"run":"core","cmd":"corpus","reason_key":"jpeg|no SOF","count":300}
+{"run":"core","cmd":"corpus","reason_key":"jpeg|only 8-bit","count":58}
+{"run":"core","cmd":"corpus","reason_key":"jpeg|unknown image type","count":4149}
+{"run":"core","cmd":"corpus","reason_key":"jpeg|unknown marker","count":58}
+{"run":"core","cmd":"corpus","reason_key":"png|","count":82}
+{"run":"core","cmd":"corpus","reason_key":"png|1/2/4/8/16-bit only","count":160}
+{"run":"core","cmd":"corpus","reason_key":"png|<success>","count":16680}
+{"run":"core","cmd":"corpus","reason_key":"png|ID","count":21}
+{"run":"core","cmd":"corpus","reason_key":"png|IE","count":20}
+{"run":"core","cmd":"corpus","reason_key":"png|bad ctype","count":120}
+{"run":"core","cmd":"corpus","reason_key":"png|bad png sig","count":1691}
+{"run":"core","cmd":"corpus","reason_key":"png|no IDAT","count":58}
+{"run":"core","cmd":"corpus","reason_key":"png|outofdata","count":2160}
+{"run":"core","cmd":"corpus","reason_key":"png|unknown image type","count":2444}
+{"run":"core","cmd":"corpus","reason_key":"pnm|<success>","count":36}
+{"run":"core","cmd":"corpus","reason_key":"pnm|bad png sig","count":10}
+{"run":"core","cmd":"corpus","reason_key":"pnm|unknown image type","count":2}
+{"run":"core","cmd":"corpus","reason_key":"unknown|<success>","count":12}
+{"run":"core","cmd":"corpus","reason_key":"unknown|bad png sig","count":12}
+{"run":"core","cmd":"corpus","reason_key":"unknown|unknown image type","count":12}
+{"run":"core","cmd":"zlib","subject":"Core","family":"zlib","seed":1791531797,"cases":5000,"compared":5000,"unsupported":0,"divergences":0,"c_crash":0,"c_timeout":0,"c_uninit":0,"uninit_dep":0,"pattern_sampled":312,"rust_panic":0,"rust_clean_after_c_crash":0,"secs":0.1}
+{"run":"core","cmd":"zlib","reason_key":"zlib|<fail, no reason>","count":8}
+{"run":"core","cmd":"zlib","reason_key":"zlib|<success>","count":3459}
+{"run":"core","cmd":"zlib","reason_key":"zlib|bad codelengths","count":625}
+{"run":"core","cmd":"zlib","reason_key":"zlib|bad compression","count":14}
+{"run":"core","cmd":"zlib","reason_key":"zlib|bad dist","count":62}
+{"run":"core","cmd":"zlib","reason_key":"zlib|bad huffman code","count":182}
+{"run":"core","cmd":"zlib","reason_key":"zlib|bad sizes","count":6}
+{"run":"core","cmd":"zlib","reason_key":"zlib|bad zlib header","count":146}
+{"run":"core","cmd":"zlib","reason_key":"zlib|no preset dict","count":2}
+{"run":"core","cmd":"zlib","reason_key":"zlib|read past buffer","count":85}
+{"run":"core","cmd":"zlib","reason_key":"zlib|zlib corrupt","count":411}
+{"run":"core","cmd":"gen","subject":"Core","family":"png","seed":1791531797,"cases":99138,"compared":99138,"unsupported":0,"divergences":0,"c_crash":0,"c_timeout":0,"c_uninit":0,"uninit_dep":28,"pattern_sampled":6194,"rust_panic":0,"rust_clean_after_c_crash":0,"secs":6.0}
+{"run":"core","cmd":"gen","subject":"Core","family":"unknown","seed":1791531797,"cases":870,"compared":265,"unsupported":605,"divergences":0,"c_crash":0,"c_timeout":0,"c_uninit":0,"uninit_dep":0,"pattern_sampled":17,"rust_panic":0,"rust_clean_after_c_crash":0,"secs":6.0}
+{"run":"core","cmd":"gen","reason_key":"png|","count":3565}
+{"run":"core","cmd":"gen","reason_key":"png|\u0001AMA PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|\u0001DAT PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u0001END PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u0001IDA PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u0001tRN PNG chunk not known","count":12}
+{"run":"core","cmd":"gen","reason_key":"png|\u0001�\u001cW PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u0001�~h PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u0001��� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u0002IDA PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u0002�ID PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|\u0002��� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u0003","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u0003sBI PNG chunk not known","count":5}
+{"run":"core","cmd":"gen","reason_key":"png|\u0003�BI PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|\u00048g� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u0004IEN PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u0004gAM PNG chunk not known","count":27}
+{"run":"core","cmd":"gen","reason_key":"png|\u0004~\u000d� PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|\u0005\u0004�� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u0006\u0006�� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u0006PLT PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u0006Z�� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u0006bKG PNG chunk not known","count":12}
+{"run":"core","cmd":"gen","reason_key":"png|\u0006��\u001d PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u0006��A PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u0007\u0008�� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u0007\u0019�F PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u0008\u0019\u000a� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u0008PLT PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u0009Lm` PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u0009PLT PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u0009pHY PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|\u000a\u001f7","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|\u000a8","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u000aIDA PNG chunk not known","count":6}
+{"run":"core","cmd":"gen","reason_key":"png|\u000a�\u0002R PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u000b\u0009�� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u000bE�k PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u000bV�� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u000bԀ� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u000b�","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u000b��< PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u000c&b� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u000c`�) PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u000d\u000d(� PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|\u000d\u0010�  PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u000d1Y\u000c PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|\u000e\u0018�� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u000f7̆ PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|\u000fU6� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u000f�$: PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u000f��� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u0010\u0012�a PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u0010$�Z PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u0010�G� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u0010�O� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u0011\u000b[� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u0011-\u0004� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u0011�0� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u0012\\wH PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u0012�k% PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u0012��� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u0013\u0003Z� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u0013a�. PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u00143\u0006� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u0014>�� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u0014O�� PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|\u0014�\u0016\u0008 PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u0015�5� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u0015��E PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u0016-C� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u0016�^� PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|\u0017@�","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u0017��f PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u0018ؾ� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u0018��� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u0019\u001b�D PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u0019\u001e�D PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u0019x=\u0007 PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|\u0019�l/ PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u001a0�I PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u001a�X� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u001a�� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u001bIDA PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u001b��� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u001cSyF PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|\u001cly� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u001c�\u001c PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u001c�}� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u001c��� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u001d�\u000a� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u001e%%\u0011 PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|\u001eDg� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u001e��� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u001fVi� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\u001f��� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|0-pixel image","count":113}
+{"run":"core","cmd":"gen","reason_key":"png|1/2/4/8/16-bit only","count":1247}
+{"run":"core","cmd":"gen","reason_key":"png|<fail, no reason>","count":10}
+{"run":"core","cmd":"gen","reason_key":"png|<success>","count":42545}
+{"run":"core","cmd":"gen","reason_key":"png|@��7 PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|AA","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|AIDA PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|AMA","count":15}
+{"run":"core","cmd":"gen","reason_key":"png|AMA  PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|ATX� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|ATx� PNG chunk not known","count":11}
+{"run":"core","cmd":"gen","reason_key":"png|AbCd PNG chunk not known","count":6}
+{"run":"core","cmd":"gen","reason_key":"png|A�5\u000e PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|A�I� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|A�ۙ PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|B8�� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|BIT\u0001 PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|BIT\u0004 PNG chunk not known","count":18}
+{"run":"core","cmd":"gen","reason_key":"png|BKGD PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|C!","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|C}�","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|C��","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|D6\u001d� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|D:V^ PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|DAT\u0003 PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|DAT\u0008 PNG chunk not known","count":7}
+{"run":"core","cmd":"gen","reason_key":"png|DAT\u0018 PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|DAT8 PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|DATE PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|DATX PNG chunk not known","count":10}
+{"run":"core","cmd":"gen","reason_key":"png|DATx PNG chunk not known","count":62}
+{"run":"core","cmd":"gen","reason_key":"png|DAT� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|DA�X PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|Dǐ� PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|D PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|D�B` PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|D�K PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|E\u000e\u0003\u0015 PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|EJ\u0014� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|END� PNG chunk not known","count":109}
+{"run":"core","cmd":"gen","reason_key":"png|EN\u007f� PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|EXQt PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|EXtD PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|EXtd PNG chunk not known","count":61}
+{"run":"core","cmd":"gen","reason_key":"png|E��\u007f PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|GAMA PNG chunk not known","count":32}
+{"run":"core","cmd":"gen","reason_key":"png|G�P� PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|HDAT PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|HRM","count":33}
+{"run":"core","cmd":"gen","reason_key":"png|H�\u007f� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|I","count":12}
+{"run":"core","cmd":"gen","reason_key":"png|I\u0016DA PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|IAND PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|IATx PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|ICCP PNG chunk not known","count":6}
+{"run":"core","cmd":"gen","reason_key":"png|ID","count":22}
+{"run":"core","cmd":"gen","reason_key":"png|IDA","count":12}
+{"run":"core","cmd":"gen","reason_key":"png|IDAP PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|IDA\\ PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|IDA^ PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|IDA_ PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|IDAt PNG chunk not known","count":92}
+{"run":"core","cmd":"gen","reason_key":"png|IDAx PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|IDA\u007f PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|IDA� PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|IDCT PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|IDT\u0008 PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|IDaT PNG chunk not known","count":58}
+{"run":"core","cmd":"gen","reason_key":"png|IDcA PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|ID\u007fT PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|IE","count":8}
+{"run":"core","cmd":"gen","reason_key":"png|IEJD PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|IEN","count":6}
+{"run":"core","cmd":"gen","reason_key":"png|IEN@ PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|IENd PNG chunk not known","count":43}
+{"run":"core","cmd":"gen","reason_key":"png|IEN� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|IEnD PNG chunk not known","count":33}
+{"run":"core","cmd":"gen","reason_key":"png|IE\u007fD PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|IFAT PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|IHDr PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|ILAT PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|IND� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|ITXt PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|IdAT PNG chunk not known","count":107}
+{"run":"core","cmd":"gen","reason_key":"png|IdaT PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|IeND PNG chunk not known","count":35}
+{"run":"core","cmd":"gen","reason_key":"png|Iҗ� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|I�\"6 PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|I�DA PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|I�EN PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|I��� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|J\u0018=� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|J[�\u0010 PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|J}�S PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|KGD","count":19}
+{"run":"core","cmd":"gen","reason_key":"png|KGD\u0004 PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|Kg�� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|Ks� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|K�(\u000d PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|K�h� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|K��/ PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|K��� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|LTE","count":7}
+{"run":"core","cmd":"gen","reason_key":"png|LTE� PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|Ly\u007fP PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|L�-� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|L��3 PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|ND�B PNG chunk not known","count":10}
+{"run":"core","cmd":"gen","reason_key":"png|N�\u0019 PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|N��< PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|O\u0018�� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|O3�� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|Onӥ PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|Oq�� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|O�\u0002W PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|P","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|PHYs PNG chunk not known","count":11}
+{"run":"core","cmd":"gen","reason_key":"png|PL","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|PL\u0014E PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|PL)E PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|PLE","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|PLPE PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|PLT","count":6}
+{"run":"core","cmd":"gen","reason_key":"png|PLTe PNG chunk not known","count":11}
+{"run":"core","cmd":"gen","reason_key":"png|PL\\E PNG chunk not known","count":4}
+{"run":"core","cmd":"gen","reason_key":"png|PLtE PNG chunk not known","count":9}
+{"run":"core","cmd":"gen","reason_key":"png|PL\u007fE PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|PL�E PNG chunk not known","count":4}
+{"run":"core","cmd":"gen","reason_key":"png|P\\TE PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|P^w3 PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|PlTE PNG chunk not known","count":12}
+{"run":"core","cmd":"gen","reason_key":"png|PuQq PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|P�LT PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|P��g PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|QIDA PNG chunk not known","count":5}
+{"run":"core","cmd":"gen","reason_key":"png|Q��n PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|Q��� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|RGB","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|RG�","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|RM","count":6}
+{"run":"core","cmd":"gen","reason_key":"png|RNS","count":5}
+{"run":"core","cmd":"gen","reason_key":"png|R�\u0014� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|R�N\u0008 PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|SBIT PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|SRGB PNG chunk not known","count":7}
+{"run":"core","cmd":"gen","reason_key":"png|Sp�� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|T\u0006bK PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|TEXt PNG chunk not known","count":21}
+{"run":"core","cmd":"gen","reason_key":"png|TIME PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|TRNS PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|TXtA PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|TXtC PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|TXtD PNG chunk not known","count":4}
+{"run":"core","cmd":"gen","reason_key":"png|TXtS PNG chunk not known","count":13}
+{"run":"core","cmd":"gen","reason_key":"png|Tx�\u000d PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|T�\u0018� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|T�=� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|UIDA PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|U��( PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|V\u0012#� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|Ve{� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|V�*� PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|V�� PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|V��0 PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|V��� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|W\u0017z] PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|W4\u001b� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|W\\\u0019\u0005 PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|X\u000b�\u007f PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|Xtda PNG chunk not known","count":12}
+{"run":"core","cmd":"gen","reason_key":"png|Y�`^ PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|Z*!A PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|ZB+p PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|ZZZZ PNG chunk not known","count":179}
+{"run":"core","cmd":"gen","reason_key":"png|ZZzZ PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|Z}�\u007f PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|Zߞ1 PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|[�� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|[��H PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|[��� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|\\:�\u0016 PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|]/\u001c� PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|]j�D PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|^\u0013O� PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|^IDA PNG chunk not known","count":6}
+{"run":"core","cmd":"gen","reason_key":"png|^�pX PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|_\u000dT/ PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|_Ϻ\u0004 PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|_�\u007f~ PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|bad IHDR len","count":3891}
+{"run":"core","cmd":"gen","reason_key":"png|bad codelengths","count":358}
+{"run":"core","cmd":"gen","reason_key":"png|bad comp method","count":875}
+{"run":"core","cmd":"gen","reason_key":"png|bad compression","count":25}
+{"run":"core","cmd":"gen","reason_key":"png|bad ctype","count":747}
+{"run":"core","cmd":"gen","reason_key":"png|bad dist","count":248}
+{"run":"core","cmd":"gen","reason_key":"png|bad filter method","count":773}
+{"run":"core","cmd":"gen","reason_key":"png|bad huffman code","count":136}
+{"run":"core","cmd":"gen","reason_key":"png|bad interlace method","count":590}
+{"run":"core","cmd":"gen","reason_key":"png|bad png sig","count":7817}
+{"run":"core","cmd":"gen","reason_key":"png|bad req_comp","count":1735}
+{"run":"core","cmd":"gen","reason_key":"png|bad sizes","count":6}
+{"run":"core","cmd":"gen","reason_key":"png|bad tRNS len","count":236}
+{"run":"core","cmd":"gen","reason_key":"png|bad zlib header","count":659}
+{"run":"core","cmd":"gen","reason_key":"png|first not IHDR","count":7332}
+{"run":"core","cmd":"gen","reason_key":"png|invalid PLTE","count":363}
+{"run":"core","cmd":"gen","reason_key":"png|invalid filter","count":612}
+{"run":"core","cmd":"gen","reason_key":"png|multiple IHDR","count":747}
+{"run":"core","cmd":"gen","reason_key":"png|no IDAT","count":714}
+{"run":"core","cmd":"gen","reason_key":"png|no PLTE","count":231}
+{"run":"core","cmd":"gen","reason_key":"png|no preset dict","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|not enough pixels","count":945}
+{"run":"core","cmd":"gen","reason_key":"png|outofdata","count":4970}
+{"run":"core","cmd":"gen","reason_key":"png|read past buffer","count":84}
+{"run":"core","cmd":"gen","reason_key":"png|tRNS after IDAT","count":104}
+{"run":"core","cmd":"gen","reason_key":"png|tRNS before PLTE","count":32}
+{"run":"core","cmd":"gen","reason_key":"png|tRNS with alpha","count":81}
+{"run":"core","cmd":"gen","reason_key":"png|too large","count":589}
+{"run":"core","cmd":"gen","reason_key":"png|unexpected end","count":13}
+{"run":"core","cmd":"gen","reason_key":"png|unknown image type","count":13534}
+{"run":"core","cmd":"gen","reason_key":"png|zlib corrupt","count":1275}
+{"run":"core","cmd":"gen","reason_key":"png|¨sW PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|ç\u0010> PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|Ĩ\u001d� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|ž�= PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|ǎ>l PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|ǚ\u0008\u0010 PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|Ί>","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|Β�� PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|ќQ\u0010 PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|Մ�w PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|չSQ PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|ֲa` PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|ׁI","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|ך\u0014� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|ظ�� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|ٌ�W PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|ڰ�� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|ۈF� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|ݠ�� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|ݪ�5 PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|ބ�� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�\u0003","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|�\u0003F� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|�\u0007S� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|�\u0007�\u000d PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�\u0008dn PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�\u0008v� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�\u000b�� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�\u000f�, PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|�\u0010�\u000c PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|�\u0011ZI PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�\u0011�c PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|�\u00138� PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|�\u0013�8 PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�\u0014w","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|�\u0014�� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�\u0015d� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�\u0015Ƥ PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�\u0016`� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|�\u0019�� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|�\u001bu� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�\u001dy� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|� �� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|�!�] PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|�\"N� PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|�%�; PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�%�S PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|�+�� PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|�1","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|�2W� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�31\u001f PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�5�� PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|�8l� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�9%\u001d PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|�:�\u001c PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|�;T� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�;�\u0018 PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�<\u0013� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|�=�o PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�=�� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�?^� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|�F�( PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|�F�� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|�H�[ PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|�H�� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�IDA PNG chunk not known","count":12}
+{"run":"core","cmd":"gen","reason_key":"png|�L\u0013[ PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�L%; PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�PLT PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|�Q�\" PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|�T","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�T!\u0006 PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�T�X PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|�UUP PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|�V�4 PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|�X6- PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|�X}\u0012 PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|�Z]u PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�[S� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�]\u000dw PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|�] s PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|�]V& PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|�]�\u0002 PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|�^Z� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�_�@ PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|�i�k PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�k\u0012� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|�k�� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�lQ\u000b PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�l�� PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|�nc\u000c PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�n�� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|�o� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�p�� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�q\u0018# PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�qF� PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|�r$V PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|�t�[ PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�v\u0010` PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|�vN- PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�w\u000c� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�w�E PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|�w�� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�xC� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|�xG� PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|�{�� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|�|�\u0010 PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�|�[ PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|�}9� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�}�� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|�~?� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|�~� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�~�~ PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|�פ� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|�؇w PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�ݬ� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�߸� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|�र PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|�な PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|��","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|��\u0006\u0010 PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|��\u000b\u007f PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|��\u0011� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|��\u0012: PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|��\u0013� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|��\u0019 PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|��\u001b PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|��\u001f� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|��$� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|��)� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|��+* PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|��.� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|��57 PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|��8\u000c PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|��@M PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|��A PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|��B� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|��E� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|��F� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|��J6 PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|��O� PNG chunk not known","count":4}
+{"run":"core","cmd":"gen","reason_key":"png|��] PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|��`� PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|��cr PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|��f� PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|��nm PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|��o. PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|��u� PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|��Ѽ PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|��� PNG chunk not known","count":4}
+{"run":"core","cmd":"gen","reason_key":"png|���; PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|���L PNG chunk not known","count":2}
+{"run":"core","cmd":"gen","reason_key":"png|���c PNG chunk not known","count":3}
+{"run":"core","cmd":"gen","reason_key":"png|���s PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|���y PNG chunk not known","count":1}
+{"run":"core","cmd":"gen","reason_key":"png|���� PNG chunk not known","count":13}
+{"run":"core","cmd":"gen","reason_key":"unknown|<success>","count":48}
+{"run":"core","cmd":"gen","reason_key":"unknown|bad png sig","count":77}
+{"run":"core","cmd":"gen","reason_key":"unknown|unknown image type","count":140}
+{"run":"core","cmd":"helpers","subject":"Core","family":"internal","seed":1791531797,"cases":148640,"compared":148640,"unsupported":0,"divergences":0,"c_crash":0,"c_timeout":0,"c_uninit":0,"uninit_dep":0,"pattern_sampled":9290,"rust_panic":0,"rust_clean_after_c_crash":0,"secs":2.0}
+{"run":"core","cmd":"helpers","reason_key":"internal|<success>","count":148640}
+{"run":"core","cmd":"ctx","subject":"Core","family":"internal","seed":1791531797,"cases":33332,"compared":33332,"unsupported":0,"divergences":0,"c_crash":0,"c_timeout":0,"c_uninit":0,"uninit_dep":0,"pattern_sampled":2080,"rust_panic":0,"rust_clean_after_c_crash":0,"secs":0.2}
+{"run":"core","cmd":"ctx","reason_key":"internal|<success>","count":33332}
+{"run":"core","cmd":"convert","subject":"Core","family":"internal","seed":1791531797,"cases":312,"compared":312,"unsupported":0,"divergences":0,"c_crash":0,"c_timeout":0,"c_uninit":0,"uninit_dep":0,"pattern_sampled":19,"rust_panic":0,"rust_clean_after_c_crash":0,"secs":0.0}
+{"run":"core","cmd":"convert","reason_key":"internal|<success>","count":192}
+{"run":"core","cmd":"convert","reason_key":"internal|outofmem","count":120}
+{"run":"core","cmd":"hdr","subject":"Core","family":"internal","seed":1791531797,"cases":8014,"compared":8014,"unsupported":0,"divergences":0,"c_crash":0,"c_timeout":0,"c_uninit":0,"uninit_dep":0,"pattern_sampled":500,"rust_panic":0,"rust_clean_after_c_crash":0,"secs":0.2}
+{"run":"core","cmd":"hdr","reason_key":"internal|<success>","count":8000}
+{"run":"core","cmd":"hdr","reason_key":"internal|outofmem","count":14}
+{"run":"core","cmd":"dims","subject":"Core","family":"png","seed":1791531797,"cases":420,"compared":420,"unsupported":0,"divergences":0,"c_crash":0,"c_timeout":0,"c_uninit":0,"uninit_dep":0,"pattern_sampled":26,"rust_panic":0,"rust_clean_after_c_crash":0,"secs":16.4}
+{"run":"core","cmd":"dims","reason_key":"png|","count":132}
+{"run":"core","cmd":"dims","reason_key":"png|\u000a","count":1}
+{"run":"core","cmd":"dims","reason_key":"png|0-pixel image","count":6}
+{"run":"core","cmd":"dims","reason_key":"png|<fail, no reason>","count":27}
+{"run":"core","cmd":"dims","reason_key":"png|<success>","count":29}
+{"run":"core","cmd":"dims","reason_key":"png|IDAT size limit","count":3}
+{"run":"core","cmd":"dims","reason_key":"png|not enough pixels","count":30}
+{"run":"core","cmd":"dims","reason_key":"png|outofdata","count":4}
+{"run":"core","cmd":"dims","reason_key":"png|outofmem","count":3}
+{"run":"core","cmd":"dims","reason_key":"png|too large","count":105}
+{"run":"core","cmd":"dims","reason_key":"png|unknown image type","count":80}
+{"run":"core","cmd":"zlib2","subject":"Core","family":"zlib","seed":1791531797,"cases":33332,"compared":33332,"unsupported":0,"divergences":0,"c_crash":0,"c_timeout":0,"c_uninit":0,"uninit_dep":0,"pattern_sampled":2080,"rust_panic":0,"rust_clean_after_c_crash":0,"secs":0.3}
+{"run":"core","cmd":"zlib2","reason_key":"zlib|<success>","count":30219}
+{"run":"core","cmd":"zlib2","reason_key":"zlib|bad codelengths","count":2776}
+{"run":"core","cmd":"zlib2","reason_key":"zlib|bad huffman code","count":1}
+{"run":"core","cmd":"zlib2","reason_key":"zlib|bad sizes","count":129}
+{"run":"core","cmd":"zlib2","reason_key":"zlib|zlib corrupt","count":207}
+{"run":"core","cmd":"headers","subject":"Core","family":"bmp","seed":1791531797,"cases":143,"compared":143,"unsupported":0,"divergences":0,"c_crash":0,"c_timeout":0,"c_uninit":0,"uninit_dep":0,"pattern_sampled":8,"rust_panic":0,"rust_clean_after_c_crash":0,"secs":0.6}
+{"run":"core","cmd":"headers","subject":"Core","family":"gif","seed":1791531797,"cases":4546,"compared":4546,"unsupported":0,"divergences":0,"c_crash":0,"c_timeout":0,"c_uninit":0,"uninit_dep":0,"pattern_sampled":282,"rust_panic":0,"rust_clean_after_c_crash":0,"secs":0.6}
+{"run":"core","cmd":"headers","subject":"Core","family":"hdr","seed":1791531797,"cases":5114,"compared":5114,"unsupported":0,"divergences":0,"c_crash":0,"c_timeout":0,"c_uninit":0,"uninit_dep":0,"pattern_sampled":312,"rust_panic":0,"rust_clean_after_c_crash":0,"secs":0.6}
+{"run":"core","cmd":"headers","subject":"Core","family":"jpeg","seed":1791531797,"cases":5583,"compared":5583,"unsupported":0,"divergences":0,"c_crash":0,"c_timeout":0,"c_uninit":0,"uninit_dep":0,"pattern_sampled":372,"rust_panic":0,"rust_clean_after_c_crash":0,"secs":0.6}
+{"run":"core","cmd":"headers","subject":"Core","family":"pnm","seed":1791531797,"cases":1688,"compared":1688,"unsupported":0,"divergences":0,"c_crash":0,"c_timeout":0,"c_uninit":0,"uninit_dep":0,"pattern_sampled":115,"rust_panic":0,"rust_clean_after_c_crash":0,"secs":0.6}
+{"run":"core","cmd":"headers","subject":"Core","family":"psd","seed":1791531797,"cases":5466,"compared":5466,"unsupported":0,"divergences":0,"c_crash":0,"c_timeout":0,"c_uninit":0,"uninit_dep":0,"pattern_sampled":338,"rust_panic":0,"rust_clean_after_c_crash":0,"secs":0.6}
+{"run":"core","cmd":"headers","subject":"Core","family":"tga","seed":1791531797,"cases":342,"compared":342,"unsupported":0,"divergences":0,"c_crash":0,"c_timeout":0,"c_uninit":0,"uninit_dep":0,"pattern_sampled":17,"rust_panic":0,"rust_clean_after_c_crash":0,"secs":0.6}
+{"run":"core","cmd":"headers","subject":"Core","family":"unknown","seed":1791531797,"cases":27118,"compared":27118,"unsupported":0,"divergences":0,"c_crash":0,"c_timeout":0,"c_uninit":0,"uninit_dep":0,"pattern_sampled":1680,"rust_panic":0,"rust_clean_after_c_crash":0,"secs":0.6}
+{"run":"core","cmd":"headers","counter":"jpeg_c_compared_sse2_vs_scalar","count":5583}
+{"run":"core","cmd":"headers","reason_key":"bmp|<success>","count":52}
+{"run":"core","cmd":"headers","reason_key":"bmp|bad png sig","count":31}
+{"run":"core","cmd":"headers","reason_key":"bmp|unknown image type","count":60}
+{"run":"core","cmd":"headers","reason_key":"gif|<success>","count":3620}
+{"run":"core","cmd":"headers","reason_key":"gif|bad png sig","count":898}
+{"run":"core","cmd":"headers","reason_key":"gif|unknown image type","count":28}
+{"run":"core","cmd":"headers","reason_key":"hdr|<success>","count":2442}
+{"run":"core","cmd":"headers","reason_key":"hdr|bad png sig","count":1025}
+{"run":"core","cmd":"headers","reason_key":"hdr|unknown image type","count":1647}
+{"run":"core","cmd":"headers","reason_key":"jpeg|<success>","count":2315}
+{"run":"core","cmd":"headers","reason_key":"jpeg|bad png sig","count":1066}
+{"run":"core","cmd":"headers","reason_key":"jpeg|unknown image type","count":2202}
+{"run":"core","cmd":"headers","reason_key":"pnm|<success>","count":1125}
+{"run":"core","cmd":"headers","reason_key":"pnm|bad png sig","count":154}
+{"run":"core","cmd":"headers","reason_key":"pnm|invalid width","count":98}
+{"run":"core","cmd":"headers","reason_key":"pnm|max value > 65535","count":33}
+{"run":"core","cmd":"headers","reason_key":"pnm|unknown image type","count":278}
+{"run":"core","cmd":"headers","reason_key":"psd|<success>","count":2197}
+{"run":"core","cmd":"headers","reason_key":"psd|bad png sig","count":1107}
+{"run":"core","cmd":"headers","reason_key":"psd|unknown image type","count":2162}
+{"run":"core","cmd":"headers","reason_key":"tga|<success>","count":271}
+{"run":"core","cmd":"headers","reason_key":"tga|bad png sig","count":54}
+{"run":"core","cmd":"headers","reason_key":"tga|unknown image type","count":17}
+{"run":"core","cmd":"headers","reason_key":"unknown|<success>","count":10770}
+{"run":"core","cmd":"headers","reason_key":"unknown|bad png sig","count":5493}
+{"run":"core","cmd":"headers","reason_key":"unknown|unknown image type","count":10855}
+{"run":"shim","cmd":"corpus","subject":"Shim","family":"?","seed":1791531797,"cases":972,"compared":0,"unsupported":0,"divergences":0,"c_crash":972,"c_timeout":0,"c_uninit":0,"uninit_dep":0,"pattern_sampled":0,"rust_panic":0,"rust_clean_after_c_crash":972,"secs":251.9}
+{"run":"shim","cmd":"corpus","subject":"Shim","family":"bmp","seed":1791531797,"cases":279,"compared":27,"unsupported":252,"divergences":0,"c_crash":0,"c_timeout":0,"c_uninit":0,"uninit_dep":0,"pattern_sampled":0,"rust_panic":0,"rust_clean_after_c_crash":0,"secs":251.9}
+{"run":"shim","cmd":"corpus","subject":"Shim","family":"jpeg","seed":1791531797,"cases":36600,"compared":36600,"unsupported":0,"divergences":0,"c_crash":0,"c_timeout":0,"c_uninit":0,"uninit_dep":0,"pattern_sampled":0,"rust_panic":0,"rust_clean_after_c_crash":0,"secs":251.9}
+{"run":"shim","cmd":"corpus","subject":"Shim","family":"png","seed":1791531797,"cases":25947,"compared":25947,"unsupported":0,"divergences":0,"c_crash":0,"c_timeout":0,"c_uninit":0,"uninit_dep":0,"pattern_sampled":0,"rust_panic":0,"rust_clean_after_c_crash":0,"secs":251.9}
+{"run":"shim","cmd":"corpus","subject":"Shim","family":"pnm","seed":1791531797,"cases":744,"compared":72,"unsupported":672,"divergences":0,"c_crash":0,"c_timeout":0,"c_uninit":0,"uninit_dep":0,"pattern_sampled":0,"rust_panic":0,"rust_clean_after_c_crash":0,"secs":251.9}
+{"run":"shim","cmd":"corpus","subject":"Shim","family":"unknown","seed":1791531797,"cases":558,"compared":54,"unsupported":504,"divergences":0,"c_crash":0,"c_timeout":0,"c_uninit":0,"uninit_dep":0,"pattern_sampled":0,"rust_panic":0,"rust_clean_after_c_crash":0,"secs":251.9}
+{"run":"shim","cmd":"corpus","counter":"jpeg_c_compared_sse2_vs_scalar","count":36600}
+{"run":"shim","cmd":"corpus","counter":"jpeg_c_scalar_crash_where_sse2_ok","count":972}
+{"run":"shim","cmd":"corpus","counter":"jpeg_c_sse2_differs_from_scalar","count":3306}
+{"run":"shim","cmd":"corpus","counter":"ub_crash_rust_equals_plain_scalar_build","count":972}
+{"run":"shim","cmd":"corpus","crash_signature":"ubsan: /home/l/overnight-rust-2/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: -1964784557 + -189256938 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2/targets/stb_image/upstream/stb_image.h:2502:7","count":84,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=2335 file= | rust=clean result: 31x29x3"}
+{"run":"shim","cmd":"corpus","crash_signature":"ubsan: /home/l/overnight-rust-2/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: -211067 * -10497 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2/targets/stb_image/upstream/stb_image.h:2502:7","count":84,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=1618 file= | rust=clean result: 8x10x3"}
+{"run":"shim","cmd":"corpus","crash_signature":"ubsan: /home/l/overnight-rust-2/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: -243472 * -10497 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2/targets/stb_image/upstream/stb_image.h:2502:7","count":54,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=1437 file=ccrash_d60ec4ca2b05cde0_1.bin | rust=clean result: 11x22x3"}
+{"run":"shim","cmd":"corpus","crash_signature":"ubsan: /home/l/overnight-rust-2/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: -325763 * 12586 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2/targets/stb_image/upstream/stb_image.h:2502:7","count":84,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=2626 file=ccrash_76fe264599142c90_1.bin | rust=clean result: 23x30x3"}
+{"run":"shim","cmd":"corpus","crash_signature":"ubsan: /home/l/overnight-rust-2/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: 1169068032 - -1453537032 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2/targets/stb_image/upstream/stb_image.h:2502:7","count":54,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=2093 file= | rust=clean error: can't merge dc and ac"}
+{"run":"shim","cmd":"corpus","crash_signature":"ubsan: /home/l/overnight-rust-2/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: 1476009984 + 1595950368 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2/targets/stb_image/upstream/stb_image.h:2502:7","count":84,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=1016 file= | rust=clean result: 25x26x1"}
+{"run":"shim","cmd":"corpus","crash_signature":"ubsan: /home/l/overnight-rust-2/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: 177022 * 12586 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2/targets/stb_image/upstream/stb_image.h:2502:7","count":84,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=604 file=ccrash_357f1a5970fdfe7c_55.bin | rust=clean result: 1x7x1"}
+{"run":"shim","cmd":"corpus","crash_signature":"ubsan: /home/l/overnight-rust-2/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: 284167 * -10497 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2/targets/stb_image/upstream/stb_image.h:2502:7","count":54,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=1851 file=ccrash_0c6f210177e9b620_1.bin | rust=clean result: 33x17x3"}
+{"run":"shim","cmd":"corpus","crash_signature":"ubsan: /home/l/overnight-rust-2/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: 322845 * -8034 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2/targets/stb_image/upstream/stb_image.h:2502:7","count":84,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=1056 file= | rust=clean error: can't merge dc and ac"}
+{"run":"shim","cmd":"corpus","crash_signature":"ubsan: /home/l/overnight-rust-2/targets/stb_image/upstream/stb_image.h:2502:7: runtime error: signed integer overflow: 519278 * 4816 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2/targets/stb_image/upstream/stb_image.h:2502:7","count":84,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=899 file=ccrash_968566cdfddc61a5_55.bin | rust=clean result: 40x18x1"}
+{"run":"shim","cmd":"corpus","crash_signature":"ubsan: /home/l/overnight-rust-2/targets/stb_image/upstream/stb_image.h:2517:29: runtime error: signed integer overflow: -1538531109 + -642857421 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2/targets/stb_image/upstream/stb_image.h:2517:29","count":84,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=3439 file= | rust=clean result: 36x33x3"}
+{"run":"shim","cmd":"corpus","crash_signature":"ubsan: /home/l/overnight-rust-2/targets/stb_image/upstream/stb_image.h:2517:29: runtime error: signed integer overflow: 979917799 + 1494230478 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2/targets/stb_image/upstream/stb_image.h:2517:29","count":84,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=3126 file=ccrash_50ecfabd0f727117_85.bin | rust=clean result: 25x20x3"}
+{"run":"shim","cmd":"corpus","crash_signature":"ubsan: /home/l/overnight-rust-2/targets/stb_image/upstream/stb_image.h:2521:29: runtime error: signed integer overflow: 1303628952 + 1304818377 cannot be represented in type 'int' @ #0 * in stbi__idct_block /home/l/overnight-rust-2/targets/stb_image/upstream/stb_image.h:2521:29","count":54,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=566 file=ccrash_475fa3663a5e0725_1.bin | rust=clean result: 12x16x1"}
+{"run":"shim","cmd":"corpus","reason_key":"bmp|<success>","count":18}
+{"run":"shim","cmd":"corpus","reason_key":"bmp|bad png sig","count":9}
+{"run":"shim","cmd":"corpus","reason_key":"jpeg|<success>","count":28513}
+{"run":"shim","cmd":"corpus","reason_key":"jpeg|bad APP len","count":20}
+{"run":"shim","cmd":"corpus","reason_key":"jpeg|bad png sig","count":1212}
+{"run":"shim","cmd":"corpus","reason_key":"jpeg|can't merge dc and ac","count":2198}
+{"run":"shim","cmd":"corpus","reason_key":"jpeg|no SOF","count":300}
+{"run":"shim","cmd":"corpus","reason_key":"jpeg|only 8-bit","count":62}
+{"run":"shim","cmd":"corpus","reason_key":"jpeg|unknown image type","count":4233}
+{"run":"shim","cmd":"corpus","reason_key":"jpeg|unknown marker","count":62}
+{"run":"shim","cmd":"corpus","reason_key":"png|","count":82}
+{"run":"shim","cmd":"corpus","reason_key":"png|1/2/4/8/16-bit only","count":175}
+{"run":"shim","cmd":"corpus","reason_key":"png|<success>","count":19145}
+{"run":"shim","cmd":"corpus","reason_key":"png|ID","count":21}
+{"run":"shim","cmd":"corpus","reason_key":"png|IE","count":20}
+{"run":"shim","cmd":"corpus","reason_key":"png|bad ctype","count":130}
+{"run":"shim","cmd":"corpus","reason_key":"png|bad png sig","count":1691}
+{"run":"shim","cmd":"corpus","reason_key":"png|no IDAT","count":62}
+{"run":"shim","cmd":"corpus","reason_key":"png|outofdata","count":2160}
+{"run":"shim","cmd":"corpus","reason_key":"png|unknown image type","count":2461}
+{"run":"shim","cmd":"corpus","reason_key":"pnm|<success>","count":55}
+{"run":"shim","cmd":"corpus","reason_key":"pnm|bad png sig","count":15}
+{"run":"shim","cmd":"corpus","reason_key":"pnm|unknown image type","count":2}
+{"run":"shim","cmd":"corpus","reason_key":"unknown|<success>","count":18}
+{"run":"shim","cmd":"corpus","reason_key":"unknown|bad png sig","count":18}
+{"run":"shim","cmd":"corpus","reason_key":"unknown|unknown image type","count":18}
+{"run":"shim","cmd":"zlib","subject":"Shim","family":"zlib","seed":1791531797,"cases":2500,"compared":2500,"unsupported":0,"divergences":0,"c_crash":0,"c_timeout":0,"c_uninit":0,"uninit_dep":0,"pattern_sampled":0,"rust_panic":0,"rust_clean_after_c_crash":0,"secs":0.1}
+{"run":"shim","cmd":"zlib","reason_key":"zlib|<fail, no reason>","count":2}
+{"run":"shim","cmd":"zlib","reason_key":"zlib|<success>","count":1711}
+{"run":"shim","cmd":"zlib","reason_key":"zlib|bad codelengths","count":329}
+{"run":"shim","cmd":"zlib","reason_key":"zlib|bad compression","count":7}
+{"run":"shim","cmd":"zlib","reason_key":"zlib|bad dist","count":34}
+{"run":"shim","cmd":"zlib","reason_key":"zlib|bad huffman code","count":96}
+{"run":"shim","cmd":"zlib","reason_key":"zlib|bad sizes","count":4}
+{"run":"shim","cmd":"zlib","reason_key":"zlib|bad zlib header","count":68}
+{"run":"shim","cmd":"zlib","reason_key":"zlib|no preset dict","count":1}
+{"run":"shim","cmd":"zlib","reason_key":"zlib|read past buffer","count":42}
+{"run":"shim","cmd":"zlib","reason_key":"zlib|zlib corrupt","count":206}
+{"run":"shim","cmd":"gen","subject":"Shim","family":"png","seed":1791531797,"cases":49542,"compared":49542,"unsupported":0,"divergences":0,"c_crash":0,"c_timeout":0,"c_uninit":0,"uninit_dep":0,"pattern_sampled":0,"rust_panic":0,"rust_clean_after_c_crash":0,"secs":3.5}
+{"run":"shim","cmd":"gen","subject":"Shim","family":"unknown","seed":1791531797,"cases":462,"compared":149,"unsupported":313,"divergences":0,"c_crash":0,"c_timeout":0,"c_uninit":0,"uninit_dep":0,"pattern_sampled":0,"rust_panic":0,"rust_clean_after_c_crash":0,"secs":3.5}
+{"run":"shim","cmd":"gen","reason_key":"png|","count":1873}
+{"run":"shim","cmd":"gen","reason_key":"png|\u0001\u0004p\u0015 PNG chunk not known","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|\u0001IDA PNG chunk not known","count":5}
+{"run":"shim","cmd":"gen","reason_key":"png|\u0001sRG PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|\u0001tRN PNG chunk not known","count":19}
+{"run":"shim","cmd":"gen","reason_key":"png|\u0001��l PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|\u0002\u000b�� PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|\u0002+9P PNG chunk not known","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|\u0002�\u0010M PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|\u0003=\u001f\u0001 PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|\u0003sBI PNG chunk not known","count":12}
+{"run":"shim","cmd":"gen","reason_key":"png|\u0004gA< PNG chunk not known","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|\u0004gAM PNG chunk not known","count":14}
+{"run":"shim","cmd":"gen","reason_key":"png|\u0004�/ PNG chunk not known","count":3}
+{"run":"shim","cmd":"gen","reason_key":"png|\u0004�AM PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|\u0004�gF PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|\u0004��� PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|\u0005t\u001d� PNG chunk not known","count":3}
+{"run":"shim","cmd":"gen","reason_key":"png|\u0005�\u000de PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|\u0006EA� PNG chunk not known","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|\u0006PLT PNG chunk not known","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|\u0006bKG PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|\u0006�Z� PNG chunk not known","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|\u00074U^ PNG chunk not known","count":3}
+{"run":"shim","cmd":"gen","reason_key":"png|\u0007�f� PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|\u0007��\u000b PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|\u0009PLT PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|\u0009PU\u0017 PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|\u0009pHY PNG chunk not known","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|\u000aIDA PNG chunk not known","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|\u000b�� PNG chunk not known","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|\u000ck�w PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|\u000cyc� PNG chunk not known","count":3}
+{"run":"shim","cmd":"gen","reason_key":"png|\u000dIDA PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|\u000e�U� PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|\u0010\u000e�\u0002 PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|\u0010'j0 PNG chunk not known","count":3}
+{"run":"shim","cmd":"gen","reason_key":"png|\u0010�G� PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|\u0010��","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|\u0013s4� PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|\u0014IDA PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|\u0014�V� PNG chunk not known","count":3}
+{"run":"shim","cmd":"gen","reason_key":"png|\u0016Z�� PNG chunk not known","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|\u0016k�� PNG chunk not known","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|\u0018�bn PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|\u0019�p� PNG chunk not known","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|\u0019�v| PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|\u001a�}\\ PNG chunk not known","count":3}
+{"run":"shim","cmd":"gen","reason_key":"png|\u001boi) PNG chunk not known","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|\u001c�\u0008� PNG chunk not known","count":3}
+{"run":"shim","cmd":"gen","reason_key":"png|\u001c�\u001c PNG chunk not known","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|\u001c��� PNG chunk not known","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|\u001d�\u000c0 PNG chunk not known","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|\u001eb�� PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|\u001fyF� PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|0-pixel image","count":59}
+{"run":"shim","cmd":"gen","reason_key":"png|1/2/4/8/16-bit only","count":631}
+{"run":"shim","cmd":"gen","reason_key":"png|<fail, no reason>","count":8}
+{"run":"shim","cmd":"gen","reason_key":"png|<success>","count":22404}
+{"run":"shim","cmd":"gen","reason_key":"png|@H�� PNG chunk not known","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|@Ա� PNG chunk not known","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|@�z� PNG chunk not known","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|A53� PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|AGh� PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|AMA","count":11}
+{"run":"shim","cmd":"gen","reason_key":"png|ATx� PNG chunk not known","count":7}
+{"run":"shim","cmd":"gen","reason_key":"png|AbCd PNG chunk not known","count":11}
+{"run":"shim","cmd":"gen","reason_key":"png|A��� PNG chunk not known","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|B\u001b�; PNG chunk not known","count":3}
+{"run":"shim","cmd":"gen","reason_key":"png|BIT\u0004 PNG chunk not known","count":5}
+{"run":"shim","cmd":"gen","reason_key":"png|BKGD PNG chunk not known","count":3}
+{"run":"shim","cmd":"gen","reason_key":"png|B�?� PNG chunk not known","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|C\u0002�~ PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|D&�t PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|DAT\u0008 PNG chunk not known","count":5}
+{"run":"shim","cmd":"gen","reason_key":"png|DAT* PNG chunk not known","count":3}
+{"run":"shim","cmd":"gen","reason_key":"png|DATX PNG chunk not known","count":3}
+{"run":"shim","cmd":"gen","reason_key":"png|DATx PNG chunk not known","count":27}
+{"run":"shim","cmd":"gen","reason_key":"png|DfϘ PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|D�B` PNG chunk not known","count":4}
+{"run":"shim","cmd":"gen","reason_key":"png|EAXt PNG chunk not known","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|END� PNG chunk not known","count":80}
+{"run":"shim","cmd":"gen","reason_key":"png|EXtd PNG chunk not known","count":32}
+{"run":"shim","cmd":"gen","reason_key":"png|E��� PNG chunk not known","count":3}
+{"run":"shim","cmd":"gen","reason_key":"png|F'�= PNG chunk not known","count":3}
+{"run":"shim","cmd":"gen","reason_key":"png|F2� PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|GAMA PNG chunk not known","count":10}
+{"run":"shim","cmd":"gen","reason_key":"png|GIDA PNG chunk not known","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|Gc,� PNG chunk not known","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|G�\u000b� PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|HIDA PNG chunk not known","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|HRM","count":20}
+{"run":"shim","cmd":"gen","reason_key":"png|H�\u0019@ PNG chunk not known","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|I","count":8}
+{"run":"shim","cmd":"gen","reason_key":"png|ICCP PNG chunk not known","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|ID","count":13}
+{"run":"shim","cmd":"gen","reason_key":"png|IDA","count":6}
+{"run":"shim","cmd":"gen","reason_key":"png|IDA\u0001 PNG chunk not known","count":3}
+{"run":"shim","cmd":"gen","reason_key":"png|IDA\u0008 PNG chunk not known","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|IDAP PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|IDAT size limit","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|IDAt PNG chunk not known","count":51}
+{"run":"shim","cmd":"gen","reason_key":"png|IDAx PNG chunk not known","count":3}
+{"run":"shim","cmd":"gen","reason_key":"png|IDET PNG chunk not known","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|IDT\u0008 PNG chunk not known","count":3}
+{"run":"shim","cmd":"gen","reason_key":"png|IDUA PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|IDaT PNG chunk not known","count":50}
+{"run":"shim","cmd":"gen","reason_key":"png|ID�A PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|IE","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|IED� PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|IEN","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|IENd PNG chunk not known","count":18}
+{"run":"shim","cmd":"gen","reason_key":"png|IEN� PNG chunk not known","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|IEnD PNG chunk not known","count":21}
+{"run":"shim","cmd":"gen","reason_key":"png|IHD","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|IST","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|IdAT PNG chunk not known","count":39}
+{"run":"shim","cmd":"gen","reason_key":"png|IeND PNG chunk not known","count":20}
+{"run":"shim","cmd":"gen","reason_key":"png|Iy*O PNG chunk not known","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|I�AT PNG chunk not known","count":4}
+{"run":"shim","cmd":"gen","reason_key":"png|I�DA PNG chunk not known","count":3}
+{"run":"shim","cmd":"gen","reason_key":"png|I��4 PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|I��x PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|J","count":3}
+{"run":"shim","cmd":"gen","reason_key":"png|J!\u001c� PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|J�G� PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|J�ah PNG chunk not known","count":3}
+{"run":"shim","cmd":"gen","reason_key":"png|J��� PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|K5�' PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|KDAT PNG chunk not known","count":3}
+{"run":"shim","cmd":"gen","reason_key":"png|KGD","count":3}
+{"run":"shim","cmd":"gen","reason_key":"png|KIDA PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|K`%� PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|LTE","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|LTE� PNG chunk not known","count":4}
+{"run":"shim","cmd":"gen","reason_key":"png|Lh\u0004m PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|Li7� PNG chunk not known","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|LoX! PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|L��' PNG chunk not known","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|MA","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|M{\u001dh PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|ND�B PNG chunk not known","count":8}
+{"run":"shim","cmd":"gen","reason_key":"png|N�%� PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|O\u0016�� PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|P\u0001�� PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|P!h5 PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|PHYs PNG chunk not known","count":7}
+{"run":"shim","cmd":"gen","reason_key":"png|PL","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|PLT","count":6}
+{"run":"shim","cmd":"gen","reason_key":"png|PLT- PNG chunk not known","count":3}
+{"run":"shim","cmd":"gen","reason_key":"png|PLTe PNG chunk not known","count":11}
+{"run":"shim","cmd":"gen","reason_key":"png|PLtE PNG chunk not known","count":3}
+{"run":"shim","cmd":"gen","reason_key":"png|PlTE PNG chunk not known","count":4}
+{"run":"shim","cmd":"gen","reason_key":"png|P�LT PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|P��\u0006 PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|QIDA PNG chunk not known","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|R@�� PNG chunk not known","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|RNS","count":8}
+{"run":"shim","cmd":"gen","reason_key":"png|R�qR PNG chunk not known","count":3}
+{"run":"shim","cmd":"gen","reason_key":"png|SBIT PNG chunk not known","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|SRGB PNG chunk not known","count":14}
+{"run":"shim","cmd":"gen","reason_key":"png|TEXt PNG chunk not known","count":3}
+{"run":"shim","cmd":"gen","reason_key":"png|TRNS PNG chunk not known","count":8}
+{"run":"shim","cmd":"gen","reason_key":"png|TXtD PNG chunk not known","count":5}
+{"run":"shim","cmd":"gen","reason_key":"png|U��g PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|VHS� PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|W$\u0008� PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|W�\u000c\u0009 PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|W�a� PNG chunk not known","count":3}
+{"run":"shim","cmd":"gen","reason_key":"png|W�b\u007f PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|X","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|XB�� PNG chunk not known","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|Xtda PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|X�) PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|Z\u001cP\u000c PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|ZR�� PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|ZZZZ PNG chunk not known","count":99}
+{"run":"shim","cmd":"gen","reason_key":"png|ZZZz PNG chunk not known","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|ZzZZ PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|[IDA PNG chunk not known","count":4}
+{"run":"shim","cmd":"gen","reason_key":"png|\\s�\u0009 PNG chunk not known","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|]?�\u0010 PNG chunk not known","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|]�#� PNG chunk not known","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|]��\" PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|^�(� PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|bad IHDR len","count":2071}
+{"run":"shim","cmd":"gen","reason_key":"png|bad codelengths","count":192}
+{"run":"shim","cmd":"gen","reason_key":"png|bad comp method","count":395}
+{"run":"shim","cmd":"gen","reason_key":"png|bad compression","count":23}
+{"run":"shim","cmd":"gen","reason_key":"png|bad ctype","count":366}
+{"run":"shim","cmd":"gen","reason_key":"png|bad dist","count":127}
+{"run":"shim","cmd":"gen","reason_key":"png|bad filter method","count":417}
+{"run":"shim","cmd":"gen","reason_key":"png|bad huffman code","count":84}
+{"run":"shim","cmd":"gen","reason_key":"png|bad interlace method","count":352}
+{"run":"shim","cmd":"gen","reason_key":"png|bad png sig","count":2869}
+{"run":"shim","cmd":"gen","reason_key":"png|bad req_comp","count":911}
+{"run":"shim","cmd":"gen","reason_key":"png|bad sizes","count":5}
+{"run":"shim","cmd":"gen","reason_key":"png|bad tRNS len","count":82}
+{"run":"shim","cmd":"gen","reason_key":"png|bad zlib header","count":330}
+{"run":"shim","cmd":"gen","reason_key":"png|first not IHDR","count":3726}
+{"run":"shim","cmd":"gen","reason_key":"png|invalid PLTE","count":209}
+{"run":"shim","cmd":"gen","reason_key":"png|invalid filter","count":314}
+{"run":"shim","cmd":"gen","reason_key":"png|multiple IHDR","count":418}
+{"run":"shim","cmd":"gen","reason_key":"png|no IDAT","count":366}
+{"run":"shim","cmd":"gen","reason_key":"png|no PLTE","count":131}
+{"run":"shim","cmd":"gen","reason_key":"png|not enough pixels","count":553}
+{"run":"shim","cmd":"gen","reason_key":"png|outofdata","count":1884}
+{"run":"shim","cmd":"gen","reason_key":"png|read past buffer","count":48}
+{"run":"shim","cmd":"gen","reason_key":"png|tRNS after IDAT","count":47}
+{"run":"shim","cmd":"gen","reason_key":"png|tRNS before PLTE","count":23}
+{"run":"shim","cmd":"gen","reason_key":"png|tRNS with alpha","count":11}
+{"run":"shim","cmd":"gen","reason_key":"png|too large","count":283}
+{"run":"shim","cmd":"gen","reason_key":"png|unexpected end","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|unknown image type","count":6514}
+{"run":"shim","cmd":"gen","reason_key":"png|zlib corrupt","count":732}
+{"run":"shim","cmd":"gen","reason_key":"png|Þ\u0006� PNG chunk not known","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|ǉ�� PNG chunk not known","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|Ǩ0� PNG chunk not known","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|ɪy� PNG chunk not known","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|˴M\u000a PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|Л\u0007� PNG chunk not known","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|ӅW","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|ٴ%� PNG chunk not known","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|ڊ/t PNG chunk not known","count":3}
+{"run":"shim","cmd":"gen","reason_key":"png|ܑ÷ PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|�\u0001d","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|�\u00030! PNG chunk not known","count":3}
+{"run":"shim","cmd":"gen","reason_key":"png|�\u0003�� PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|�\u0004j� PNG chunk not known","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|�\u0007�� PNG chunk not known","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|�\u000c*\u0004 PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|�\u000d\u000fk PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|�\u000fr� PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|�\u0011b� PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|�\u0016\u000cD PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|�\u001a!� PNG chunk not known","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|�\u001a�� PNG chunk not known","count":3}
+{"run":"shim","cmd":"gen","reason_key":"png|�\u001d�\u000e PNG chunk not known","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|�\u001d�� PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|�\"E� PNG chunk not known","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|�#\u0016� PNG chunk not known","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|�#)� PNG chunk not known","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|�(]� PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|�+�� PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|�,<� PNG chunk not known","count":3}
+{"run":"shim","cmd":"gen","reason_key":"png|�1MJ PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|�6� PNG chunk not known","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|�9\u000ad PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|�9o� PNG chunk not known","count":3}
+{"run":"shim","cmd":"gen","reason_key":"png|�9�\u001a PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|�: PNG chunk not known","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|�CC� PNG chunk not known","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|�DAT PNG chunk not known","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|�Ek� PNG chunk not known","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|�E�N PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|�F$� PNG chunk not known","count":3}
+{"run":"shim","cmd":"gen","reason_key":"png|�IDA PNG chunk not known","count":3}
+{"run":"shim","cmd":"gen","reason_key":"png|�PZ� PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|�P�� PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|�Y�� PNG chunk not known","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|�Z�� PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|�e\u0011� PNG chunk not known","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|�ep� PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|�f�� PNG chunk not known","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|�iTX PNG chunk not known","count":3}
+{"run":"shim","cmd":"gen","reason_key":"png|�k�! PNG chunk not known","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|�k�� PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|�l�� PNG chunk not known","count":3}
+{"run":"shim","cmd":"gen","reason_key":"png|�o�\u0018 PNG chunk not known","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|�qЏ PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|�r\u001a  PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|�s\u001f� PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|�{3� PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|�Տ\\ PNG chunk not known","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|�ބ@ PNG chunk not known","count":3}
+{"run":"shim","cmd":"gen","reason_key":"png|��\u0004� PNG chunk not known","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|��\u0009> PNG chunk not known","count":3}
+{"run":"shim","cmd":"gen","reason_key":"png|��\u0015c PNG chunk not known","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|��). PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|��._ PNG chunk not known","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|��0\u001a PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|��0y PNG chunk not known","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|��6� PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|��<s PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|��Me PNG chunk not known","count":3}
+{"run":"shim","cmd":"gen","reason_key":"png|��d� PNG chunk not known","count":3}
+{"run":"shim","cmd":"gen","reason_key":"png|��f� PNG chunk not known","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|��iP PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|��w� PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|��x\u0014 PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|��y� PNG chunk not known","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|��zS PNG chunk not known","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|��څ PNG chunk not known","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|���% PNG chunk not known","count":1}
+{"run":"shim","cmd":"gen","reason_key":"png|���& PNG chunk not known","count":2}
+{"run":"shim","cmd":"gen","reason_key":"png|���I PNG chunk not known","count":3}
+{"run":"shim","cmd":"gen","reason_key":"png|���g PNG chunk not known","count":3}
+{"run":"shim","cmd":"gen","reason_key":"png|���� PNG chunk not known","count":3}
+{"run":"shim","cmd":"gen","reason_key":"unknown|<success>","count":25}
+{"run":"shim","cmd":"gen","reason_key":"unknown|bad png sig","count":46}
+{"run":"shim","cmd":"gen","reason_key":"unknown|unknown image type","count":78}

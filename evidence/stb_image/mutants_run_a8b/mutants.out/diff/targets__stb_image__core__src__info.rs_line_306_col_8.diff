@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/info.rs
++++ delete ! in psd_is16
+@@ -298,17 +298,17 @@
+         return false;
+     }
+     if ctx.get16be() != 1 {
+         ctx.rewind();
+         return false;
+     }
+     ctx.skip(6);
+     let channel_count = ctx.get16be();
+-    if !(0..=16).contains(&channel_count) {
++    if  /* ~ changed by cargo-mutants ~ */(0..=16).contains(&channel_count) {
+         ctx.rewind();
+         return false;
+     }
+     // C: `STBI_NOTUSED(stbi__get32be(s))` twice. On non-MSVC compilers that expands to `(void)sizeof(expr)`, which does
+     // NOT evaluate `expr`, so upstream never skips the height/width and reads `depth` from right after the channel
+     // count. Bug-compatible on purpose (found by the header differential test, FINDINGS.md).
+     let depth = ctx.get16be();
+     if depth != 16 {

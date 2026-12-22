@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/png.rs
++++ replace == with != in parse_png_file
+@@ -614,17 +614,17 @@
+                         return ctx.fail("bad tRNS len");
+                     }
+                     has_trans = true;
+                     // non-paletted with tRNS = constant alpha. if header-scanning, we can stop now.
+                     if scan == Scan::Header {
+                         ctx.img_n += 1;
+                         return Ok(());
+                     }
+-                    if z.depth == 16 {
++                    if z.depth != /* ~ changed by cargo-mutants ~ */ 16 {
+                         for t in tc16.iter_mut().take(ctx.img_n.min(3) as usize) {
+                             *t = ctx.get16be() as u16; // copy the values as-is
+                         }
+                     } else {
+                         for t in tc.iter_mut().take(ctx.img_n.min(3) as usize) {
+                             // non 8-bit images will be larger
+                             *t = ((ctx.get16be() & 255) as u32
+                                 * DEPTH_SCALE_TABLE[z.depth as usize] as u32)

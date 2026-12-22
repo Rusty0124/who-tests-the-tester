@@ -1,0 +1,6 @@
+== a8 oomreplayb 20261020-231619 ==
+head: a0cf41a Fix family-count share gate; run2b/run3b use a13b; record A13.4
+op=load8 req_comp=2 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=831
+  C   : fam=5 x=-12345 y=-12345 comp=-12345 ret=0 null=true reason=Some("outofmem") src_pos=-1 data_len=0 data_hash=cbf29ce484222325
+  Rust: fam=5 x=-12345 y=-12345 comp=-12345 ret=0 null=true reason=Some("outofmem") src_pos=-1 data_len=0 data_hash=cbf29ce484222325
+oomreplayb: PASS (evidence/stb_image/a8_logs/oomreplayb.9e4cd11dc74f.pass)

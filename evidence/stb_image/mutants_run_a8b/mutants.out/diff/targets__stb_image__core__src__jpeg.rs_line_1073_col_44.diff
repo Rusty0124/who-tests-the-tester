@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace == with != in Jpeg::process_scan_header
+@@ -1065,17 +1065,17 @@
+         if ls != 6 + 2 * self.scan_n {
+             return ctx.fail("bad SOS len");
+         }
+         for i in 0..self.scan_n as usize {
+             let id = ctx.get8() as i32;
+             let q = ctx.get8() as i32;
+             let mut which = 0usize;
+             while which < ctx.img_n as usize {
+-                if self.img_comp[which].id == id {
++                if self.img_comp[which].id != /* ~ changed by cargo-mutants ~ */ id {
+                     break;
+                 }
+                 which += 1;
+             }
+             if which == ctx.img_n as usize {
+                 return Err(Failed); // no match
+             }
+             self.img_comp[which].hd = q >> 4;

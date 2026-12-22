@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/convert.rs
++++ replace * with / in hdr_to_ldr
+@@ -271,17 +271,17 @@
+     Ok(output)
+ }
+ 
+ /// `stbi__hdr_to_ldr`
+ pub(crate) fn hdr_to_ldr(ctx: &mut Ctx, data: &[f32], x: i32, y: i32, comp: i32) -> Res<Vec<u8>> {
+     if !mad3sizes_valid(x, y, comp, 0) {
+         return ctx.fail("outofmem");
+     }
+-    let Some(mut output) = try_vec::<u8>((x as usize) * (y as usize) * (comp as usize)) else {
++    let Some(mut output) = try_vec::<u8>((x as usize) * (y as usize) / /* ~ changed by cargo-mutants ~ */ (comp as usize)) else {
+         return ctx.fail("outofmem");
+     };
+     let n = if comp & 1 != 0 { comp } else { comp - 1 } as usize;
+     let comp = comp as usize;
+     let (gamma_i, scale_i) = (ctx.cfg.h2l_gamma_i, ctx.cfg.h2l_scale_i);
+     let clamp = |z: f32| -> u8 {
+         let z = if z < 0.0 { 0.0 } else { z };
+         let z = if z > 255.0 { 255.0 } else { z };

@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/info.rs
++++ replace << with >> in bmp_set_mask_defaults
+@@ -22,17 +22,17 @@
+ /// `stbi__bmp_set_mask_defaults`
+ pub(crate) fn bmp_set_mask_defaults(info: &mut BmpData, compress: i32) -> bool {
+     // BI_BITFIELDS specifies masks explicitly, don't override
+     if compress == 3 {
+         return true;
+     }
+     if compress == 0 {
+         if info.bpp == 16 {
+-            info.mr = 31u32 << 10;
++            info.mr = 31u32 >> /* ~ changed by cargo-mutants ~ */ 10;
+             info.mg = 31u32 << 5;
+             info.mb = 31u32;
+         } else if info.bpp == 32 {
+             info.mr = 0xffu32 << 16;
+             info.mg = 0xffu32 << 8;
+             info.mb = 0xffu32;
+             info.ma = 0xffu32 << 24;
+             info.all_a = 0; // if all_a is 0 at end, then we loaded alpha channel but it was all 0

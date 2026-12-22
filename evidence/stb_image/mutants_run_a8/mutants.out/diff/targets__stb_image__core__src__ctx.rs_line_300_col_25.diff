@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/ctx.rs
++++ replace <= with > in Ctx<'a>::getn
+@@ -292,17 +292,17 @@
+                 let count = s.read(&mut dst[blen..]);
+                 self.pos = self.end;
+                 return count == n - blen;
+             }
+             dst.copy_from_slice(&self.buf[self.pos..self.pos + n]);
+             self.pos += n;
+             return true;
+         }
+-        if self.pos + n <= self.end {
++        if self.pos + n > /* ~ changed by cargo-mutants ~ */ self.end {
+             dst.copy_from_slice(&self.mem[self.pos..self.pos + n]);
+             self.pos += n;
+             true
+         } else {
+             false
+         }
+     }
+ 

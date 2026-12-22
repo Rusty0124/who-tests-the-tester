@@ -1,0 +1,31 @@
+--- targets/stb_image/core/src/lib.rs
++++ replace load_u8 -> Option<Vec<u8>> with Some(vec![0])
+@@ -89,27 +89,17 @@
+         req_comp
+     } else {
+         ctx.out.comp.unwrap_or(0)
+     }
+ }
+ 
+ /// `stbi__load_and_postprocess_8bit`
+ pub fn load_u8(ctx: &mut Ctx, req_comp: i32) -> Option<Vec<u8>> {
+-    let result = load_main(ctx, req_comp).ok()?;
+-    let (x, y) = xy(ctx);
+-    let ch = channels_out(ctx, req_comp);
+-    let mut v = match result {
+-        Samples::U8(v) => v,
+-        Samples::U16(v) => convert_16_to_8(ctx, v, x, y, ch).ok()?,
+-    };
+-    if ctx.cfg.flip_vertically {
+-        vertical_flip(&mut v, x, y, ch);
+-    }
+-    Some(v)
++    Some(vec![0]) /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ /// `stbi__load_and_postprocess_16bit`
+ pub fn load_u16(ctx: &mut Ctx, req_comp: i32) -> Option<Vec<u16>> {
+     let result = load_main(ctx, req_comp).ok()?;
+     let (x, y) = xy(ctx);
+     let ch = channels_out(ctx, req_comp);
+     let mut v = match result {

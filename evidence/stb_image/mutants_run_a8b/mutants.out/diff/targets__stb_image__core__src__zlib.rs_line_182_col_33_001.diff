@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/zlib.rs
++++ replace - with / in Bits<'_>::decode_slowpath
+@@ -174,17 +174,17 @@
+         let k = bit_reverse(self.code_buffer, 16) as i32;
+         let mut s = ZFAST_BITS + 1;
+         while k >= z.maxcode[s] {
+             s += 1;
+         }
+         if s >= 16 {
+             return -1; // invalid code!
+         }
+-        let b = (k >> (16 - s)) - z.firstcode[s] as i32 + z.firstsymbol[s] as i32;
++        let b = (k >> (16 - s)) / /* ~ changed by cargo-mutants ~ */ z.firstcode[s] as i32 + z.firstsymbol[s] as i32;
+         if !(0..ZNSYMS as i32).contains(&b) {
+             return -1; // some data was corrupt somewhere!
+         }
+         let b = b as usize;
+         if z.size[b] as usize != s {
+             return -1;
+         }
+         self.code_buffer >>= s;

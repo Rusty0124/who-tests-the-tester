@@ -1,0 +1,4 @@
+== a8 report 20261021-002330 ==
+head: 02515a9 generated docs depend only on evidence; rename report/tagcheck steps
+report: commit README.md, MORNING.md and report/index.html before tagcheck
+report: PASS (evidence/stb_image/a8_logs/report.02515a9ede2e.pass)

@@ -1,0 +1,34 @@
+{
+  "corpus_commit": "37960ee08a7c644ee66e29855eca33903f702e67",
+  "records": 1168,
+  "ok": 1134,
+  "primary": {
+    "flagged_and_tagged": 5,
+    "flagged_not_tagged": 0,
+    "tagged_not_flagged": 42,
+    "neither": 1087
+  },
+  "nondeterministic": 34,
+  "build_failed_vectors": 0,
+  "build_failed_cases": 0,
+  "stderr_only": 1,
+  "untagged_expected_one_build": 0,
+  "controls": {
+    "clang": "clang version 23.1.3",
+    "controls": [
+      {
+        "name": "toy_uninit",
+        "a_stdout": "0 0",
+        "b_stdout": "-1431655766 165",
+        "flag": true
+      },
+      {
+        "name": "toy_clean",
+        "a_stdout": "7 9",
+        "b_stdout": "7 9",
+        "flag": false
+      }
+    ]
+  },
+  "flagged_not_tagged": []
+}

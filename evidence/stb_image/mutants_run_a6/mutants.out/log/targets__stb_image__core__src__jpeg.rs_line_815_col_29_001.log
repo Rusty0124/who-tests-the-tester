@@ -1,0 +1,69 @@
+
+*** targets/stb_image/core/src/jpeg.rs:815:29: replace > with < in Jpeg::decode_block_prog_ac
+
+*** mutation diff:
+--- targets/stb_image/core/src/jpeg.rs
++++ replace > with < in Jpeg::decode_block_prog_ac
+@@ -807,17 +807,17 @@
+                     } else {
+                         k += r;
+                         let zig = DEZIGZAG[k] as usize;
+                         k += 1;
+                         let v = self.extend_receive(ctx, s);
+                         data[zig] = v.wrapping_mul(1i32 << shift) as i16;
+                     }
+                 }
+-                if k as i32 > self.spec_end {
++                if k as i32 < /* ~ changed by cargo-mutants ~ */ self.spec_end {
+                     break;
+                 }
+             }
+         } else {
+             // refinement scan for these AC coefficients
+             let bit = (1i32 << self.succ_low) as i16;
+             if self.eob_run != 0 {
+                 self.eob_run -= 1;
+
+
+*** /home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo test --no-run --profile=fastcheck --verbose --package=stb_image-core@0.1.0 --package=stb_image-harness@0.1.0
+       Dirty stb_image-core v0.1.0 (/tmp/cargo-mutants-overnight-rust-2-clone-Ixbb9O.tmp/targets/stb_image/core): the file `targets/stb_image/core/src/jpeg.rs` has changed (1791872868.852794809s, 1s after last build at 1791872867.043253361s)
+   Compiling stb_image-core v0.1.0 (/tmp/cargo-mutants-overnight-rust-2-clone-Ixbb9O.tmp/targets/stb_image/core)
+       Fresh adler2 v2.0.1
+     Running `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=40718dad436ea477 -C extra-filename=-92fcb1fe14b63d93 --out-dir /tmp/cargo-mutants-overnight-rust-2-clone-Ixbb9O.tmp/target/fastcheck/deps -C incremental=/tmp/cargo-mutants-overnight-rust-2-clone-Ixbb9O.tmp/target/fastcheck/incremental -L dependency=/tmp/cargo-mutants-overnight-rust-2-clone-Ixbb9O.tmp/target/fastcheck/deps`
+       Fresh miniz_oxide v0.8.9
+     Running `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=c424a3b506bb6194 -C extra-filename=-d27704e5d823bb86 --out-dir /tmp/cargo-mutants-overnight-rust-2-clone-Ixbb9O.tmp/target/fastcheck/deps -C incremental=/tmp/cargo-mutants-overnight-rust-2-clone-Ixbb9O.tmp/target/fastcheck/incremental -L dependency=/tmp/cargo-mutants-overnight-rust-2-clone-Ixbb9O.tmp/target/fastcheck/deps`
+error: expected identifier, found keyword `break`
+   --> targets/stb_image/core/src/jpeg.rs:816:21
+    |
+815 |                 if k as i32 < /* ~ changed by cargo-mutants ~ */ self.spec_end {
+    |                                                                       -------- while parsing this struct
+816 |                     break;
+    |                     ^^^^^ expected identifier, found keyword
+    |
+help: escape `break` to use it as an identifier
+    |
+816 |                     r#break;
+    |                     ++
+
+error: `<` is interpreted as a start of generic arguments for `i32`, not a comparison
+   --> targets/stb_image/core/src/jpeg.rs:815:29
+    |
+815 |                 if k as i32 < /* ~ changed by cargo-mutants ~ */ self.spec_end {
+    |                             ^ not interpreted as comparison      ----- interpreted as generic arguments
+    |
+help: try comparing the cast value
+    |
+815 |                 if (k as i32) < /* ~ changed by cargo-mutants ~ */ self.spec_end {
+    |                    +        +
+
+error: could not compile `stb_image-core` (lib) due to 2 previous errors
+
+Caused by:
+  process didn't exit successfully: `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=40718dad436ea477 -C extra-filename=-92fcb1fe14b63d93 --out-dir /tmp/cargo-mutants-overnight-rust-2-clone-Ixbb9O.tmp/target/fastcheck/deps -C incremental=/tmp/cargo-mutants-overnight-rust-2-clone-Ixbb9O.tmp/target/fastcheck/incremental -L dependency=/tmp/cargo-mutants-overnight-rust-2-clone-Ixbb9O.tmp/target/fastcheck/deps` (exit status: 1)
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `stb_image-core` (lib test) due to 2 previous errors
+
+Caused by:
+  process didn't exit successfully: `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=c424a3b506bb6194 -C extra-filename=-d27704e5d823bb86 --out-dir /tmp/cargo-mutants-overnight-rust-2-clone-Ixbb9O.tmp/target/fastcheck/deps -C incremental=/tmp/cargo-mutants-overnight-rust-2-clone-Ixbb9O.tmp/target/fastcheck/incremental -L dependency=/tmp/cargo-mutants-overnight-rust-2-clone-Ixbb9O.tmp/target/fastcheck/deps` (exit status: 1)
+
+*** result: Failure(101)

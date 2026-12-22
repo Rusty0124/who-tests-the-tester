@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/lib.rs
++++ replace xy -> (i32, i32) with (1, 0)
+@@ -76,17 +76,17 @@
+     }
+     if formats::tga_test(ctx) {
+         return Family::Tga;
+     }
+     Family::Unknown
+ }
+ 
+ fn xy(ctx: &Ctx) -> (i32, i32) {
+-    (ctx.out.x.unwrap_or(0), ctx.out.y.unwrap_or(0))
++    (1, 0) /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ fn channels_out(ctx: &Ctx, req_comp: i32) -> i32 {
+     if req_comp != 0 {
+         req_comp
+     } else {
+         ctx.out.comp.unwrap_or(0)
+     }

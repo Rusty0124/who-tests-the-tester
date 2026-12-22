@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace -= with += in Jpeg::process_marker
+@@ -327,17 +327,17 @@
+                 // Adobe APP14 segment
+                 const TAG: [u8; 6] = *b"Adobe\0";
+                 let mut ok = true;
+                 for &t in &TAG {
+                     if ctx.get8() != t {
+                         ok = false;
+                     }
+                 }
+-                l -= 6;
++                l += /* ~ changed by cargo-mutants ~ */ 6;
+                 if ok {
+                     ctx.get8(); // version
+                     ctx.get16be(); // flags0
+                     ctx.get16be(); // flags1
+                     self.app14_color_transform = ctx.get8() as i32; // color transform
+                     l -= 6;
+                 }
+             }

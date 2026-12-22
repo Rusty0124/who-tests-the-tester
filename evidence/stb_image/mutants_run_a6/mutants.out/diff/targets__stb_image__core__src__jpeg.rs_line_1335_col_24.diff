@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace + with - in resample_row_generic
+@@ -1327,17 +1327,17 @@
+     }
+     out[w * 2 - 1] = div4(t1 + 2);
+ }
+ 
+ /// `stbi__resample_row_generic` (nearest neighbour)
+ fn resample_row_generic(out: &mut [u8], near: &[u8], w: usize, hs: usize) {
+     for i in 0..w {
+         for j in 0..hs {
+-            out[i * hs + j] = near[i];
++            out[i * hs - /* ~ changed by cargo-mutants ~ */ j] = near[i];
+         }
+     }
+ }
+ 
+ /// `stbi__float2fixed(x)` for the already-rounded `x * 4096 + 0.5` value
+ const fn float2fixed(v: i32) -> i32 {
+     v << 8
+ }

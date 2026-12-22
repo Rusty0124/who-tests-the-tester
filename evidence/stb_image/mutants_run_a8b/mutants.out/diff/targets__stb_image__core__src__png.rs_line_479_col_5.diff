@@ -1,0 +1,296 @@
+--- targets/stb_image/core/src/png.rs
++++ replace parse_png_file -> Res<()> with Res::new()
+@@ -471,292 +471,17 @@
+ 
+ pub(crate) struct PngState {
+     pub depth: i32,
+     pub out: Option<Samples>,
+ }
+ 
+ /// `stbi__parse_png_file`
+ fn parse_png_file(ctx: &mut Ctx, z: &mut PngState, scan: Scan, req_comp: i32) -> Res<()> {
+-    let mut palette = [0u8; 1024]; // C: uninitialised stack; unwritten entries read as 0 here
+-    let mut pal_img_n: i32 = 0;
+-    let mut has_trans = false;
+-    let mut tc = [0u8; 3];
+-    let mut tc16 = [0u16; 3];
+-    let mut ioff: u32 = 0;
+-    let mut idata_limit: u32 = 0;
+-    let mut pal_len: u32 = 0;
+-    let mut first = true;
+-    let mut interlace = 0;
+-    let mut color = 0;
+-    let mut is_iphone = false;
+-    let mut idata: Vec<u8> = Vec::new();
+-
+-    z.out = None;
+-    check_png_header(ctx)?;
+-    if scan == Scan::Type {
+-        return Ok(());
+-    }
+-
+-    loop {
+-        let c_length = ctx.get32be();
+-        let c_type = ctx.get32be();
+-        match c_type {
+-            t if t == png_type(b'C', b'g', b'B', b'I') => {
+-                is_iphone = true;
+-                ctx.skip(c_length as i32);
+-            }
+-            t if t == png_type(b'I', b'H', b'D', b'R') => {
+-                if !first {
+-                    return ctx.fail("multiple IHDR");
+-                }
+-                first = false;
+-                if c_length != 13 {
+-                    return ctx.fail("bad IHDR len");
+-                }
+-                ctx.img_x = ctx.get32be();
+-                ctx.img_y = ctx.get32be();
+-                if ctx.img_y > crate::MAX_DIMENSIONS {
+-                    return ctx.fail("too large");
+-                }
+-                if ctx.img_x > crate::MAX_DIMENSIONS {
+-                    return ctx.fail("too large");
+-                }
+-                z.depth = ctx.get8() as i32;
+-                if !matches!(z.depth, 1 | 2 | 4 | 8 | 16) {
+-                    return ctx.fail("1/2/4/8/16-bit only");
+-                }
+-                color = ctx.get8() as i32;
+-                if color > 6 {
+-                    return ctx.fail("bad ctype");
+-                }
+-                if color == 3 && z.depth == 16 {
+-                    return ctx.fail("bad ctype");
+-                }
+-                if color == 3 {
+-                    pal_img_n = 3;
+-                } else if color & 1 != 0 {
+-                    return ctx.fail("bad ctype");
+-                }
+-                let comp = ctx.get8();
+-                if comp != 0 {
+-                    return ctx.fail("bad comp method");
+-                }
+-                let filter = ctx.get8();
+-                if filter != 0 {
+-                    return ctx.fail("bad filter method");
+-                }
+-                interlace = ctx.get8();
+-                if interlace > 1 {
+-                    return ctx.fail("bad interlace method");
+-                }
+-                if ctx.img_x == 0 || ctx.img_y == 0 {
+-                    return ctx.fail("0-pixel image");
+-                }
+-                if pal_img_n == 0 {
+-                    ctx.img_n =
+-                        (if color & 2 != 0 { 3 } else { 1 }) + (if color & 4 != 0 { 1 } else { 0 });
+-                    if (1u32 << 30) / ctx.img_x / (ctx.img_n as u32) < ctx.img_y {
+-                        return ctx.fail("too large");
+-                    }
+-                } else {
+-                    // if paletted, then pal_n is our final components, and img_n is # components to decompress/filter.
+-                    ctx.img_n = 1;
+-                    if (1u32 << 30) / ctx.img_x / 4 < ctx.img_y {
+-                        return ctx.fail("too large");
+-                    }
+-                }
+-                // even with SCAN_header, have to scan to see if we have a tRNS
+-            }
+-            t if t == png_type(b'P', b'L', b'T', b'E') => {
+-                if first {
+-                    return ctx.fail("first not IHDR");
+-                }
+-                if c_length > 256 * 3 {
+-                    return ctx.fail("invalid PLTE");
+-                }
+-                pal_len = c_length / 3;
+-                if pal_len * 3 != c_length {
+-                    return ctx.fail("invalid PLTE");
+-                }
+-                for i in 0..pal_len as usize {
+-                    palette[i * 4] = ctx.get8();
+-                    palette[i * 4 + 1] = ctx.get8();
+-                    palette[i * 4 + 2] = ctx.get8();
+-                    palette[i * 4 + 3] = 255;
+-                }
+-            }
+-            t if t == png_type(b't', b'R', b'N', b'S') => {
+-                if first {
+-                    return ctx.fail("first not IHDR");
+-                }
+-                if idata_limit != 0 {
+-                    return ctx.fail("tRNS after IDAT");
+-                }
+-                if pal_img_n != 0 {
+-                    if scan == Scan::Header {
+-                        ctx.img_n = 4;
+-                        return Ok(());
+-                    }
+-                    if pal_len == 0 {
+-                        return ctx.fail("tRNS before PLTE");
+-                    }
+-                    if c_length > pal_len {
+-                        return ctx.fail("bad tRNS len");
+-                    }
+-                    pal_img_n = 4;
+-                    for i in 0..c_length as usize {
+-                        palette[i * 4 + 3] = ctx.get8();
+-                    }
+-                } else {
+-                    if ctx.img_n & 1 == 0 {
+-                        return ctx.fail("tRNS with alpha");
+-                    }
+-                    if c_length != (ctx.img_n as u32) * 2 {
+-                        return ctx.fail("bad tRNS len");
+-                    }
+-                    has_trans = true;
+-                    // non-paletted with tRNS = constant alpha. if header-scanning, we can stop now.
+-                    if scan == Scan::Header {
+-                        ctx.img_n += 1;
+-                        return Ok(());
+-                    }
+-                    if z.depth == 16 {
+-                        for t in tc16.iter_mut().take(ctx.img_n.min(3) as usize) {
+-                            *t = ctx.get16be() as u16; // copy the values as-is
+-                        }
+-                    } else {
+-                        for t in tc.iter_mut().take(ctx.img_n.min(3) as usize) {
+-                            // non 8-bit images will be larger
+-                            *t = ((ctx.get16be() & 255) as u32
+-                                * DEPTH_SCALE_TABLE[z.depth as usize] as u32)
+-                                as u8;
+-                        }
+-                    }
+-                }
+-            }
+-            t if t == png_type(b'I', b'D', b'A', b'T') => {
+-                if first {
+-                    return ctx.fail("first not IHDR");
+-                }
+-                if pal_img_n != 0 && pal_len == 0 {
+-                    return ctx.fail("no PLTE");
+-                }
+-                if scan == Scan::Header {
+-                    // header scan definitely stops at first IDAT
+-                    if pal_img_n != 0 {
+-                        ctx.img_n = pal_img_n;
+-                    }
+-                    return Ok(());
+-                }
+-                if c_length > (1u32 << 30) {
+-                    return ctx.fail("IDAT size limit");
+-                }
+-                if (ioff.wrapping_add(c_length) as i32) < (ioff as i32) {
+-                    return Err(Failed); // C returns 0 without setting a reason
+-                }
+-                if ioff + c_length > idata_limit {
+-                    if idata_limit == 0 {
+-                        idata_limit = if c_length > 4096 { c_length } else { 4096 };
+-                    }
+-                    while ioff + c_length > idata_limit {
+-                        idata_limit = idata_limit.wrapping_mul(2);
+-                    }
+-                    let extra = (idata_limit as usize).saturating_sub(idata.len());
+-                    if idata.try_reserve_exact(extra).is_err() {
+-                        return ctx.fail("outofmem");
+-                    }
+-                }
+-                if !ctx.getn_extend(&mut idata, c_length as usize) {
+-                    return ctx.fail("outofdata");
+-                }
+-                ioff += c_length;
+-            }
+-            t if t == png_type(b'I', b'E', b'N', b'D') => {
+-                if first {
+-                    return ctx.fail("first not IHDR");
+-                }
+-                if scan != Scan::Load {
+-                    return Ok(());
+-                }
+-                if idata_limit == 0 {
+-                    return ctx.fail("no IDAT");
+-                }
+-                // initial guess for decoded data size to avoid unnecessary reallocs
+-                let bpl = (ctx.img_x.wrapping_mul(z.depth as u32).wrapping_add(7)) / 8; // bytes per line, per component
+-                let raw_len = bpl
+-                    .wrapping_mul(ctx.img_y)
+-                    .wrapping_mul(ctx.img_n as u32)
+-                    .wrapping_add(ctx.img_y);
+-                let Some(expanded) = zlib_decode_malloc_guesssize_headerflag(
+-                    &idata[..ioff as usize],
+-                    raw_len as i32,
+-                    !is_iphone,
+-                    &mut ctx.reason,
+-                ) else {
+-                    return Err(Failed); // zlib should set error
+-                };
+-                drop(idata);
+-                let raw_len = expanded.len() as i32 as u32;
+-                if (req_comp == ctx.img_n + 1 && req_comp != 3 && pal_img_n == 0) || has_trans {
+-                    ctx.img_out_n = ctx.img_n + 1;
+-                } else {
+-                    ctx.img_out_n = ctx.img_n;
+-                }
+-                let mut out = create_png_image(
+-                    ctx,
+-                    &expanded,
+-                    raw_len,
+-                    ctx.img_out_n,
+-                    z.depth,
+-                    color,
+-                    interlace != 0,
+-                )?;
+-                if has_trans {
+-                    compute_transparency(ctx, &mut out, tc, tc16, ctx.img_out_n);
+-                }
+-                if is_iphone && ctx.cfg.convert_iphone_png && ctx.img_out_n > 2 {
+-                    de_iphone(ctx, &mut out);
+-                }
+-                if pal_img_n != 0 {
+-                    // pal_img_n == 3 or 4
+-                    ctx.img_n = pal_img_n; // record the actual colors we had
+-                    ctx.img_out_n = pal_img_n;
+-                    if req_comp >= 3 {
+-                        ctx.img_out_n = req_comp;
+-                    }
+-                    let Samples::U8(orig) = &out else {
+-                        return Err(Failed);
+-                    };
+-                    let expanded_pal = expand_png_palette(ctx, orig, &palette, ctx.img_out_n)?;
+-                    out = Samples::U8(expanded_pal);
+-                } else if has_trans {
+-                    // non-paletted image with tRNS -> source image has (constant) alpha
+-                    ctx.img_n += 1;
+-                }
+-                z.out = Some(out);
+-                // end of PNG chunk, read and skip CRC
+-                ctx.get32be();
+-                return Ok(());
+-            }
+-            _ => {
+-                // if critical, fail
+-                if first {
+-                    return ctx.fail("first not IHDR");
+-                }
+-                if c_type & (1 << 29) == 0 {
+-                    ctx.reason = Some(Reason::PngChunk(c_type.to_be_bytes()));
+-                    return Err(Failed);
+-                }
+-                ctx.skip(c_length as i32);
+-            }
+-        }
+-        // end of PNG chunk, read and skip CRC
+-        ctx.get32be();
+-    }
++    Res::new() /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ /// `stbi__png_load` / `stbi__do_png`
+ pub(crate) fn png_load(ctx: &mut Ctx, req_comp: i32) -> Res<Samples> {
+     if !(0..=4).contains(&req_comp) {
+         return ctx.fail("bad req_comp");
+     }
+     let mut p = PngState {

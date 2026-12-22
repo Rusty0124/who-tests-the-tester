@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/zlib.rs
++++ replace << with >> in ZHuffman::build
+@@ -72,17 +72,17 @@
+             let s = s as usize;
+             if s != 0 {
+                 let c = next_code[s] - self.firstcode[s] as i32 + self.firstsymbol[s] as i32;
+                 let fastv = ((s << 9) | i) as u16;
+                 self.size[c as usize] = s as u8;
+                 self.value[c as usize] = i as u16;
+                 if s <= ZFAST_BITS {
+                     let mut j = bit_reverse(next_code[s] as u32, s as u32) as usize;
+-                    while j < (1 << ZFAST_BITS) {
++                    while j < (1 >> /* ~ changed by cargo-mutants ~ */ ZFAST_BITS) {
+                         self.fast[j] = fastv;
+                         j += 1 << s;
+                     }
+                 }
+                 next_code[s] += 1;
+             }
+         }
+         Ok(())

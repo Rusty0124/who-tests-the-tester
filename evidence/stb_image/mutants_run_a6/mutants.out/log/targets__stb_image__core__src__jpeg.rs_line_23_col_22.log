@@ -1,0 +1,58 @@
+
+*** targets/stb_image/core/src/jpeg.rs:23:22: replace << with >>
+
+*** mutation diff:
+--- targets/stb_image/core/src/jpeg.rs
++++ replace << with >>
+@@ -15,17 +15,17 @@
+     52, 45, 38, 31, 39, 46, 53, 60, 61, 54, 47, 55, 62, 63,
+     // let corrupt input sample past end
+     63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63,
+ ];
+ 
+ /// `stbi__huffman`
+ #[derive(Clone, Copy)]
+ pub(crate) struct Huffman {
+-    pub fast: [u8; 1 << FAST_BITS],
++    pub fast: [u8; 1 >> /* ~ changed by cargo-mutants ~ */ FAST_BITS],
+     pub code: [u16; 256],
+     pub values: [u8; 256],
+     pub size: [u8; 257],
+     pub maxcode: [u32; 18],
+     pub delta: [i32; 17],
+ }
+ 
+ impl Huffman {
+
+
+*** /home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo test --no-run --profile=fastcheck --verbose --package=stb_image-core@0.1.0 --package=stb_image-harness@0.1.0
+       Dirty stb_image-core v0.1.0 (/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/targets/stb_image/core): couldn't read metadata for file `target/fastcheck/deps/libstb_image_core-92fcb1fe14b63d93.rlib`
+   Compiling stb_image-core v0.1.0 (/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/targets/stb_image/core)
+       Fresh adler2 v2.0.1
+     Running `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=40718dad436ea477 -C extra-filename=-92fcb1fe14b63d93 --out-dir /tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/deps -C incremental=/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/incremental -L dependency=/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/deps`
+       Fresh miniz_oxide v0.8.9
+     Running `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=c424a3b506bb6194 -C extra-filename=-d27704e5d823bb86 --out-dir /tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/deps -C incremental=/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/incremental -L dependency=/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/deps`
+error[E0308]: mismatched types
+  --> targets/stb_image/core/src/jpeg.rs:34:19
+   |
+34 |             fast: [0; 1 << FAST_BITS],
+   |                   ^^^^^^^^^^^^^^^^^^^ expected an array with a size of 0, found one with a size of 512
+
+error[E0308]: mismatched types
+  --> targets/stb_image/core/src/jpeg.rs:79:21
+   |
+79 |         self.fast = [255; 1 << FAST_BITS];
+   |                     ^^^^^^^^^^^^^^^^^^^^^ expected an array with a size of 0, found one with a size of 512
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `stb_image-core` (lib test) due to 2 previous errors
+
+Caused by:
+  process didn't exit successfully: `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=c424a3b506bb6194 -C extra-filename=-d27704e5d823bb86 --out-dir /tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/deps -C incremental=/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/incremental -L dependency=/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/deps` (exit status: 1)
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `stb_image-core` (lib) due to 2 previous errors
+
+Caused by:
+  process didn't exit successfully: `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=40718dad436ea477 -C extra-filename=-92fcb1fe14b63d93 --out-dir /tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/deps -C incremental=/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/incremental -L dependency=/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/deps` (exit status: 1)
+
+*** result: Failure(101)

@@ -1,0 +1,247 @@
+{
+  "outcomes": [
+    {
+      "scenario": "Baseline",
+      "summary": "Success",
+      "log_path": "log/baseline.log",
+      "diff_path": null,
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.601387853,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 0.100685306,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/info.rs:154:9: delete field all_a from struct BmpData expression in bmp_info",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/info.rs",
+          "function": {
+            "function_name": "bmp_info",
+            "return_type": "-> bool",
+            "span": {
+              "start": {
+                "line": 151,
+                "column": 1
+              },
+              "end": {
+                "line": 171,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 154,
+              "column": 9
+            },
+            "end": {
+              "line": 154,
+              "column": 20
+            }
+          },
+          "replacement": "",
+          "genre": "StructField"
+        }
+      },
+      "summary": "MissedMutant",
+      "log_path": "log/targets__stb_image__core__src__info.rs_line_154_col_9.log",
+      "diff_path": "diff/targets__stb_image__core__src__info.rs_line_154_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 6.230710001,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 321.842883727,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/info.rs:427:39: replace - with + in hdr_gettoken",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/info.rs",
+          "function": {
+            "function_name": "hdr_gettoken",
+            "return_type": "-> Vec<u8>",
+            "span": {
+              "start": {
+                "line": 421,
+                "column": 1
+              },
+              "end": {
+                "line": 439,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 427,
+              "column": 39
+            },
+            "end": {
+              "line": 427,
+              "column": 40
+            }
+          },
+          "replacement": "+",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "MissedMutant",
+      "log_path": "log/targets__stb_image__core__src__info.rs_line_427_col_39.log",
+      "diff_path": "diff/targets__stb_image__core__src__info.rs_line_427_col_39.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 7.330105135,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 323.679314741,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/info.rs:427:39: replace - with / in hdr_gettoken",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/info.rs",
+          "function": {
+            "function_name": "hdr_gettoken",
+            "return_type": "-> Vec<u8>",
+            "span": {
+              "start": {
+                "line": 421,
+                "column": 1
+              },
+              "end": {
+                "line": 439,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 427,
+              "column": 39
+            },
+            "end": {
+              "line": 427,
+              "column": 40
+            }
+          },
+          "replacement": "/",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "MissedMutant",
+      "log_path": "log/targets__stb_image__core__src__info.rs_line_427_col_39_001.log",
+      "diff_path": "diff/targets__stb_image__core__src__info.rs_line_427_col_39_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.704387686,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 323.628480419,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    }
+  ],
+  "total_mutants": 3,
+  "missed": 3,
+  "caught": 0,
+  "timeout": 0,
+  "unviable": 0,
+  "success": 0,
+  "start_time": "2026-10-15T14:59:56.139026949Z",
+  "end_time": "2026-10-15T15:10:51.235912531Z",
+  "cargo_mutants_version": "27.1.0"
+}

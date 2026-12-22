@@ -1,0 +1,65 @@
+{
+ "programs": {
+  "png_regress": {
+   "cases": 258,
+   "c_pass": 258,
+   "c_fail": 0,
+   "shim_pass": 258,
+   "unsupported_not_translated": 0,
+   "shim_fail": 0,
+   "note": "rc=0"
+  },
+  "image_test": {
+   "cases": 119,
+   "c_pass": 117,
+   "c_fail": 2,
+   "shim_pass": 106,
+   "unsupported_not_translated": 11,
+   "shim_fail": 0,
+   "note": "ok"
+  },
+  "stbi_read_fuzzer": {
+   "cases": 300,
+   "c_pass": 300,
+   "c_fail": 0,
+   "shim_pass": 283,
+   "unsupported_not_translated": 17,
+   "shim_fail": 0,
+   "note": "ok"
+  },
+  "test_png_paeth": {
+   "cases": 0,
+   "c_pass": 0,
+   "c_fail": 0,
+   "shim_pass": 0,
+   "unsupported_not_translated": 0,
+   "shim_fail": 0,
+   "note": "no_stbi_calls(standalone_pass)"
+  },
+  "test_image": {
+   "cases": 0,
+   "c_pass": 0,
+   "c_fail": 0,
+   "shim_pass": 0,
+   "unsupported_not_translated": 0,
+   "shim_fail": 0,
+   "note": "internal(STB_IMAGE_STATIC)"
+  },
+  "test_c_compilation": {
+   "cases": 0,
+   "c_pass": 0,
+   "c_fail": 0,
+   "shim_pass": 0,
+   "unsupported_not_translated": 0,
+   "shim_fail": 0,
+   "note": "compile_only"
+  }
+ },
+ "totals": {
+  "cases": 677,
+  "c_pass": 675,
+  "shim_pass": 647,
+  "unsupported": 28,
+  "shim_fail": 0
+ }
+}

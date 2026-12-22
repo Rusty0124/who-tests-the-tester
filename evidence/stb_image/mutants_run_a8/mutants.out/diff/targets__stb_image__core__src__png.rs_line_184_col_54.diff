@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/png.rs
++++ replace - with + in create_png_image_raw
+@@ -176,17 +176,17 @@
+                     let p = paeth(cur[k - fb] as i32, prior[k] as i32, prior[k - fb] as i32);
+                     cur[k] = r[k].wrapping_add(p as u8);
+                 }
+             }
+             _ => {
+                 // F_AVG_FIRST
+                 cur[..fb].copy_from_slice(&r[..fb]);
+                 for k in fb..nk {
+-                    cur[k] = r[k].wrapping_add(cur[k - fb] >> 1);
++                    cur[k] = r[k].wrapping_add(cur[k + /* ~ changed by cargo-mutants ~ */ fb] >> 1);
+                 }
+             }
+         }
+         rp += nk;
+ 
+         // expand decoded bits in cur to the output row, also adding an extra alpha channel if desired
+         if depth < 8 {
+             let scale: u8 = if color == 0 {

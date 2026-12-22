@@ -1,0 +1,23 @@
+--- targets/stb_image/core/src/formats.rs
++++ replace gif_test -> bool with true
+@@ -71,19 +71,17 @@
+     let sz = ctx.get8();
+     if sz != b'9' && sz != b'7' {
+         return false;
+     }
+     ctx.get8() == b'a'
+ }
+ 
+ pub(crate) fn gif_test(ctx: &mut Ctx) -> bool {
+-    let r = gif_test_raw(ctx);
+-    ctx.rewind();
+-    r
++    true /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ pub(crate) fn psd_test(ctx: &mut Ctx) -> bool {
+     let r = ctx.get32be() == 0x38425053;
+     ctx.rewind();
+     r
+ }
+ 

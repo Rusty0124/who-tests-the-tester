@@ -1,0 +1,71 @@
+
+*** targets/stb_image/core/src/convert.rs:221:5: replace convert_8_to_16 -> Res<Vec<u16>> with Res::from(vec![0])
+
+*** mutation diff:
+--- targets/stb_image/core/src/convert.rs
++++ replace convert_8_to_16 -> Res<Vec<u16>> with Res::from(vec![0])
+@@ -213,23 +213,17 @@
+ /// `stbi__convert_8_to_16`
+ pub(crate) fn convert_8_to_16(
+     ctx: &mut Ctx,
+     orig: Vec<u8>,
+     w: i32,
+     h: i32,
+     channels: i32,
+ ) -> Res<Vec<u16>> {
+-    let img_len = w.wrapping_mul(h).wrapping_mul(channels);
+-    let Some(mut enlarged) = malloc_sized::<u16>(img_len.wrapping_mul(2) as i64) else {
+-        return ctx.fail("outofmem");
+-    };
+-    let n = (img_len.max(0) as usize).min(orig.len());
+-    enlarged.extend(orig[..n].iter().map(|&v| ((v as u16) << 8) + v as u16));
+-    Ok(enlarged)
++    Res::from(vec![0]) /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ /// `stbi__vertical_flip` on `T`-typed samples (`channels` samples per pixel).
+ pub(crate) fn vertical_flip<T: Copy>(img: &mut [T], w: i32, h: i32, channels: i32) {
+     let row_len = (w.max(0) as usize) * (channels.max(0) as usize);
+     let h = h.max(0) as usize;
+     if row_len == 0 {
+         return;
+
+
+*** /home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/cargo test --no-run --profile=fastcheck --verbose --package=stb_image-core@0.1.0 --package=stb_image-harness@0.1.0
+       Dirty stb_image-core v0.1.0 (/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/targets/stb_image/core): couldn't read metadata for file `target/fastcheck/deps/libstb_image_core-1cd49660f99cb15f.rlib`
+   Compiling stb_image-core v0.1.0 (/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/targets/stb_image/core)
+       Fresh adler2 v2.0.1
+       Fresh c2r-diff v0.1.0 (/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/c2r-diff)
+     Running `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=eb76571cfc81cac2 -C extra-filename=-1cd49660f99cb15f --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps`
+       Fresh miniz_oxide v0.8.9
+     Running `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=9900769cc9272eb7 -C extra-filename=-81619112cd17da4f --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps`
+error[E0308]: mismatched types
+   --> targets/stb_image/core/src/convert.rs:221:15
+    |
+220 | ) -> Res<Vec<u16>> {
+    |      ------------- this return type influences the call expression's return type
+221 |     Res::from(vec![0]) /* ~ changed by cargo-mutants ~ */
+    |     --------- ^^^^^^^ expected `Result<Vec<u16>, Failed>`, found `Vec<{integer}>`
+    |     |
+    |     arguments to this function are incorrect
+    |
+    = note: expected enum `Result<Vec<u16>, Failed>`
+             found struct `Vec<{integer}>`
+note: associated function defined here
+   --> /home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/convert/mod.rs:595:8
+    |
+595 |     fn from(value: T) -> Self;
+    |        ^^^^
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `stb_image-core` (lib test) due to 1 previous error
+
+Caused by:
+  process didn't exit successfully: `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=9900769cc9272eb7 -C extra-filename=-81619112cd17da4f --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps` (exit status: 1)
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `stb_image-core` (lib) due to 1 previous error
+
+Caused by:
+  process didn't exit successfully: `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=eb76571cfc81cac2 -C extra-filename=-1cd49660f99cb15f --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps` (exit status: 1)
+
+*** result: Failure(101)

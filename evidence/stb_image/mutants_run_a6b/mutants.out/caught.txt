@@ -1,0 +1,6 @@
+targets/stb_image/core/src/formats.rs:24:9: replace Family::name -> &'static str with ""
+targets/stb_image/core/src/formats.rs:24:9: replace Family::name -> &'static str with "xyzzy"
+targets/stb_image/core/src/formats.rs:40:9: replace Family::translated -> bool with false
+targets/stb_image/core/src/formats.rs:156:20: replace && with || in tga_test_inner
+targets/stb_image/core/src/info.rs:427:39: replace - with + in hdr_gettoken
+targets/stb_image/core/src/info.rs:427:39: replace - with / in hdr_gettoken

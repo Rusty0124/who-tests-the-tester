@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace & with ^ in Jpeg::process_marker
+@@ -263,17 +263,17 @@
+             0xC4 => {
+                 // DHT - define huffman table
+                 let mut l = ctx.get16be() - 2;
+                 while l > 0 {
+                     let mut sizes = [0i32; 16];
+                     let mut n = 0i32;
+                     let q = ctx.get8() as i32;
+                     let tc = q >> 4;
+-                    let th = (q & 15) as usize;
++                    let th = (q ^ /* ~ changed by cargo-mutants ~ */ 15) as usize;
+                     if tc > 1 || th > 3 {
+                         return ctx.fail("bad DHT header");
+                     }
+                     for s in sizes.iter_mut() {
+                         *s = ctx.get8() as i32;
+                         n += *s;
+                     }
+                     if n > 256 {

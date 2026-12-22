@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/png.rs
++++ replace * with + in create_png_image
+@@ -313,17 +313,17 @@
+                 }
+                 have_final = true;
+             }
+             let (xs, ys, on) = (x as usize, y as usize, out_n as usize);
+             let (ix, iy) = (ctx.img_x as usize, ctx.img_y as usize);
+             let _ = iy;
+             for j in 0..ys {
+                 for i in 0..xs {
+-                    let out_y = j * YSPC[p] as usize + YORIG[p] as usize;
++                    let out_y = j + /* ~ changed by cargo-mutants ~ */ YSPC[p] as usize + YORIG[p] as usize;
+                     let out_x = i * XSPC[p] as usize + XORIG[p] as usize;
+                     let d = (out_y * ix + out_x) * on;
+                     let s = (j * xs + i) * on;
+                     match &pass {
+                         Samples::U8(v) => final8[d..d + on].copy_from_slice(&v[s..s + on]),
+                         Samples::U16(v) => final16[d..d + on].copy_from_slice(&v[s..s + on]),
+                     }
+                 }

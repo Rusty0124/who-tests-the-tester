@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/png.rs
++++ replace * with + in create_png_image_raw
+@@ -125,17 +125,17 @@
+     filter_buf.resize(iwb * 2, 0);
+ 
+     // filtering for low-bit-depth images
+     if depth < 8 {
+         filter_bytes = 1;
+         width = img_width_bytes as i32;
+     }
+     let fb = filter_bytes as usize;
+-    let nk = (width as usize) * fb;
++    let nk = (width as usize) + /* ~ changed by cargo-mutants ~ */ fb;
+     let xs = x as usize;
+     let mut rp = 0usize;
+ 
+     for j in 0..y {
+         let (lo, hi) = filter_buf.split_at_mut(iwb);
+         let (cur, prior): (&mut [u8], &mut [u8]) = if j & 1 == 0 { (lo, hi) } else { (hi, lo) };
+         let mut filter = raw[rp];
+         rp += 1;

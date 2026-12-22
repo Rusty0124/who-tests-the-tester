@@ -1,0 +1,25 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace Jpeg::table -> &Huffman with Box::leak(Box::new(Default::default()))
+@@ -524,21 +524,17 @@
+             self.code_bits += 8;
+             if self.code_bits > 24 {
+                 break;
+             }
+         }
+     }
+ 
+     fn table(&self, ac: bool, idx: usize) -> &Huffman {
+-        if ac {
+-            &self.huff_ac[idx]
+-        } else {
+-            &self.huff_dc[idx]
+-        }
++        Box::leak(Box::new(Default::default())) /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     /// `stbi__jpeg_huff_decode`. (The C `STBI_ASSERT` that re-derives the code from the symbol id is not
+     /// reproduced: it only fires on inconsistent tables, and the Rust returns the same value the C does when
+     /// built without assertions.)
+     fn huff_decode(&mut self, ctx: &mut Ctx, ac: bool, idx: usize) -> i32 {
+         if self.code_bits < 16 {
+             self.grow_buffer(ctx);

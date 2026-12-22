@@ -1,0 +1,425 @@
+
+*** targets/stb_image/core/src/lib.rs:179:5: replace info -> bool with false
+
+*** mutation diff:
+--- targets/stb_image/core/src/lib.rs
++++ replace info -> bool with false
+@@ -171,17 +171,17 @@
+     if info::tga_info(ctx) {
+         return true;
+     }
+     ctx.fail::<()>("unknown image type").is_ok()
+ }
+ 
+ /// `stbi__info_main`; results in `ctx.out`.
+ pub fn info(ctx: &mut Ctx) -> bool {
+-    info_main(ctx)
++    false /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ /// `stbi__is_16_main`
+ pub fn is_16bit(ctx: &mut Ctx) -> bool {
+     png::png_is16(ctx) || info::psd_is16(ctx) || info::pnm_is16(ctx)
+ }
+ 
+ /// `stbi__hdr_test` on a fresh context (`stbi_is_hdr_*`)
+
+
+*** /home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/cargo test --no-run --profile=fastcheck --verbose --package=stb_image-core@0.1.0 --package=stb_image-harness@0.1.0
+       Dirty stb_image-core v0.1.0 (/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/targets/stb_image/core): the file `targets/stb_image/core/src/lib.rs` has changed (1792456834.001252034s, 4s after last build at 1792456830.539250796s)
+   Compiling stb_image-core v0.1.0 (/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/targets/stb_image/core)
+       Fresh adler2 v2.0.1
+       Fresh miniz_oxide v0.8.9
+       Fresh c2r-diff v0.1.0 (/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/c2r-diff)
+     Running `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=eb76571cfc81cac2 -C extra-filename=-1cd49660f99cb15f --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps`
+     Running `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=9900769cc9272eb7 -C extra-filename=-81619112cd17da4f --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps`
+warning: unused variable: `ctx`
+   --> targets/stb_image/core/src/lib.rs:178:13
+    |
+178 | pub fn info(ctx: &mut Ctx) -> bool {
+    |             ^^^ help: if this is intentional, prefix it with an underscore: `_ctx`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `info_main` is never used
+   --> targets/stb_image/core/src/lib.rs:145:4
+    |
+145 | fn info_main(ctx: &mut Ctx) -> bool {
+    |    ^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: struct `BmpData` is never constructed
+  --> targets/stb_image/core/src/info.rs:10:19
+   |
+10 | pub(crate) struct BmpData {
+   |                   ^^^^^^^
+
+warning: function `bmp_set_mask_defaults` is never used
+  --> targets/stb_image/core/src/info.rs:23:15
+   |
+23 | pub(crate) fn bmp_set_mask_defaults(info: &mut BmpData, compress: i32) -> bool {
+   |               ^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `bmp_parse_header` is never used
+  --> targets/stb_image/core/src/info.rs:52:15
+   |
+52 | pub(crate) fn bmp_parse_header(ctx: &mut Ctx, info: &mut BmpData) -> Res<()> {
+   |               ^^^^^^^^^^^^^^^^
+
+warning: function `bmp_info` is never used
+   --> targets/stb_image/core/src/info.rs:152:15
+    |
+152 | pub(crate) fn bmp_info(ctx: &mut Ctx) -> bool {
+    |               ^^^^^^^^
+
+warning: function `tga_get_comp` is never used
+   --> targets/stb_image/core/src/info.rs:176:15
+    |
+176 | pub(crate) fn tga_get_comp(bits_per_pixel: i32, is_grey: bool) -> (i32, bool) {
+    |               ^^^^^^^^^^^^
+
+warning: function `tga_info` is never used
+   --> targets/stb_image/core/src/info.rs:194:15
+    |
+194 | pub(crate) fn tga_info(ctx: &mut Ctx) -> bool {
+    |               ^^^^^^^^
+
+warning: function `psd_info` is never used
+   --> targets/stb_image/core/src/info.rs:264:15
+    |
+264 | pub(crate) fn psd_info(ctx: &mut Ctx) -> bool {
+    |               ^^^^^^^^
+
+warning: function `pic_info` is never used
+   --> targets/stb_image/core/src/info.rs:324:15
+    |
+324 | pub(crate) fn pic_info(ctx: &mut Ctx) -> bool {
+    |               ^^^^^^^^
+
+warning: function `gif_header_info` is never used
+   --> targets/stb_image/core/src/info.rs:375:15
+    |
+375 | pub(crate) fn gif_header_info(ctx: &mut Ctx) -> Res<(i32, i32)> {
+    |               ^^^^^^^^^^^^^^^
+
+warning: function `gif_info` is never used
+   --> targets/stb_image/core/src/info.rs:403:15
+    |
+403 | pub(crate) fn gif_info(ctx: &mut Ctx) -> bool {
+    |               ^^^^^^^^
+
+warning: constant `HDR_BUFLEN` is never used
+   --> targets/stb_image/core/src/info.rs:419:7
+    |
+419 | const HDR_BUFLEN: usize = 1024;
+    |       ^^^^^^^^^^
+
+warning: function `hdr_gettoken` is never used
+   --> targets/stb_image/core/src/info.rs:422:15
+    |
+422 | pub(crate) fn hdr_gettoken(ctx: &mut Ctx) -> Vec<u8> {
+    |               ^^^^^^^^^^^^
+
+warning: function `strtol10` is never used
+   --> targets/stb_image/core/src/info.rs:442:15
+    |
+442 | pub(crate) fn strtol10(s: &[u8]) -> (i64, usize) {
+    |               ^^^^^^^^
+
+warning: function `hdr_info` is never used
+   --> targets/stb_image/core/src/info.rs:466:15
+    |
+466 | pub(crate) fn hdr_info(ctx: &mut Ctx) -> bool {
+    |               ^^^^^^^^
+
+warning: function `jpeg_info` is never used
+    --> targets/stb_image/core/src/jpeg.rs:1586:15
+     |
+1586 | pub(crate) fn jpeg_info(ctx: &mut Ctx) -> bool {
+     |               ^^^^^^^^^
+
+warning: function `png_info` is never used
+   --> targets/stb_image/core/src/png.rs:809:15
+    |
+809 | pub(crate) fn png_info(ctx: &mut Ctx) -> bool {
+    |               ^^^^^^^^
+
+       Dirty stb_image-harness v0.1.0 (/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/targets/stb_image/harness): the dependency `stb_image-core` was rebuilt
+   Compiling stb_image-harness v0.1.0 (/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/targets/stb_image/harness)
+     Running `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name sbh --edition=2021 targets/stb_image/harness/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=6db8e101b2ad2830 -C extra-filename=-e92dc3abffab908a --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps --extern c2r_diff=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps/libc2r_diff-591466011f7ac397.rmeta --extern miniz_oxide=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps/libminiz_oxide-600e43230f08f25e.rmeta --extern stb_image_core=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps/libstb_image_core-1cd49660f99cb15f.rmeta`
+warning: `stb_image-core` (lib test) generated 18 warnings (run `cargo fix --lib -p stb_image-core --tests` to apply 1 suggestion)
+warning: `stb_image-core` (lib) generated 18 warnings (18 duplicates)
+     Running `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name sbh --edition=2021 targets/stb_image/harness/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=f6f88eac83f9377d -C extra-filename=-ed2f591cbb0e69d6 --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps --extern c2r_diff=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps/libc2r_diff-591466011f7ac397.rlib --extern miniz_oxide=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps/libminiz_oxide-600e43230f08f25e.rlib --extern stb_image_core=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps/libstb_image_core-1cd49660f99cb15f.rlib`
+     Running `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name diff_smoke --edition=2021 targets/stb_image/harness/tests/diff_smoke.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=5a2f145048d29f7f -C extra-filename=-0160bb9b9c6c28cd --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps --extern c2r_diff=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps/libc2r_diff-591466011f7ac397.rlib --extern miniz_oxide=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps/libminiz_oxide-600e43230f08f25e.rlib --extern stb_image_core=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps/libstb_image_core-1cd49660f99cb15f.rlib --extern sbh=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps/libsbh-e92dc3abffab908a.rlib`
+     Running `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name sbdiff --edition=2021 targets/stb_image/harness/src/bin/sbdiff.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=df84775e7cd5d6e7 -C extra-filename=-5fcd731cd163b077 --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps --extern c2r_diff=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps/libc2r_diff-591466011f7ac397.rlib --extern miniz_oxide=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps/libminiz_oxide-600e43230f08f25e.rlib --extern stb_image_core=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps/libstb_image_core-1cd49660f99cb15f.rlib --extern sbh=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps/libsbh-e92dc3abffab908a.rlib`
+     Running `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name harness_checks --edition=2021 targets/stb_image/harness/tests/harness_checks.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=299e8bdc319d057e -C extra-filename=-d76c0ee171de6b21 --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps --extern c2r_diff=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps/libc2r_diff-591466011f7ac397.rlib --extern miniz_oxide=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps/libminiz_oxide-600e43230f08f25e.rlib --extern stb_image_core=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps/libstb_image_core-1cd49660f99cb15f.rlib --extern sbh=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps/libsbh-e92dc3abffab908a.rlib`
+     Running `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name sbdiff --edition=2021 targets/stb_image/harness/src/bin/sbdiff.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type bin --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=16cc2ba715edcbc2 -C extra-filename=-43b314629afeabd0 --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps --extern c2r_diff=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps/libc2r_diff-591466011f7ac397.rlib --extern miniz_oxide=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps/libminiz_oxide-600e43230f08f25e.rlib --extern stb_image_core=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps/libstb_image_core-1cd49660f99cb15f.rlib --extern sbh=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps/libsbh-e92dc3abffab908a.rlib`
+    Finished `fastcheck` profile [optimized + debuginfo] target(s) in 3.14s
+  Executable `/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps/stb_image_core-81619112cd17da4f`
+  Executable `/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps/sbh-ed2f591cbb0e69d6`
+  Executable `/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps/sbdiff-5fcd731cd163b077`
+  Executable `/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps/diff_smoke-0160bb9b9c6c28cd`
+  Executable `/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps/harness_checks-d76c0ee171de6b21`
+
+*** result: Success
+
+*** /home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/cargo test --profile=fastcheck --verbose --package=stb_image-core@0.1.0 --package=stb_image-harness@0.1.0
+warning: unused variable: `ctx`
+   --> targets/stb_image/core/src/lib.rs:178:13
+    |
+178 | pub fn info(ctx: &mut Ctx) -> bool {
+    |             ^^^ help: if this is intentional, prefix it with an underscore: `_ctx`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `info_main` is never used
+   --> targets/stb_image/core/src/lib.rs:145:4
+    |
+145 | fn info_main(ctx: &mut Ctx) -> bool {
+    |    ^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: struct `BmpData` is never constructed
+  --> targets/stb_image/core/src/info.rs:10:19
+   |
+10 | pub(crate) struct BmpData {
+   |                   ^^^^^^^
+
+warning: function `bmp_set_mask_defaults` is never used
+  --> targets/stb_image/core/src/info.rs:23:15
+   |
+23 | pub(crate) fn bmp_set_mask_defaults(info: &mut BmpData, compress: i32) -> bool {
+   |               ^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `bmp_parse_header` is never used
+  --> targets/stb_image/core/src/info.rs:52:15
+   |
+52 | pub(crate) fn bmp_parse_header(ctx: &mut Ctx, info: &mut BmpData) -> Res<()> {
+   |               ^^^^^^^^^^^^^^^^
+
+warning: function `bmp_info` is never used
+   --> targets/stb_image/core/src/info.rs:152:15
+    |
+152 | pub(crate) fn bmp_info(ctx: &mut Ctx) -> bool {
+    |               ^^^^^^^^
+
+warning: function `tga_get_comp` is never used
+   --> targets/stb_image/core/src/info.rs:176:15
+    |
+176 | pub(crate) fn tga_get_comp(bits_per_pixel: i32, is_grey: bool) -> (i32, bool) {
+    |               ^^^^^^^^^^^^
+
+warning: function `tga_info` is never used
+   --> targets/stb_image/core/src/info.rs:194:15
+    |
+194 | pub(crate) fn tga_info(ctx: &mut Ctx) -> bool {
+    |               ^^^^^^^^
+
+warning: function `psd_info` is never used
+   --> targets/stb_image/core/src/info.rs:264:15
+    |
+264 | pub(crate) fn psd_info(ctx: &mut Ctx) -> bool {
+    |               ^^^^^^^^
+
+warning: function `pic_info` is never used
+   --> targets/stb_image/core/src/info.rs:324:15
+    |
+324 | pub(crate) fn pic_info(ctx: &mut Ctx) -> bool {
+    |               ^^^^^^^^
+
+warning: function `gif_header_info` is never used
+   --> targets/stb_image/core/src/info.rs:375:15
+    |
+375 | pub(crate) fn gif_header_info(ctx: &mut Ctx) -> Res<(i32, i32)> {
+    |               ^^^^^^^^^^^^^^^
+
+warning: function `gif_info` is never used
+   --> targets/stb_image/core/src/info.rs:403:15
+    |
+403 | pub(crate) fn gif_info(ctx: &mut Ctx) -> bool {
+    |               ^^^^^^^^
+
+warning: constant `HDR_BUFLEN` is never used
+   --> targets/stb_image/core/src/info.rs:419:7
+    |
+419 | const HDR_BUFLEN: usize = 1024;
+    |       ^^^^^^^^^^
+
+warning: function `hdr_gettoken` is never used
+   --> targets/stb_image/core/src/info.rs:422:15
+    |
+422 | pub(crate) fn hdr_gettoken(ctx: &mut Ctx) -> Vec<u8> {
+    |               ^^^^^^^^^^^^
+
+warning: function `strtol10` is never used
+   --> targets/stb_image/core/src/info.rs:442:15
+    |
+442 | pub(crate) fn strtol10(s: &[u8]) -> (i64, usize) {
+    |               ^^^^^^^^
+
+warning: function `hdr_info` is never used
+   --> targets/stb_image/core/src/info.rs:466:15
+    |
+466 | pub(crate) fn hdr_info(ctx: &mut Ctx) -> bool {
+    |               ^^^^^^^^
+
+warning: function `jpeg_info` is never used
+    --> targets/stb_image/core/src/jpeg.rs:1586:15
+     |
+1586 | pub(crate) fn jpeg_info(ctx: &mut Ctx) -> bool {
+     |               ^^^^^^^^^
+
+warning: function `png_info` is never used
+   --> targets/stb_image/core/src/png.rs:809:15
+    |
+809 | pub(crate) fn png_info(ctx: &mut Ctx) -> bool {
+    |               ^^^^^^^^
+
+warning: `stb_image-core` (lib) generated 18 warnings (run `cargo fix --lib -p stb_image-core` to apply 1 suggestion)
+       Fresh adler2 v2.0.1
+       Fresh c2r-diff v0.1.0 (/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/c2r-diff)
+       Fresh miniz_oxide v0.8.9
+       Fresh stb_image-core v0.1.0 (/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/targets/stb_image/core)
+warning: `stb_image-core` (lib test) generated 18 warnings (18 duplicates)
+       Fresh stb_image-harness v0.1.0 (/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/targets/stb_image/harness)
+    Finished `fastcheck` profile [optimized + debuginfo] target(s) in 0.00s
+     Running `/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps/stb_image_core-81619112cd17da4f`
+
+running 1 test
+test png::tests::paeth_exhaustive ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running `/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps/sbh-ed2f591cbb0e69d6`
+
+running 2 tests
+test run::a12_tests::failed_load_and_no_loader_are_not_skipped ... ok
+test run::a12_tests::successful_untranslated_loader_is_a_counted_skip ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running `/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps/sbdiff-5fcd731cd163b077`
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running `/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-uhMPFu.tmp/target/fastcheck/deps/diff_smoke-0160bb9b9c6c28cd`
+
+running 14 tests
+test hdr_ldr_conversion_matches_c ... FAILED
+test convert_format_matches_c ... FAILED
+test ctx_primitives_match_c ... FAILED
+test boundary_dimensions_match_c ... FAILED
+test size_helpers_match_c ... FAILED
+test jpeg_prefixes_match_c ... FAILED
+test all_family_headers_match_c ... FAILED
+test zlib_block_alignment_and_exact_fit_match_c ... FAILED
+test corpus_matches_c ... FAILED
+test zlib_streams_match_c ... FAILED
+test header_fixed_vectors_match_c ... FAILED
+test generated_and_mutated_jpegs_match_scalar_c ... FAILED
+test generated_and_mutated_pngs_match_c ... FAILED
+test truncations_match_c ... FAILED
+
+failures:
+
+---- hdr_ldr_conversion_matches_c stdout ----
+
+thread 'hdr_ldr_conversion_matches_c' (2467582) panicked at targets/stb_image/harness/tests/diff_smoke.rs:36:5:
+hdr: only 0 comparisons
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- convert_format_matches_c stdout ----
+
+thread 'convert_format_matches_c' (2467577) panicked at targets/stb_image/harness/tests/diff_smoke.rs:36:5:
+convert: only 0 comparisons
+
+---- ctx_primitives_match_c stdout ----
+
+thread 'ctx_primitives_match_c' (2467579) panicked at targets/stb_image/harness/tests/diff_smoke.rs:36:5:
+ctx: only 216 comparisons
+
+---- boundary_dimensions_match_c stdout ----
+
+thread 'boundary_dimensions_match_c' (2467576) panicked at targets/stb_image/harness/tests/diff_smoke.rs:30:5:
+assertion `left == right` failed: dims: divergences: ["png | op=info req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=78 | file=div_png_f901df52d5998b5d_1.bin | x c=16 rust=-12345; y c=16777215 rust=-12345; comp c=4 rust=-12345; ret c=1 rust=0; failure_reason c=Some(\"no SOI\") rust=None"]
+  left: 1
+ right: 0
+
+---- size_helpers_match_c stdout ----
+
+thread 'size_helpers_match_c' (2467585) panicked at targets/stb_image/harness/tests/diff_smoke.rs:36:5:
+helpers: only 0 comparisons
+
+---- jpeg_prefixes_match_c stdout ----
+
+thread 'jpeg_prefixes_match_c' (2467584) panicked at targets/stb_image/harness/tests/diff_smoke.rs:36:5:
+jpegprefix: only 0 comparisons
+
+---- all_family_headers_match_c stdout ----
+
+thread 'all_family_headers_match_c' (2467575) panicked at targets/stb_image/harness/tests/diff_smoke.rs:30:5:
+assertion `left == right` failed: headers: divergences: ["unknown | op=info req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=52 | file=div_unknown_7ca129a08c69e939_1.bin | failure_reason c=Some(\"unknown image type\") rust=None", "unknown | op=info req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=18 | file=div_unknown_97e0eafba07639e9_1.bin | failure_reason c=Some(\"unknown image type\") rust=None"]
+  left: 2
+ right: 0
+
+---- zlib_block_alignment_and_exact_fit_match_c stdout ----
+
+thread 'zlib_block_alignment_and_exact_fit_match_c' (2467690) panicked at targets/stb_image/harness/tests/diff_smoke.rs:36:5:
+zlib2: only 0 comparisons
+
+---- corpus_matches_c stdout ----
+
+thread 'corpus_matches_c' (2467578) panicked at targets/stb_image/harness/tests/diff_smoke.rs:36:5:
+corpus: only 0 comparisons
+
+---- zlib_streams_match_c stdout ----
+
+thread 'zlib_streams_match_c' (2467724) panicked at targets/stb_image/harness/tests/diff_smoke.rs:36:5:
+zlib: only 0 comparisons
+
+---- header_fixed_vectors_match_c stdout ----
+
+thread 'header_fixed_vectors_match_c' (2467583) panicked at targets/stb_image/harness/tests/diff_smoke.rs:36:5:
+header_fixed: only 0 comparisons
+
+---- generated_and_mutated_jpegs_match_scalar_c stdout ----
+
+thread 'generated_and_mutated_jpegs_match_scalar_c' (2467580) panicked at targets/stb_image/harness/tests/diff_smoke.rs:36:5:
+genjpeg: only 2 comparisons
+
+---- generated_and_mutated_pngs_match_c stdout ----
+
+thread 'generated_and_mutated_pngs_match_c' (2467581) panicked at targets/stb_image/harness/tests/diff_smoke.rs:36:5:
+gen: only 0 comparisons
+
+---- truncations_match_c stdout ----
+
+thread 'truncations_match_c' (2467586) panicked at targets/stb_image/harness/tests/diff_smoke.rs:36:5:
+trunc: only 0 comparisons
+
+
+failures:
+    all_family_headers_match_c
+    boundary_dimensions_match_c
+    convert_format_matches_c
+    corpus_matches_c
+    ctx_primitives_match_c
+    generated_and_mutated_jpegs_match_scalar_c
+    generated_and_mutated_pngs_match_c
+    hdr_ldr_conversion_matches_c
+    header_fixed_vectors_match_c
+    jpeg_prefixes_match_c
+    size_helpers_match_c
+    truncations_match_c
+    zlib_block_alignment_and_exact_fit_match_c
+    zlib_streams_match_c
+
+test result: FAILED. 0 passed; 14 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.40s
+
+error: test failed, to rerun pass `-p stb_image-harness --test diff_smoke`
+
+*** result: Failure(101)

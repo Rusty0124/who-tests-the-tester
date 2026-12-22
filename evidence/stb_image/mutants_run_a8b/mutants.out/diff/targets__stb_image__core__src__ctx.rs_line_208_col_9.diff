@@ -1,0 +1,32 @@
+--- targets/stb_image/core/src/ctx.rs
++++ replace Ctx<'a>::get8 -> u8 with 0
+@@ -200,28 +200,17 @@
+     pub fn rewind(&mut self) {
+         self.pos = 0;
+         self.end = self.orig_end;
+     }
+ 
+     /// `stbi__get8`
+     #[inline]
+     pub fn get8(&mut self) -> u8 {
+-        if self.pos < self.end {
+-            let b = self.byte(self.pos);
+-            self.pos += 1;
+-            return b;
+-        }
+-        if self.read_from_callbacks {
+-            self.refill_buffer();
+-            let b = self.byte(self.pos);
+-            self.pos += 1;
+-            return b;
+-        }
+-        0
++        0 /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     /// `stbi__at_eof`
+     pub fn at_eof(&mut self) -> bool {
+         if let Some(s) = self.src.as_mut() {
+             if !s.eof() {
+                 return false;
+             }

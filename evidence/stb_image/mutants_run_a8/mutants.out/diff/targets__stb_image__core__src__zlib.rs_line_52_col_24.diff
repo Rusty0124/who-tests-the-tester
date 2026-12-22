@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/zlib.rs
++++ replace << with >> in ZHuffman::build
+@@ -44,17 +44,17 @@
+         let mut next_code = [0i32; 16];
+         let mut sizes = [0i32; 17];
+         self.fast = [0; 1 << ZFAST_BITS];
+         for &s in &sizelist[..num] {
+             sizes[s as usize] += 1;
+         }
+         sizes[0] = 0;
+         for (i, &sz) in sizes.iter().enumerate().take(16).skip(1) {
+-            if sz > (1 << i) {
++            if sz > (1 >> /* ~ changed by cargo-mutants ~ */ i) {
+                 return zerr("bad sizes");
+             }
+         }
+         let mut code: i32 = 0;
+         let mut k: i32 = 0;
+         for i in 1..16 {
+             next_code[i] = code;
+             self.firstcode[i] = code as u16;

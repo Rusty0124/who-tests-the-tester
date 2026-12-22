@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/zlib.rs
++++ replace += with -= in Zbuf<'a>::parse_huffman_block
+@@ -308,17 +308,17 @@
+                     len += self.bits.zreceive(ZLENGTH_EXTRA[z as usize]) as i32;
+                 }
+                 z = self.bits.decode(&self.z_distance);
+                 if !(0..30).contains(&z) {
+                     return zerr("bad huffman code"); // distance codes 30 and 31 must not appear
+                 }
+                 let mut dist = ZDIST_BASE[z as usize];
+                 if ZDIST_EXTRA[z as usize] != 0 {
+-                    dist += self.bits.zreceive(ZDIST_EXTRA[z as usize]) as i32;
++                    dist -= /* ~ changed by cargo-mutants ~ */ self.bits.zreceive(ZDIST_EXTRA[z as usize]) as i32;
+                 }
+                 let (len, dist) = (len as usize, dist as usize);
+                 if self.out.len() < dist {
+                     return zerr("bad dist");
+                 }
+                 if len > self.limit - self.out.len() {
+                     self.zexpand(len)?;
+                 }

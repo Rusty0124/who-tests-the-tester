@@ -1,0 +1,31 @@
+--- targets/stb_image/core/src/convert.rs
++++ replace mul2shorts_valid -> bool with true
+@@ -47,27 +47,17 @@
+         return a >= i32::MIN - b;
+     }
+     a <= i32::MAX - b
+ }
+ 
+ /// `stbi__mul2shorts_valid`
+ #[allow(dead_code)]
+ pub(crate) fn mul2shorts_valid(a: i32, b: i32) -> bool {
+-    let (smax, smin) = (i16::MAX as i32, i16::MIN as i32);
+-    if b == 0 || b == -1 {
+-        return true;
+-    }
+-    if (a >= 0) == (b >= 0) {
+-        return a <= smax / b;
+-    }
+-    if b < 0 {
+-        return a <= smin / b;
+-    }
+-    a >= smin / b
++    true /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ /// A `malloc(bytes)` that can fail without aborting: an empty vector with that capacity (nothing is touched,
+ /// like an untouched malloc block). `None` = allocation failure.
+ pub(crate) fn try_vec<T>(elems: usize) -> Option<Vec<T>> {
+     let mut v = Vec::new();
+     v.try_reserve_exact(elems).ok()?;
+     Some(v)

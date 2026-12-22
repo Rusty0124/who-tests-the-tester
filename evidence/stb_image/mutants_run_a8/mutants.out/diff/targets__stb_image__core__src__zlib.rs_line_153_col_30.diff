@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/zlib.rs
++++ replace |= with &= in Bits<'_>::fill_bits
+@@ -145,17 +145,17 @@
+     }
+ 
+     fn fill_bits(&mut self) {
+         loop {
+             if self.code_buffer >= 1u32.wrapping_shl(self.num_bits as u32) {
+                 self.pos = self.input.len(); // treat this as EOF so we fail
+                 return;
+             }
+-            self.code_buffer |= (self.zget8() as u32).wrapping_shl(self.num_bits as u32);
++            self.code_buffer &= /* ~ changed by cargo-mutants ~ */ (self.zget8() as u32).wrapping_shl(self.num_bits as u32);
+             self.num_bits += 8;
+             if self.num_bits > 24 {
+                 break;
+             }
+         }
+     }
+ 
+     #[inline]

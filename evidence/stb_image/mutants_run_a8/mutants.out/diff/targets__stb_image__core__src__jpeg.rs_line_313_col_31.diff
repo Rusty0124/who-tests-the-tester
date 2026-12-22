@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace >= with < in Jpeg::process_marker
+@@ -305,17 +305,17 @@
+             if l < 2 {
+                 return if m == 0xFE {
+                     ctx.fail("bad COM len")
+                 } else {
+                     ctx.fail("bad APP len")
+                 };
+             }
+             l -= 2;
+-            if m == 0xE0 && l >= 5 {
++            if m == 0xE0 && l < /* ~ changed by cargo-mutants ~ */ 5 {
+                 // JFIF APP0 segment
+                 const TAG: [u8; 5] = *b"JFIF\0";
+                 let mut ok = true;
+                 for &t in &TAG {
+                     if ctx.get8() != t {
+                         ok = false;
+                     }
+                 }

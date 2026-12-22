@@ -1,0 +1,54 @@
+
+*** targets/stb_image/core/src/jpeg.rs:547:43: replace - with + in Jpeg::huff_decode
+
+*** mutation diff:
+--- targets/stb_image/core/src/jpeg.rs
++++ replace - with + in Jpeg::huff_decode
+@@ -539,17 +539,17 @@
+     /// `stbi__jpeg_huff_decode`. (The C `STBI_ASSERT` that re-derives the code from the symbol id is not
+     /// reproduced: it only fires on inconsistent tables, and the Rust returns the same value the C does when
+     /// built without assertions.)
+     fn huff_decode(&mut self, ctx: &mut Ctx, ac: bool, idx: usize) -> i32 {
+         if self.code_bits < 16 {
+             self.grow_buffer(ctx);
+         }
+         // look at the top FAST_BITS and determine what symbol ID it is, if the code is <= FAST_BITS
+-        let c = ((self.code_buffer >> (32 - FAST_BITS)) & ((1 << FAST_BITS) - 1)) as usize;
++        let c = ((self.code_buffer >> (32 + /* ~ changed by cargo-mutants ~ */ FAST_BITS)) & ((1 << FAST_BITS) - 1)) as usize;
+         let h = self.table(ac, idx);
+         let k = h.fast[c] as usize;
+         if k < 255 {
+             let sz = h.size[k] as i32;
+             let v = h.values[k] as i32;
+             if sz > self.code_bits {
+                 return -1;
+             }
+
+
+*** /home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/cargo test --no-run --profile=fastcheck --verbose --package=stb_image-core@0.1.0 --package=stb_image-harness@0.1.0
+       Dirty stb_image-core v0.1.0 (/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-zYIHZI.tmp/targets/stb_image/core): the file `targets/stb_image/core/src/jpeg.rs` has changed (1792338944.061706187s, 4s after last build at 1792338940.336725499s)
+   Compiling stb_image-core v0.1.0 (/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-zYIHZI.tmp/targets/stb_image/core)
+       Fresh adler2 v2.0.1
+       Fresh c2r-diff v0.1.0 (/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-zYIHZI.tmp/c2r-diff)
+       Fresh miniz_oxide v0.8.9
+     Running `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=9900769cc9272eb7 -C extra-filename=-81619112cd17da4f --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-zYIHZI.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-zYIHZI.tmp/target/fastcheck/deps`
+     Running `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=eb76571cfc81cac2 -C extra-filename=-1cd49660f99cb15f --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-zYIHZI.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-zYIHZI.tmp/target/fastcheck/deps`
+error: this arithmetic operation will overflow
+   --> targets/stb_image/core/src/jpeg.rs:547:18
+    |
+547 |         let c = ((self.code_buffer >> (32 + /* ~ changed by cargo-mutants ~ */ FAST_BITS)) & ((1 << FAST_BITS) - 1)) as usize;
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ attempt to shift right by `41_usize`, which would overflow
+    |
+    = note: `#[deny(arithmetic_overflow)]` on by default
+
+error: could not compile `stb_image-core` (lib test) due to 1 previous error
+
+Caused by:
+  process didn't exit successfully: `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=9900769cc9272eb7 -C extra-filename=-81619112cd17da4f --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-zYIHZI.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-zYIHZI.tmp/target/fastcheck/deps` (exit status: 1)
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `stb_image-core` (lib) due to 1 previous error
+
+Caused by:
+  process didn't exit successfully: `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=eb76571cfc81cac2 -C extra-filename=-1cd49660f99cb15f --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-zYIHZI.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-zYIHZI.tmp/target/fastcheck/deps` (exit status: 1)
+
+*** result: Failure(101)

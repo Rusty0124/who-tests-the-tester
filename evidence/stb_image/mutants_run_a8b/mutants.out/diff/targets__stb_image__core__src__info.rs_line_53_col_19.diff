@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/info.rs
++++ replace != with == in bmp_parse_header
+@@ -45,17 +45,17 @@
+         }
+         return true;
+     }
+     false // error
+ }
+ 
+ /// `stbi__bmp_parse_header`
+ pub(crate) fn bmp_parse_header(ctx: &mut Ctx, info: &mut BmpData) -> Res<()> {
+-    if ctx.get8() != b'B' || ctx.get8() != b'M' {
++    if ctx.get8() == /* ~ changed by cargo-mutants ~ */ b'B' || ctx.get8() != b'M' {
+         return ctx.fail("not BMP");
+     }
+     ctx.get32le(); // discard filesize
+     ctx.get16le(); // discard reserved
+     ctx.get16le(); // discard reserved
+     info.offset = ctx.get32le() as i32;
+     let hsz = ctx.get32le() as i32;
+     info.hsz = hsz;

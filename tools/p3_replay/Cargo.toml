@@ -1,0 +1,11 @@
+[package]
+name = "p3_replay"
+version = "0.0.0"
+publish = false
+edition = "2021"
+
+[dependencies]
+stb_image-harness = { path = "../../targets/stb_image/harness" }
+stb_image-core = { path = "../../targets/stb_image/core" }
+
+[workspace]

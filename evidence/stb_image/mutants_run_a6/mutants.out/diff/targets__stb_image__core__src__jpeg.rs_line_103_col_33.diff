@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace && with || in Huffman::build_fast_ac
+@@ -95,17 +95,17 @@
+         for (i, fa) in fast_ac.iter_mut().enumerate() {
+             let fast = self.fast[i];
+             *fa = 0;
+             if fast < 255 {
+                 let rs = self.values[fast as usize] as i32;
+                 let run = (rs >> 4) & 15;
+                 let magbits = rs & 15;
+                 let len = self.size[fast as usize] as i32;
+-                if magbits != 0 && len + magbits <= FAST_BITS as i32 {
++                if magbits != 0 || /* ~ changed by cargo-mutants ~ */ len + magbits <= FAST_BITS as i32 {
+                     // magnitude code followed by receive_extend code
+                     let mut k = (((i as i32) << len) & ((1 << FAST_BITS) - 1))
+                         >> (FAST_BITS as i32 - magbits);
+                     let m = 1 << (magbits - 1);
+                     if k < m {
+                         k = k.wrapping_add(((!0u32) << magbits).wrapping_add(1) as i32);
+                     }
+                     // if the result is small enough, we can fit it in fast_ac table

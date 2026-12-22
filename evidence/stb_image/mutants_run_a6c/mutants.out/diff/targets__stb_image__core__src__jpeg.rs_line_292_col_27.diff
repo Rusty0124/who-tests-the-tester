@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace != with == in Jpeg::process_marker
+@@ -284,17 +284,17 @@
+                         &mut self.huff_dc[th]
+                     } else {
+                         &mut self.huff_ac[th]
+                     };
+                     h.build(ctx, &sizes)?;
+                     for i in 0..n as usize {
+                         h.values[i] = ctx.get8();
+                     }
+-                    if tc != 0 {
++                    if tc == /* ~ changed by cargo-mutants ~ */ 0 {
+                         let h = self.huff_ac[th];
+                         h.build_fast_ac(&mut self.fast_ac[th]);
+                     }
+                     l -= n;
+                 }
+                 return if l == 0 { Ok(()) } else { Err(Failed) };
+             }
+             _ => {}

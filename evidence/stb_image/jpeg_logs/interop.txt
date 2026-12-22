@@ -1,0 +1,12 @@
+cargo build --profile fastcheck -p stb_image-core -p stb_image-shim -p stb_image-harness -q
+targets/stb_image/build_worker.sh shim target/fastcheck/libstb_image_shim.a build/stb_image/workers
+targets/stb_image/interop/interop.sh target/fastcheck/libstb_image_shim.a evidence/stb_image
+nm: C build has 81 stbi__ decoder symbols; shim build has 0 stbi__ symbols, 170 stb_image_core symbols, exports stbi_load_from_memory=1
+nm-check: PASS
+interop: files=700 byte-identical=279 different=0 unsupported(not translated)=421 translated_families=png 
+  family bmp: 3 files, 0 identical
+  family unknown: 6 files, 0 identical
+  family pnm: 8 files, 0 identical
+  family png: 279 files, 279 identical
+  family jpeg: 404 files, 0 identical
+RESULT: PASS

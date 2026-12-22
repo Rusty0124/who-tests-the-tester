@@ -1,0 +1,4 @@
+== convert (Core) 0.0s
+family        cases   compared unsupported DIVERG  c_crash uninit_dep  PANIC
+internal        312        312           0      0        0       0/19      0
+total 0.0s  OK: zero divergences, zero Rust panics

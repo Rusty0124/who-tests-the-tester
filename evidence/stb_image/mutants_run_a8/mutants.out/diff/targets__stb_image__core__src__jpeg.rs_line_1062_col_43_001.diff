@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace > with < in Jpeg::process_scan_header
+@@ -1054,17 +1054,17 @@
+             }
+         }
+     }
+ 
+     /// `stbi__process_scan_header`
+     fn process_scan_header(&mut self, ctx: &mut Ctx) -> Res<()> {
+         let ls = ctx.get16be();
+         self.scan_n = ctx.get8() as i32;
+-        if self.scan_n < 1 || self.scan_n > 4 || self.scan_n > ctx.img_n {
++        if self.scan_n < 1 || self.scan_n < /* ~ changed by cargo-mutants ~ */ 4 || self.scan_n > ctx.img_n {
+             return ctx.fail("bad SOS component count");
+         }
+         if ls != 6 + 2 * self.scan_n {
+             return ctx.fail("bad SOS len");
+         }
+         for i in 0..self.scan_n as usize {
+             let id = ctx.get8() as i32;
+             let q = ctx.get8() as i32;

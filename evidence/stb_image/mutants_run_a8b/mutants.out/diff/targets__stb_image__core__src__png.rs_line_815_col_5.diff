@@ -1,0 +1,28 @@
+--- targets/stb_image/core/src/png.rs
++++ replace png_is16 -> bool with true
+@@ -807,24 +807,17 @@
+ 
+ /// `stbi__png_info`
+ pub(crate) fn png_info(ctx: &mut Ctx) -> bool {
+     png_info_raw(ctx, true).is_some()
+ }
+ 
+ /// `stbi__png_is16`
+ pub(crate) fn png_is16(ctx: &mut Ctx) -> bool {
+-    let Some(p) = png_info_raw(ctx, false) else {
+-        return false;
+-    };
+-    if p.depth != 16 {
+-        ctx.rewind();
+-        return false;
+-    }
+-    true
++    true /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ #[cfg(test)]
+ mod tests {
+     use super::paeth;
+ 
+     fn ref_paeth(a: i32, b: i32, c: i32) -> i32 {
+         let p = a + b - c;

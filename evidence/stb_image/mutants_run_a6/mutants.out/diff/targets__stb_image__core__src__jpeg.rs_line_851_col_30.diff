@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace != with == in Jpeg::decode_block_prog_ac
+@@ -843,17 +843,17 @@
+                             self.eob_run = (1 << r) - 1;
+                             if r != 0 {
+                                 self.eob_run += self.get_bits(ctx, r as usize);
+                             }
+                             r = 64; // force end of block
+                         }
+                         // r=15 s=0 should write 16 0s, so we just do a run of 15 0s and then write s (which is 0)
+                     } else {
+-                        if s != 1 {
++                        if s == /* ~ changed by cargo-mutants ~ */ 1 {
+                             return ctx.fail("bad huffman code");
+                         }
+                         // sign bit
+                         s = if self.get_bit(ctx) {
+                             bit as i32
+                         } else {
+                             -(bit as i32)
+                         };

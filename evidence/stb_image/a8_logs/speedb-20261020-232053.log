@@ -1,0 +1,3 @@
+== a8 speedb 20261020-232053 ==
+head: 5dc43c2 jpeg_bench: take the executable from cargo JSON; speedb uses a new folder
+STOP: tracked files are not clean

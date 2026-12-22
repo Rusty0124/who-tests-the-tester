@@ -1,0 +1,35 @@
+--- targets/stb_image/core/src/ctx.rs
++++ replace Ctx<'a>::refill_buffer with ()
+@@ -174,31 +174,17 @@
+             self.buf[i]
+         } else {
+             self.mem[i]
+         }
+     }
+ 
+     /// `stbi__refill_buffer`
+     fn refill_buffer(&mut self) {
+-        let n = match self.src.as_mut() {
+-            Some(s) => s.read(&mut self.buf[..BUFLEN]).min(BUFLEN),
+-            None => 0,
+-        };
+-        self.callback_already_read = self.callback_already_read.wrapping_add(self.pos as i32);
+-        if n == 0 {
+-            // at end of file, behave like a memory buffer holding a single 0 byte
+-            self.read_from_callbacks = false;
+-            self.pos = 0;
+-            self.end = 1;
+-            self.buf[0] = 0;
+-        } else {
+-            self.pos = 0;
+-            self.end = n;
+-        }
++        () /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     /// `stbi__rewind`
+     pub fn rewind(&mut self) {
+         self.pos = 0;
+         self.end = self.orig_end;
+     }
+ 

@@ -1,0 +1,37 @@
+--- targets/stb_image/core/src/ctx.rs
++++ replace Ctx<'a>::from_memory -> Ctx<'a> with Default::default()
+@@ -101,33 +101,17 @@
+     pos: usize,
+     end: usize,
+     orig_end: usize,
+ }
+ 
+ impl<'a> Ctx<'a> {
+     /// `stbi__start_mem`
+     pub fn from_memory(data: &'a [u8], cfg: Config) -> Ctx<'a> {
+-        Ctx {
+-            img_x: 0,
+-            img_y: 0,
+-            img_n: 0,
+-            img_out_n: 0,
+-            cfg,
+-            reason: None,
+-            out: OutParams::default(),
+-            mem: data,
+-            src: None,
+-            buf: [0; BUFLEN],
+-            read_from_callbacks: false,
+-            callback_already_read: 0,
+-            pos: 0,
+-            end: data.len(),
+-            orig_end: data.len(),
+-        }
++        Default::default() /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     /// `stbi__start_callbacks` (performs the first buffer refill, like C).
+     pub fn from_callbacks(src: &'a mut dyn ByteSource, cfg: Config) -> Ctx<'a> {
+         let mut c = Ctx {
+             img_x: 0,
+             img_y: 0,
+             img_n: 0,

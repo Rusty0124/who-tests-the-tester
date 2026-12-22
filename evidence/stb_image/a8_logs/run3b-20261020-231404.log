@@ -1,0 +1,13 @@
+== a8 run3b 20261020-231404 ==
+head: a0cf41a Fix family-count share gate; run2b/run3b use a13b; record A13.4
+jpeg       cases=1010177 min=1000000 OK
+family minimum: PASS
+note: --ignore-cases: cases/compared may grow; unsupported/cases share must stay within 0.5 pp; divergences exact
+family     metric                 baseline          run      delta
+?          unsupported/cases         0.00%        0.00%     +0.00pp
+jpeg       unsupported/cases         0.00%        0.00%     +0.00pp
+jpeg       divergences                   1            0         -1
+unknown    unsupported/cases        69.72%       69.74%     +0.02pp
+TOTAL      divergences                   1            0         -1
+PASS: per-family shape matches the baseline (declared moves only)
+run3b: PASS (evidence/stb_image/a8_logs/run3b.9e4cd11dc74f.pass)

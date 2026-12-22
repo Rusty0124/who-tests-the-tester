@@ -1,0 +1,147 @@
+
+*** targets/stb_image/core/src/jpeg.rs:934:9: replace Jpeg::parse_entropy_coded_data -> Res<()> with Res::new()
+
+*** mutation diff:
+--- targets/stb_image/core/src/jpeg.rs
++++ replace Jpeg::parse_entropy_coded_data -> Res<()> with Res::new()
+@@ -926,106 +926,17 @@
+             self.decode_block_prog_ac(ctx, &mut blk, n)
+         };
+         self.img_comp[n].coeff[off..off + 64].copy_from_slice(&blk);
+         r
+     }
+ 
+     /// `stbi__parse_entropy_coded_data`
+     fn parse_entropy_coded_data(&mut self, ctx: &mut Ctx) -> Res<()> {
+-        self.reset();
+-        if !self.progressive {
+-            let mut data = [0i16; 64];
+-            if self.scan_n == 1 {
+-                let n = self.order[0];
+-                // non-interleaved data: one block at a time, in trivial scanline order
+-                let w = (self.img_comp[n].x + 7) >> 3;
+-                let h = (self.img_comp[n].y + 7) >> 3;
+-                for j in 0..h {
+-                    for i in 0..w {
+-                        self.decode_block(ctx, &mut data, n)?;
+-                        let w2 = self.img_comp[n].w2;
+-                        idct_block(
+-                            &mut self.img_comp[n].data,
+-                            (w2 * j * 8 + i * 8) as usize,
+-                            w2 as usize,
+-                            &data,
+-                        );
+-                        // every data block is an MCU, so countdown the restart interval
+-                        if self.restart_stop(ctx) {
+-                            return Ok(());
+-                        }
+-                    }
+-                }
+-            } else {
+-                // interleaved
+-                for j in 0..self.img_mcu_y {
+-                    for i in 0..self.img_mcu_x {
+-                        // scan an interleaved mcu... process scan_n components in order
+-                        for k in 0..self.scan_n as usize {
+-                            let n = self.order[k];
+-                            for y in 0..self.img_comp[n].v {
+-                                for x in 0..self.img_comp[n].h {
+-                                    let x2 = (i * self.img_comp[n].h + x) * 8;
+-                                    let y2 = (j * self.img_comp[n].v + y) * 8;
+-                                    self.decode_block(ctx, &mut data, n)?;
+-                                    let w2 = self.img_comp[n].w2;
+-                                    idct_block(
+-                                        &mut self.img_comp[n].data,
+-                                        (w2 * y2 + x2) as usize,
+-                                        w2 as usize,
+-                                        &data,
+-                                    );
+-                                }
+-                            }
+-                        }
+-                        // after all interleaved components, that's an interleaved MCU
+-                        if self.restart_stop(ctx) {
+-                            return Ok(());
+-                        }
+-                    }
+-                }
+-            }
+-            Ok(())
+-        } else if self.scan_n == 1 {
+-            let n = self.order[0];
+-            let w = (self.img_comp[n].x + 7) >> 3;
+-            let h = (self.img_comp[n].y + 7) >> 3;
+-            for j in 0..h {
+-                for i in 0..w {
+-                    let off = 64 * (i + j * self.img_comp[n].coeff_w) as usize;
+-                    self.prog_block(ctx, n, off, false)?;
+-                    if self.restart_stop(ctx) {
+-                        return Ok(());
+-                    }
+-                }
+-            }
+-            Ok(())
+-        } else {
+-            // interleaved (DC scans only)
+-            for j in 0..self.img_mcu_y {
+-                for i in 0..self.img_mcu_x {
+-                    for k in 0..self.scan_n as usize {
+-                        let n = self.order[k];
+-                        for y in 0..self.img_comp[n].v {
+-                            for x in 0..self.img_comp[n].h {
+-                                let x2 = i * self.img_comp[n].h + x;
+-                                let y2 = j * self.img_comp[n].v + y;
+-                                let off = 64 * (x2 + y2 * self.img_comp[n].coeff_w) as usize;
+-                                self.prog_block(ctx, n, off, true)?;
+-                            }
+-                        }
+-                    }
+-                    if self.restart_stop(ctx) {
+-                        return Ok(());
+-                    }
+-                }
+-            }
+-            Ok(())
+-        }
++        Res::new() /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     /// `stbi__jpeg_finish`: dequantize and IDCT the progressive coefficients
+     fn finish(&mut self, ctx: &Ctx) {
+         if !self.progressive {
+             return;
+         }
+         for n in 0..ctx.img_n as usize {
+
+
+*** /home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo test --no-run --profile=fastcheck --verbose --package=stb_image-core@0.1.0 --package=stb_image-harness@0.1.0
+       Fresh adler2 v2.0.1
+       Dirty stb_image-core v0.1.0 (/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/targets/stb_image/core): the file `targets/stb_image/core/src/jpeg.rs` has changed (1791872915.424433792s, 3s after last build at 1791872912.185043922s)
+   Compiling stb_image-core v0.1.0 (/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/targets/stb_image/core)
+     Running `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=40718dad436ea477 -C extra-filename=-92fcb1fe14b63d93 --out-dir /tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/deps -C incremental=/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/incremental -L dependency=/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/deps`
+       Fresh miniz_oxide v0.8.9
+     Running `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=c424a3b506bb6194 -C extra-filename=-d27704e5d823bb86 --out-dir /tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/deps -C incremental=/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/incremental -L dependency=/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/deps`
+error[E0599]: no variant, associated function, or constant named `new` found for enum `Result<T, E>` in the current scope
+   --> targets/stb_image/core/src/jpeg.rs:934:14
+    |
+934 |         Res::new() /* ~ changed by cargo-mutants ~ */
+    |              ^^^ variant, associated function, or constant not found in `Result<_, Failed>`
+    |
+help: there is a method `ne` with a similar name, but with different arguments
+   --> /home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:275:5
+    |
+275 |     fn ne(&self, other: &Rhs) -> bool {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `stb_image-core` (lib test) due to 1 previous error
+
+Caused by:
+  process didn't exit successfully: `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=c424a3b506bb6194 -C extra-filename=-d27704e5d823bb86 --out-dir /tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/deps -C incremental=/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/incremental -L dependency=/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/deps` (exit status: 1)
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `stb_image-core` (lib) due to 1 previous error
+
+Caused by:
+  process didn't exit successfully: `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=40718dad436ea477 -C extra-filename=-92fcb1fe14b63d93 --out-dir /tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/deps -C incremental=/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/incremental -L dependency=/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/deps` (exit status: 1)
+
+*** result: Failure(101)

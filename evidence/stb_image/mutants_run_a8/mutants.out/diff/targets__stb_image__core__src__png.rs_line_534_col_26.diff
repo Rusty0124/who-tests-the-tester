@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/png.rs
++++ replace == with != in parse_png_file
+@@ -526,17 +526,17 @@
+                 }
+                 color = ctx.get8() as i32;
+                 if color > 6 {
+                     return ctx.fail("bad ctype");
+                 }
+                 if color == 3 && z.depth == 16 {
+                     return ctx.fail("bad ctype");
+                 }
+-                if color == 3 {
++                if color != /* ~ changed by cargo-mutants ~ */ 3 {
+                     pal_img_n = 3;
+                 } else if color & 1 != 0 {
+                     return ctx.fail("bad ctype");
+                 }
+                 let comp = ctx.get8();
+                 if comp != 0 {
+                     return ctx.fail("bad comp method");
+                 }

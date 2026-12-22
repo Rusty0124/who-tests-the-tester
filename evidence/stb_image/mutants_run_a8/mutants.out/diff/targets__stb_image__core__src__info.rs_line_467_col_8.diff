@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/info.rs
++++ delete ! in hdr_info
+@@ -459,17 +459,17 @@
+         return (0, 0); // no conversion: endptr = start of string
+     }
+     let v = if neg { -v } else { v };
+     (v.clamp(i64::MIN as i128, i64::MAX as i128) as i64, i)
+ }
+ 
+ /// `stbi__hdr_info`
+ pub(crate) fn hdr_info(ctx: &mut Ctx) -> bool {
+-    if !crate::formats::hdr_test(ctx) {
++    if  /* ~ changed by cargo-mutants ~ */crate::formats::hdr_test(ctx) {
+         ctx.rewind();
+         return false;
+     }
+     let mut valid = false;
+     loop {
+         let token = hdr_gettoken(ctx);
+         if token.is_empty() {
+             break;

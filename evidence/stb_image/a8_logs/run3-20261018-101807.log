@@ -1,0 +1,11 @@
+== a8 run3 20261018-101807 ==
+head: e097f60 Run-3 STOP fix (docs and tools only): declare --allow jpeg:compared=-1 as the arithmetic consequence of the TGA move, added after the run-3 STOP with the a12 evidence kept unchanged; run3 writes jpeg_gen1m_a12b.jsonl and check reads it; no runs executed
+family     field          baseline        run    delta
+jpeg       compared         990291     990290       -1
+jpeg       unsupported          30         31       +1
+jpeg       divergences           1          0       -1
+TOTAL      compared         993221     993220       -1
+TOTAL      unsupported        6775       6776       +1
+TOTAL      divergences           1          0       -1
+PASS: per-family shape matches the baseline (declared moves only)
+run3: PASS

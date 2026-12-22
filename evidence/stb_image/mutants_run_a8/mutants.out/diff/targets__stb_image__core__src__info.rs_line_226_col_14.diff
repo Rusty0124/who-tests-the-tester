@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/info.rs
++++ replace < with == in tga_info
+@@ -218,17 +218,17 @@
+         if !matches!(tga_image_type, 2 | 3 | 10 | 11) {
+             ctx.rewind();
+             return false;
+         }
+         ctx.skip(9); // skip colormap specification and image x/y origin
+         0
+     };
+     let tga_w = ctx.get16le();
+-    if tga_w < 1 {
++    if tga_w == /* ~ changed by cargo-mutants ~ */ 1 {
+         ctx.rewind();
+         return false; // test width
+     }
+     let tga_h = ctx.get16le();
+     if tga_h < 1 {
+         ctx.rewind();
+         return false; // test height
+     }

@@ -1,0 +1,1602 @@
+[
+  {
+    "diff": "--- targets/stb_image/core/src/info.rs\n+++ delete field all_a from struct BmpData expression in bmp_info\n@@ -146,17 +146,17 @@\n         }\n     }\n     Ok(())\n }\n \n /// `stbi__bmp_info`\n pub(crate) fn bmp_info(ctx: &mut Ctx) -> bool {\n     let mut info = BmpData {\n-        all_a: 255,\n+         /* ~ changed by cargo-mutants ~ */\n         ..Default::default()\n     };\n     if bmp_parse_header(ctx, &mut info).is_err() {\n         ctx.rewind();\n         return false;\n     }\n     ctx.out.x = Some(ctx.img_x as i32);\n     ctx.out.y = Some(ctx.img_y as i32);\n",
+    "file": "targets/stb_image/core/src/info.rs",
+    "function": {
+      "function_name": "bmp_info",
+      "return_type": "-> bool",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 171
+        },
+        "start": {
+          "column": 1,
+          "line": 151
+        }
+      }
+    },
+    "genre": "StructField",
+    "name": "targets/stb_image/core/src/info.rs:154:9: delete field all_a from struct BmpData expression in bmp_info",
+    "package": "stb_image-core",
+    "replacement": "",
+    "span": {
+      "end": {
+        "column": 20,
+        "line": 154
+      },
+      "start": {
+        "column": 9,
+        "line": 154
+      }
+    }
+  },
+  {
+    "diff": "--- targets/stb_image/core/src/info.rs\n+++ replace + with * in strtol10\n@@ -447,17 +447,17 @@\n     let mut neg = false;\n     if i < s.len() && (s[i] == b'+' || s[i] == b'-') {\n         neg = s[i] == b'-';\n         i += 1;\n     }\n     let ds = i;\n     let mut v: i128 = 0;\n     while i < s.len() && s[i].is_ascii_digit() {\n-        v = (v * 10 + (s[i] - b'0') as i128).min(i64::MAX as i128 + 1);\n+        v = (v * 10 + (s[i] - b'0') as i128).min(i64::MAX as i128 * /* ~ changed by cargo-mutants ~ */ 1);\n         i += 1;\n     }\n     if i == ds {\n         return (0, 0); // no conversion: endptr = start of string\n     }\n     let v = if neg { -v } else { v };\n     (v.clamp(i64::MIN as i128, i64::MAX as i128) as i64, i)\n }\n",
+    "file": "targets/stb_image/core/src/info.rs",
+    "function": {
+      "function_name": "strtol10",
+      "return_type": "-> (i64, usize)",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 463
+        },
+        "start": {
+          "column": 1,
+          "line": 441
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "targets/stb_image/core/src/info.rs:455:67: replace + with * in strtol10",
+    "package": "stb_image-core",
+    "replacement": "*",
+    "span": {
+      "end": {
+        "column": 68,
+        "line": 455
+      },
+      "start": {
+        "column": 67,
+        "line": 455
+      }
+    }
+  },
+  {
+    "diff": "--- targets/stb_image/core/src/info.rs\n+++ replace += with *= in strtol10\n@@ -448,17 +448,17 @@\n     if i < s.len() && (s[i] == b'+' || s[i] == b'-') {\n         neg = s[i] == b'-';\n         i += 1;\n     }\n     let ds = i;\n     let mut v: i128 = 0;\n     while i < s.len() && s[i].is_ascii_digit() {\n         v = (v * 10 + (s[i] - b'0') as i128).min(i64::MAX as i128 + 1);\n-        i += 1;\n+        i *= /* ~ changed by cargo-mutants ~ */ 1;\n     }\n     if i == ds {\n         return (0, 0); // no conversion: endptr = start of string\n     }\n     let v = if neg { -v } else { v };\n     (v.clamp(i64::MIN as i128, i64::MAX as i128) as i64, i)\n }\n \n",
+    "file": "targets/stb_image/core/src/info.rs",
+    "function": {
+      "function_name": "strtol10",
+      "return_type": "-> (i64, usize)",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 463
+        },
+        "start": {
+          "column": 1,
+          "line": 441
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "targets/stb_image/core/src/info.rs:456:11: replace += with *= in strtol10",
+    "package": "stb_image-core",
+    "replacement": "*=",
+    "span": {
+      "end": {
+        "column": 13,
+        "line": 456
+      },
+      "start": {
+        "column": 11,
+        "line": 456
+      }
+    }
+  },
+  {
+    "diff": "--- targets/stb_image/core/src/info.rs\n+++ delete - in strtol10\n@@ -453,17 +453,17 @@\n     let mut v: i128 = 0;\n     while i < s.len() && s[i].is_ascii_digit() {\n         v = (v * 10 + (s[i] - b'0') as i128).min(i64::MAX as i128 + 1);\n         i += 1;\n     }\n     if i == ds {\n         return (0, 0); // no conversion: endptr = start of string\n     }\n-    let v = if neg { -v } else { v };\n+    let v = if neg {  /* ~ changed by cargo-mutants ~ */v } else { v };\n     (v.clamp(i64::MIN as i128, i64::MAX as i128) as i64, i)\n }\n \n /// `stbi__hdr_info`\n pub(crate) fn hdr_info(ctx: &mut Ctx) -> bool {\n     if !crate::formats::hdr_test(ctx) {\n         ctx.rewind();\n         return false;\n",
+    "file": "targets/stb_image/core/src/info.rs",
+    "function": {
+      "function_name": "strtol10",
+      "return_type": "-> (i64, usize)",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 463
+        },
+        "start": {
+          "column": 1,
+          "line": 441
+        }
+      }
+    },
+    "genre": "UnaryOperator",
+    "name": "targets/stb_image/core/src/info.rs:461:22: delete - in strtol10",
+    "package": "stb_image-core",
+    "replacement": "",
+    "span": {
+      "end": {
+        "column": 23,
+        "line": 461
+      },
+      "start": {
+        "column": 22,
+        "line": 461
+      }
+    }
+  },
+  {
+    "diff": "--- targets/stb_image/core/src/info.rs\n+++ replace && with || in pnm_skip_whitespace\n@@ -515,17 +515,17 @@\n pub(crate) fn pnm_skip_whitespace(ctx: &mut Ctx, c: &mut u8) {\n     loop {\n         while !ctx.at_eof() && pnm_isspace(*c) {\n             *c = ctx.get8();\n         }\n         if ctx.at_eof() || *c != b'#' {\n             break;\n         }\n-        while !ctx.at_eof() && *c != b'\\n' && *c != b'\\r' {\n+        while !ctx.at_eof() && *c != b'\\n' || /* ~ changed by cargo-mutants ~ */ *c != b'\\r' {\n             *c = ctx.get8();\n         }\n     }\n }\n \n /// `stbi__pnm_getinteger`; on overflow the error reason is set and 0 is returned (`return stbi__err(...)`).\n pub(crate) fn pnm_getinteger(ctx: &mut Ctx, c: &mut u8) -> i32 {\n     let mut value: i32 = 0;\n",
+    "file": "targets/stb_image/core/src/info.rs",
+    "function": {
+      "function_name": "pnm_skip_whitespace",
+      "return_type": "",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 527
+        },
+        "start": {
+          "column": 1,
+          "line": 514
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "targets/stb_image/core/src/info.rs:523:44: replace && with || in pnm_skip_whitespace",
+    "package": "stb_image-core",
+    "replacement": "||",
+    "span": {
+      "end": {
+        "column": 46,
+        "line": 523
+      },
+      "start": {
+        "column": 44,
+        "line": 523
+      }
+    }
+  },
+  {
+    "diff": "--- targets/stb_image/core/src/info.rs\n+++ replace && with || in pnm_skip_whitespace\n@@ -515,17 +515,17 @@\n pub(crate) fn pnm_skip_whitespace(ctx: &mut Ctx, c: &mut u8) {\n     loop {\n         while !ctx.at_eof() && pnm_isspace(*c) {\n             *c = ctx.get8();\n         }\n         if ctx.at_eof() || *c != b'#' {\n             break;\n         }\n-        while !ctx.at_eof() && *c != b'\\n' && *c != b'\\r' {\n+        while !ctx.at_eof() || /* ~ changed by cargo-mutants ~ */ *c != b'\\n' && *c != b'\\r' {\n             *c = ctx.get8();\n         }\n     }\n }\n \n /// `stbi__pnm_getinteger`; on overflow the error reason is set and 0 is returned (`return stbi__err(...)`).\n pub(crate) fn pnm_getinteger(ctx: &mut Ctx, c: &mut u8) -> i32 {\n     let mut value: i32 = 0;\n",
+    "file": "targets/stb_image/core/src/info.rs",
+    "function": {
+      "function_name": "pnm_skip_whitespace",
+      "return_type": "",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 527
+        },
+        "start": {
+          "column": 1,
+          "line": 514
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "targets/stb_image/core/src/info.rs:523:29: replace && with || in pnm_skip_whitespace",
+    "package": "stb_image-core",
+    "replacement": "||",
+    "span": {
+      "end": {
+        "column": 31,
+        "line": 523
+      },
+      "start": {
+        "column": 29,
+        "line": 523
+      }
+    }
+  },
+  {
+    "diff": "--- targets/stb_image/core/src/info.rs\n+++ delete ! in pnm_skip_whitespace\n@@ -515,17 +515,17 @@\n pub(crate) fn pnm_skip_whitespace(ctx: &mut Ctx, c: &mut u8) {\n     loop {\n         while !ctx.at_eof() && pnm_isspace(*c) {\n             *c = ctx.get8();\n         }\n         if ctx.at_eof() || *c != b'#' {\n             break;\n         }\n-        while !ctx.at_eof() && *c != b'\\n' && *c != b'\\r' {\n+        while  /* ~ changed by cargo-mutants ~ */ctx.at_eof() && *c != b'\\n' && *c != b'\\r' {\n             *c = ctx.get8();\n         }\n     }\n }\n \n /// `stbi__pnm_getinteger`; on overflow the error reason is set and 0 is returned (`return stbi__err(...)`).\n pub(crate) fn pnm_getinteger(ctx: &mut Ctx, c: &mut u8) -> i32 {\n     let mut value: i32 = 0;\n",
+    "file": "targets/stb_image/core/src/info.rs",
+    "function": {
+      "function_name": "pnm_skip_whitespace",
+      "return_type": "",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 527
+        },
+        "start": {
+          "column": 1,
+          "line": 514
+        }
+      }
+    },
+    "genre": "UnaryOperator",
+    "name": "targets/stb_image/core/src/info.rs:523:15: delete ! in pnm_skip_whitespace",
+    "package": "stb_image-core",
+    "replacement": "",
+    "span": {
+      "end": {
+        "column": 16,
+        "line": 523
+      },
+      "start": {
+        "column": 15,
+        "line": 523
+      }
+    }
+  },
+  {
+    "diff": "--- targets/stb_image/core/src/info.rs\n+++ replace != with == in pnm_skip_whitespace\n@@ -515,17 +515,17 @@\n pub(crate) fn pnm_skip_whitespace(ctx: &mut Ctx, c: &mut u8) {\n     loop {\n         while !ctx.at_eof() && pnm_isspace(*c) {\n             *c = ctx.get8();\n         }\n         if ctx.at_eof() || *c != b'#' {\n             break;\n         }\n-        while !ctx.at_eof() && *c != b'\\n' && *c != b'\\r' {\n+        while !ctx.at_eof() && *c == /* ~ changed by cargo-mutants ~ */ b'\\n' && *c != b'\\r' {\n             *c = ctx.get8();\n         }\n     }\n }\n \n /// `stbi__pnm_getinteger`; on overflow the error reason is set and 0 is returned (`return stbi__err(...)`).\n pub(crate) fn pnm_getinteger(ctx: &mut Ctx, c: &mut u8) -> i32 {\n     let mut value: i32 = 0;\n",
+    "file": "targets/stb_image/core/src/info.rs",
+    "function": {
+      "function_name": "pnm_skip_whitespace",
+      "return_type": "",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 527
+        },
+        "start": {
+          "column": 1,
+          "line": 514
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "targets/stb_image/core/src/info.rs:523:35: replace != with == in pnm_skip_whitespace",
+    "package": "stb_image-core",
+    "replacement": "==",
+    "span": {
+      "end": {
+        "column": 37,
+        "line": 523
+      },
+      "start": {
+        "column": 35,
+        "line": 523
+      }
+    }
+  },
+  {
+    "diff": "--- targets/stb_image/core/src/info.rs\n+++ replace != with == in pnm_skip_whitespace\n@@ -515,17 +515,17 @@\n pub(crate) fn pnm_skip_whitespace(ctx: &mut Ctx, c: &mut u8) {\n     loop {\n         while !ctx.at_eof() && pnm_isspace(*c) {\n             *c = ctx.get8();\n         }\n         if ctx.at_eof() || *c != b'#' {\n             break;\n         }\n-        while !ctx.at_eof() && *c != b'\\n' && *c != b'\\r' {\n+        while !ctx.at_eof() && *c != b'\\n' && *c == /* ~ changed by cargo-mutants ~ */ b'\\r' {\n             *c = ctx.get8();\n         }\n     }\n }\n \n /// `stbi__pnm_getinteger`; on overflow the error reason is set and 0 is returned (`return stbi__err(...)`).\n pub(crate) fn pnm_getinteger(ctx: &mut Ctx, c: &mut u8) -> i32 {\n     let mut value: i32 = 0;\n",
+    "file": "targets/stb_image/core/src/info.rs",
+    "function": {
+      "function_name": "pnm_skip_whitespace",
+      "return_type": "",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 527
+        },
+        "start": {
+          "column": 1,
+          "line": 514
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "targets/stb_image/core/src/info.rs:523:50: replace != with == in pnm_skip_whitespace",
+    "package": "stb_image-core",
+    "replacement": "==",
+    "span": {
+      "end": {
+        "column": 52,
+        "line": 523
+      },
+      "start": {
+        "column": 50,
+        "line": 523
+      }
+    }
+  },
+  {
+    "diff": "--- targets/stb_image/core/src/info.rs\n+++ replace || with && in pnm_getinteger\n@@ -528,17 +528,17 @@\n \n /// `stbi__pnm_getinteger`; on overflow the error reason is set and 0 is returned (`return stbi__err(...)`).\n pub(crate) fn pnm_getinteger(ctx: &mut Ctx, c: &mut u8) -> i32 {\n     let mut value: i32 = 0;\n     while !ctx.at_eof() && c.is_ascii_digit() {\n         value = value * 10 + (*c - b'0') as i32;\n         *c = ctx.get8();\n         // C compares the char as signed\n-        if value > 214748364 || (value == 214748364 && (*c as i8) > b'7' as i8) {\n+        if value > 214748364 && /* ~ changed by cargo-mutants ~ */ (value == 214748364 && (*c as i8) > b'7' as i8) {\n             ctx.err(\"integer parse overflow\");\n             return 0;\n         }\n     }\n     value\n }\n \n /// `stbi__pnm_info`: returns 0 (failure), 8 or 16 (bits per channel; \"success\" values), as in C.\n",
+    "file": "targets/stb_image/core/src/info.rs",
+    "function": {
+      "function_name": "pnm_getinteger",
+      "return_type": "-> i32",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 542
+        },
+        "start": {
+          "column": 1,
+          "line": 529
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "targets/stb_image/core/src/info.rs:536:30: replace || with && in pnm_getinteger",
+    "package": "stb_image-core",
+    "replacement": "&&",
+    "span": {
+      "end": {
+        "column": 32,
+        "line": 536
+      },
+      "start": {
+        "column": 30,
+        "line": 536
+      }
+    }
+  },
+  {
+    "diff": "--- targets/stb_image/core/src/info.rs\n+++ replace > with == in pnm_getinteger\n@@ -528,17 +528,17 @@\n \n /// `stbi__pnm_getinteger`; on overflow the error reason is set and 0 is returned (`return stbi__err(...)`).\n pub(crate) fn pnm_getinteger(ctx: &mut Ctx, c: &mut u8) -> i32 {\n     let mut value: i32 = 0;\n     while !ctx.at_eof() && c.is_ascii_digit() {\n         value = value * 10 + (*c - b'0') as i32;\n         *c = ctx.get8();\n         // C compares the char as signed\n-        if value > 214748364 || (value == 214748364 && (*c as i8) > b'7' as i8) {\n+        if value == /* ~ changed by cargo-mutants ~ */ 214748364 || (value == 214748364 && (*c as i8) > b'7' as i8) {\n             ctx.err(\"integer parse overflow\");\n             return 0;\n         }\n     }\n     value\n }\n \n /// `stbi__pnm_info`: returns 0 (failure), 8 or 16 (bits per channel; \"success\" values), as in C.\n",
+    "file": "targets/stb_image/core/src/info.rs",
+    "function": {
+      "function_name": "pnm_getinteger",
+      "return_type": "-> i32",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 542
+        },
+        "start": {
+          "column": 1,
+          "line": 529
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "targets/stb_image/core/src/info.rs:536:18: replace > with == in pnm_getinteger",
+    "package": "stb_image-core",
+    "replacement": "==",
+    "span": {
+      "end": {
+        "column": 19,
+        "line": 536
+      },
+      "start": {
+        "column": 18,
+        "line": 536
+      }
+    }
+  },
+  {
+    "diff": "--- targets/stb_image/core/src/info.rs\n+++ replace > with >= in pnm_getinteger\n@@ -528,17 +528,17 @@\n \n /// `stbi__pnm_getinteger`; on overflow the error reason is set and 0 is returned (`return stbi__err(...)`).\n pub(crate) fn pnm_getinteger(ctx: &mut Ctx, c: &mut u8) -> i32 {\n     let mut value: i32 = 0;\n     while !ctx.at_eof() && c.is_ascii_digit() {\n         value = value * 10 + (*c - b'0') as i32;\n         *c = ctx.get8();\n         // C compares the char as signed\n-        if value > 214748364 || (value == 214748364 && (*c as i8) > b'7' as i8) {\n+        if value >= /* ~ changed by cargo-mutants ~ */ 214748364 || (value == 214748364 && (*c as i8) > b'7' as i8) {\n             ctx.err(\"integer parse overflow\");\n             return 0;\n         }\n     }\n     value\n }\n \n /// `stbi__pnm_info`: returns 0 (failure), 8 or 16 (bits per channel; \"success\" values), as in C.\n",
+    "file": "targets/stb_image/core/src/info.rs",
+    "function": {
+      "function_name": "pnm_getinteger",
+      "return_type": "-> i32",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 542
+        },
+        "start": {
+          "column": 1,
+          "line": 529
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "targets/stb_image/core/src/info.rs:536:18: replace > with >= in pnm_getinteger",
+    "package": "stb_image-core",
+    "replacement": ">=",
+    "span": {
+      "end": {
+        "column": 19,
+        "line": 536
+      },
+      "start": {
+        "column": 18,
+        "line": 536
+      }
+    }
+  },
+  {
+    "diff": "--- targets/stb_image/core/src/info.rs\n+++ replace > with == in pnm_getinteger\n@@ -528,17 +528,17 @@\n \n /// `stbi__pnm_getinteger`; on overflow the error reason is set and 0 is returned (`return stbi__err(...)`).\n pub(crate) fn pnm_getinteger(ctx: &mut Ctx, c: &mut u8) -> i32 {\n     let mut value: i32 = 0;\n     while !ctx.at_eof() && c.is_ascii_digit() {\n         value = value * 10 + (*c - b'0') as i32;\n         *c = ctx.get8();\n         // C compares the char as signed\n-        if value > 214748364 || (value == 214748364 && (*c as i8) > b'7' as i8) {\n+        if value > 214748364 || (value == 214748364 && (*c as i8) == /* ~ changed by cargo-mutants ~ */ b'7' as i8) {\n             ctx.err(\"integer parse overflow\");\n             return 0;\n         }\n     }\n     value\n }\n \n /// `stbi__pnm_info`: returns 0 (failure), 8 or 16 (bits per channel; \"success\" values), as in C.\n",
+    "file": "targets/stb_image/core/src/info.rs",
+    "function": {
+      "function_name": "pnm_getinteger",
+      "return_type": "-> i32",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 542
+        },
+        "start": {
+          "column": 1,
+          "line": 529
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "targets/stb_image/core/src/info.rs:536:67: replace > with == in pnm_getinteger",
+    "package": "stb_image-core",
+    "replacement": "==",
+    "span": {
+      "end": {
+        "column": 68,
+        "line": 536
+      },
+      "start": {
+        "column": 67,
+        "line": 536
+      }
+    }
+  },
+  {
+    "diff": "--- targets/stb_image/core/src/info.rs\n+++ replace > with < in pnm_getinteger\n@@ -528,17 +528,17 @@\n \n /// `stbi__pnm_getinteger`; on overflow the error reason is set and 0 is returned (`return stbi__err(...)`).\n pub(crate) fn pnm_getinteger(ctx: &mut Ctx, c: &mut u8) -> i32 {\n     let mut value: i32 = 0;\n     while !ctx.at_eof() && c.is_ascii_digit() {\n         value = value * 10 + (*c - b'0') as i32;\n         *c = ctx.get8();\n         // C compares the char as signed\n-        if value > 214748364 || (value == 214748364 && (*c as i8) > b'7' as i8) {\n+        if value > 214748364 || (value == 214748364 && (*c as i8) < /* ~ changed by cargo-mutants ~ */ b'7' as i8) {\n             ctx.err(\"integer parse overflow\");\n             return 0;\n         }\n     }\n     value\n }\n \n /// `stbi__pnm_info`: returns 0 (failure), 8 or 16 (bits per channel; \"success\" values), as in C.\n",
+    "file": "targets/stb_image/core/src/info.rs",
+    "function": {
+      "function_name": "pnm_getinteger",
+      "return_type": "-> i32",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 542
+        },
+        "start": {
+          "column": 1,
+          "line": 529
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "targets/stb_image/core/src/info.rs:536:67: replace > with < in pnm_getinteger",
+    "package": "stb_image-core",
+    "replacement": "<",
+    "span": {
+      "end": {
+        "column": 68,
+        "line": 536
+      },
+      "start": {
+        "column": 67,
+        "line": 536
+      }
+    }
+  },
+  {
+    "diff": "--- targets/stb_image/core/src/info.rs\n+++ replace > with >= in pnm_getinteger\n@@ -528,17 +528,17 @@\n \n /// `stbi__pnm_getinteger`; on overflow the error reason is set and 0 is returned (`return stbi__err(...)`).\n pub(crate) fn pnm_getinteger(ctx: &mut Ctx, c: &mut u8) -> i32 {\n     let mut value: i32 = 0;\n     while !ctx.at_eof() && c.is_ascii_digit() {\n         value = value * 10 + (*c - b'0') as i32;\n         *c = ctx.get8();\n         // C compares the char as signed\n-        if value > 214748364 || (value == 214748364 && (*c as i8) > b'7' as i8) {\n+        if value > 214748364 || (value == 214748364 && (*c as i8) >= /* ~ changed by cargo-mutants ~ */ b'7' as i8) {\n             ctx.err(\"integer parse overflow\");\n             return 0;\n         }\n     }\n     value\n }\n \n /// `stbi__pnm_info`: returns 0 (failure), 8 or 16 (bits per channel; \"success\" values), as in C.\n",
+    "file": "targets/stb_image/core/src/info.rs",
+    "function": {
+      "function_name": "pnm_getinteger",
+      "return_type": "-> i32",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 542
+        },
+        "start": {
+          "column": 1,
+          "line": 529
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "targets/stb_image/core/src/info.rs:536:67: replace > with >= in pnm_getinteger",
+    "package": "stb_image-core",
+    "replacement": ">=",
+    "span": {
+      "end": {
+        "column": 68,
+        "line": 536
+      },
+      "start": {
+        "column": 67,
+        "line": 536
+      }
+    }
+  },
+  {
+    "diff": "--- targets/stb_image/core/src/jpeg.rs\n+++ replace Huffman::build_fast_ac with ()\n@@ -87,39 +87,17 @@\n                 }\n             }\n         }\n         Ok(())\n     }\n \n     /// `stbi__build_fast_ac`\n     pub fn build_fast_ac(&self, fast_ac: &mut [i16; 1 << FAST_BITS]) {\n-        for (i, fa) in fast_ac.iter_mut().enumerate() {\n-            let fast = self.fast[i];\n-            *fa = 0;\n-            if fast < 255 {\n-                let rs = self.values[fast as usize] as i32;\n-                let run = (rs >> 4) & 15;\n-                let magbits = rs & 15;\n-                let len = self.size[fast as usize] as i32;\n-                if magbits != 0 && len + magbits <= FAST_BITS as i32 {\n-                    // magnitude code followed by receive_extend code\n-                    let mut k = (((i as i32) << len) & ((1 << FAST_BITS) - 1))\n-                        >> (FAST_BITS as i32 - magbits);\n-                    let m = 1 << (magbits - 1);\n-                    if k < m {\n-                        k = k.wrapping_add(((!0u32) << magbits).wrapping_add(1) as i32);\n-                    }\n-                    // if the result is small enough, we can fit it in fast_ac table\n-                    if (-128..=127).contains(&k) {\n-                        *fa = ((k * 256) + (run * 16) + (len + magbits)) as i16;\n-                    }\n-                }\n-            }\n-        }\n+        () /* ~ changed by cargo-mutants ~ */\n     }\n }\n \n /// One image component of the frame header (fields beyond the header scan are used by the loader).\n #[derive(Clone, Default)]\n pub(crate) struct Comp {\n     pub id: i32,\n     pub h: i32,\n",
+    "file": "targets/stb_image/core/src/jpeg.rs",
+    "function": {
+      "function_name": "Huffman::build_fast_ac",
+      "return_type": "",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 118
+        },
+        "start": {
+          "column": 5,
+          "line": 93
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "targets/stb_image/core/src/jpeg.rs:95:9: replace Huffman::build_fast_ac with ()",
+    "package": "stb_image-core",
+    "replacement": "()",
+    "span": {
+      "end": {
+        "column": 10,
+        "line": 117
+      },
+      "start": {
+        "column": 9,
+        "line": 95
+      }
+    }
+  },
+  {
+    "diff": "--- targets/stb_image/core/src/jpeg.rs\n+++ replace < with == in Huffman::build_fast_ac\n@@ -90,17 +90,17 @@\n         Ok(())\n     }\n \n     /// `stbi__build_fast_ac`\n     pub fn build_fast_ac(&self, fast_ac: &mut [i16; 1 << FAST_BITS]) {\n         for (i, fa) in fast_ac.iter_mut().enumerate() {\n             let fast = self.fast[i];\n             *fa = 0;\n-            if fast < 255 {\n+            if fast == /* ~ changed by cargo-mutants ~ */ 255 {\n                 let rs = self.values[fast as usize] as i32;\n                 let run = (rs >> 4) & 15;\n                 let magbits = rs & 15;\n                 let len = self.size[fast as usize] as i32;\n                 if magbits != 0 && len + magbits <= FAST_BITS as i32 {\n                     // magnitude code followed by receive_extend code\n                     let mut k = (((i as i32) << len) & ((1 << FAST_BITS) - 1))\n                         >> (FAST_BITS as i32 - magbits);\n",
+    "file": "targets/stb_image/core/src/jpeg.rs",
+    "function": {
+      "function_name": "Huffman::build_fast_ac",
+      "return_type": "",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 118
+        },
+        "start": {
+          "column": 5,
+          "line": 93
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "targets/stb_image/core/src/jpeg.rs:98:21: replace < with == in Huffman::build_fast_ac",
+    "package": "stb_image-core",
+    "replacement": "==",
+    "span": {
+      "end": {
+        "column": 22,
+        "line": 98
+      },
+      "start": {
+        "column": 21,
+        "line": 98
+      }
+    }
+  },
+  {
+    "diff": "--- targets/stb_image/core/src/jpeg.rs\n+++ replace < with > in Huffman::build_fast_ac\n@@ -90,17 +90,17 @@\n         Ok(())\n     }\n \n     /// `stbi__build_fast_ac`\n     pub fn build_fast_ac(&self, fast_ac: &mut [i16; 1 << FAST_BITS]) {\n         for (i, fa) in fast_ac.iter_mut().enumerate() {\n             let fast = self.fast[i];\n             *fa = 0;\n-            if fast < 255 {\n+            if fast > /* ~ changed by cargo-mutants ~ */ 255 {\n                 let rs = self.values[fast as usize] as i32;\n                 let run = (rs >> 4) & 15;\n                 let magbits = rs & 15;\n                 let len = self.size[fast as usize] as i32;\n                 if magbits != 0 && len + magbits <= FAST_BITS as i32 {\n                     // magnitude code followed by receive_extend code\n                     let mut k = (((i as i32) << len) & ((1 << FAST_BITS) - 1))\n                         >> (FAST_BITS as i32 - magbits);\n",
+    "file": "targets/stb_image/core/src/jpeg.rs",
+    "function": {
+      "function_name": "Huffman::build_fast_ac",
+      "return_type": "",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 118
+        },
+        "start": {
+          "column": 5,
+          "line": 93
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "targets/stb_image/core/src/jpeg.rs:98:21: replace < with > in Huffman::build_fast_ac",
+    "package": "stb_image-core",
+    "replacement": ">",
+    "span": {
+      "end": {
+        "column": 22,
+        "line": 98
+      },
+      "start": {
+        "column": 21,
+        "line": 98
+      }
+    }
+  },
+  {
+    "diff": "--- targets/stb_image/core/src/jpeg.rs\n+++ replace < with <= in Huffman::build_fast_ac\n@@ -90,17 +90,17 @@\n         Ok(())\n     }\n \n     /// `stbi__build_fast_ac`\n     pub fn build_fast_ac(&self, fast_ac: &mut [i16; 1 << FAST_BITS]) {\n         for (i, fa) in fast_ac.iter_mut().enumerate() {\n             let fast = self.fast[i];\n             *fa = 0;\n-            if fast < 255 {\n+            if fast <= /* ~ changed by cargo-mutants ~ */ 255 {\n                 let rs = self.values[fast as usize] as i32;\n                 let run = (rs >> 4) & 15;\n                 let magbits = rs & 15;\n                 let len = self.size[fast as usize] as i32;\n                 if magbits != 0 && len + magbits <= FAST_BITS as i32 {\n                     // magnitude code followed by receive_extend code\n                     let mut k = (((i as i32) << len) & ((1 << FAST_BITS) - 1))\n                         >> (FAST_BITS as i32 - magbits);\n",
+    "file": "targets/stb_image/core/src/jpeg.rs",
+    "function": {
+      "function_name": "Huffman::build_fast_ac",
+      "return_type": "",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 118
+        },
+        "start": {
+          "column": 5,
+          "line": 93
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "targets/stb_image/core/src/jpeg.rs:98:21: replace < with <= in Huffman::build_fast_ac",
+    "package": "stb_image-core",
+    "replacement": "<=",
+    "span": {
+      "end": {
+        "column": 22,
+        "line": 98
+      },
+      "start": {
+        "column": 21,
+        "line": 98
+      }
+    }
+  },
+  {
+    "diff": "--- targets/stb_image/core/src/jpeg.rs\n+++ replace & with | in Huffman::build_fast_ac\n@@ -93,17 +93,17 @@\n     /// `stbi__build_fast_ac`\n     pub fn build_fast_ac(&self, fast_ac: &mut [i16; 1 << FAST_BITS]) {\n         for (i, fa) in fast_ac.iter_mut().enumerate() {\n             let fast = self.fast[i];\n             *fa = 0;\n             if fast < 255 {\n                 let rs = self.values[fast as usize] as i32;\n                 let run = (rs >> 4) & 15;\n-                let magbits = rs & 15;\n+                let magbits = rs | /* ~ changed by cargo-mutants ~ */ 15;\n                 let len = self.size[fast as usize] as i32;\n                 if magbits != 0 && len + magbits <= FAST_BITS as i32 {\n                     // magnitude code followed by receive_extend code\n                     let mut k = (((i as i32) << len) & ((1 << FAST_BITS) - 1))\n                         >> (FAST_BITS as i32 - magbits);\n                     let m = 1 << (magbits - 1);\n                     if k < m {\n                         k = k.wrapping_add(((!0u32) << magbits).wrapping_add(1) as i32);\n",
+    "file": "targets/stb_image/core/src/jpeg.rs",
+    "function": {
+      "function_name": "Huffman::build_fast_ac",
+      "return_type": "",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 118
+        },
+        "start": {
+          "column": 5,
+          "line": 93
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "targets/stb_image/core/src/jpeg.rs:101:34: replace & with | in Huffman::build_fast_ac",
+    "package": "stb_image-core",
+    "replacement": "|",
+    "span": {
+      "end": {
+        "column": 35,
+        "line": 101
+      },
+      "start": {
+        "column": 34,
+        "line": 101
+      }
+    }
+  },
+  {
+    "diff": "--- targets/stb_image/core/src/jpeg.rs\n+++ replace << with >> in Huffman::build_fast_ac\n@@ -101,17 +101,17 @@\n                 let magbits = rs & 15;\n                 let len = self.size[fast as usize] as i32;\n                 if magbits != 0 && len + magbits <= FAST_BITS as i32 {\n                     // magnitude code followed by receive_extend code\n                     let mut k = (((i as i32) << len) & ((1 << FAST_BITS) - 1))\n                         >> (FAST_BITS as i32 - magbits);\n                     let m = 1 << (magbits - 1);\n                     if k < m {\n-                        k = k.wrapping_add(((!0u32) << magbits).wrapping_add(1) as i32);\n+                        k = k.wrapping_add(((!0u32) >> /* ~ changed by cargo-mutants ~ */ magbits).wrapping_add(1) as i32);\n                     }\n                     // if the result is small enough, we can fit it in fast_ac table\n                     if (-128..=127).contains(&k) {\n                         *fa = ((k * 256) + (run * 16) + (len + magbits)) as i16;\n                     }\n                 }\n             }\n         }\n",
+    "file": "targets/stb_image/core/src/jpeg.rs",
+    "function": {
+      "function_name": "Huffman::build_fast_ac",
+      "return_type": "",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 118
+        },
+        "start": {
+          "column": 5,
+          "line": 93
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "targets/stb_image/core/src/jpeg.rs:109:53: replace << with >> in Huffman::build_fast_ac",
+    "package": "stb_image-core",
+    "replacement": ">>",
+    "span": {
+      "end": {
+        "column": 55,
+        "line": 109
+      },
+      "start": {
+        "column": 53,
+        "line": 109
+      }
+    }
+  },
+  {
+    "diff": "--- targets/stb_image/core/src/jpeg.rs\n+++ delete - in Huffman::build_fast_ac\n@@ -104,17 +104,17 @@\n                     // magnitude code followed by receive_extend code\n                     let mut k = (((i as i32) << len) & ((1 << FAST_BITS) - 1))\n                         >> (FAST_BITS as i32 - magbits);\n                     let m = 1 << (magbits - 1);\n                     if k < m {\n                         k = k.wrapping_add(((!0u32) << magbits).wrapping_add(1) as i32);\n                     }\n                     // if the result is small enough, we can fit it in fast_ac table\n-                    if (-128..=127).contains(&k) {\n+                    if ( /* ~ changed by cargo-mutants ~ */128..=127).contains(&k) {\n                         *fa = ((k * 256) + (run * 16) + (len + magbits)) as i16;\n                     }\n                 }\n             }\n         }\n     }\n }\n \n",
+    "file": "targets/stb_image/core/src/jpeg.rs",
+    "function": {
+      "function_name": "Huffman::build_fast_ac",
+      "return_type": "",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 118
+        },
+        "start": {
+          "column": 5,
+          "line": 93
+        }
+      }
+    },
+    "genre": "UnaryOperator",
+    "name": "targets/stb_image/core/src/jpeg.rs:112:25: delete - in Huffman::build_fast_ac",
+    "package": "stb_image-core",
+    "replacement": "",
+    "span": {
+      "end": {
+        "column": 26,
+        "line": 112
+      },
+      "start": {
+        "column": 25,
+        "line": 112
+      }
+    }
+  },
+  {
+    "diff": "--- targets/stb_image/core/src/jpeg.rs\n+++ replace > with >= in Jpeg::process_marker\n@@ -271,17 +271,17 @@\n                     let th = (q & 15) as usize;\n                     if tc > 1 || th > 3 {\n                         return ctx.fail(\"bad DHT header\");\n                     }\n                     for s in sizes.iter_mut() {\n                         *s = ctx.get8() as i32;\n                         n += *s;\n                     }\n-                    if n > 256 {\n+                    if n >= /* ~ changed by cargo-mutants ~ */ 256 {\n                         return ctx.fail(\"bad DHT header\"); // Loop over i < n would write past end of values!\n                     }\n                     l -= 17;\n                     let h = if tc == 0 {\n                         &mut self.huff_dc[th]\n                     } else {\n                         &mut self.huff_ac[th]\n                     };\n",
+    "file": "targets/stb_image/core/src/jpeg.rs",
+    "function": {
+      "function_name": "Jpeg::process_marker",
+      "return_type": "-> Res<()>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 348
+        },
+        "start": {
+          "column": 5,
+          "line": 225
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "targets/stb_image/core/src/jpeg.rs:279:26: replace > with >= in Jpeg::process_marker",
+    "package": "stb_image-core",
+    "replacement": ">=",
+    "span": {
+      "end": {
+        "column": 27,
+        "line": 279
+      },
+      "start": {
+        "column": 26,
+        "line": 279
+      }
+    }
+  },
+  {
+    "diff": "--- targets/stb_image/core/src/jpeg.rs\n+++ replace != with == in Jpeg::process_marker\n@@ -284,17 +284,17 @@\n                         &mut self.huff_dc[th]\n                     } else {\n                         &mut self.huff_ac[th]\n                     };\n                     h.build(ctx, &sizes)?;\n                     for i in 0..n as usize {\n                         h.values[i] = ctx.get8();\n                     }\n-                    if tc != 0 {\n+                    if tc == /* ~ changed by cargo-mutants ~ */ 0 {\n                         let h = self.huff_ac[th];\n                         h.build_fast_ac(&mut self.fast_ac[th]);\n                     }\n                     l -= n;\n                 }\n                 return if l == 0 { Ok(()) } else { Err(Failed) };\n             }\n             _ => {}\n",
+    "file": "targets/stb_image/core/src/jpeg.rs",
+    "function": {
+      "function_name": "Jpeg::process_marker",
+      "return_type": "-> Res<()>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 348
+        },
+        "start": {
+          "column": 5,
+          "line": 225
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "targets/stb_image/core/src/jpeg.rs:292:27: replace != with == in Jpeg::process_marker",
+    "package": "stb_image-core",
+    "replacement": "==",
+    "span": {
+      "end": {
+        "column": 29,
+        "line": 292
+      },
+      "start": {
+        "column": 27,
+        "line": 292
+      }
+    }
+  },
+  {
+    "diff": "--- targets/stb_image/core/src/jpeg.rs\n+++ replace < with <= in Jpeg::process_marker\n@@ -297,17 +297,17 @@\n                 }\n                 return if l == 0 { Ok(()) } else { Err(Failed) };\n             }\n             _ => {}\n         }\n         // check for comment block or APP blocks\n         if (0xE0..=0xEF).contains(&m) || m == 0xFE {\n             let mut l = ctx.get16be();\n-            if l < 2 {\n+            if l <= /* ~ changed by cargo-mutants ~ */ 2 {\n                 return if m == 0xFE {\n                     ctx.fail(\"bad COM len\")\n                 } else {\n                     ctx.fail(\"bad APP len\")\n                 };\n             }\n             l -= 2;\n             if m == 0xE0 && l >= 5 {\n",
+    "file": "targets/stb_image/core/src/jpeg.rs",
+    "function": {
+      "function_name": "Jpeg::process_marker",
+      "return_type": "-> Res<()>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 348
+        },
+        "start": {
+          "column": 5,
+          "line": 225
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "targets/stb_image/core/src/jpeg.rs:305:18: replace < with <= in Jpeg::process_marker",
+    "package": "stb_image-core",
+    "replacement": "<=",
+    "span": {
+      "end": {
+        "column": 19,
+        "line": 305
+      },
+      "start": {
+        "column": 18,
+        "line": 305
+      }
+    }
+  },
+  {
+    "diff": "--- targets/stb_image/core/src/jpeg.rs\n+++ replace > with == in Jpeg::process_frame_header\n@@ -360,17 +360,17 @@\n         ctx.img_y = ctx.get16be() as u32;\n         if ctx.img_y == 0 {\n             return ctx.fail(\"no header height\");\n         }\n         ctx.img_x = ctx.get16be() as u32;\n         if ctx.img_x == 0 {\n             return ctx.fail(\"0 width\");\n         }\n-        if ctx.img_y > crate::MAX_DIMENSIONS {\n+        if ctx.img_y == /* ~ changed by cargo-mutants ~ */ crate::MAX_DIMENSIONS {\n             return ctx.fail(\"too large\");\n         }\n         if ctx.img_x > crate::MAX_DIMENSIONS {\n             return ctx.fail(\"too large\");\n         }\n         let c = ctx.get8() as i32;\n         if c != 3 && c != 1 && c != 4 {\n             return ctx.fail(\"bad component count\");\n",
+    "file": "targets/stb_image/core/src/jpeg.rs",
+    "function": {
+      "function_name": "Jpeg::process_frame_header",
+      "return_type": "-> Res<()>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 463
+        },
+        "start": {
+          "column": 5,
+          "line": 350
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "targets/stb_image/core/src/jpeg.rs:368:22: replace > with == in Jpeg::process_frame_header",
+    "package": "stb_image-core",
+    "replacement": "==",
+    "span": {
+      "end": {
+        "column": 23,
+        "line": 368
+      },
+      "start": {
+        "column": 22,
+        "line": 368
+      }
+    }
+  },
+  {
+    "diff": "--- targets/stb_image/core/src/jpeg.rs\n+++ replace > with >= in Jpeg::process_frame_header\n@@ -360,17 +360,17 @@\n         ctx.img_y = ctx.get16be() as u32;\n         if ctx.img_y == 0 {\n             return ctx.fail(\"no header height\");\n         }\n         ctx.img_x = ctx.get16be() as u32;\n         if ctx.img_x == 0 {\n             return ctx.fail(\"0 width\");\n         }\n-        if ctx.img_y > crate::MAX_DIMENSIONS {\n+        if ctx.img_y >= /* ~ changed by cargo-mutants ~ */ crate::MAX_DIMENSIONS {\n             return ctx.fail(\"too large\");\n         }\n         if ctx.img_x > crate::MAX_DIMENSIONS {\n             return ctx.fail(\"too large\");\n         }\n         let c = ctx.get8() as i32;\n         if c != 3 && c != 1 && c != 4 {\n             return ctx.fail(\"bad component count\");\n",
+    "file": "targets/stb_image/core/src/jpeg.rs",
+    "function": {
+      "function_name": "Jpeg::process_frame_header",
+      "return_type": "-> Res<()>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 463
+        },
+        "start": {
+          "column": 5,
+          "line": 350
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "targets/stb_image/core/src/jpeg.rs:368:22: replace > with >= in Jpeg::process_frame_header",
+    "package": "stb_image-core",
+    "replacement": ">=",
+    "span": {
+      "end": {
+        "column": 23,
+        "line": 368
+      },
+      "start": {
+        "column": 22,
+        "line": 368
+      }
+    }
+  },
+  {
+    "diff": "--- targets/stb_image/core/src/jpeg.rs\n+++ replace > with == in Jpeg::process_frame_header\n@@ -363,17 +363,17 @@\n         }\n         ctx.img_x = ctx.get16be() as u32;\n         if ctx.img_x == 0 {\n             return ctx.fail(\"0 width\");\n         }\n         if ctx.img_y > crate::MAX_DIMENSIONS {\n             return ctx.fail(\"too large\");\n         }\n-        if ctx.img_x > crate::MAX_DIMENSIONS {\n+        if ctx.img_x == /* ~ changed by cargo-mutants ~ */ crate::MAX_DIMENSIONS {\n             return ctx.fail(\"too large\");\n         }\n         let c = ctx.get8() as i32;\n         if c != 3 && c != 1 && c != 4 {\n             return ctx.fail(\"bad component count\");\n         }\n         ctx.img_n = c;\n         if lf != 8 + 3 * ctx.img_n {\n",
+    "file": "targets/stb_image/core/src/jpeg.rs",
+    "function": {
+      "function_name": "Jpeg::process_frame_header",
+      "return_type": "-> Res<()>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 463
+        },
+        "start": {
+          "column": 5,
+          "line": 350
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "targets/stb_image/core/src/jpeg.rs:371:22: replace > with == in Jpeg::process_frame_header",
+    "package": "stb_image-core",
+    "replacement": "==",
+    "span": {
+      "end": {
+        "column": 23,
+        "line": 371
+      },
+      "start": {
+        "column": 22,
+        "line": 371
+      }
+    }
+  },
+  {
+    "diff": "--- targets/stb_image/core/src/jpeg.rs\n+++ replace || with && in Jpeg::process_frame_header\n@@ -437,17 +437,17 @@\n             c.y = (img_y * c.v + v_max - 1) / v_max;\n             // enough memory for the oversized data of interleaved MCUs; discarded at colorspace conversion\n             c.w2 = mcu_x * c.h * 8;\n             c.h2 = mcu_y * c.v * 8;\n             c.coeff = Vec::new();\n             c.linebuf = Vec::new();\n             // stbi__malloc_mad2(w2, h2, 15)\n             if !mad2sizes_valid(c.w2, c.h2, 15)\n-                || try_vec::<u8>(c.w2 as usize * c.h2 as usize + 15).is_none()\n+                && /* ~ changed by cargo-mutants ~ */ try_vec::<u8>(c.w2 as usize * c.h2 as usize + 15).is_none()\n             {\n                 return ctx.fail(\"outofmem\");\n             }\n             c.data = vec![0u8; c.w2 as usize * c.h2 as usize];\n             if progressive {\n                 // w2, h2 are multiples of 8 (see above)\n                 c.coeff_w = c.w2 / 8;\n                 // stbi__malloc_mad3(w2, h2, sizeof(short), 15)\n",
+    "file": "targets/stb_image/core/src/jpeg.rs",
+    "function": {
+      "function_name": "Jpeg::process_frame_header",
+      "return_type": "-> Res<()>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 463
+        },
+        "start": {
+          "column": 5,
+          "line": 350
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "targets/stb_image/core/src/jpeg.rs:445:17: replace || with && in Jpeg::process_frame_header",
+    "package": "stb_image-core",
+    "replacement": "&&",
+    "span": {
+      "end": {
+        "column": 19,
+        "line": 445
+      },
+      "start": {
+        "column": 17,
+        "line": 445
+      }
+    }
+  },
+  {
+    "diff": "--- targets/stb_image/core/src/jpeg.rs\n+++ replace + with - in Jpeg::process_frame_header\n@@ -437,17 +437,17 @@\n             c.y = (img_y * c.v + v_max - 1) / v_max;\n             // enough memory for the oversized data of interleaved MCUs; discarded at colorspace conversion\n             c.w2 = mcu_x * c.h * 8;\n             c.h2 = mcu_y * c.v * 8;\n             c.coeff = Vec::new();\n             c.linebuf = Vec::new();\n             // stbi__malloc_mad2(w2, h2, 15)\n             if !mad2sizes_valid(c.w2, c.h2, 15)\n-                || try_vec::<u8>(c.w2 as usize * c.h2 as usize + 15).is_none()\n+                || try_vec::<u8>(c.w2 as usize * c.h2 as usize - /* ~ changed by cargo-mutants ~ */ 15).is_none()\n             {\n                 return ctx.fail(\"outofmem\");\n             }\n             c.data = vec![0u8; c.w2 as usize * c.h2 as usize];\n             if progressive {\n                 // w2, h2 are multiples of 8 (see above)\n                 c.coeff_w = c.w2 / 8;\n                 // stbi__malloc_mad3(w2, h2, sizeof(short), 15)\n",
+    "file": "targets/stb_image/core/src/jpeg.rs",
+    "function": {
+      "function_name": "Jpeg::process_frame_header",
+      "return_type": "-> Res<()>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 463
+        },
+        "start": {
+          "column": 5,
+          "line": 350
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "targets/stb_image/core/src/jpeg.rs:445:64: replace + with - in Jpeg::process_frame_header",
+    "package": "stb_image-core",
+    "replacement": "-",
+    "span": {
+      "end": {
+        "column": 65,
+        "line": 445
+      },
+      "start": {
+        "column": 64,
+        "line": 445
+      }
+    }
+  },
+  {
+    "diff": "--- targets/stb_image/core/src/jpeg.rs\n+++ replace + with * in Jpeg::process_frame_header\n@@ -437,17 +437,17 @@\n             c.y = (img_y * c.v + v_max - 1) / v_max;\n             // enough memory for the oversized data of interleaved MCUs; discarded at colorspace conversion\n             c.w2 = mcu_x * c.h * 8;\n             c.h2 = mcu_y * c.v * 8;\n             c.coeff = Vec::new();\n             c.linebuf = Vec::new();\n             // stbi__malloc_mad2(w2, h2, 15)\n             if !mad2sizes_valid(c.w2, c.h2, 15)\n-                || try_vec::<u8>(c.w2 as usize * c.h2 as usize + 15).is_none()\n+                || try_vec::<u8>(c.w2 as usize * c.h2 as usize * /* ~ changed by cargo-mutants ~ */ 15).is_none()\n             {\n                 return ctx.fail(\"outofmem\");\n             }\n             c.data = vec![0u8; c.w2 as usize * c.h2 as usize];\n             if progressive {\n                 // w2, h2 are multiples of 8 (see above)\n                 c.coeff_w = c.w2 / 8;\n                 // stbi__malloc_mad3(w2, h2, sizeof(short), 15)\n",
+    "file": "targets/stb_image/core/src/jpeg.rs",
+    "function": {
+      "function_name": "Jpeg::process_frame_header",
+      "return_type": "-> Res<()>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 463
+        },
+        "start": {
+          "column": 5,
+          "line": 350
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "targets/stb_image/core/src/jpeg.rs:445:64: replace + with * in Jpeg::process_frame_header",
+    "package": "stb_image-core",
+    "replacement": "*",
+    "span": {
+      "end": {
+        "column": 65,
+        "line": 445
+      },
+      "start": {
+        "column": 64,
+        "line": 445
+      }
+    }
+  },
+  {
+    "diff": "--- targets/stb_image/core/src/jpeg.rs\n+++ replace * with + in Jpeg::process_frame_header\n@@ -437,17 +437,17 @@\n             c.y = (img_y * c.v + v_max - 1) / v_max;\n             // enough memory for the oversized data of interleaved MCUs; discarded at colorspace conversion\n             c.w2 = mcu_x * c.h * 8;\n             c.h2 = mcu_y * c.v * 8;\n             c.coeff = Vec::new();\n             c.linebuf = Vec::new();\n             // stbi__malloc_mad2(w2, h2, 15)\n             if !mad2sizes_valid(c.w2, c.h2, 15)\n-                || try_vec::<u8>(c.w2 as usize * c.h2 as usize + 15).is_none()\n+                || try_vec::<u8>(c.w2 as usize + /* ~ changed by cargo-mutants ~ */ c.h2 as usize + 15).is_none()\n             {\n                 return ctx.fail(\"outofmem\");\n             }\n             c.data = vec![0u8; c.w2 as usize * c.h2 as usize];\n             if progressive {\n                 // w2, h2 are multiples of 8 (see above)\n                 c.coeff_w = c.w2 / 8;\n                 // stbi__malloc_mad3(w2, h2, sizeof(short), 15)\n",
+    "file": "targets/stb_image/core/src/jpeg.rs",
+    "function": {
+      "function_name": "Jpeg::process_frame_header",
+      "return_type": "-> Res<()>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 463
+        },
+        "start": {
+          "column": 5,
+          "line": 350
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "targets/stb_image/core/src/jpeg.rs:445:48: replace * with + in Jpeg::process_frame_header",
+    "package": "stb_image-core",
+    "replacement": "+",
+    "span": {
+      "end": {
+        "column": 49,
+        "line": 445
+      },
+      "start": {
+        "column": 48,
+        "line": 445
+      }
+    }
+  },
+  {
+    "diff": "--- targets/stb_image/core/src/jpeg.rs\n+++ replace > with >= in Jpeg::huff_decode\n@@ -563,17 +563,17 @@\n         while temp >= h.maxcode[k] {\n             k += 1;\n         }\n         if k == 17 {\n             // error! code not found\n             self.code_bits -= 16;\n             return -1;\n         }\n-        if k as i32 > self.code_bits {\n+        if k as i32 >= /* ~ changed by cargo-mutants ~ */ self.code_bits {\n             return -1;\n         }\n         // convert the huffman code to the symbol id\n         let c = ((self.code_buffer >> (32 - k)) & BMASK[k]) as i32 + h.delta[k];\n         if !(0..256).contains(&c) {\n             // symbol id out of bounds!\n             return -1;\n         }\n",
+    "file": "targets/stb_image/core/src/jpeg.rs",
+    "function": {
+      "function_name": "Jpeg::huff_decode",
+      "return_type": "-> i32",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 585
+        },
+        "start": {
+          "column": 5,
+          "line": 539
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "targets/stb_image/core/src/jpeg.rs:571:21: replace > with >= in Jpeg::huff_decode",
+    "package": "stb_image-core",
+    "replacement": ">=",
+    "span": {
+      "end": {
+        "column": 22,
+        "line": 571
+      },
+      "start": {
+        "column": 21,
+        "line": 571
+      }
+    }
+  },
+  {
+    "diff": "--- targets/stb_image/core/src/jpeg.rs\n+++ delete - in Jpeg::huff_decode\n@@ -564,17 +564,17 @@\n             k += 1;\n         }\n         if k == 17 {\n             // error! code not found\n             self.code_bits -= 16;\n             return -1;\n         }\n         if k as i32 > self.code_bits {\n-            return -1;\n+            return  /* ~ changed by cargo-mutants ~ */1;\n         }\n         // convert the huffman code to the symbol id\n         let c = ((self.code_buffer >> (32 - k)) & BMASK[k]) as i32 + h.delta[k];\n         if !(0..256).contains(&c) {\n             // symbol id out of bounds!\n             return -1;\n         }\n         let v = h.values[c as usize] as i32;\n",
+    "file": "targets/stb_image/core/src/jpeg.rs",
+    "function": {
+      "function_name": "Jpeg::huff_decode",
+      "return_type": "-> i32",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 585
+        },
+        "start": {
+          "column": 5,
+          "line": 539
+        }
+      }
+    },
+    "genre": "UnaryOperator",
+    "name": "targets/stb_image/core/src/jpeg.rs:572:20: delete - in Jpeg::huff_decode",
+    "package": "stb_image-core",
+    "replacement": "",
+    "span": {
+      "end": {
+        "column": 21,
+        "line": 572
+      },
+      "start": {
+        "column": 20,
+        "line": 572
+      }
+    }
+  },
+  {
+    "diff": "--- targets/stb_image/core/src/jpeg.rs\n+++ replace < with <= in Jpeg::extend_receive\n@@ -581,17 +581,17 @@\n         // convert the id to a symbol\n         self.code_bits -= k as i32;\n         self.code_buffer <<= k;\n         v\n     }\n \n     /// `stbi__extend_receive`\n     fn extend_receive(&mut self, ctx: &mut Ctx, n: usize) -> i32 {\n-        if self.code_bits < n as i32 {\n+        if self.code_bits <= /* ~ changed by cargo-mutants ~ */ n as i32 {\n             self.grow_buffer(ctx);\n         }\n         if self.code_bits < n as i32 {\n             return 0; // ran out of bits from stream, return 0s instead of continuing\n         }\n         let sgn = (self.code_buffer >> 31) as i32; // 0 if MSB clear (positive), 1 if MSB set (negative)\n         let mut k = self.code_buffer.rotate_left(n as u32);\n         self.code_buffer = k & !BMASK[n];\n",
+    "file": "targets/stb_image/core/src/jpeg.rs",
+    "function": {
+      "function_name": "Jpeg::extend_receive",
+      "return_type": "-> i32",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 601
+        },
+        "start": {
+          "column": 5,
+          "line": 587
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "targets/stb_image/core/src/jpeg.rs:589:27: replace < with <= in Jpeg::extend_receive",
+    "package": "stb_image-core",
+    "replacement": "<=",
+    "span": {
+      "end": {
+        "column": 28,
+        "line": 589
+      },
+      "start": {
+        "column": 27,
+        "line": 589
+      }
+    }
+  },
+  {
+    "diff": "--- targets/stb_image/core/src/jpeg.rs\n+++ replace < with <= in Jpeg::get_bits\n@@ -597,17 +597,17 @@\n         self.code_buffer = k & !BMASK[n];\n         k &= BMASK[n];\n         self.code_bits -= n as i32;\n         (k as i32).wrapping_add(JBIAS[n] & (sgn - 1))\n     }\n \n     /// `stbi__jpeg_get_bits`\n     fn get_bits(&mut self, ctx: &mut Ctx, n: usize) -> i32 {\n-        if self.code_bits < n as i32 {\n+        if self.code_bits <= /* ~ changed by cargo-mutants ~ */ n as i32 {\n             self.grow_buffer(ctx);\n         }\n         if self.code_bits < n as i32 {\n             return 0;\n         }\n         let mut k = self.code_buffer.rotate_left(n as u32);\n         self.code_buffer = k & !BMASK[n];\n         k &= BMASK[n];\n",
+    "file": "targets/stb_image/core/src/jpeg.rs",
+    "function": {
+      "function_name": "Jpeg::get_bits",
+      "return_type": "-> i32",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 616
+        },
+        "start": {
+          "column": 5,
+          "line": 603
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "targets/stb_image/core/src/jpeg.rs:605:27: replace < with <= in Jpeg::get_bits",
+    "package": "stb_image-core",
+    "replacement": "<=",
+    "span": {
+      "end": {
+        "column": 28,
+        "line": 605
+      },
+      "start": {
+        "column": 27,
+        "line": 605
+      }
+    }
+  },
+  {
+    "diff": "--- targets/stb_image/core/src/jpeg.rs\n+++ replace < with == in Jpeg::get_bit\n@@ -612,17 +612,17 @@\n         self.code_buffer = k & !BMASK[n];\n         k &= BMASK[n];\n         self.code_bits -= n as i32;\n         k as i32\n     }\n \n     /// `stbi__jpeg_get_bit`\n     fn get_bit(&mut self, ctx: &mut Ctx) -> bool {\n-        if self.code_bits < 1 {\n+        if self.code_bits == /* ~ changed by cargo-mutants ~ */ 1 {\n             self.grow_buffer(ctx);\n         }\n         if self.code_bits < 1 {\n             return false;\n         }\n         let k = self.code_buffer;\n         self.code_buffer <<= 1;\n         self.code_bits -= 1;\n",
+    "file": "targets/stb_image/core/src/jpeg.rs",
+    "function": {
+      "function_name": "Jpeg::get_bit",
+      "return_type": "-> bool",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 630
+        },
+        "start": {
+          "column": 5,
+          "line": 618
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "targets/stb_image/core/src/jpeg.rs:620:27: replace < with == in Jpeg::get_bit",
+    "package": "stb_image-core",
+    "replacement": "==",
+    "span": {
+      "end": {
+        "column": 28,
+        "line": 620
+      },
+      "start": {
+        "column": 27,
+        "line": 620
+      }
+    }
+  },
+  {
+    "diff": "--- targets/stb_image/core/src/jpeg.rs\n+++ replace < with <= in Jpeg::get_bit\n@@ -612,17 +612,17 @@\n         self.code_buffer = k & !BMASK[n];\n         k &= BMASK[n];\n         self.code_bits -= n as i32;\n         k as i32\n     }\n \n     /// `stbi__jpeg_get_bit`\n     fn get_bit(&mut self, ctx: &mut Ctx) -> bool {\n-        if self.code_bits < 1 {\n+        if self.code_bits <= /* ~ changed by cargo-mutants ~ */ 1 {\n             self.grow_buffer(ctx);\n         }\n         if self.code_bits < 1 {\n             return false;\n         }\n         let k = self.code_buffer;\n         self.code_buffer <<= 1;\n         self.code_bits -= 1;\n",
+    "file": "targets/stb_image/core/src/jpeg.rs",
+    "function": {
+      "function_name": "Jpeg::get_bit",
+      "return_type": "-> bool",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 630
+        },
+        "start": {
+          "column": 5,
+          "line": 618
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "targets/stb_image/core/src/jpeg.rs:620:27: replace < with <= in Jpeg::get_bit",
+    "package": "stb_image-core",
+    "replacement": "<=",
+    "span": {
+      "end": {
+        "column": 28,
+        "line": 620
+      },
+      "start": {
+        "column": 27,
+        "line": 620
+      }
+    }
+  },
+  {
+    "diff": "--- targets/stb_image/core/src/jpeg.rs\n+++ replace < with == in Jpeg::decode_block\n@@ -628,17 +628,17 @@\n         self.code_bits -= 1;\n         k & 0x8000_0000 != 0\n     }\n \n     /// `stbi__jpeg_decode_block`\n     fn decode_block(&mut self, ctx: &mut Ctx, data: &mut [i16; 64], b: usize) -> Res<()> {\n         let (ha, tq) = (self.img_comp[b].ha as usize, self.img_comp[b].tq as usize);\n         let hd = self.img_comp[b].hd as usize;\n-        if self.code_bits < 16 {\n+        if self.code_bits == /* ~ changed by cargo-mutants ~ */ 16 {\n             self.grow_buffer(ctx);\n         }\n         let t = self.huff_decode(ctx, false, hd);\n         if !(0..=15).contains(&t) {\n             return ctx.fail(\"bad huffman code\");\n         }\n         // 0 all the ac values now\n         *data = [0; 64];\n",
+    "file": "targets/stb_image/core/src/jpeg.rs",
+    "function": {
+      "function_name": "Jpeg::decode_block",
+      "return_type": "-> Res<()>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 706
+        },
+        "start": {
+          "column": 5,
+          "line": 632
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "targets/stb_image/core/src/jpeg.rs:636:27: replace < with == in Jpeg::decode_block",
+    "package": "stb_image-core",
+    "replacement": "==",
+    "span": {
+      "end": {
+        "column": 28,
+        "line": 636
+      },
+      "start": {
+        "column": 27,
+        "line": 636
+      }
+    }
+  },
+  {
+    "diff": "--- targets/stb_image/core/src/jpeg.rs\n+++ replace < with <= in Jpeg::decode_block\n@@ -654,17 +654,17 @@\n         self.img_comp[b].dc_pred = dc;\n         if !mul2shorts_valid(dc, self.dequant[tq][0] as i32) {\n             return ctx.fail(\"can't merge dc and ac\");\n         }\n         data[0] = dc.wrapping_mul(self.dequant[tq][0] as i32) as i16;\n         // decode AC components, see JPEG spec\n         let mut k = 1usize;\n         loop {\n-            if self.code_bits < 16 {\n+            if self.code_bits <= /* ~ changed by cargo-mutants ~ */ 16 {\n                 self.grow_buffer(ctx);\n             }\n             let c = ((self.code_buffer >> (32 - FAST_BITS)) & ((1 << FAST_BITS) - 1)) as usize;\n             let r = self.fast_ac[ha][c] as i32;\n             if r != 0 {\n                 // fast-AC path\n                 k += ((r >> 4) & 15) as usize; // run\n                 let s = r & 15; // combined length\n",
+    "file": "targets/stb_image/core/src/jpeg.rs",
+    "function": {
+      "function_name": "Jpeg::decode_block",
+      "return_type": "-> Res<()>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 706
+        },
+        "start": {
+          "column": 5,
+          "line": 632
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "targets/stb_image/core/src/jpeg.rs:662:31: replace < with <= in Jpeg::decode_block",
+    "package": "stb_image-core",
+    "replacement": "<=",
+    "span": {
+      "end": {
+        "column": 32,
+        "line": 662
+      },
+      "start": {
+        "column": 31,
+        "line": 662
+      }
+    }
+  },
+  {
+    "diff": "--- targets/stb_image/core/src/jpeg.rs\n+++ replace < with <= in Jpeg::decode_block_prog_dc\n@@ -706,17 +706,17 @@\n     }\n \n     /// `stbi__jpeg_decode_block_prog_dc`\n     fn decode_block_prog_dc(&mut self, ctx: &mut Ctx, data: &mut [i16], b: usize) -> Res<()> {\n         let hd = self.img_comp[b].hd as usize;\n         if self.spec_end != 0 {\n             return ctx.fail(\"can't merge dc and ac\");\n         }\n-        if self.code_bits < 16 {\n+        if self.code_bits <= /* ~ changed by cargo-mutants ~ */ 16 {\n             self.grow_buffer(ctx);\n         }\n         if self.succ_high == 0 {\n             // first scan for DC coefficient, must be first\n             data[..64].fill(0); // 0 all the ac values now\n             let t = self.huff_decode(ctx, false, hd);\n             if !(0..=15).contains(&t) {\n                 return ctx.fail(\"can't merge dc and ac\");\n",
+    "file": "targets/stb_image/core/src/jpeg.rs",
+    "function": {
+      "function_name": "Jpeg::decode_block_prog_dc",
+      "return_type": "-> Res<()>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 746
+        },
+        "start": {
+          "column": 5,
+          "line": 708
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "targets/stb_image/core/src/jpeg.rs:714:27: replace < with <= in Jpeg::decode_block_prog_dc",
+    "package": "stb_image-core",
+    "replacement": "<=",
+    "span": {
+      "end": {
+        "column": 28,
+        "line": 714
+      },
+      "start": {
+        "column": 27,
+        "line": 714
+      }
+    }
+  },
+  {
+    "diff": "--- targets/stb_image/core/src/jpeg.rs\n+++ replace < with <= in Jpeg::decode_block_prog_ac\n@@ -765,17 +765,17 @@\n         if self.succ_high == 0 {\n             let shift = self.succ_low as u32;\n             if self.eob_run != 0 {\n                 self.eob_run -= 1;\n                 return Ok(());\n             }\n             let mut k = self.spec_start as usize;\n             loop {\n-                if self.code_bits < 16 {\n+                if self.code_bits <= /* ~ changed by cargo-mutants ~ */ 16 {\n                     self.grow_buffer(ctx);\n                 }\n                 let c = ((self.code_buffer >> (32 - FAST_BITS)) & ((1 << FAST_BITS) - 1)) as usize;\n                 let r = self.fast_ac[ha][c] as i32;\n                 if r != 0 {\n                     // fast-AC path\n                     k += ((r >> 4) & 15) as usize; // run\n                     let s = r & 15; // combined length\n",
+    "file": "targets/stb_image/core/src/jpeg.rs",
+    "function": {
+      "function_name": "Jpeg::decode_block_prog_ac",
+      "return_type": "-> Res<()>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 884
+        },
+        "start": {
+          "column": 5,
+          "line": 759
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "targets/stb_image/core/src/jpeg.rs:773:35: replace < with <= in Jpeg::decode_block_prog_ac",
+    "package": "stb_image-core",
+    "replacement": "<=",
+    "span": {
+      "end": {
+        "column": 36,
+        "line": 773
+      },
+      "start": {
+        "column": 35,
+        "line": 773
+      }
+    }
+  },
+  {
+    "diff": "--- targets/stb_image/core/src/jpeg.rs\n+++ replace < with <= in Jpeg::restart_stop\n@@ -899,17 +899,17 @@\n         };\n         self.eob_run = 0;\n     }\n \n     /// the restart-interval countdown shared by all scan loops; `true` = stop parsing this scan (not a restart)\n     fn restart_stop(&mut self, ctx: &mut Ctx) -> bool {\n         self.todo = self.todo.wrapping_sub(1);\n         if self.todo <= 0 {\n-            if self.code_bits < 24 {\n+            if self.code_bits <= /* ~ changed by cargo-mutants ~ */ 24 {\n                 self.grow_buffer(ctx);\n             }\n             // if it's NOT a restart, then just bail, so we get corrupt data rather than no data\n             if !is_restart(self.marker) {\n                 return true;\n             }\n             self.reset();\n         }\n",
+    "file": "targets/stb_image/core/src/jpeg.rs",
+    "function": {
+      "function_name": "Jpeg::restart_stop",
+      "return_type": "-> bool",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 917
+        },
+        "start": {
+          "column": 5,
+          "line": 903
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "targets/stb_image/core/src/jpeg.rs:907:31: replace < with <= in Jpeg::restart_stop",
+    "package": "stb_image-core",
+    "replacement": "<=",
+    "span": {
+      "end": {
+        "column": 32,
+        "line": 907
+      },
+      "start": {
+        "column": 31,
+        "line": 907
+      }
+    }
+  },
+  {
+    "diff": "--- targets/stb_image/core/src/jpeg.rs\n+++ replace > with >= in Jpeg::process_scan_header\n@@ -1092,17 +1092,17 @@\n         self.spec_end = ctx.get8() as i32; // should be 63, but might be 0\n         let aa = ctx.get8() as i32;\n         self.succ_high = aa >> 4;\n         self.succ_low = aa & 15;\n         if self.progressive {\n             if self.spec_start > 63\n                 || self.spec_end > 63\n                 || self.spec_start > self.spec_end\n-                || self.succ_high > 13\n+                || self.succ_high >= /* ~ changed by cargo-mutants ~ */ 13\n                 || self.succ_low > 13\n             {\n                 return ctx.fail(\"bad SOS\");\n             }\n         } else {\n             if self.spec_start != 0 {\n                 return ctx.fail(\"bad SOS\");\n             }\n",
+    "file": "targets/stb_image/core/src/jpeg.rs",
+    "function": {
+      "function_name": "Jpeg::process_scan_header",
+      "return_type": "-> Res<()>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 1115
+        },
+        "start": {
+          "column": 5,
+          "line": 1058
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "targets/stb_image/core/src/jpeg.rs:1100:35: replace > with >= in Jpeg::process_scan_header",
+    "package": "stb_image-core",
+    "replacement": ">=",
+    "span": {
+      "end": {
+        "column": 36,
+        "line": 1100
+      },
+      "start": {
+        "column": 35,
+        "line": 1100
+      }
+    }
+  },
+  {
+    "diff": "--- targets/stb_image/core/src/jpeg.rs\n+++ replace || with && in jpeg_load\n@@ -1429,17 +1429,17 @@\n             ystep: vs >> 1,\n             ypos: 0,\n             line0: 0,\n             line1: 0,\n         });\n     }\n     // can't error after this so, this is safe\n     if !mad3sizes_valid(n as i32, img_x as i32, img_y as i32, 1)\n-        || try_vec::<u8>(n * img_x * img_y + 1).is_none()\n+        && /* ~ changed by cargo-mutants ~ */ try_vec::<u8>(n * img_x * img_y + 1).is_none()\n     {\n         return ctx.fail(\"outofmem\");\n     }\n     let mut output = vec![0u8; n * img_x * img_y];\n     // per-component output row: a copy of the resampled row (C returns a pointer into the line buffer or the plane)\n     let mut rows: Vec<Vec<u8>> = vec![vec![0u8; img_x + 3]; decode_n];\n     for j in 0..img_y {\n         let out = &mut output[n * img_x * j..n * img_x * (j + 1)];\n",
+    "file": "targets/stb_image/core/src/jpeg.rs",
+    "function": {
+      "function_name": "jpeg_load",
+      "return_type": "-> Res<Samples>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 1575
+        },
+        "start": {
+          "column": 1,
+          "line": 1387
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "targets/stb_image/core/src/jpeg.rs:1437:9: replace || with && in jpeg_load",
+    "package": "stb_image-core",
+    "replacement": "&&",
+    "span": {
+      "end": {
+        "column": 11,
+        "line": 1437
+      },
+      "start": {
+        "column": 9,
+        "line": 1437
+      }
+    }
+  },
+  {
+    "diff": "--- targets/stb_image/core/src/jpeg.rs\n+++ replace + with - in jpeg_load\n@@ -1429,17 +1429,17 @@\n             ystep: vs >> 1,\n             ypos: 0,\n             line0: 0,\n             line1: 0,\n         });\n     }\n     // can't error after this so, this is safe\n     if !mad3sizes_valid(n as i32, img_x as i32, img_y as i32, 1)\n-        || try_vec::<u8>(n * img_x * img_y + 1).is_none()\n+        || try_vec::<u8>(n * img_x * img_y - /* ~ changed by cargo-mutants ~ */ 1).is_none()\n     {\n         return ctx.fail(\"outofmem\");\n     }\n     let mut output = vec![0u8; n * img_x * img_y];\n     // per-component output row: a copy of the resampled row (C returns a pointer into the line buffer or the plane)\n     let mut rows: Vec<Vec<u8>> = vec![vec![0u8; img_x + 3]; decode_n];\n     for j in 0..img_y {\n         let out = &mut output[n * img_x * j..n * img_x * (j + 1)];\n",
+    "file": "targets/stb_image/core/src/jpeg.rs",
+    "function": {
+      "function_name": "jpeg_load",
+      "return_type": "-> Res<Samples>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 1575
+        },
+        "start": {
+          "column": 1,
+          "line": 1387
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "targets/stb_image/core/src/jpeg.rs:1437:44: replace + with - in jpeg_load",
+    "package": "stb_image-core",
+    "replacement": "-",
+    "span": {
+      "end": {
+        "column": 45,
+        "line": 1437
+      },
+      "start": {
+        "column": 44,
+        "line": 1437
+      }
+    }
+  },
+  {
+    "diff": "--- targets/stb_image/core/src/jpeg.rs\n+++ replace + with * in jpeg_load\n@@ -1429,17 +1429,17 @@\n             ystep: vs >> 1,\n             ypos: 0,\n             line0: 0,\n             line1: 0,\n         });\n     }\n     // can't error after this so, this is safe\n     if !mad3sizes_valid(n as i32, img_x as i32, img_y as i32, 1)\n-        || try_vec::<u8>(n * img_x * img_y + 1).is_none()\n+        || try_vec::<u8>(n * img_x * img_y * /* ~ changed by cargo-mutants ~ */ 1).is_none()\n     {\n         return ctx.fail(\"outofmem\");\n     }\n     let mut output = vec![0u8; n * img_x * img_y];\n     // per-component output row: a copy of the resampled row (C returns a pointer into the line buffer or the plane)\n     let mut rows: Vec<Vec<u8>> = vec![vec![0u8; img_x + 3]; decode_n];\n     for j in 0..img_y {\n         let out = &mut output[n * img_x * j..n * img_x * (j + 1)];\n",
+    "file": "targets/stb_image/core/src/jpeg.rs",
+    "function": {
+      "function_name": "jpeg_load",
+      "return_type": "-> Res<Samples>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 1575
+        },
+        "start": {
+          "column": 1,
+          "line": 1387
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "targets/stb_image/core/src/jpeg.rs:1437:44: replace + with * in jpeg_load",
+    "package": "stb_image-core",
+    "replacement": "*",
+    "span": {
+      "end": {
+        "column": 45,
+        "line": 1437
+      },
+      "start": {
+        "column": 44,
+        "line": 1437
+      }
+    }
+  },
+  {
+    "diff": "--- targets/stb_image/core/src/jpeg.rs\n+++ replace * with + in jpeg_load\n@@ -1429,17 +1429,17 @@\n             ystep: vs >> 1,\n             ypos: 0,\n             line0: 0,\n             line1: 0,\n         });\n     }\n     // can't error after this so, this is safe\n     if !mad3sizes_valid(n as i32, img_x as i32, img_y as i32, 1)\n-        || try_vec::<u8>(n * img_x * img_y + 1).is_none()\n+        || try_vec::<u8>(n * img_x + /* ~ changed by cargo-mutants ~ */ img_y + 1).is_none()\n     {\n         return ctx.fail(\"outofmem\");\n     }\n     let mut output = vec![0u8; n * img_x * img_y];\n     // per-component output row: a copy of the resampled row (C returns a pointer into the line buffer or the plane)\n     let mut rows: Vec<Vec<u8>> = vec![vec![0u8; img_x + 3]; decode_n];\n     for j in 0..img_y {\n         let out = &mut output[n * img_x * j..n * img_x * (j + 1)];\n",
+    "file": "targets/stb_image/core/src/jpeg.rs",
+    "function": {
+      "function_name": "jpeg_load",
+      "return_type": "-> Res<Samples>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 1575
+        },
+        "start": {
+          "column": 1,
+          "line": 1387
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "targets/stb_image/core/src/jpeg.rs:1437:36: replace * with + in jpeg_load",
+    "package": "stb_image-core",
+    "replacement": "+",
+    "span": {
+      "end": {
+        "column": 37,
+        "line": 1437
+      },
+      "start": {
+        "column": 36,
+        "line": 1437
+      }
+    }
+  },
+  {
+    "diff": "--- targets/stb_image/core/src/jpeg.rs\n+++ replace * with / in jpeg_load\n@@ -1429,17 +1429,17 @@\n             ystep: vs >> 1,\n             ypos: 0,\n             line0: 0,\n             line1: 0,\n         });\n     }\n     // can't error after this so, this is safe\n     if !mad3sizes_valid(n as i32, img_x as i32, img_y as i32, 1)\n-        || try_vec::<u8>(n * img_x * img_y + 1).is_none()\n+        || try_vec::<u8>(n * img_x / /* ~ changed by cargo-mutants ~ */ img_y + 1).is_none()\n     {\n         return ctx.fail(\"outofmem\");\n     }\n     let mut output = vec![0u8; n * img_x * img_y];\n     // per-component output row: a copy of the resampled row (C returns a pointer into the line buffer or the plane)\n     let mut rows: Vec<Vec<u8>> = vec![vec![0u8; img_x + 3]; decode_n];\n     for j in 0..img_y {\n         let out = &mut output[n * img_x * j..n * img_x * (j + 1)];\n",
+    "file": "targets/stb_image/core/src/jpeg.rs",
+    "function": {
+      "function_name": "jpeg_load",
+      "return_type": "-> Res<Samples>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 1575
+        },
+        "start": {
+          "column": 1,
+          "line": 1387
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "targets/stb_image/core/src/jpeg.rs:1437:36: replace * with / in jpeg_load",
+    "package": "stb_image-core",
+    "replacement": "/",
+    "span": {
+      "end": {
+        "column": 37,
+        "line": 1437
+      },
+      "start": {
+        "column": 36,
+        "line": 1437
+      }
+    }
+  },
+  {
+    "diff": "--- targets/stb_image/core/src/jpeg.rs\n+++ replace * with / in jpeg_load\n@@ -1429,17 +1429,17 @@\n             ystep: vs >> 1,\n             ypos: 0,\n             line0: 0,\n             line1: 0,\n         });\n     }\n     // can't error after this so, this is safe\n     if !mad3sizes_valid(n as i32, img_x as i32, img_y as i32, 1)\n-        || try_vec::<u8>(n * img_x * img_y + 1).is_none()\n+        || try_vec::<u8>(n / /* ~ changed by cargo-mutants ~ */ img_x * img_y + 1).is_none()\n     {\n         return ctx.fail(\"outofmem\");\n     }\n     let mut output = vec![0u8; n * img_x * img_y];\n     // per-component output row: a copy of the resampled row (C returns a pointer into the line buffer or the plane)\n     let mut rows: Vec<Vec<u8>> = vec![vec![0u8; img_x + 3]; decode_n];\n     for j in 0..img_y {\n         let out = &mut output[n * img_x * j..n * img_x * (j + 1)];\n",
+    "file": "targets/stb_image/core/src/jpeg.rs",
+    "function": {
+      "function_name": "jpeg_load",
+      "return_type": "-> Res<Samples>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 1575
+        },
+        "start": {
+          "column": 1,
+          "line": 1387
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "targets/stb_image/core/src/jpeg.rs:1437:28: replace * with / in jpeg_load",
+    "package": "stb_image-core",
+    "replacement": "/",
+    "span": {
+      "end": {
+        "column": 29,
+        "line": 1437
+      },
+      "start": {
+        "column": 28,
+        "line": 1437
+      }
+    }
+  }
+]

@@ -1,0 +1,8 @@
+== a8 threaded 20261020-124243 ==
+head: b4d63cb README: state that untranslated formats return NULL, with no C fallback
+files=40 threads=12 iterations=60
+C:    exit=1  reason_leaks_thread_a=1 thread_b=3
+Rust: exit=0 reason_leaks_thread_a=0 thread_b=0
+per-thread digests C vs Rust: IDENTICAL
+RESULT: PASS
+threaded: PASS (evidence/stb_image/a8_logs/threaded.9e4cd11dc74f.pass)

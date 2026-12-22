@@ -1,0 +1,32 @@
+--- targets/stb_image/core/src/formats.rs
++++ replace bmp_test_raw -> bool with true
+@@ -39,28 +39,17 @@
+     pub fn translated(self) -> bool {
+         matches!(self, Family::Png | Family::Jpeg)
+     }
+ }
+ 
+ pub(crate) use crate::jpeg::jpeg_test;
+ 
+ fn bmp_test_raw(ctx: &mut Ctx) -> bool {
+-    if ctx.get8() != b'B' {
+-        return false;
+-    }
+-    if ctx.get8() != b'M' {
+-        return false;
+-    }
+-    ctx.get32le(); // discard filesize
+-    ctx.get16le(); // discard reserved
+-    ctx.get16le(); // discard reserved
+-    ctx.get32le(); // discard data offset
+-    let sz = ctx.get32le() as i32;
+-    matches!(sz, 12 | 40 | 56 | 108 | 124)
++    true /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ pub(crate) fn bmp_test(ctx: &mut Ctx) -> bool {
+     let r = bmp_test_raw(ctx);
+     ctx.rewind();
+     r
+ }
+ 

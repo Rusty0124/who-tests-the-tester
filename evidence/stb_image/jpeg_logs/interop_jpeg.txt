@@ -1,0 +1,69 @@
+cargo build --profile fastcheck -p stb_image-core -p stb_image-shim -p stb_image-harness -q
+targets/stb_image/build_worker.sh shim target/fastcheck/libstb_image_shim.a build/stb_image/workers
+targets/stb_image/interop/interop.sh target/fastcheck/libstb_image_shim.a evidence/stb_image
+nm: C build has 81 stbi__ decoder symbols; shim build has 0 stbi__ symbols, 170 stb_image_core symbols, exports stbi_load_from_memory=1
+nm-check: PASS
+DIFF(jpeg) /home/l/overnight-rust-2/build/stb_image/gen_corpus/jpeg/gen_0002.jpg rc=0/0
+DIFF(jpeg) /home/l/overnight-rust-2/build/stb_image/gen_corpus/jpeg/gen_0012.jpg rc=0/0
+DIFF(jpeg) /home/l/overnight-rust-2/build/stb_image/gen_corpus/jpeg/gen_0013.jpg rc=0/0
+DIFF(jpeg) /home/l/overnight-rust-2/build/stb_image/gen_corpus/jpeg/gen_0014.jpg rc=0/0
+DIFF(jpeg) /home/l/overnight-rust-2/build/stb_image/gen_corpus/jpeg/gen_0019.jpg rc=0/0
+DIFF(jpeg) /home/l/overnight-rust-2/build/stb_image/gen_corpus/jpeg/gen_0021.jpg rc=0/0
+DIFF(jpeg) /home/l/overnight-rust-2/build/stb_image/gen_corpus/jpeg/gen_0035.jpg rc=0/0
+DIFF(jpeg) /home/l/overnight-rust-2/build/stb_image/gen_corpus/jpeg/gen_0039.jpg rc=0/0
+DIFF(jpeg) /home/l/overnight-rust-2/build/stb_image/gen_corpus/jpeg/gen_0042.jpg rc=0/0
+DIFF(jpeg) /home/l/overnight-rust-2/build/stb_image/gen_corpus/jpeg/gen_0045.jpg rc=0/0
+DIFF(jpeg) /home/l/overnight-rust-2/build/stb_image/gen_corpus/jpeg/gen_0049.jpg rc=0/0
+DIFF(jpeg) /home/l/overnight-rust-2/build/stb_image/gen_corpus/jpeg/gen_0054.jpg rc=0/0
+DIFF(jpeg) /home/l/overnight-rust-2/build/stb_image/gen_corpus/jpeg/gen_0068.jpg rc=0/0
+DIFF(jpeg) /home/l/overnight-rust-2/build/stb_image/gen_corpus/jpeg/gen_0071.jpg rc=0/0
+DIFF(jpeg) /home/l/overnight-rust-2/build/stb_image/gen_corpus/jpeg/gen_0074.jpg rc=0/0
+DIFF(jpeg) /home/l/overnight-rust-2/build/stb_image/gen_corpus/jpeg/gen_0085.jpg rc=0/0
+DIFF(jpeg) /home/l/overnight-rust-2/build/stb_image/gen_corpus/jpeg/gen_0098.jpg rc=0/0
+DIFF(jpeg) /home/l/overnight-rust-2/build/stb_image/gen_corpus/jpeg/gen_0116.jpg rc=0/0
+DIFF(jpeg) /home/l/overnight-rust-2/build/stb_image/gen_corpus/jpeg/gen_0123.jpg rc=0/0
+DIFF(jpeg) /home/l/overnight-rust-2/build/stb_image/gen_corpus/jpeg/gen_0124.jpg rc=0/0
+DIFF(jpeg) /home/l/overnight-rust-2/build/stb_image/gen_corpus/jpeg/gen_0139.jpg rc=0/0
+DIFF(jpeg) /home/l/overnight-rust-2/build/stb_image/gen_corpus/jpeg/gen_0144.jpg rc=0/0
+DIFF(jpeg) /home/l/overnight-rust-2/build/stb_image/gen_corpus/jpeg/gen_0147.jpg rc=0/0
+DIFF(jpeg) /home/l/overnight-rust-2/build/stb_image/gen_corpus/jpeg/gen_0156.jpg rc=0/0
+DIFF(jpeg) /home/l/overnight-rust-2/build/stb_image/gen_corpus/jpeg/gen_0159.jpg rc=0/0
+DIFF(jpeg) /home/l/overnight-rust-2/build/stb_image/gen_corpus/jpeg/gen_0166.jpg rc=0/0
+DIFF(jpeg) /home/l/overnight-rust-2/build/stb_image/gen_corpus/jpeg/gen_0167.jpg rc=0/0
+DIFF(jpeg) /home/l/overnight-rust-2/build/stb_image/gen_corpus/jpeg/gen_0169.jpg rc=0/0
+DIFF(jpeg) /home/l/overnight-rust-2/build/stb_image/gen_corpus/jpeg/gen_0173.jpg rc=0/0
+DIFF(jpeg) /home/l/overnight-rust-2/build/stb_image/gen_corpus/jpeg/gen_0174.jpg rc=0/0
+DIFF(jpeg) /home/l/overnight-rust-2/build/stb_image/gen_corpus/jpeg/gen_0193.jpg rc=0/0
+DIFF(jpeg) /home/l/overnight-rust-2/build/stb_image/gen_corpus/jpeg/gen_0195.jpg rc=0/0
+DIFF(jpeg) /home/l/overnight-rust-2/build/stb_image/gen_corpus/jpeg/gen_0196.jpg rc=0/0
+DIFF(jpeg) /home/l/overnight-rust-2/build/stb_image/gen_corpus/jpeg/gen_0205.jpg rc=0/0
+DIFF(jpeg) /home/l/overnight-rust-2/build/stb_image/gen_corpus/jpeg/gen_0213.jpg rc=0/0
+DIFF(jpeg) /home/l/overnight-rust-2/build/stb_image/gen_corpus/jpeg/gen_0219.jpg rc=0/0
+DIFF(jpeg) /home/l/overnight-rust-2/build/stb_image/gen_corpus/jpeg/gen_0224.jpg rc=0/0
+DIFF(jpeg) /home/l/overnight-rust-2/build/stb_image/gen_corpus/jpeg/gen_0225.jpg rc=0/0
+DIFF(jpeg) /home/l/overnight-rust-2/build/stb_image/gen_corpus/jpeg/gen_0226.jpg rc=0/0
+DIFF(jpeg) /home/l/overnight-rust-2/build/stb_image/gen_corpus/jpeg/gen_0232.jpg rc=0/0
+DIFF(jpeg) /home/l/overnight-rust-2/build/stb_image/gen_corpus/jpeg/gen_0237.jpg rc=0/0
+DIFF(jpeg) /home/l/overnight-rust-2/build/stb_image/gen_corpus/jpeg/gen_0238.jpg rc=0/0
+DIFF(jpeg) /home/l/overnight-rust-2/build/stb_image/gen_corpus/jpeg/gen_0239.jpg rc=0/0
+DIFF(jpeg) /home/l/overnight-rust-2/build/stb_image/gen_corpus/jpeg/gen_0244.jpg rc=0/0
+DIFF(jpeg) /home/l/overnight-rust-2/build/stb_image/gen_corpus/jpeg/gen_0256.jpg rc=0/0
+DIFF(jpeg) /home/l/overnight-rust-2/build/stb_image/gen_corpus/jpeg/gen_0261.jpg rc=0/0
+DIFF(jpeg) /home/l/overnight-rust-2/build/stb_image/gen_corpus/jpeg/gen_0276.jpg rc=0/0
+DIFF(jpeg) /home/l/overnight-rust-2/build/stb_image/gen_corpus/jpeg/gen_0288.jpg rc=0/0
+DIFF(jpeg) /home/l/overnight-rust-2/build/stb_image/gen_corpus/jpeg/gen_0335.jpg rc=0/0
+DIFF(jpeg) /home/l/overnight-rust-2/build/stb_image/gen_corpus/jpeg/gen_0343.jpg rc=0/0
+DIFF(jpeg) /home/l/overnight-rust-2/build/stb_image/gen_corpus/jpeg/gen_0346.jpg rc=0/0
+DIFF(jpeg) /home/l/overnight-rust-2/build/stb_image/gen_corpus/jpeg/gen_0350.jpg rc=0/0
+DIFF(jpeg) /home/l/overnight-rust-2/build/stb_image/gen_corpus/jpeg/gen_0385.jpg rc=0/0
+DIFF(jpeg) /home/l/overnight-rust-2/build/stb_image/gen_corpus/jpeg/gen_0386.jpg rc=0/0
+DIFF(jpeg) /home/l/overnight-rust-2/build/stb_image/gen_corpus/jpeg/gen_0392.jpg rc=0/0
+DIFF(jpeg) /home/l/overnight-rust-2/build/stb_image/gen_corpus/jpeg/gen_0399.jpg rc=0/0
+interop: files=700 byte-identical=627 different=56 unsupported(not translated)=17 translated_families=png jpeg 
+  family bmp: 3 files, 0 identical
+  family unknown: 6 files, 0 identical
+  family pnm: 8 files, 0 identical
+  family png: 279 files, 279 identical
+  family jpeg: 404 files, 348 identical
+RESULT: FAIL
+make: *** [Makefile:16: interop] Error 1

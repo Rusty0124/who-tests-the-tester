@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace < with <= in Jpeg::restart_stop
+@@ -899,17 +899,17 @@
+         };
+         self.eob_run = 0;
+     }
+ 
+     /// the restart-interval countdown shared by all scan loops; `true` = stop parsing this scan (not a restart)
+     fn restart_stop(&mut self, ctx: &mut Ctx) -> bool {
+         self.todo = self.todo.wrapping_sub(1);
+         if self.todo <= 0 {
+-            if self.code_bits < 24 {
++            if self.code_bits <= /* ~ changed by cargo-mutants ~ */ 24 {
+                 self.grow_buffer(ctx);
+             }
+             // if it's NOT a restart, then just bail, so we get corrupt data rather than no data
+             if !is_restart(self.marker) {
+                 return true;
+             }
+             self.reset();
+         }

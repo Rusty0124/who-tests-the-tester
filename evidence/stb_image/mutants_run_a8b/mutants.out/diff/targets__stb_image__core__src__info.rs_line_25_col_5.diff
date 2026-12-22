@@ -1,0 +1,44 @@
+--- targets/stb_image/core/src/info.rs
++++ replace bmp_set_mask_defaults -> bool with true
+@@ -17,40 +17,17 @@
+     pub ma: u32,
+     pub all_a: u32,
+     pub extra_read: i32,
+ }
+ 
+ /// `stbi__bmp_set_mask_defaults`
+ pub(crate) fn bmp_set_mask_defaults(info: &mut BmpData, compress: i32) -> bool {
+     // BI_BITFIELDS specifies masks explicitly, don't override
+-    if compress == 3 {
+-        return true;
+-    }
+-    if compress == 0 {
+-        if info.bpp == 16 {
+-            info.mr = 31u32 << 10;
+-            info.mg = 31u32 << 5;
+-            info.mb = 31u32;
+-        } else if info.bpp == 32 {
+-            info.mr = 0xffu32 << 16;
+-            info.mg = 0xffu32 << 8;
+-            info.mb = 0xffu32;
+-            info.ma = 0xffu32 << 24;
+-            info.all_a = 0; // if all_a is 0 at end, then we loaded alpha channel but it was all 0
+-        } else {
+-            // otherwise, use defaults, which is all-0
+-            info.mr = 0;
+-            info.mg = 0;
+-            info.mb = 0;
+-            info.ma = 0;
+-        }
+-        return true;
+-    }
+-    false // error
++    true /* ~ changed by cargo-mutants ~ */ // error
+ }
+ 
+ /// `stbi__bmp_parse_header`
+ pub(crate) fn bmp_parse_header(ctx: &mut Ctx, info: &mut BmpData) -> Res<()> {
+     if ctx.get8() != b'B' || ctx.get8() != b'M' {
+         return ctx.fail("not BMP");
+     }
+     ctx.get32le(); // discard filesize

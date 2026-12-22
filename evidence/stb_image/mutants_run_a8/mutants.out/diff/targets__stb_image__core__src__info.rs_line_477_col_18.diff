@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/info.rs
++++ replace == with != in hdr_info
+@@ -469,17 +469,17 @@
+         return false;
+     }
+     let mut valid = false;
+     loop {
+         let token = hdr_gettoken(ctx);
+         if token.is_empty() {
+             break;
+         }
+-        if token == b"FORMAT=32-bit_rle_rgbe" {
++        if token != /* ~ changed by cargo-mutants ~ */ b"FORMAT=32-bit_rle_rgbe" {
+             valid = true;
+         }
+     }
+     if !valid {
+         ctx.rewind();
+         return false;
+     }
+     let token = hdr_gettoken(ctx);

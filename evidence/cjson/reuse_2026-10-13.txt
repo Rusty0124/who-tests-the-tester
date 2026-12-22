@@ -1,0 +1,38 @@
+target cjson vs stb_image (HEAD a1229e6, base cjson-prereg)
+file                                       status      lines   kept  counterpart
+abi_check.sh                               modified        9      5  targets/stb_image/abi_check.sh
+build_oracles.sh                           modified       14      7  targets/stb_image/build_oracles.sh
+build_worker.sh                            modified       23     12  targets/stb_image/build_worker.sh
+core/Cargo.toml                            modified       10      6  targets/stb_image/core/Cargo.toml
+core/src/lib.rs                            modified       44      8  targets/stb_image/core/src/lib.rs
+harness/Cargo.toml                         modified       14      9  targets/stb_image/harness/Cargo.toml
+harness/build.rs                           modified       27     15  targets/stb_image/harness/build.rs
+harness/src/bin/cjdiff.rs                  modified      151    139  targets/stb_image/harness/src/bin/sbdiff.rs
+harness/src/compare.rs                     modified       67     28  targets/stb_image/harness/src/compare.rs
+harness/src/corpus.rs                      modified       36     10  targets/stb_image/harness/src/corpus.rs
+harness/src/driver.rs                      modified      109     38  targets/stb_image/harness/src/driver.rs
+harness/src/gen.rs                         new           216      0  -
+harness/src/lib.rs                         modified       11      9  targets/stb_image/harness/src/lib.rs
+harness/src/oracle.rs                      modified       39     31  targets/stb_image/harness/src/oracle.rs
+harness/src/plugin.rs                      modified       85     65  targets/stb_image/harness/src/plugin.rs
+harness/src/protocol.rs                    modified      121     70  targets/stb_image/harness/src/protocol.rs
+harness/src/rng.rs                         unchanged       2      2  targets/stb_image/harness/src/rng.rs
+harness/src/run.rs                         modified       87     30  targets/stb_image/harness/src/run.rs
+harness/src/subject.rs                     modified       34      9  targets/stb_image/harness/src/subject.rs
+harness/tests/diff_smoke.rs                modified       57     18  targets/stb_image/harness/tests/diff_smoke.rs
+harness/tests/harness_checks.rs            modified       43      3  targets/stb_image/harness/tests/harness_checks.rs
+interop/interop.c                          modified       25      6  targets/stb_image/interop/interop.c
+interop/interop.sh                         modified       30     12  targets/stb_image/interop/interop.sh
+oracle/impl.c                              modified        2      1  targets/stb_image/oracle/impl.c
+oracle/worker.c                            unchanged      12     12  targets/stb_image/oracle/worker.c
+oracle/worker_core.h                       modified       91     35  targets/stb_image/oracle/worker_core.h
+shim/Cargo.toml                            modified       11      7  targets/stb_image/shim/Cargo.toml
+shim/src/lib.rs                            modified        7      2  targets/stb_image/shim/src/lib.rs
+verify_target.sh                           modified       34     12  targets/stb_image/verify_target.sh
+TARGET unchanged files=2 lines=14
+TARGET modified  files=26 lines=1181
+TARGET new       files=1 lines=216
+TARGET lines kept verbatim inside modified files: 587
+SHARED files=17 lines=1296 changed_since_base=none
+GLUE cjson plug-in glue code lines=404 (compare.rs 65, corpus.rs 33, lib.rs 10, oracle.rs 32, plugin.rs 80, protocol.rs 108, rng.rs 1, run.rs 75)
+GLUE generic c2r-diff/src code lines=1000

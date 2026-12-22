@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace * with / in resample_row_h_2
+@@ -1297,17 +1297,17 @@
+         out[1] = input[0];
+         return;
+     }
+     out[0] = input[0];
+     out[1] = div4(input[0] as i32 * 3 + input[1] as i32 + 2);
+     for i in 1..w - 1 {
+         let n = 3 * input[i] as i32 + 2;
+         out[i * 2] = div4(n + input[i - 1] as i32);
+-        out[i * 2 + 1] = div4(n + input[i + 1] as i32);
++        out[i / /* ~ changed by cargo-mutants ~ */ 2 + 1] = div4(n + input[i + 1] as i32);
+     }
+     let i = w - 1;
+     out[i * 2] = div4(input[w - 2] as i32 * 3 + input[w - 1] as i32 + 2);
+     out[i * 2 + 1] = input[w - 1];
+ }
+ 
+ /// `stbi__resample_row_hv_2`
+ fn resample_row_hv_2(out: &mut [u8], near: &[u8], far: &[u8], w: usize) {

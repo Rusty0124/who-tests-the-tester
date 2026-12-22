@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/zlib.rs
++++ replace + with - in Zbuf<'a>::parse_uncompressed_block
+@@ -413,17 +413,17 @@
+         if b.num_bits < 0 {
+             return zerr("zlib corrupt");
+         }
+         // now fill header the normal way
+         while k < 4 {
+             header[k] = b.zget8();
+             k += 1;
+         }
+-        let len = header[1] as usize * 256 + header[0] as usize;
++        let len = header[1] as usize * 256 - /* ~ changed by cargo-mutants ~ */ header[0] as usize;
+         let nlen = header[3] as usize * 256 + header[2] as usize;
+         if nlen != (len ^ 0xffff) {
+             return zerr("zlib corrupt");
+         }
+         if b.pos + len > b.input.len() {
+             return zerr("read past buffer");
+         }
+         if self.out.len() + len > self.limit {

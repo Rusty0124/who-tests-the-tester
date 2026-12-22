@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ delete ! in Jpeg::parse_entropy_coded_data
+@@ -927,17 +927,17 @@
+         };
+         self.img_comp[n].coeff[off..off + 64].copy_from_slice(&blk);
+         r
+     }
+ 
+     /// `stbi__parse_entropy_coded_data`
+     fn parse_entropy_coded_data(&mut self, ctx: &mut Ctx) -> Res<()> {
+         self.reset();
+-        if !self.progressive {
++        if  /* ~ changed by cargo-mutants ~ */self.progressive {
+             let mut data = [0i16; 64];
+             if self.scan_n == 1 {
+                 let n = self.order[0];
+                 // non-interleaved data: one block at a time, in trivial scanline order
+                 let w = (self.img_comp[n].x + 7) >> 3;
+                 let h = (self.img_comp[n].y + 7) >> 3;
+                 for j in 0..h {
+                     for i in 0..w {

@@ -1,0 +1,3 @@
+== a8 fuzz 20261020-121417 ==
+head: dcceb90 A8: speed step outputs
+STOP: previous step threaded has not passed for this freeze (missing evidence/stb_image/a8_logs/threaded.9e4cd11dc74f.pass)

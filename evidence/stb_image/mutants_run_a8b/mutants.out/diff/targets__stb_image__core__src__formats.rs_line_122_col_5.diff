@@ -1,0 +1,27 @@
+--- targets/stb_image/core/src/formats.rs
++++ replace hdr_test_core -> bool with true
+@@ -114,23 +114,17 @@
+     if p != b'P' || (t != b'5' && t != b'6') {
+         ctx.rewind();
+         return false;
+     }
+     true
+ }
+ 
+ fn hdr_test_core(ctx: &mut Ctx, signature: &[u8]) -> bool {
+-    for &c in signature {
+-        if ctx.get8() != c {
+-            return false;
+-        }
+-    }
+-    ctx.rewind();
+-    true
++    true /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ pub(crate) fn hdr_test(ctx: &mut Ctx) -> bool {
+     let mut r = hdr_test_core(ctx, b"#?RADIANCE\n");
+     ctx.rewind();
+     if !r {
+         r = hdr_test_core(ctx, b"#?RGBE\n");
+         ctx.rewind();

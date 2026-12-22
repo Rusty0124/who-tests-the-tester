@@ -1,0 +1,317 @@
+{
+ "anticheat": [
+  {
+   "commits": [],
+   "detail": "no revision recorded; the file was committed in bd60791 2026-10-20 20:25, so it was measured at or before that commit (upper bound: not CURRENT even if nothing changed since)",
+   "dirty": [],
+   "file": "evidence/stb_image/a8b_lint.txt",
+   "method": "git log",
+   "rev": "bd607912ff5611d1d82d29ea6ffca34a9e0bb95b",
+   "scope": [
+    "core"
+   ],
+   "stamp_dirty_in_scope": [],
+   "status": "CURRENT"
+  }
+ ],
+ "bench": [
+  {
+   "commits": [],
+   "detail": "no revision recorded; the file was committed in 897bf61 2026-10-20 23:34, so it was measured at or before that commit (upper bound: not CURRENT even if nothing changed since)",
+   "dirty": [],
+   "file": "evidence/stb_image/a8b_speed_r4/bench.after.json",
+   "method": "git log",
+   "rev": "897bf616fcde0dc9bd8a7418f3af44c3c783275b",
+   "scope": [
+    "core",
+    "bench"
+   ],
+   "stamp_dirty_in_scope": [],
+   "status": "CURRENT"
+  }
+ ],
+ "clippy": [
+  {
+   "commits": [],
+   "detail": "no revision recorded; the file was committed in bd60791 2026-10-20 20:25, so it was measured at or before that commit (upper bound: not CURRENT even if nothing changed since)",
+   "dirty": [],
+   "file": "evidence/stb_image/a8b_lint.txt",
+   "method": "git log",
+   "rev": "bd607912ff5611d1d82d29ea6ffca34a9e0bb95b",
+   "scope": [
+    "core",
+    "shim",
+    "harness",
+    "fuzz",
+    "bench"
+   ],
+   "stamp_dirty_in_scope": [],
+   "status": "CURRENT"
+  }
+ ],
+ "diff_jpeg": [
+  {
+   "commits": [],
+   "detail": "no revision recorded; the file was committed in 897bf61 2026-10-20 23:34, so it was measured at or before that commit (upper bound: not CURRENT even if nothing changed since)",
+   "dirty": [],
+   "file": "evidence/stb_image/jpeg_gen1m_a13b.jsonl",
+   "method": "git log",
+   "rev": "897bf616fcde0dc9bd8a7418f3af44c3c783275b",
+   "scope": [
+    "core",
+    "shim",
+    "harness",
+    "oracle"
+   ],
+   "stamp_dirty_in_scope": [],
+   "status": "CURRENT"
+  }
+ ],
+ "diff_png": [
+  {
+   "commits": [],
+   "detail": "no revision recorded; the file was committed in 897bf61 2026-10-20 23:34, so it was measured at or before that commit (upper bound: not CURRENT even if nothing changed since)",
+   "dirty": [],
+   "file": "evidence/stb_image/png_gen1m_a13b.jsonl",
+   "method": "git log",
+   "rev": "897bf616fcde0dc9bd8a7418f3af44c3c783275b",
+   "scope": [
+    "core",
+    "shim",
+    "harness",
+    "oracle"
+   ],
+   "stamp_dirty_in_scope": [],
+   "status": "CURRENT"
+  }
+ ],
+ "divergences": [
+  {
+   "commits": [],
+   "detail": "text written by hand, not computed; last changed 743a044 2026-10-17 12:38",
+   "dirty": [],
+   "file": "evidence/stb_image/divergences.md",
+   "method": "hand-written",
+   "rev": "743a04419ac308d11901f2f7d852d8c13bcc7c47",
+   "scope": [],
+   "stamp_dirty_in_scope": [],
+   "status": "CURRENT"
+  }
+ ],
+ "findings": [
+  {
+   "commits": [],
+   "detail": "text written by hand, not computed; last changed 17985c1 2026-10-20 20:18",
+   "dirty": [],
+   "file": "FINDINGS.md",
+   "method": "hand-written",
+   "rev": "17985c16ab4beeb45aa8bb6ad3002b10d10a36b3",
+   "scope": [],
+   "stamp_dirty_in_scope": [],
+   "status": "CURRENT"
+  }
+ ],
+ "fuzz_jpeg": [
+  {
+   "commits": [],
+   "detail": "no revision recorded; the file was committed in bd60791 2026-10-20 20:25, so it was measured at or before that commit (upper bound: not CURRENT even if nothing changed since)",
+   "dirty": [],
+   "file": "evidence/stb_image/a8b_fuzz_jpeg.log",
+   "method": "git log",
+   "rev": "bd607912ff5611d1d82d29ea6ffca34a9e0bb95b",
+   "scope": [
+    "core",
+    "fuzz"
+   ],
+   "stamp_dirty_in_scope": [],
+   "status": "CURRENT"
+  }
+ ],
+ "fuzz_png": [
+  {
+   "commits": [],
+   "detail": "no revision recorded; the file was committed in bd60791 2026-10-20 20:25, so it was measured at or before that commit (upper bound: not CURRENT even if nothing changed since)",
+   "dirty": [],
+   "file": "evidence/stb_image/a8b_fuzz_png.log",
+   "method": "git log",
+   "rev": "bd607912ff5611d1d82d29ea6ffca34a9e0bb95b",
+   "scope": [
+    "core",
+    "fuzz"
+   ],
+   "stamp_dirty_in_scope": [],
+   "status": "CURRENT"
+  }
+ ],
+ "interop": [
+  {
+   "commits": [],
+   "detail": "no revision recorded; the file was committed in 6d8e973 2026-10-20 12:44, so it was measured at or before that commit (upper bound: not CURRENT even if nothing changed since)",
+   "dirty": [],
+   "file": "evidence/stb_image/a8b_interop/interop.txt",
+   "method": "git log",
+   "rev": "6d8e973439988eaccbbf8d97f86b56d6f4b48e2f",
+   "scope": [
+    "core",
+    "shim"
+   ],
+   "stamp_dirty_in_scope": [],
+   "status": "CURRENT"
+  }
+ ],
+ "jpeg_speed": [
+  {
+   "commits": [],
+   "detail": "no revision recorded; the file was committed in 897bf61 2026-10-20 23:34, so it was measured at or before that commit (upper bound: not CURRENT even if nothing changed since)",
+   "dirty": [],
+   "file": "evidence/stb_image/a8b_speed_r4/jpeg.json",
+   "method": "git log",
+   "rev": "897bf616fcde0dc9bd8a7418f3af44c3c783275b",
+   "scope": [
+    "core",
+    "shim",
+    "bench"
+   ],
+   "stamp_dirty_in_scope": [],
+   "status": "CURRENT"
+  }
+ ],
+ "mutation": [
+  {
+   "commits": [],
+   "detail": "no revision recorded; the file was committed in 2c6d45e 2026-10-20 23:06, so it was measured at or before that commit (upper bound: not CURRENT even if nothing changed since)",
+   "dirty": [],
+   "file": "evidence/stb_image/MUTATION_A8B.md",
+   "method": "git log",
+   "rev": "2c6d45e049b16ce92faa42dd2357a513dd4510a8",
+   "scope": [
+    "core",
+    "harness"
+   ],
+   "stamp_dirty_in_scope": [],
+   "status": "CURRENT"
+  },
+  {
+   "commits": [],
+   "detail": "no revision recorded; the file was committed in e5b64b7 2026-10-20 11:33, so it was measured at or before that commit (upper bound: not CURRENT even if nothing changed since)",
+   "dirty": [],
+   "file": "evidence/stb_image/a8b_triage.json",
+   "method": "git log",
+   "rev": "e5b64b71be905398761242b22c6a3d8976d27a8f",
+   "scope": [
+    "core",
+    "harness"
+   ],
+   "stamp_dirty_in_scope": [],
+   "status": "CURRENT"
+  }
+ ],
+ "oom": [
+  {
+   "commits": [],
+   "detail": "no revision recorded; the file was committed in 897bf61 2026-10-20 23:34, so it was measured at or before that commit (upper bound: not CURRENT even if nothing changed since)",
+   "dirty": [],
+   "file": "evidence/stb_image/oom_replay_a13.txt",
+   "method": "git log",
+   "rev": "897bf616fcde0dc9bd8a7418f3af44c3c783275b",
+   "scope": [
+    "core",
+    "oracle"
+   ],
+   "stamp_dirty_in_scope": [],
+   "status": "CURRENT"
+  }
+ ],
+ "shim_diff": [],
+ "simd": [
+  {
+   "commits": [
+    "eb2d6e9 2026-10-20 Phase B re-run steps: 1M-per-family gates, OOM replay, speed, stamps"
+   ],
+   "detail": "no revision recorded; the file was committed in f35e73a 2026-10-20 12:31, so it was measured at or before that commit (upper bound: not CURRENT even if nothing changed since)",
+   "dirty": [],
+   "file": "evidence/stb_image/a8b_speed_r2/sse2_magnitude_gcc_20261020_122005.txt",
+   "method": "git log",
+   "rev": "f35e73a1e42f43d040298a68c27a3b059d9f7c7e",
+   "scope": [
+    "oracle"
+   ],
+   "stamp_dirty_in_scope": [],
+   "status": "CURRENT"
+  }
+ ],
+ "threaded": [
+  {
+   "commits": [],
+   "detail": "no revision recorded; the file was committed in 6d8e973 2026-10-20 12:44, so it was measured at or before that commit (upper bound: not CURRENT even if nothing changed since)",
+   "dirty": [],
+   "file": "evidence/stb_image/a8b_threaded/threaded.txt",
+   "method": "git log",
+   "rev": "6d8e973439988eaccbbf8d97f86b56d6f4b48e2f",
+   "scope": [
+    "core",
+    "shim"
+   ],
+   "stamp_dirty_in_scope": [],
+   "status": "CURRENT"
+  }
+ ],
+ "tlog": [
+  {
+   "commits": [],
+   "detail": "text written by hand, not computed; last changed 5eca812 2026-10-07 00:43",
+   "dirty": [],
+   "file": "evidence/stb_image/translation_log.csv",
+   "method": "hand-written",
+   "rev": "5eca812caea196ea18d8dfb380880785f2071161",
+   "scope": [],
+   "stamp_dirty_in_scope": [],
+   "status": "CURRENT"
+  }
+ ],
+ "unsafe": [
+  {
+   "commits": [],
+   "detail": "committed together with stamp.txt in 5d1d42e 2026-10-15 21:12; stamp taken 2026-10-15T13:57:30-04:00 at d495fab with 1 uncommitted paths",
+   "dirty": [],
+   "file": "evidence/stb_image/unsafe_map.json",
+   "method": "stamp.txt",
+   "rev": "d495fabf28c48d71ef9cc758f4d443c9e7cfd41d",
+   "scope": [
+    "shim"
+   ],
+   "stamp_dirty": [
+    " M tools/measurement_lock.sh"
+   ],
+   "stamp_dirty_in_scope": [],
+   "status": "CURRENT"
+  }
+ ],
+ "upstream": [
+  {
+   "commits": [],
+   "detail": "no revision recorded; the file was committed in 6d8e973 2026-10-20 12:44, so it was measured at or before that commit (upper bound: not CURRENT even if nothing changed since)",
+   "dirty": [],
+   "file": "evidence/stb_image/a8b_upstream_r2/upstream_c_cases.tsv",
+   "method": "git log",
+   "rev": "6d8e973439988eaccbbf8d97f86b56d6f4b48e2f",
+   "scope": [],
+   "stamp_dirty_in_scope": [],
+   "status": "CURRENT"
+  },
+  {
+   "commits": [],
+   "detail": "no revision recorded; the file was committed in 6d8e973 2026-10-20 12:44, so it was measured at or before that commit (upper bound: not CURRENT even if nothing changed since)",
+   "dirty": [],
+   "file": "evidence/stb_image/a8b_upstream_r2/upstream_shim_cases.tsv",
+   "method": "git log",
+   "rev": "6d8e973439988eaccbbf8d97f86b56d6f4b48e2f",
+   "scope": [
+    "core",
+    "shim"
+   ],
+   "stamp_dirty_in_scope": [],
+   "status": "CURRENT"
+  }
+ ]
+}

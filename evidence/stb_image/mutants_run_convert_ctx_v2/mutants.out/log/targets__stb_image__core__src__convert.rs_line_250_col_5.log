@@ -1,0 +1,76 @@
+
+*** targets/stb_image/core/src/convert.rs:250:5: replace ldr_to_hdr -> Res<Vec<f32>> with Res::new()
+
+*** mutation diff:
+--- targets/stb_image/core/src/convert.rs
++++ replace ldr_to_hdr -> Res<Vec<f32>> with Res::new()
+@@ -242,38 +242,17 @@
+         }
+         let (lo, hi) = img.split_at_mut(b);
+         lo[a..a + row_len].swap_with_slice(&mut hi[..row_len]);
+     }
+ }
+ 
+ /// `stbi__ldr_to_hdr`
+ pub(crate) fn ldr_to_hdr(ctx: &mut Ctx, data: Vec<u8>, x: i32, y: i32, comp: i32) -> Res<Vec<f32>> {
+-    if !mad4sizes_valid(x, y, comp, 4, 0) {
+-        return ctx.fail("outofmem");
+-    }
+-    let Some(mut output) = try_vec::<f32>((x as usize) * (y as usize) * (comp as usize)) else {
+-        return ctx.fail("outofmem");
+-    };
+-    let n = if comp & 1 != 0 { comp } else { comp - 1 } as usize;
+-    let comp = comp as usize;
+-    let (gamma, scale) = (ctx.cfg.l2h_gamma, ctx.cfg.l2h_scale);
+-    for px in data
+-        .chunks_exact(comp.max(1))
+-        .take((x as usize) * (y as usize))
+-    {
+-        for &v in &px[..n] {
+-            output
+-                .push(((((v as f32) / 255.0f32) as f64).powf(gamma as f64) * scale as f64) as f32);
+-        }
+-        for &v in &px[n..comp] {
+-            output.push(v as f32 / 255.0f32);
+-        }
+-    }
+-    Ok(output)
++    Res::new() /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ /// `stbi__hdr_to_ldr`
+ pub(crate) fn hdr_to_ldr(ctx: &mut Ctx, data: &[f32], x: i32, y: i32, comp: i32) -> Res<Vec<u8>> {
+     if !mad3sizes_valid(x, y, comp, 0) {
+         return ctx.fail("outofmem");
+     }
+     let Some(mut output) = try_vec::<u8>((x as usize) * (y as usize) * (comp as usize)) else {
+
+
+*** /home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo test --no-run --profile=fastcheck --verbose --package=stb_image-core@0.1.0 --package=stb_image-harness@0.1.0
+       Dirty stb_image-core v0.1.0 (/tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/targets/stb_image/core): the file `targets/stb_image/core/src/convert.rs` has changed (1791510597.384864387s, 2s after last build at 1791510595.588865320s)
+   Compiling stb_image-core v0.1.0 (/tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/targets/stb_image/core)
+       Fresh adler2 v2.0.1
+       Fresh miniz_oxide v0.8.9
+     Running `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=c424a3b506bb6194 -C extra-filename=-d27704e5d823bb86 --out-dir /tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/deps -C incremental=/tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/incremental -L dependency=/tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/deps`
+     Running `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=40718dad436ea477 -C extra-filename=-92fcb1fe14b63d93 --out-dir /tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/deps -C incremental=/tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/incremental -L dependency=/tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/deps`
+error[E0599]: no variant, associated function, or constant named `new` found for enum `Result<T, E>` in the current scope
+   --> targets/stb_image/core/src/convert.rs:250:10
+    |
+250 |     Res::new() /* ~ changed by cargo-mutants ~ */
+    |          ^^^ variant, associated function, or constant not found in `Result<_, Failed>`
+    |
+help: there is a method `ne` with a similar name, but with different arguments
+   --> /rustc/b940084d7eb6a299eb4bfeb8e34901bc051e7ac4/library/core/src/cmp.rs:275:4
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `stb_image-core` (lib test) due to 1 previous error
+
+Caused by:
+  process didn't exit successfully: `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=c424a3b506bb6194 -C extra-filename=-d27704e5d823bb86 --out-dir /tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/deps -C incremental=/tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/incremental -L dependency=/tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/deps` (exit status: 1)
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `stb_image-core` (lib) due to 1 previous error
+
+Caused by:
+  process didn't exit successfully: `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=40718dad436ea477 -C extra-filename=-92fcb1fe14b63d93 --out-dir /tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/deps -C incremental=/tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/incremental -L dependency=/tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/deps` (exit status: 1)
+
+*** result: Failure(101)

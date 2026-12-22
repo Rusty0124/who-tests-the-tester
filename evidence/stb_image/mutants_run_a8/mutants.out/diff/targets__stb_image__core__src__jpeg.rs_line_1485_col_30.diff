@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace == with != in jpeg_load
+@@ -1477,17 +1477,17 @@
+         if n >= 3 {
+             if img_n == 3 {
+                 if is_rgb {
+                     for i in 0..img_x {
+                         let o = &mut out[i * n..];
+                         o[0] = cout(0, i);
+                         o[1] = cout(1, i);
+                         o[2] = cout(2, i);
+-                        if n == 4 {
++                        if n != /* ~ changed by cargo-mutants ~ */ 4 {
+                             o[3] = 255;
+                         }
+                     }
+                 } else {
+                     ycbcr_to_rgb_row(out, &rows[0], &rows[1], &rows[2], img_x, n);
+                 }
+             } else if img_n == 4 {
+                 if z.app14_color_transform == 0 {

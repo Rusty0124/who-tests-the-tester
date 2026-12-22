@@ -1,0 +1,5 @@
+== a8 unsafe 20261021-112530 ==
+head: f1c72d7 status: bind each section to its marker and evidence; unsafe step; tagcheck widened
+unsafe map: 73 items / 410 lines / 0 missing SAFETY
+unsafe: tools/unsafe_map.py static scan of the shim; not a frozen-path measurement
+unsafe: PASS (evidence/stb_image/a8_logs/unsafe.9e4cd11dc74f.pass)

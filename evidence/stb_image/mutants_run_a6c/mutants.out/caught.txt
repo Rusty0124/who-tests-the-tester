@@ -1,0 +1,2 @@
+targets/stb_image/core/src/info.rs:448:37: replace || with && in strtol10
+targets/stb_image/core/src/info.rs:448:10: replace < with > in strtol10

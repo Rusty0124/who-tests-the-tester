@@ -1,0 +1,3 @@
+targets/stb_image/core/src/info.rs:154:9: delete field all_a from struct BmpData expression in bmp_info
+targets/stb_image/core/src/info.rs:455:67: replace + with * in strtol10
+targets/stb_image/core/src/info.rs:461:22: delete - in strtol10

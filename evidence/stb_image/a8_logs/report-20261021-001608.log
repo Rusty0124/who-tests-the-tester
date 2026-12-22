@@ -1,0 +1,3 @@
+== a8 report 20261021-001608 ==
+head: c8e65d4 Remove temporary benchmark file and add new report and trace logs for a8
+STOP: output already exists: evidence/stb_image/a8b_report.txt (refusing to overwrite evidence)

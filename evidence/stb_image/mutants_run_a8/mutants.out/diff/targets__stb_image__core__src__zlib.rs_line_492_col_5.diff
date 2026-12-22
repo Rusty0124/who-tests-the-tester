@@ -1,0 +1,23 @@
+--- targets/stb_image/core/src/zlib.rs
++++ replace record with ()
+@@ -484,19 +484,17 @@
+             if fin != 0 {
+                 return Ok(());
+             }
+         }
+     }
+ }
+ 
+ fn record(reason: &mut Option<Reason>, f: ZFail) {
+-    if let Some(m) = f.0 {
+-        *reason = Some(Reason::Msg(m));
+-    }
++    () /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ /// `stbi_zlib_decode_malloc_guesssize_headerflag` (also the base of the other `_malloc` variants).
+ /// `initial_size` is the C `int`; negative means a failed (huge) malloc. Records the failure reason in `reason`.
+ pub fn zlib_decode_malloc_guesssize_headerflag(
+     input: &[u8],
+     initial_size: i32,
+     parse_header: bool,

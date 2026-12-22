@@ -1,0 +1,2 @@
+abi: 43/43 symbols exported by the shim
+RESULT: PASS

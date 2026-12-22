@@ -1,0 +1,4 @@
+{"run":"oom-replay","cmd":"corpus","subject":"Core","family":"unknown","seed":1,"cases":84,"compared":6,"unsupported":78,"divergences":0,"c_crash":0,"c_timeout":0,"c_uninit":0,"uninit_dep":0,"pattern_sampled":0,"rust_panic":0,"rust_clean_after_c_crash":0,"secs":0.0}
+{"run":"oom-replay","cmd":"corpus","reason_key":"unknown|<success>","count":2}
+{"run":"oom-replay","cmd":"corpus","reason_key":"unknown|bad png sig","count":2}
+{"run":"oom-replay","cmd":"corpus","reason_key":"unknown|unknown image type","count":2}

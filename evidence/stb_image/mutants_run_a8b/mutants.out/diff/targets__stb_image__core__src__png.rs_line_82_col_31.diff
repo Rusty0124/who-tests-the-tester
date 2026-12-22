@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/png.rs
++++ replace == with != in create_png_image_raw
+@@ -74,17 +74,17 @@
+     raw: &[u8],
+     raw_len: u32,
+     out_n: i32,
+     x: u32,
+     y: u32,
+     depth: i32,
+     color: i32,
+ ) -> Res<Samples> {
+-    let bytes: i32 = if depth == 16 { 2 } else { 1 };
++    let bytes: i32 = if depth != /* ~ changed by cargo-mutants ~ */ 16 { 2 } else { 1 };
+     let img_n = ctx.img_n;
+     let output_bytes = out_n * bytes;
+     let mut filter_bytes = img_n * bytes;
+     let mut width = x as i32;
+ 
+     // a->out = malloc_mad3(x, y, output_bytes, 0)
+     let out_alloc_ok = mad3sizes_valid(x as i32, y as i32, output_bytes, 0);
+     let out_samples = (x as usize) * (y as usize) * (out_n as usize);

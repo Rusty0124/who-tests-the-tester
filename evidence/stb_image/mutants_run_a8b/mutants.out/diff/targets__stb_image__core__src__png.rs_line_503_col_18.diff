@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/png.rs
++++ replace match guard t == png_type(b'C', b'g', b'B', b'I') with true in parse_png_file
+@@ -495,17 +495,17 @@
+     if scan == Scan::Type {
+         return Ok(());
+     }
+ 
+     loop {
+         let c_length = ctx.get32be();
+         let c_type = ctx.get32be();
+         match c_type {
+-            t if t == png_type(b'C', b'g', b'B', b'I') => {
++            t if true /* ~ changed by cargo-mutants ~ */ => {
+                 is_iphone = true;
+                 ctx.skip(c_length as i32);
+             }
+             t if t == png_type(b'I', b'H', b'D', b'R') => {
+                 if !first {
+                     return ctx.fail("multiple IHDR");
+                 }
+                 first = false;

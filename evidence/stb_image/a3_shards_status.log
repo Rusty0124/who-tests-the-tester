@@ -1,0 +1,15 @@
+2026-10-10T22:48:16-04:00 start N=3 M=730 T=243 limit=364s sharding='--sharding round-robin'
+2026-10-10T22:52:31-04:00 baseline before_s0 OK rc=0 255s (limit 364s)
+2026-10-10T22:52:31-04:00 shard 0/3 start -> evidence/stb_image/mutants_run_png_a3_s0of3
+2026-10-10T23:43:39-04:00 shard 0/3 cargo-mutants exit 3 (0/2/3 are normal outcomes; 1, 4, 124 are not) dir=evidence/stb_image/mutants_run_png_a3_s0of3
+2026-10-10T23:47:48-04:00 baseline after_s0 OK rc=0 249s (limit 364s)
+2026-10-10T23:47:48-04:00 shard 0/3 VALID dir=evidence/stb_image/mutants_run_png_a3_s0of3
+2026-10-10T23:47:48-04:00 shard 1/3 start -> evidence/stb_image/mutants_run_png_a3_s1of3
+2026-10-11T00:58:52-04:00 shard 1/3 cargo-mutants exit 3 (0/2/3 are normal outcomes; 1, 4, 124 are not) dir=evidence/stb_image/mutants_run_png_a3_s1of3
+2026-10-11T01:02:57-04:00 baseline after_s1 OK rc=0 245s (limit 364s)
+2026-10-11T01:02:57-04:00 shard 1/3 VALID dir=evidence/stb_image/mutants_run_png_a3_s1of3
+2026-10-11T01:02:57-04:00 shard 2/3 start -> evidence/stb_image/mutants_run_png_a3_s2of3
+2026-10-11T01:45:17-04:00 shard 2/3 cargo-mutants exit 3 (0/2/3 are normal outcomes; 1, 4, 124 are not) dir=evidence/stb_image/mutants_run_png_a3_s2of3
+2026-10-11T01:49:22-04:00 baseline after_s2 OK rc=0 245s (limit 364s)
+2026-10-11T01:49:22-04:00 shard 2/3 VALID dir=evidence/stb_image/mutants_run_png_a3_s2of3
+2026-10-11T01:49:22-04:00 all 3 shards VALID

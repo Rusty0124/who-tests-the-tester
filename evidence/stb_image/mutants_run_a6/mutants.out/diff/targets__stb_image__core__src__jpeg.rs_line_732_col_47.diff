@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace + with - in Jpeg::decode_block_prog_dc
+@@ -724,17 +724,17 @@
+             let diff = if t != 0 {
+                 self.extend_receive(ctx, t as usize)
+             } else {
+                 0
+             };
+             if !addints_valid(self.img_comp[b].dc_pred, diff) {
+                 return ctx.fail("bad delta");
+             }
+-            let dc = self.img_comp[b].dc_pred + diff;
++            let dc = self.img_comp[b].dc_pred - /* ~ changed by cargo-mutants ~ */ diff;
+             self.img_comp[b].dc_pred = dc;
+             let sc = 1i32 << self.succ_low;
+             if !mul2shorts_valid(dc, sc) {
+                 return ctx.fail("can't merge dc and ac");
+             }
+             data[0] = dc.wrapping_mul(sc) as i16;
+         } else {
+             // refinement scan for DC coefficient

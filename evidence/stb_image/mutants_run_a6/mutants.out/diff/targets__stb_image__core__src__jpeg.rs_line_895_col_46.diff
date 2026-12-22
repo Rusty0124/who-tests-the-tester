@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace != with == in Jpeg::reset
+@@ -887,17 +887,17 @@
+     fn reset(&mut self) {
+         self.code_bits = 0;
+         self.code_buffer = 0;
+         self.nomore = false;
+         for c in self.img_comp.iter_mut() {
+             c.dc_pred = 0;
+         }
+         self.marker = MARKER_NONE;
+-        self.todo = if self.restart_interval != 0 {
++        self.todo = if self.restart_interval == /* ~ changed by cargo-mutants ~ */ 0 {
+             self.restart_interval
+         } else {
+             0x7fff_ffff
+         };
+         self.eob_run = 0;
+     }
+ 
+     /// the restart-interval countdown shared by all scan loops; `true` = stop parsing this scan (not a restart)

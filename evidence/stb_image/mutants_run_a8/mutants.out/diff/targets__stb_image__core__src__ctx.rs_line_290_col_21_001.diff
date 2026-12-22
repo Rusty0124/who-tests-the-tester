@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/ctx.rs
++++ replace < with > in Ctx<'a>::getn
+@@ -282,17 +282,17 @@
+         }
+     }
+ 
+     /// `stbi__getn` into a fixed slice.
+     pub fn getn(&mut self, dst: &mut [u8]) -> bool {
+         let n = dst.len();
+         if let Some(s) = self.src.as_mut() {
+             let blen = self.end - self.pos;
+-            if blen < n {
++            if blen > /* ~ changed by cargo-mutants ~ */ n {
+                 dst[..blen].copy_from_slice(&self.buf[self.pos..self.end]);
+                 let count = s.read(&mut dst[blen..]);
+                 self.pos = self.end;
+                 return count == n - blen;
+             }
+             dst.copy_from_slice(&self.buf[self.pos..self.pos + n]);
+             self.pos += n;
+             return true;

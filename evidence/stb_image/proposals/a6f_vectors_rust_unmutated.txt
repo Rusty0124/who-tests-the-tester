@@ -1,0 +1,11 @@
+# unmutated stb_image-core (scratch crate, path dep, memory mode, overflow-checks on), 2026-10-15T21:36:06-04:00
+# probe: proposals/a6f_rust_probe.rs; compared to the C on family/info_ret/x/y/comp and, for the JPEGs, load_ret/hash
+H07_hdr_y_neg_overflow.bin     fam=7 info_ret=1 x=4 y=0 comp=3 info_reason=Some("not BMP") is16=0 ishdr=1 load_ret=0 llen=-1 lhash=0000000000000000 load_reason=Some("not translated")
+H08_hdr_token_len1024.bin      fam=7 info_ret=1 x=1 y=8 comp=3 info_reason=Some("not BMP") is16=0 ishdr=1 load_ret=0 llen=-1 lhash=0000000000000000 load_reason=Some("not translated")
+J00_control_dc1_1x1.bin        fam=5 info_ret=1 x=1 y=1 comp=1 info_reason=None is16=0 ishdr=0 load_ret=1 llen=1 lhash=44bcabd473cc1e19 load_reason=Some("bad png sig")
+J02_dc16_k_eq_codebits.bin     fam=5 info_ret=1 x=1 y=1 comp=1 info_reason=None is16=0 ishdr=0 load_ret=1 llen=1 lhash=44bcabd473cc1e19 load_reason=Some("bad png sig")
+J03_dc16_code_not_found.bin    fam=5 info_ret=1 x=1 y=1 comp=1 info_reason=None is16=0 ishdr=0 load_ret=0 llen=-1 lhash=0000000000000000 load_reason=Some("bad huffman code")
+N01_pnm_x_eq_214748364.bin     fam=6 info_ret=1 x=214748364 y=4 comp=3 info_reason=Some("not BMP") is16=0 ishdr=0 load_ret=0 llen=-1 lhash=0000000000000000 load_reason=Some("not translated")
+N02_pnm_x_gt_214748364.bin     fam=6 info_ret=0 x=0 y=-12345 comp=3 info_reason=Some("unknown image type") is16=0 ishdr=0 load_ret=0 llen=-1 lhash=0000000000000000 load_reason=Some("not translated")
+N04_pnm_then_hdr_shift.bin     fam=6 info_ret=0 x=0 y=-12345 comp=3 info_reason=Some("unknown image type") is16=0 ishdr=0 load_ret=0 llen=-1 lhash=0000000000000000 load_reason=Some("not translated")
+N03_pnm_x_overflow_panic.bin   fam=6 info_ret=0 x=0 y=-12345 comp=3 info_reason=Some("unknown image type") is16=0 ishdr=0 load_ret=0 llen=-1 lhash=0000000000000000 load_reason=Some("not translated")

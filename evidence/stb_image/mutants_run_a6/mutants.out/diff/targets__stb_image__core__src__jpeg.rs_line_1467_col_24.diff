@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace >= with < in jpeg_load
+@@ -1459,17 +1459,17 @@
+             match (r.hs, r.vs) {
+                 (1, 1) => dst[..w].copy_from_slice(&nr[..w]),
+                 (1, 2) => resample_row_v_2(dst, nr, fr, w),
+                 (2, 1) => resample_row_h_2(dst, nr, w),
+                 (2, 2) => resample_row_hv_2(dst, nr, fr, w),
+                 _ => resample_row_generic(dst, nr, w, r.hs),
+             }
+             r.ystep += 1;
+-            if r.ystep >= r.vs {
++            if r.ystep < /* ~ changed by cargo-mutants ~ */ r.vs {
+                 r.ystep = 0;
+                 r.line0 = r.line1;
+                 r.ypos += 1;
+                 if r.ypos < c.y {
+                     r.line1 += w2;
+                 }
+             }
+         }

@@ -1,0 +1,84 @@
+--- targets/stb_image/core/src/info.rs
++++ replace tga_info -> bool with false
+@@ -187,80 +187,17 @@
+         15 => (3, true),
+         24 | 32 => (bits_per_pixel / 8, false),
+         _ => (0, false),
+     }
+ }
+ 
+ /// `stbi__tga_info`
+ pub(crate) fn tga_info(ctx: &mut Ctx) -> bool {
+-    ctx.get8(); // discard Offset
+-    let tga_colormap_type = ctx.get8() as i32; // colormap type
+-    if tga_colormap_type > 1 {
+-        ctx.rewind();
+-        return false; // only RGB or indexed allowed
+-    }
+-    let tga_image_type = ctx.get8() as i32; // image type
+-    let tga_colormap_bpp = if tga_colormap_type == 1 {
+-        // colormapped (paletted) image
+-        if tga_image_type != 1 && tga_image_type != 9 {
+-            ctx.rewind();
+-            return false;
+-        }
+-        ctx.skip(4); // skip index of first colormap entry and number of entries
+-        let sz = ctx.get8() as i32; // check bits per palette color entry
+-        if !matches!(sz, 8 | 15 | 16 | 24 | 32) {
+-            ctx.rewind();
+-            return false;
+-        }
+-        ctx.skip(4); // skip image x and y origin
+-        sz
+-    } else {
+-        // "normal" image w/o colormap - only RGB or grey allowed, +/- RLE
+-        if !matches!(tga_image_type, 2 | 3 | 10 | 11) {
+-            ctx.rewind();
+-            return false;
+-        }
+-        ctx.skip(9); // skip colormap specification and image x/y origin
+-        0
+-    };
+-    let tga_w = ctx.get16le();
+-    if tga_w < 1 {
+-        ctx.rewind();
+-        return false; // test width
+-    }
+-    let tga_h = ctx.get16le();
+-    if tga_h < 1 {
+-        ctx.rewind();
+-        return false; // test height
+-    }
+-    let tga_bits_per_pixel = ctx.get8() as i32; // bits per pixel
+-    ctx.get8(); // ignore alpha bits
+-    let tga_comp = if tga_colormap_bpp != 0 {
+-        if tga_bits_per_pixel != 8 && tga_bits_per_pixel != 16 {
+-            // when using a colormap, tga_bits_per_pixel is the size of the indexes
+-            ctx.rewind();
+-            return false;
+-        }
+-        tga_get_comp(tga_colormap_bpp, false).0
+-    } else {
+-        tga_get_comp(
+-            tga_bits_per_pixel,
+-            tga_image_type == 3 || tga_image_type == 11,
+-        )
+-        .0
+-    };
+-    if tga_comp == 0 {
+-        ctx.rewind();
+-        return false;
+-    }
+-    ctx.out.x = Some(tga_w);
+-    ctx.out.y = Some(tga_h);
+-    ctx.out.comp = Some(tga_comp);
+-    true // seems to have passed everything
++    false /* ~ changed by cargo-mutants ~ */ // seems to have passed everything
+ }
+ 
+ // ------------------------------------------------------------------ PSD
+ 
+ /// `stbi__psd_info`
+ pub(crate) fn psd_info(ctx: &mut Ctx) -> bool {
+     if ctx.get32be() != 0x38425053 {
+         ctx.rewind();

@@ -1,0 +1,26 @@
+--- targets/stb_image/core/src/png.rs
++++ delete match arm F_SUB in create_png_image_raw
+@@ -144,22 +144,17 @@
+         }
+         // if first row, use special filter that doesn't sample previous row
+         if j == 0 {
+             filter = FIRST_ROW_FILTER[filter as usize];
+         }
+         let r = &raw[rp..rp + nk];
+         match filter {
+             F_NONE => cur[..nk].copy_from_slice(r),
+-            F_SUB => {
+-                cur[..fb].copy_from_slice(&r[..fb]);
+-                for k in fb..nk {
+-                    cur[k] = r[k].wrapping_add(cur[k - fb]);
+-                }
+-            }
++             /* ~ changed by cargo-mutants ~ */
+             F_UP => {
+                 for k in 0..nk {
+                     cur[k] = r[k].wrapping_add(prior[k]);
+                 }
+             }
+             F_AVG => {
+                 for k in 0..fb {
+                     cur[k] = r[k].wrapping_add(prior[k] >> 1);

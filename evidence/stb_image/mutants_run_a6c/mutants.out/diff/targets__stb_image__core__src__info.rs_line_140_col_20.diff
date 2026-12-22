@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/info.rs
++++ replace == with != in bmp_parse_header
+@@ -132,17 +132,17 @@
+             if compress != 3 {
+                 // override mr/mg/mb unless in BI_BITFIELDS mode, as per docs
+                 bmp_set_mask_defaults(info, compress);
+             }
+             ctx.get32le(); // discard color space
+             for _ in 0..12 {
+                 ctx.get32le(); // discard color space parameters
+             }
+-            if hsz == 124 {
++            if hsz != /* ~ changed by cargo-mutants ~ */ 124 {
+                 ctx.get32le(); // discard rendering intent
+                 ctx.get32le(); // discard offset of profile data
+                 ctx.get32le(); // discard size of profile data
+                 ctx.get32le(); // discard reserved
+             }
+         }
+     }
+     Ok(())

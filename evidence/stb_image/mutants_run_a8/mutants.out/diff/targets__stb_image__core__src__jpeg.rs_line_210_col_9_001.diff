@@ -1,0 +1,33 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace Jpeg::get_marker -> u8 with 1
+@@ -202,29 +202,17 @@
+             img_v_max: 0,
+             img_mcu_x: 0,
+             img_mcu_y: 0,
+         })
+     }
+ 
+     /// `stbi__get_marker`
+     pub fn get_marker(&mut self, ctx: &mut Ctx) -> u8 {
+-        if self.marker != MARKER_NONE {
+-            let x = self.marker;
+-            self.marker = MARKER_NONE;
+-            return x;
+-        }
+-        let mut x = ctx.get8();
+-        if x != 0xff {
+-            return MARKER_NONE;
+-        }
+-        while x == 0xff {
+-            x = ctx.get8(); // consume repeated 0xff fill bytes
+-        }
+-        x
++        1 /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     /// `stbi__process_marker`
+     pub fn process_marker(&mut self, ctx: &mut Ctx, m: u8) -> Res<()> {
+         match m {
+             MARKER_NONE => return ctx.fail("expected marker"),
+             0xDD => {
+                 // DRI - specify restart interval

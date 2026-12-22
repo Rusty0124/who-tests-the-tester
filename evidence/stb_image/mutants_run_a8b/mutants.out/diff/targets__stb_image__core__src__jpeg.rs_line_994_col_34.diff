@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace * with + in Jpeg::parse_entropy_coded_data
+@@ -986,17 +986,17 @@
+             }
+             Ok(())
+         } else if self.scan_n == 1 {
+             let n = self.order[0];
+             let w = (self.img_comp[n].x + 7) >> 3;
+             let h = (self.img_comp[n].y + 7) >> 3;
+             for j in 0..h {
+                 for i in 0..w {
+-                    let off = 64 * (i + j * self.img_comp[n].coeff_w) as usize;
++                    let off = 64 + /* ~ changed by cargo-mutants ~ */ (i + j * self.img_comp[n].coeff_w) as usize;
+                     self.prog_block(ctx, n, off, false)?;
+                     if self.restart_stop(ctx) {
+                         return Ok(());
+                     }
+                 }
+             }
+             Ok(())
+         } else {

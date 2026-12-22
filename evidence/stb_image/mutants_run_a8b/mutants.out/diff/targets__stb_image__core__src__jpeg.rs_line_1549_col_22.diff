@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace == with != in jpeg_load
+@@ -1541,17 +1541,17 @@
+             }
+         } else if img_n == 4 && z.app14_color_transform == 0 {
+             for i in 0..img_x {
+                 let m = cout(3, i);
+                 let r = blinn_8x8(cout(0, i), m);
+                 let g = blinn_8x8(cout(1, i), m);
+                 let b = blinn_8x8(cout(2, i), m);
+                 out[i * n] = compute_y(r as i32, g as i32, b as i32);
+-                if n == 2 {
++                if n != /* ~ changed by cargo-mutants ~ */ 2 {
+                     out[i * n + 1] = 255; // (C writes it for n==1 too, but the next pixel overwrites it)
+                 }
+             }
+         } else if img_n == 4 && z.app14_color_transform == 2 {
+             for i in 0..img_x {
+                 out[i * n] = blinn_8x8(255 - cout(0, i), cout(3, i));
+                 if n == 2 {
+                     out[i * n + 1] = 255;

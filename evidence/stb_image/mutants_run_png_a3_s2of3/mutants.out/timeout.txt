@@ -1,0 +1,5 @@
+targets/stb_image/core/src/ctx.rs:224:9: replace Ctx<'a>::at_eof -> bool with false
+targets/stb_image/core/src/png.rs:569:18: replace match guard t == png_type(b'P', b'L', b'T', b'E') with true in parse_png_file
+targets/stb_image/core/src/png.rs:745:27: replace & with ^ in parse_png_file
+targets/stb_image/core/src/zlib.rs:82:27: replace += with *= in ZHuffman::build
+targets/stb_image/core/src/zlib.rs:177:15: replace += with *= in Bits<'_>::decode_slowpath

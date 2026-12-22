@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/png.rs
++++ replace == with != in parse_png_file
+@@ -737,17 +737,17 @@
+                 ctx.get32be();
+                 return Ok(());
+             }
+             _ => {
+                 // if critical, fail
+                 if first {
+                     return ctx.fail("first not IHDR");
+                 }
+-                if c_type & (1 << 29) == 0 {
++                if c_type & (1 << 29) != /* ~ changed by cargo-mutants ~ */ 0 {
+                     ctx.reason = Some(Reason::PngChunk(c_type.to_be_bytes()));
+                     return Err(Failed);
+                 }
+                 ctx.skip(c_length as i32);
+             }
+         }
+         // end of PNG chunk, read and skip CRC
+         ctx.get32be();

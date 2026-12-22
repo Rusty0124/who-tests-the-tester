@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/png.rs
++++ replace != with == in parse_png_file
+@@ -532,17 +532,17 @@
+                     return ctx.fail("bad ctype");
+                 }
+                 if color == 3 {
+                     pal_img_n = 3;
+                 } else if color & 1 != 0 {
+                     return ctx.fail("bad ctype");
+                 }
+                 let comp = ctx.get8();
+-                if comp != 0 {
++                if comp == /* ~ changed by cargo-mutants ~ */ 0 {
+                     return ctx.fail("bad comp method");
+                 }
+                 let filter = ctx.get8();
+                 if filter != 0 {
+                     return ctx.fail("bad filter method");
+                 }
+                 interlace = ctx.get8();
+                 if interlace > 1 {

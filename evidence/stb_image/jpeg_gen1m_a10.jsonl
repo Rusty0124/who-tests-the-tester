@@ -1,0 +1,248 @@
+{"run":"jpeg-1m","cmd":"genjpeg","subject":"Core","family":"?","seed":7,"cases":12,"compared":0,"unsupported":0,"divergences":0,"c_crash":12,"c_timeout":0,"c_uninit":0,"uninit_dep":0,"pattern_sampled":0,"rust_panic":0,"rust_clean_after_c_crash":12,"secs":122.4}
+{"run":"jpeg-1m","cmd":"genjpeg","subject":"Core","family":"jpeg","seed":7,"cases":884330,"compared":884330,"unsupported":0,"divergences":10,"c_crash":0,"c_timeout":0,"c_uninit":0,"uninit_dep":5271,"pattern_sampled":54134,"rust_panic":0,"rust_clean_after_c_crash":0,"secs":122.4}
+{"run":"jpeg-1m","cmd":"genjpeg","subject":"Core","family":"pnm","seed":7,"cases":1,"compared":1,"unsupported":0,"divergences":1,"c_crash":0,"c_timeout":0,"c_uninit":0,"uninit_dep":0,"pattern_sampled":0,"rust_panic":0,"rust_clean_after_c_crash":0,"secs":122.4}
+{"run":"jpeg-1m","cmd":"genjpeg","subject":"Core","family":"tga","seed":7,"cases":46,"compared":15,"unsupported":31,"divergences":15,"c_crash":0,"c_timeout":0,"c_uninit":0,"uninit_dep":0,"pattern_sampled":0,"rust_panic":0,"rust_clean_after_c_crash":0,"secs":122.4}
+{"run":"jpeg-1m","cmd":"genjpeg","subject":"Core","family":"unknown","seed":7,"cases":115619,"compared":34694,"unsupported":80925,"divergences":31768,"c_crash":0,"c_timeout":0,"c_uninit":0,"uninit_dep":0,"pattern_sampled":194,"rust_panic":0,"rust_clean_after_c_crash":0,"secs":122.4}
+{"run":"jpeg-1m","cmd":"genjpeg","counter":"c_uninit_but_rust_differs_elsewhere","count":1}
+{"run":"jpeg-1m","cmd":"genjpeg","counter":"jpeg_c_compared_sse2_vs_scalar","count":884330}
+{"run":"jpeg-1m","cmd":"genjpeg","counter":"loader_took_untranslated_format","count":80956}
+{"run":"jpeg-1m","cmd":"genjpeg","crash_signature":"assert: worker_release_nosimd: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2140: int stbi__jpeg_huff_decode(stbi__jpeg *, stbi__huffman *): Assertion `(((j->code_buffer) >> (32 - h->size[c])) & stbi__bmask[h->size[c]]) == h->code[c]' failed. @ worker_release_nosimd: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/stb_image.h:2140: int stbi__jpeg_huff_decode(stbi__jpeg *, stbi__huffman *): Assertion `(((j->code_buffer) >> (32 - h->size[c])) & stbi__bmask[h->size[c]]) == h->code[c]' failed.","count":12,"example":"op=load8 req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=579 file= | rust=clean error: bad huffman code"}
+{"run":"jpeg-1m","cmd":"genjpeg","reason_key":"jpeg|0 width","count":1192}
+{"run":"jpeg-1m","cmd":"genjpeg","reason_key":"jpeg|<success>","count":479017}
+{"run":"jpeg-1m","cmd":"genjpeg","reason_key":"jpeg|bad AC huff","count":2389}
+{"run":"jpeg-1m","cmd":"genjpeg","reason_key":"jpeg|bad APP len","count":512}
+{"run":"jpeg-1m","cmd":"genjpeg","reason_key":"jpeg|bad COM len","count":145}
+{"run":"jpeg-1m","cmd":"genjpeg","reason_key":"jpeg|bad DC huff","count":3737}
+{"run":"jpeg-1m","cmd":"genjpeg","reason_key":"jpeg|bad DHT header","count":688}
+{"run":"jpeg-1m","cmd":"genjpeg","reason_key":"jpeg|bad DNL height","count":5445}
+{"run":"jpeg-1m","cmd":"genjpeg","reason_key":"jpeg|bad DNL len","count":1590}
+{"run":"jpeg-1m","cmd":"genjpeg","reason_key":"jpeg|bad DQT table","count":205}
+{"run":"jpeg-1m","cmd":"genjpeg","reason_key":"jpeg|bad DQT type","count":2855}
+{"run":"jpeg-1m","cmd":"genjpeg","reason_key":"jpeg|bad DRI len","count":566}
+{"run":"jpeg-1m","cmd":"genjpeg","reason_key":"jpeg|bad H","count":5971}
+{"run":"jpeg-1m","cmd":"genjpeg","reason_key":"jpeg|bad SOF len","count":2429}
+{"run":"jpeg-1m","cmd":"genjpeg","reason_key":"jpeg|bad SOS","count":42622}
+{"run":"jpeg-1m","cmd":"genjpeg","reason_key":"jpeg|bad SOS component count","count":8825}
+{"run":"jpeg-1m","cmd":"genjpeg","reason_key":"jpeg|bad SOS len","count":6160}
+{"run":"jpeg-1m","cmd":"genjpeg","reason_key":"jpeg|bad TQ","count":4861}
+{"run":"jpeg-1m","cmd":"genjpeg","reason_key":"jpeg|bad V","count":2640}
+{"run":"jpeg-1m","cmd":"genjpeg","reason_key":"jpeg|bad code lengths","count":325}
+{"run":"jpeg-1m","cmd":"genjpeg","reason_key":"jpeg|bad component count","count":1281}
+{"run":"jpeg-1m","cmd":"genjpeg","reason_key":"jpeg|bad huffman code","count":23231}
+{"run":"jpeg-1m","cmd":"genjpeg","reason_key":"jpeg|bad png sig","count":106814}
+{"run":"jpeg-1m","cmd":"genjpeg","reason_key":"jpeg|bad req_comp","count":15819}
+{"run":"jpeg-1m","cmd":"genjpeg","reason_key":"jpeg|can't merge dc and ac","count":32910}
+{"run":"jpeg-1m","cmd":"genjpeg","reason_key":"jpeg|expected marker","count":25787}
+{"run":"jpeg-1m","cmd":"genjpeg","reason_key":"jpeg|no SOF","count":20228}
+{"run":"jpeg-1m","cmd":"genjpeg","reason_key":"jpeg|no SOI","count":1}
+{"run":"jpeg-1m","cmd":"genjpeg","reason_key":"jpeg|no header height","count":1218}
+{"run":"jpeg-1m","cmd":"genjpeg","reason_key":"jpeg|only 8-bit","count":2319}
+{"run":"jpeg-1m","cmd":"genjpeg","reason_key":"jpeg|too large","count":16}
+{"run":"jpeg-1m","cmd":"genjpeg","reason_key":"jpeg|unknown image type","count":65567}
+{"run":"jpeg-1m","cmd":"genjpeg","reason_key":"jpeg|unknown marker","count":16965}
+{"run":"jpeg-1m","cmd":"genjpeg","reason_key":"pnm|unknown image type","count":1}
+{"run":"jpeg-1m","cmd":"genjpeg","reason_key":"tga|<success>","count":8}
+{"run":"jpeg-1m","cmd":"genjpeg","reason_key":"tga|bad png sig","count":7}
+{"run":"jpeg-1m","cmd":"genjpeg","reason_key":"unknown|<success>","count":16483}
+{"run":"jpeg-1m","cmd":"genjpeg","reason_key":"unknown|bad png sig","count":11506}
+{"run":"jpeg-1m","cmd":"genjpeg","reason_key":"unknown|unknown image type","count":6705}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=is16 req_comp=1 flip=true unprem=false iphone=false mode=cb sched=[2, 129] aux=0 aux2=0 len=1930 | file=div_unknown_c8140069a43bf9e5_1.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=is16 req_comp=0 flip=true unprem=true iphone=true mode=cb sched=[3] aux=0 aux2=0 len=1028 | file=div_unknown_226f5c7c758a3603_2.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=is16 req_comp=3 flip=false unprem=false iphone=true mode=cb sched=[1, 129] aux=0 aux2=0 len=657 | file=div_unknown_eeddc7e6f022fc75_3.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=is16 req_comp=4 flip=false unprem=false iphone=false mode=cb sched=[1] aux=0 aux2=0 len=259 | file=div_unknown_a5cf836ef2bb0fd1_4.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=2 flip=false unprem=false iphone=false mode=cb sched=[1, 129, 1] aux=0 aux2=0 len=593 | file=div_unknown_f7a71275cfbbe6c0_5.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=is16 req_comp=2 flip=true unprem=false iphone=false mode=cb sched=[1, 7, 1000, 4096] aux=0 aux2=0 len=516 | file=div_unknown_4d71a2b10bba3d50_6.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=3 flip=true unprem=false iphone=true mode=cb sched=[3, 513, 1, 16] aux=0 aux2=0 len=273 | file=div_unknown_d99689ba258532e9_7.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=is16 req_comp=3 flip=true unprem=false iphone=true mode=cb sched=[0] aux=0 aux2=0 len=1268 | file=div_unknown_495fa8c7397a4201_8.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=1 flip=false unprem=true iphone=false mode=cb sched=[1, 127, 100, 129, 2, 0] aux=0 aux2=0 len=62 | file=div_unknown_e9594ef018e50936_9.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=1 flip=false unprem=false iphone=true mode=cb sched=[1, 3, 31, 5, 127, 1000] aux=0 aux2=0 len=1685 | file=div_unknown_ed46080acc4a15b6_10.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=is16 req_comp=1 flip=false unprem=false iphone=true mode=cb sched=[3] aux=0 aux2=0 len=500 | file=div_unknown_6404d6974b0261d0_11.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=4 flip=false unprem=false iphone=false mode=cb sched=[0, 1] aux=0 aux2=0 len=719 | file=div_unknown_0789b483ef5dc6a5_12.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=1 flip=false unprem=false iphone=false mode=cb sched=[0] aux=0 aux2=0 len=716 | file=div_unknown_ba2585877c94aa44_13.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=4 flip=false unprem=false iphone=false mode=cb sched=[1, 1, 5, 1, 1000, 64] aux=0 aux2=0 len=700 | file=div_unknown_06ad08513b75dd30_14.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=is16 req_comp=0 flip=false unprem=false iphone=false mode=cb sched=[1, 5, 2, 129, 31] aux=0 aux2=0 len=446 | file=div_unknown_2e6db09f59a4bfec_15.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=4 flip=false unprem=false iphone=false mode=cb sched=[0, 100, 5, 2, 128, 31] aux=0 aux2=0 len=434 | file=div_unknown_1f97c2962f257480_16.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=0 flip=false unprem=false iphone=false mode=cb sched=[2, 1, 31, 64] aux=0 aux2=0 len=249 | file=div_unknown_f9ed93581ac644e3_17.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=0 flip=false unprem=false iphone=false mode=cb sched=[1, 4096, 128, 64] aux=0 aux2=0 len=347 | file=div_unknown_834a56fbe99839cb_18.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=is16 req_comp=3 flip=false unprem=true iphone=false mode=cb sched=[1, 127] aux=0 aux2=0 len=1435 | file=div_unknown_64388c860f0af3ea_19.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=is16 req_comp=1 flip=true unprem=false iphone=false mode=cb sched=[3, 31, 2, 7, 7, 3] aux=0 aux2=0 len=1284 | file=div_unknown_6a3809fb28e8f1d2_20.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=ishdr req_comp=1 flip=true unprem=false iphone=false mode=cb sched=[1, 129, 5, 513, 1, 129] aux=0 aux2=0 len=507 | file=div_unknown_67996ca2178ee870_21.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=1 flip=false unprem=false iphone=true mode=cb sched=[2, 31, 0] aux=0 aux2=0 len=2560 | file=div_unknown_7d7ca56519c92ced_22.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=ishdr req_comp=2 flip=false unprem=false iphone=false mode=cb sched=[3] aux=0 aux2=0 len=816 | file=div_unknown_7b7ee27dbc9fab45_23.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=0 flip=true unprem=true iphone=false mode=cb sched=[1, 3, 3, 513, 100, 31] aux=0 aux2=0 len=1618 | file=div_unknown_d0f7946b848cf3b7_24.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=is16 req_comp=0 flip=false unprem=false iphone=false mode=cb sched=[3, 127, 128] aux=0 aux2=0 len=26 | file=div_unknown_f98c6b2504b450e6_25.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=2 flip=false unprem=false iphone=false mode=cb sched=[3] aux=0 aux2=0 len=26 | file=div_unknown_f98c6b2504b450e6_26.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=4 flip=true unprem=false iphone=false mode=cb sched=[2, 1000, 7] aux=0 aux2=0 len=287 | file=div_unknown_b0742d471e013a7e_27.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=ishdr req_comp=2 flip=false unprem=false iphone=false mode=cb sched=[0] aux=0 aux2=0 len=1559 | file=div_unknown_6c2c5b0071d5bcd7_28.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=0 flip=false unprem=false iphone=false mode=cb sched=[3] aux=0 aux2=0 len=6901 | file=div_unknown_139c013a059583c8_29.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=0 flip=false unprem=false iphone=false mode=cb sched=[1, 1000, 7] aux=0 aux2=0 len=831 | file=div_unknown_245f819c4063ea4a_30.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=1 flip=true unprem=false iphone=false mode=cb sched=[3] aux=0 aux2=0 len=1471 | file=div_unknown_f34a09a1388669e7_31.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=is16 req_comp=9 flip=false unprem=false iphone=false mode=cb sched=[0] aux=0 aux2=0 len=681 | file=div_unknown_b075179e5ffe37d2_32.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=0 flip=false unprem=false iphone=false mode=cb sched=[1, 1000, 4096] aux=0 aux2=0 len=1914 | file=div_unknown_dfff9c32189c4ca3_33.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=2 flip=false unprem=false iphone=false mode=cb sched=[2] aux=0 aux2=0 len=1500 | file=div_unknown_a142b78ed6204aab_34.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=ishdr req_comp=3 flip=false unprem=false iphone=false mode=cb sched=[3, 31, 3, 127] aux=0 aux2=0 len=681 | file=div_unknown_c2d46bc904747d8f_35.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=0 flip=false unprem=false iphone=true mode=cb sched=[1, 127] aux=0 aux2=0 len=72 | file=div_unknown_d986c8cbfbbdcbac_36.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=1 flip=false unprem=false iphone=false mode=cb sched=[0, 5] aux=0 aux2=0 len=324 | file=div_unknown_f5bb4458d830f5d9_37.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=ishdr req_comp=4 flip=true unprem=false iphone=true mode=cb sched=[2] aux=0 aux2=0 len=1330 | file=div_unknown_06732a71d75c0230_38.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=2 flip=true unprem=false iphone=false mode=cb sched=[1] aux=0 aux2=0 len=322 | file=div_unknown_e3d66f2fd9adc74a_39.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=1 flip=true unprem=false iphone=false mode=cb sched=[1, 4096, 1000, 64] aux=0 aux2=0 len=720 | file=div_unknown_b499483784c56f0c_40.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=2 flip=false unprem=false iphone=true mode=cb sched=[1, 64, 0] aux=0 aux2=0 len=87 | file=div_unknown_efee4935e2bca4eb_41.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=is16 req_comp=1 flip=true unprem=true iphone=false mode=cb sched=[0, 128] aux=0 aux2=0 len=1095 | file=div_unknown_b6dd40afa9940e50_42.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=is16 req_comp=0 flip=false unprem=false iphone=false mode=cb sched=[3, 127, 5] aux=0 aux2=0 len=980 | file=div_unknown_04d1de3855b6452c_43.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=ishdr req_comp=4 flip=true unprem=false iphone=false mode=cb sched=[3] aux=0 aux2=0 len=284 | file=div_unknown_62b2628796785dcb_44.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=ishdr req_comp=3 flip=true unprem=false iphone=true mode=cb sched=[1, 513, 0] aux=0 aux2=0 len=2492 | file=div_unknown_3e06aa61b8ee5b91_45.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=is16 req_comp=0 flip=true unprem=false iphone=true mode=cb sched=[1, 5, 31, 4096, 127] aux=0 aux2=0 len=2492 | file=div_unknown_3e06aa61b8ee5b91_46.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=1 flip=false unprem=false iphone=false mode=cb sched=[2, 4096, 2, 4096] aux=0 aux2=0 len=2215 | file=div_unknown_066ad44a59dc73d1_47.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=ishdr req_comp=3 flip=false unprem=false iphone=false mode=cb sched=[0, 7, 200] aux=0 aux2=0 len=826 | file=div_unknown_0ac923bb454fa86a_48.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=is16 req_comp=0 flip=false unprem=false iphone=true mode=cb sched=[2, 3, 1, 16, 16] aux=0 aux2=0 len=606 | file=div_unknown_9d3956307cdcc6e0_49.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=ishdr req_comp=2 flip=false unprem=false iphone=false mode=cb sched=[1, 4096] aux=0 aux2=0 len=1608 | file=div_unknown_ea018b8c49e5ff90_50.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=4 flip=true unprem=false iphone=false mode=cb sched=[2, 2, 200, 7] aux=0 aux2=0 len=1608 | file=div_unknown_ea018b8c49e5ff90_51.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=1 flip=false unprem=false iphone=false mode=cb sched=[1, 4096, 3, 64, 1] aux=0 aux2=0 len=1555 | file=div_unknown_b13e766df00f257a_52.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=is16 req_comp=2 flip=false unprem=true iphone=false mode=cb sched=[2, 200, 64, 129, 1, 1] aux=0 aux2=0 len=1408 | file=div_unknown_11daefc7c94cd1c1_53.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=0 flip=true unprem=true iphone=false mode=cb sched=[0] aux=0 aux2=0 len=476 | file=div_unknown_91c2d685f73809f7_54.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=is16 req_comp=1 flip=false unprem=false iphone=false mode=cb sched=[3, 1, 2, 2, 129] aux=0 aux2=0 len=1610 | file=div_unknown_87b0d1cbfe8c20dd_55.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=is16 req_comp=4 flip=false unprem=false iphone=true mode=cb sched=[1, 16, 100, 1, 7] aux=0 aux2=0 len=965 | file=div_unknown_be279dc207e06c65_56.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=ishdr req_comp=3 flip=false unprem=false iphone=false mode=cb sched=[1, 4096, 129] aux=0 aux2=0 len=947 | file=div_unknown_df40aa4552909f8a_57.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=ishdr req_comp=3 flip=false unprem=false iphone=false mode=cb sched=[1, 1, 100, 513] aux=0 aux2=0 len=778 | file=div_unknown_0d78d0ff501e85f6_58.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=3 flip=false unprem=false iphone=false mode=cb sched=[1, 200, 16] aux=0 aux2=0 len=637 | file=div_unknown_6fc6847b0bdd007e_59.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=3 flip=false unprem=false iphone=false mode=cb sched=[2, 1, 200, 127, 129, 64] aux=0 aux2=0 len=15 | file=div_unknown_cdfb3aec45db16cd_60.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=3 flip=false unprem=true iphone=false mode=cb sched=[1] aux=0 aux2=0 len=1576 | file=div_unknown_feffb896ccabf3cf_61.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=3 flip=false unprem=false iphone=false mode=cb sched=[1, 100, 128, 128] aux=0 aux2=0 len=56 | file=div_unknown_a433661a3d57ba89_62.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=is16 req_comp=0 flip=false unprem=false iphone=false mode=cb sched=[3, 5, 4096, 1] aux=0 aux2=0 len=862 | file=div_unknown_960439ed1de4f099_63.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=is16 req_comp=2 flip=true unprem=false iphone=false mode=cb sched=[2, 5, 5, 64] aux=0 aux2=0 len=1086 | file=div_unknown_226cfbfad70990b9_64.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=2 flip=true unprem=true iphone=false mode=cb sched=[1, 2, 100, 1000] aux=0 aux2=0 len=268 | file=div_unknown_962e559edc0ef637_65.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=0 flip=false unprem=false iphone=false mode=cb sched=[0, 31] aux=0 aux2=0 len=676 | file=div_unknown_149586b01efd1d27_66.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=ishdr req_comp=4 flip=false unprem=false iphone=true mode=cb sched=[1, 1, 1000, 31, 7, 128] aux=0 aux2=0 len=448 | file=div_unknown_b2888ac6748f103a_67.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=1 flip=true unprem=false iphone=false mode=cb sched=[1, 129] aux=0 aux2=0 len=478 | file=div_unknown_7df1a15550d54717_68.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=0 flip=true unprem=false iphone=false mode=cb sched=[3] aux=0 aux2=0 len=328 | file=div_unknown_b7e5b699dcdb3bb1_69.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=is16 req_comp=3 flip=true unprem=false iphone=false mode=cb sched=[2, 1, 16, 3, 5, 1000] aux=0 aux2=0 len=986 | file=div_unknown_978927c74a6b3130_70.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=is16 req_comp=0 flip=false unprem=false iphone=false mode=cb sched=[0, 200] aux=0 aux2=0 len=25 | file=div_unknown_f441715bf8227013_71.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=2 flip=false unprem=false iphone=false mode=cb sched=[1, 4096, 16, 1] aux=0 aux2=0 len=923 | file=div_unknown_7a1ae96acad2cc51_72.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=ishdr req_comp=1 flip=false unprem=false iphone=false mode=cb sched=[3, 3, 100, 5, 31, 4096] aux=0 aux2=0 len=934 | file=div_unknown_2ecf189010f72810_73.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=is16 req_comp=0 flip=false unprem=false iphone=true mode=cb sched=[1, 1, 1, 16, 2] aux=0 aux2=0 len=1256 | file=div_unknown_f2b37ea0fbc2797f_74.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=2 flip=true unprem=false iphone=true mode=cb sched=[3, 1, 7] aux=0 aux2=0 len=965 | file=div_unknown_2ada540aac86f75e_75.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=0 flip=false unprem=false iphone=false mode=cb sched=[3, 16] aux=0 aux2=0 len=442 | file=div_unknown_c6fbda724ac9944a_76.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=is16 req_comp=4 flip=true unprem=false iphone=false mode=cb sched=[2, 0] aux=0 aux2=0 len=1042 | file=div_unknown_d8462be198a79bea_77.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=3 flip=false unprem=false iphone=false mode=cb sched=[1, 1, 7] aux=0 aux2=0 len=387 | file=div_unknown_27ea1ebe6e5d0c39_78.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=1 flip=false unprem=false iphone=false mode=cb sched=[3, 5, 1] aux=0 aux2=0 len=789 | file=div_unknown_7a166b21ea9c4319_79.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=0 flip=false unprem=false iphone=true mode=cb sched=[0] aux=0 aux2=0 len=821 | file=div_unknown_f89c9c209e1518a5_80.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=3 flip=true unprem=true iphone=false mode=cb sched=[3, 5, 4096, 1] aux=0 aux2=0 len=477 | file=div_unknown_00b94e866f541282_81.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=is16 req_comp=0 flip=false unprem=false iphone=false mode=cb sched=[0, 1] aux=0 aux2=0 len=648 | file=div_unknown_e2e2c4458890b42b_82.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=ishdr req_comp=2 flip=false unprem=true iphone=true mode=cb sched=[1, 0, 64, 1, 5, 1] aux=0 aux2=0 len=1238 | file=div_unknown_ba9ee68bc0751070_83.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=3 flip=false unprem=false iphone=false mode=cb sched=[1, 100, 128, 1, 2, 5] aux=0 aux2=0 len=315 | file=div_unknown_e649d3235b94c382_84.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=2 flip=true unprem=false iphone=false mode=cb sched=[1, 5, 16, 0, 3] aux=0 aux2=0 len=88 | file=div_unknown_3483e1a4a28821d5_85.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=ishdr req_comp=0 flip=true unprem=false iphone=false mode=cb sched=[2, 5, 4096, 100] aux=0 aux2=0 len=92 | file=div_unknown_b6950a0df408a5b0_86.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=3 flip=true unprem=true iphone=false mode=cb sched=[1, 4096, 31, 31] aux=0 aux2=0 len=310 | file=div_unknown_77da7b4f03be8768_87.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"tga | op=is16 req_comp=3 flip=false unprem=false iphone=false mode=cb sched=[3, 100, 127, 3] aux=0 aux2=0 len=1098 | file=div_tga_d07feb987998cc50_88.bin | family c=8 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=is16 req_comp=4 flip=false unprem=false iphone=true mode=cb sched=[2, 129, 100] aux=0 aux2=0 len=967 | file=div_unknown_a8fd1122b5820dbd_89.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=2 flip=false unprem=true iphone=false mode=cb sched=[1, 200, 128] aux=0 aux2=0 len=288 | file=div_unknown_22339a91f9c473d4_90.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=is16 req_comp=2 flip=true unprem=false iphone=false mode=cb sched=[2, 128, 128, 129] aux=0 aux2=0 len=360 | file=div_unknown_9b292caaa2f40ca4_91.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=ishdr req_comp=2 flip=false unprem=false iphone=false mode=cb sched=[1, 3] aux=0 aux2=0 len=781 | file=div_unknown_a71e202d5354e0f8_92.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=1 flip=false unprem=false iphone=false mode=cb sched=[2, 4096, 127] aux=0 aux2=0 len=287 | file=div_unknown_ba9a3428fc6caeb3_93.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=3 flip=true unprem=false iphone=false mode=cb sched=[2] aux=0 aux2=0 len=307 | file=div_unknown_e122e75ced688ef9_94.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=is16 req_comp=1 flip=false unprem=false iphone=false mode=cb sched=[3, 1000, 2, 129, 513] aux=0 aux2=0 len=453 | file=div_unknown_7bbe8772b1ab85f8_95.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=is16 req_comp=1 flip=false unprem=false iphone=false mode=cb sched=[1, 1, 2, 7, 1000] aux=0 aux2=0 len=587 | file=div_unknown_134e64133c356243_96.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=ishdr req_comp=2 flip=true unprem=false iphone=false mode=cb sched=[1, 127, 2, 129, 0] aux=0 aux2=0 len=79 | file=div_unknown_2c1c88399ee6511b_97.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=is16 req_comp=1 flip=true unprem=false iphone=true mode=cb sched=[1, 1000, 129, 1000, 1, 3] aux=0 aux2=0 len=2084 | file=div_unknown_fa8c136133c964ad_98.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=4 flip=true unprem=false iphone=false mode=cb sched=[1] aux=0 aux2=0 len=229 | file=div_unknown_fac4cae3134f4d37_99.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=is16 req_comp=3 flip=true unprem=false iphone=false mode=cb sched=[1, 4096] aux=0 aux2=0 len=29 | file=div_unknown_71a2ffb801f762eb_100.bin | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=is16 req_comp=3 flip=true unprem=false iphone=false mode=cb sched=[1, 5, 4096, 5, 2, 1000] aux=0 aux2=0 len=910 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=4 flip=true unprem=false iphone=true mode=cb sched=[1, 128, 3, 129] aux=0 aux2=0 len=666 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=is16 req_comp=0 flip=false unprem=false iphone=false mode=cb sched=[0, 5] aux=0 aux2=0 len=504 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=is16 req_comp=3 flip=false unprem=false iphone=true mode=cb sched=[2, 16, 513, 128, 513] aux=0 aux2=0 len=647 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=9 flip=true unprem=false iphone=false mode=cb sched=[1, 200, 64, 31, 16, 128] aux=0 aux2=0 len=566 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=is16 req_comp=4 flip=false unprem=false iphone=false mode=cb sched=[2, 129, 4096, 2, 64, 1] aux=0 aux2=0 len=1163 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=is16 req_comp=3 flip=true unprem=false iphone=true mode=cb sched=[0] aux=0 aux2=0 len=887 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=0 flip=false unprem=false iphone=true mode=cb sched=[1, 64, 200, 3] aux=0 aux2=0 len=432 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=9 flip=true unprem=true iphone=false mode=cb sched=[3, 100, 128, 31, 4096, 127] aux=0 aux2=0 len=926 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=1 flip=false unprem=false iphone=false mode=cb sched=[2, 129, 129, 1, 129] aux=0 aux2=0 len=334 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=3 flip=false unprem=false iphone=false mode=cb sched=[1, 64, 64, 5, 129, 16] aux=0 aux2=0 len=1675 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=1 flip=true unprem=false iphone=true mode=cb sched=[1, 128, 31] aux=0 aux2=0 len=1419 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=ishdr req_comp=0 flip=false unprem=false iphone=false mode=cb sched=[0, 513] aux=0 aux2=0 len=450 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=2 flip=false unprem=false iphone=true mode=cb sched=[2] aux=0 aux2=0 len=600 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=4 flip=true unprem=false iphone=false mode=cb sched=[0, 7, 129, 7] aux=0 aux2=0 len=604 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=ishdr req_comp=4 flip=false unprem=false iphone=false mode=cb sched=[3, 4096, 31] aux=0 aux2=0 len=1650 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=-1 flip=false unprem=false iphone=true mode=cb sched=[3] aux=0 aux2=0 len=639 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=is16 req_comp=4 flip=false unprem=false iphone=false mode=cb sched=[1, 16, 128] aux=0 aux2=0 len=1308 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=is16 req_comp=1 flip=true unprem=false iphone=false mode=cb sched=[0, 4096, 4096] aux=0 aux2=0 len=551 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=2 flip=false unprem=true iphone=false mode=cb sched=[1, 4096, 3] aux=0 aux2=0 len=551 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=is16 req_comp=1 flip=true unprem=false iphone=false mode=cb sched=[3, 1000, 16] aux=0 aux2=0 len=380 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=ishdr req_comp=0 flip=false unprem=false iphone=false mode=cb sched=[1, 1000, 0, 31, 31] aux=0 aux2=0 len=1005 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=is16 req_comp=0 flip=true unprem=true iphone=true mode=cb sched=[2, 1000] aux=0 aux2=0 len=689 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=2 flip=true unprem=false iphone=true mode=cb sched=[2, 127, 129, 7, 7, 5] aux=0 aux2=0 len=470 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=is16 req_comp=2 flip=false unprem=false iphone=true mode=cb sched=[3, 31, 128] aux=0 aux2=0 len=494 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=3 flip=true unprem=false iphone=true mode=cb sched=[0, 1000, 64, 1] aux=0 aux2=0 len=250 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=2 flip=true unprem=false iphone=false mode=cb sched=[3, 3, 5, 5] aux=0 aux2=0 len=287 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=ishdr req_comp=-1 flip=true unprem=false iphone=true mode=cb sched=[0, 100] aux=0 aux2=0 len=649 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=2 flip=false unprem=false iphone=false mode=cb sched=[3, 64, 3] aux=0 aux2=0 len=1725 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=ishdr req_comp=2 flip=false unprem=false iphone=true mode=cb sched=[2, 31, 16, 129, 64, 3] aux=0 aux2=0 len=1394 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=2 flip=false unprem=false iphone=true mode=cb sched=[1, 1, 4096, 2, 127, 7] aux=0 aux2=0 len=2355 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=is16 req_comp=4 flip=false unprem=true iphone=false mode=cb sched=[1, 7, 2, 200, 16, 2] aux=0 aux2=0 len=526 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=1 flip=false unprem=false iphone=false mode=cb sched=[1] aux=0 aux2=0 len=2099 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=2 flip=false unprem=true iphone=false mode=cb sched=[1, 513, 1] aux=0 aux2=0 len=696 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=is16 req_comp=1 flip=false unprem=false iphone=true mode=cb sched=[0, 1, 1, 200] aux=0 aux2=0 len=2683 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=is16 req_comp=1 flip=true unprem=false iphone=false mode=cb sched=[1, 200] aux=0 aux2=0 len=330 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=2 flip=true unprem=false iphone=false mode=cb sched=[2, 1, 2, 7] aux=0 aux2=0 len=477 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=1 flip=true unprem=false iphone=false mode=cb sched=[1] aux=0 aux2=0 len=831 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=ishdr req_comp=1 flip=false unprem=false iphone=false mode=cb sched=[3, 1000, 4096, 1000, 3] aux=0 aux2=0 len=383 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=-1 flip=false unprem=false iphone=false mode=cb sched=[3, 64, 7, 4096, 7, 2] aux=0 aux2=0 len=80 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=ishdr req_comp=2 flip=false unprem=false iphone=false mode=cb sched=[1, 31, 64, 1] aux=0 aux2=0 len=1736 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=ishdr req_comp=2 flip=false unprem=false iphone=false mode=cb sched=[3, 1, 2] aux=0 aux2=0 len=1179 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=is16 req_comp=3 flip=false unprem=false iphone=false mode=cb sched=[0, 1] aux=0 aux2=0 len=1664 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=ishdr req_comp=4 flip=false unprem=false iphone=true mode=cb sched=[1, 7] aux=0 aux2=0 len=103 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=is16 req_comp=9 flip=true unprem=false iphone=false mode=cb sched=[1, 100, 1, 2, 3, 5] aux=0 aux2=0 len=1522 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=3 flip=true unprem=true iphone=true mode=cb sched=[0, 5] aux=0 aux2=0 len=892 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=is16 req_comp=2 flip=false unprem=false iphone=true mode=cb sched=[3, 100, 5, 129, 128, 31] aux=0 aux2=0 len=1437 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=is16 req_comp=1 flip=false unprem=false iphone=false mode=cb sched=[3, 1, 200, 513, 31, 129] aux=0 aux2=0 len=1264 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=is16 req_comp=1 flip=false unprem=true iphone=false mode=cb sched=[0, 4096] aux=0 aux2=0 len=1604 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=3 flip=false unprem=false iphone=false mode=cb sched=[3, 200] aux=0 aux2=0 len=150 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=3 flip=false unprem=false iphone=false mode=cb sched=[0] aux=0 aux2=0 len=634 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=4 flip=true unprem=true iphone=false mode=cb sched=[3, 3] aux=0 aux2=0 len=633 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=2 flip=true unprem=false iphone=false mode=cb sched=[0, 513, 200, 513, 7] aux=0 aux2=0 len=647 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=2 flip=true unprem=false iphone=false mode=cb sched=[2, 0, 200, 5, 3] aux=0 aux2=0 len=955 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=0 flip=false unprem=false iphone=true mode=cb sched=[2, 7, 31, 129, 2] aux=0 aux2=0 len=20 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=is16 req_comp=2 flip=false unprem=false iphone=false mode=cb sched=[1, 7] aux=0 aux2=0 len=757 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=3 flip=false unprem=false iphone=false mode=cb sched=[3, 129, 127] aux=0 aux2=0 len=1915 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=0 flip=false unprem=true iphone=false mode=cb sched=[0] aux=0 aux2=0 len=660 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=is16 req_comp=0 flip=true unprem=false iphone=false mode=cb sched=[2, 1000, 1, 1, 129] aux=0 aux2=0 len=519 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=is16 req_comp=0 flip=false unprem=false iphone=false mode=cb sched=[3, 16, 0] aux=0 aux2=0 len=695 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=0 flip=true unprem=true iphone=false mode=cb sched=[1, 100, 128, 5] aux=0 aux2=0 len=931 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=1 flip=false unprem=false iphone=false mode=cb sched=[2] aux=0 aux2=0 len=17 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=1 flip=true unprem=true iphone=false mode=cb sched=[0, 127, 31, 1, 200, 64] aux=0 aux2=0 len=1031 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=is16 req_comp=4 flip=true unprem=false iphone=false mode=cb sched=[1, 64, 31, 2] aux=0 aux2=0 len=661 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=1 flip=false unprem=false iphone=true mode=cb sched=[2, 2, 64, 100] aux=0 aux2=0 len=7829 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=1 flip=false unprem=false iphone=true mode=cb sched=[1, 1, 5, 0, 5, 129] aux=0 aux2=0 len=655 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=2 flip=false unprem=false iphone=false mode=cb sched=[3, 1, 1, 4096, 3, 2] aux=0 aux2=0 len=696 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=is16 req_comp=2 flip=false unprem=true iphone=true mode=cb sched=[0] aux=0 aux2=0 len=358 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=2 flip=false unprem=false iphone=true mode=cb sched=[2, 1000, 64, 16, 1] aux=0 aux2=0 len=1995 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=1 flip=false unprem=false iphone=false mode=cb sched=[1, 31] aux=0 aux2=0 len=962 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=is16 req_comp=1 flip=false unprem=false iphone=false mode=cb sched=[1] aux=0 aux2=0 len=1454 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=ishdr req_comp=0 flip=false unprem=false iphone=true mode=cb sched=[3, 1, 129] aux=0 aux2=0 len=336 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=is16 req_comp=4 flip=false unprem=false iphone=false mode=cb sched=[3, 2] aux=0 aux2=0 len=1232 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=1 flip=true unprem=false iphone=false mode=cb sched=[2, 7, 100] aux=0 aux2=0 len=10035 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=is16 req_comp=1 flip=true unprem=false iphone=false mode=cb sched=[3, 1, 128, 5] aux=0 aux2=0 len=1016 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=4 flip=true unprem=false iphone=false mode=cb sched=[1, 100, 129, 1, 1000] aux=0 aux2=0 len=1032 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=4 flip=false unprem=false iphone=false mode=cb sched=[0, 1, 3] aux=0 aux2=0 len=1339 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=2 flip=false unprem=true iphone=false mode=cb sched=[1, 16, 127, 3, 16, 7] aux=0 aux2=0 len=1517 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=1 flip=false unprem=false iphone=false mode=cb sched=[3, 513] aux=0 aux2=0 len=878 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=ishdr req_comp=3 flip=false unprem=false iphone=true mode=cb sched=[0, 5, 200, 1, 1] aux=0 aux2=0 len=566 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=3 flip=false unprem=false iphone=true mode=cb sched=[1] aux=0 aux2=0 len=1114 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=2 flip=false unprem=true iphone=true mode=cb sched=[2, 7, 513, 513, 129] aux=0 aux2=0 len=1818 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=is16 req_comp=4 flip=false unprem=false iphone=false mode=cb sched=[1] aux=0 aux2=0 len=267 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=0 flip=true unprem=false iphone=false mode=cb sched=[1, 3, 16, 100, 64, 513] aux=0 aux2=0 len=539 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=0 flip=false unprem=false iphone=false mode=cb sched=[3, 4096, 1, 16, 200] aux=0 aux2=0 len=1164 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=4 flip=true unprem=true iphone=false mode=cb sched=[0] aux=0 aux2=0 len=551 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=9 flip=false unprem=false iphone=false mode=cb sched=[2, 1, 1000] aux=0 aux2=0 len=2022 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=is16 req_comp=3 flip=true unprem=false iphone=false mode=cb sched=[3, 200, 1, 127] aux=0 aux2=0 len=663 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=ishdr req_comp=2 flip=false unprem=false iphone=true mode=cb sched=[2, 513, 4096, 3] aux=0 aux2=0 len=499 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=ishdr req_comp=0 flip=true unprem=false iphone=false mode=cb sched=[3, 1000, 129] aux=0 aux2=0 len=1123 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=0 flip=true unprem=false iphone=false mode=cb sched=[1, 513, 31] aux=0 aux2=0 len=489 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=1 flip=false unprem=false iphone=false mode=cb sched=[0] aux=0 aux2=0 len=1554 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=is16 req_comp=3 flip=true unprem=false iphone=true mode=cb sched=[2, 1] aux=0 aux2=0 len=368 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=4 flip=false unprem=false iphone=false mode=cb sched=[1, 3, 1] aux=0 aux2=0 len=294 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=1 flip=false unprem=false iphone=false mode=cb sched=[2, 4096] aux=0 aux2=0 len=297 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=2 flip=false unprem=false iphone=true mode=cb sched=[3, 16, 7] aux=0 aux2=0 len=47 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=3 flip=true unprem=false iphone=true mode=cb sched=[3, 1000, 5, 1000, 5] aux=0 aux2=0 len=1274 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=2 flip=true unprem=false iphone=false mode=cb sched=[0] aux=0 aux2=0 len=383 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=is16 req_comp=4 flip=false unprem=false iphone=false mode=cb sched=[3, 1, 2, 3] aux=0 aux2=0 len=1041 | file= | family c=9 rust=5"}
+{"run":"jpeg-1m","cmd":"genjpeg","divergence":"unknown | op=info req_comp=0 flip=true unprem=false iphone=false mode=cb sched=[3] aux=0 aux2=0 len=510 | file= | family c=9 rust=5"}

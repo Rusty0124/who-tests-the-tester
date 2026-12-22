@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace * with + in jpeg_load
+@@ -1530,17 +1530,17 @@
+             }
+         } else if is_rgb {
+             if n == 1 {
+                 for i in 0..img_x {
+                     out[i] = compute_y(cout(0, i) as i32, cout(1, i) as i32, cout(2, i) as i32);
+                 }
+             } else {
+                 for i in 0..img_x {
+-                    out[i * 2] = compute_y(cout(0, i) as i32, cout(1, i) as i32, cout(2, i) as i32);
++                    out[i + /* ~ changed by cargo-mutants ~ */ 2] = compute_y(cout(0, i) as i32, cout(1, i) as i32, cout(2, i) as i32);
+                     out[i * 2 + 1] = 255;
+                 }
+             }
+         } else if img_n == 4 && z.app14_color_transform == 0 {
+             for i in 0..img_x {
+                 let m = cout(3, i);
+                 let r = blinn_8x8(cout(0, i), m);
+                 let g = blinn_8x8(cout(1, i), m);

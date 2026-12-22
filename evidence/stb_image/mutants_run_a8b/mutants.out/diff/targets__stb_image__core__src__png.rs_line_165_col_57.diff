@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/png.rs
++++ replace >> with << in create_png_image_raw
+@@ -157,17 +157,17 @@
+             }
+             F_UP => {
+                 for k in 0..nk {
+                     cur[k] = r[k].wrapping_add(prior[k]);
+                 }
+             }
+             F_AVG => {
+                 for k in 0..fb {
+-                    cur[k] = r[k].wrapping_add(prior[k] >> 1);
++                    cur[k] = r[k].wrapping_add(prior[k] << /* ~ changed by cargo-mutants ~ */ 1);
+                 }
+                 for k in fb..nk {
+                     cur[k] = r[k].wrapping_add(((prior[k] as u32 + cur[k - fb] as u32) >> 1) as u8);
+                 }
+             }
+             F_PAETH => {
+                 for k in 0..fb {
+                     cur[k] = r[k].wrapping_add(prior[k]); // prior[k] == paeth(0, prior[k], 0)

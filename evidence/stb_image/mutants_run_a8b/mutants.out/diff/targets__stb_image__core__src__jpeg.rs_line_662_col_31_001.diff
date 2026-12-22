@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace < with > in Jpeg::decode_block
+@@ -654,17 +654,17 @@
+         self.img_comp[b].dc_pred = dc;
+         if !mul2shorts_valid(dc, self.dequant[tq][0] as i32) {
+             return ctx.fail("can't merge dc and ac");
+         }
+         data[0] = dc.wrapping_mul(self.dequant[tq][0] as i32) as i16;
+         // decode AC components, see JPEG spec
+         let mut k = 1usize;
+         loop {
+-            if self.code_bits < 16 {
++            if self.code_bits > /* ~ changed by cargo-mutants ~ */ 16 {
+                 self.grow_buffer(ctx);
+             }
+             let c = ((self.code_buffer >> (32 - FAST_BITS)) & ((1 << FAST_BITS) - 1)) as usize;
+             let r = self.fast_ac[ha][c] as i32;
+             if r != 0 {
+                 // fast-AC path
+                 k += ((r >> 4) & 15) as usize; // run
+                 let s = r & 15; // combined length

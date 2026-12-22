@@ -1,0 +1,4 @@
+targets/stb_image/core/src/convert.rs:7:5: replace addsizes_valid -> bool with false
+targets/stb_image/core/src/convert.rs:14:10: replace < with > in mul2sizes_valid
+targets/stb_image/core/src/convert.rs:14:19: replace < with > in mul2sizes_valid
+targets/stb_image/core/src/convert.rs:20:7: replace <= with > in mul2sizes_valid

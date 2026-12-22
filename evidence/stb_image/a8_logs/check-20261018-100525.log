@@ -1,0 +1,3 @@
+== a8 check 20261018-100525 ==
+head: b753bb3 Review fixes: gate declares png:divergences=-273; need_clean tracks tracked files only; worker rewinds the FILE after the loader probe (file-mode loads started mid-stream); a8.sh never overwrites evidence and labels the OOM branches correctly; 100k smoke passes and a shim-subject corpus smoke including file mode is 0 divergences
+STOP: MEASUREMENT_LOCK is not on

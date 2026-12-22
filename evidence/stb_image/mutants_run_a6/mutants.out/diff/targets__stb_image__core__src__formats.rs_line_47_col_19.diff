@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/formats.rs
++++ replace != with == in bmp_test_raw
+@@ -39,17 +39,17 @@
+     pub fn translated(self) -> bool {
+         matches!(self, Family::Png | Family::Jpeg)
+     }
+ }
+ 
+ pub(crate) use crate::jpeg::jpeg_test;
+ 
+ fn bmp_test_raw(ctx: &mut Ctx) -> bool {
+-    if ctx.get8() != b'B' {
++    if ctx.get8() == /* ~ changed by cargo-mutants ~ */ b'B' {
+         return false;
+     }
+     if ctx.get8() != b'M' {
+         return false;
+     }
+     ctx.get32le(); // discard filesize
+     ctx.get16le(); // discard reserved
+     ctx.get16le(); // discard reserved

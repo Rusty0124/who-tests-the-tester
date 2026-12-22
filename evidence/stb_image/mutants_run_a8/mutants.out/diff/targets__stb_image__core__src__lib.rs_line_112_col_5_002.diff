@@ -1,0 +1,31 @@
+--- targets/stb_image/core/src/lib.rs
++++ replace load_u16 -> Option<Vec<u16>> with Some(vec![0])
+@@ -104,27 +104,17 @@
+     if ctx.cfg.flip_vertically {
+         vertical_flip(&mut v, x, y, ch);
+     }
+     Some(v)
+ }
+ 
+ /// `stbi__load_and_postprocess_16bit`
+ pub fn load_u16(ctx: &mut Ctx, req_comp: i32) -> Option<Vec<u16>> {
+-    let result = load_main(ctx, req_comp).ok()?;
+-    let (x, y) = xy(ctx);
+-    let ch = channels_out(ctx, req_comp);
+-    let mut v = match result {
+-        Samples::U16(v) => v,
+-        Samples::U8(v) => convert_8_to_16(ctx, v, x, y, ch).ok()?,
+-    };
+-    if ctx.cfg.flip_vertically {
+-        vertical_flip(&mut v, x, y, ch);
+-    }
+-    Some(v)
++    Some(vec![0]) /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ /// `stbi__loadf_main` (HDR float loading arrives with the HDR translation; LDR images are converted).
+ pub fn load_f32(ctx: &mut Ctx, req_comp: i32) -> Option<Vec<f32>> {
+     if formats::hdr_test(ctx) {
+         ctx.err("not translated");
+         return None;
+     }

@@ -1,0 +1,509 @@
+{
+ "method": {
+  "peak_rss": "wait4 ru_maxrss (KiB)",
+  "cap": "RLIMIT_AS 6144 MiB",
+  "timeout_s": 300,
+  "note": "/usr/bin/time is not installed on this host; wait4 gives the same ru_maxrss field."
+ },
+ "artifacts": [
+  {
+   "name": "oom-4333b1d1cf00649b4997412bdc30531f68b40464",
+   "bytes": 1817,
+   "sha256": "4229ac9e3123454494d34070e8ff591e8a4a89a2790685dddfa0bccc69d2994b"
+  },
+  {
+   "name": "oom-a8bfdb8c6d4f61932d5cbe4c7d8f82298e591112",
+   "bytes": 447,
+   "sha256": "e67bea44be87d4a5b1d31b24c6188b3e1e460cabe9805f1c1777b167cc01867b"
+  },
+  {
+   "name": "slow-unit-8d622564d2eeddb7314e8e01c8b5cee6b30ea589",
+   "bytes": 395,
+   "sha256": "15575880d6c61d98b575b3659678b39e4904c5832462e5fe174d25d9afbdcd1f"
+  }
+ ],
+ "results": [
+  {
+   "artifact": "oom-4333b1d1cf00649b4997412bdc30531f68b40464",
+   "bytes": 1817,
+   "info": {
+    "c": [
+     1,
+     16952,
+     21072,
+     3
+    ],
+    "core": [
+     1,
+     16952,
+     21072,
+     3
+    ],
+    "shim": [
+     1,
+     16952,
+     21072,
+     3
+    ]
+   },
+   "impl": {
+    "c": {
+     "no_cap": {
+      "meta": {
+       "command": [
+        "/home/l/overnight-rust-2-clone/tools/fuzz_measure/target/measure/c_nosimd",
+        "load",
+        "/home/l/overnight-rust-2-clone/evidence/stb_image/fuzz_a8b_artifacts/oom-4333b1d1cf00649b4997412bdc30531f68b40464"
+       ],
+       "cap_mb": 0,
+       "timeout_s": 300,
+       "exit": 0,
+       "signal": 0,
+       "maxrss_kib": 1397480,
+       "user_s": 0.826531,
+       "sys_s": 0.053777,
+       "wall_s": 0.883714
+      },
+      "result": "success",
+      "rss_mib": 1364.7
+     },
+     "cap": {
+      "meta": {
+       "command": [
+        "/home/l/overnight-rust-2-clone/tools/fuzz_measure/target/measure/c_nosimd",
+        "load",
+        "/home/l/overnight-rust-2-clone/evidence/stb_image/fuzz_a8b_artifacts/oom-4333b1d1cf00649b4997412bdc30531f68b40464"
+       ],
+       "cap_mb": 6144,
+       "timeout_s": 300,
+       "exit": 0,
+       "signal": 0,
+       "maxrss_kib": 1397460,
+       "user_s": 0.825346,
+       "sys_s": 0.055837,
+       "wall_s": 0.885014
+      },
+      "result": "success",
+      "rss_mib": 1364.7
+     }
+    },
+    "core": {
+     "no_cap": {
+      "meta": {
+       "command": [
+        "/home/l/overnight-rust-2-clone/tools/fuzz_measure/target/release/fuzz-measure",
+        "core",
+        "load",
+        "/home/l/overnight-rust-2-clone/evidence/stb_image/fuzz_a8b_artifacts/oom-4333b1d1cf00649b4997412bdc30531f68b40464"
+       ],
+       "cap_mb": 0,
+       "timeout_s": 300,
+       "exit": 0,
+       "signal": 0,
+       "maxrss_kib": 1398224,
+       "user_s": 1.071541,
+       "sys_s": 0.056868,
+       "wall_s": 1.137528
+      },
+      "result": "success",
+      "rss_mib": 1365.5
+     },
+     "cap": {
+      "meta": {
+       "command": [
+        "/home/l/overnight-rust-2-clone/tools/fuzz_measure/target/release/fuzz-measure",
+        "core",
+        "load",
+        "/home/l/overnight-rust-2-clone/evidence/stb_image/fuzz_a8b_artifacts/oom-4333b1d1cf00649b4997412bdc30531f68b40464"
+       ],
+       "cap_mb": 6144,
+       "timeout_s": 300,
+       "exit": 0,
+       "signal": 0,
+       "maxrss_kib": 1398160,
+       "user_s": 1.071998,
+       "sys_s": 0.051771,
+       "wall_s": 1.132109
+      },
+      "result": "success",
+      "rss_mib": 1365.4
+     }
+    },
+    "shim": {
+     "no_cap": {
+      "meta": {
+       "command": [
+        "/home/l/overnight-rust-2-clone/tools/fuzz_measure/target/release/fuzz-measure",
+        "shim",
+        "load",
+        "/home/l/overnight-rust-2-clone/evidence/stb_image/fuzz_a8b_artifacts/oom-4333b1d1cf00649b4997412bdc30531f68b40464"
+       ],
+       "cap_mb": 0,
+       "timeout_s": 300,
+       "exit": 0,
+       "signal": 0,
+       "maxrss_kib": 2793564,
+       "user_s": 1.135184,
+       "sys_s": 0.096651,
+       "wall_s": 1.237221
+      },
+      "result": "success",
+      "rss_mib": 2728.1
+     },
+     "cap": {
+      "meta": {
+       "command": [
+        "/home/l/overnight-rust-2-clone/tools/fuzz_measure/target/release/fuzz-measure",
+        "shim",
+        "load",
+        "/home/l/overnight-rust-2-clone/evidence/stb_image/fuzz_a8b_artifacts/oom-4333b1d1cf00649b4997412bdc30531f68b40464"
+       ],
+       "cap_mb": 6144,
+       "timeout_s": 300,
+       "exit": 0,
+       "signal": 0,
+       "maxrss_kib": 2793624,
+       "user_s": 1.150396,
+       "sys_s": 0.095775,
+       "wall_s": 1.254518
+      },
+      "result": "success",
+      "rss_mib": 2728.1
+     }
+    }
+   },
+   "verdict": "matches C: C 1364.7 MiB and core 1365.5 MiB are both under 6 GB; the fuzzer OOM is the combined C+core+ASan process, not a Rust-only OOM. The shim is 2728.1 MiB (2.00x core), also under the cap."
+  },
+  {
+   "artifact": "oom-a8bfdb8c6d4f61932d5cbe4c7d8f82298e591112",
+   "bytes": 447,
+   "info": {
+    "c": [
+     1,
+     61701,
+     15105,
+     1
+    ],
+    "core": [
+     1,
+     61701,
+     15105,
+     1
+    ],
+    "shim": [
+     1,
+     61701,
+     15105,
+     1
+    ]
+   },
+   "impl": {
+    "c": {
+     "no_cap": {
+      "meta": {
+       "command": [
+        "/home/l/overnight-rust-2-clone/tools/fuzz_measure/target/measure/c_nosimd",
+        "load",
+        "/home/l/overnight-rust-2-clone/evidence/stb_image/fuzz_a8b_artifacts/oom-a8bfdb8c6d4f61932d5cbe4c7d8f82298e591112"
+       ],
+       "cap_mb": 0,
+       "timeout_s": 300,
+       "exit": 0,
+       "signal": 0,
+       "maxrss_kib": 912312,
+       "user_s": 0.204071,
+       "sys_s": 0.021109,
+       "wall_s": 0.227181
+      },
+      "result": "success",
+      "rss_mib": 890.9
+     },
+     "cap": {
+      "meta": {
+       "command": [
+        "/home/l/overnight-rust-2-clone/tools/fuzz_measure/target/measure/c_nosimd",
+        "load",
+        "/home/l/overnight-rust-2-clone/evidence/stb_image/fuzz_a8b_artifacts/oom-a8bfdb8c6d4f61932d5cbe4c7d8f82298e591112"
+       ],
+       "cap_mb": 6144,
+       "timeout_s": 300,
+       "exit": 0,
+       "signal": 0,
+       "maxrss_kib": 912396,
+       "user_s": 0.168594,
+       "sys_s": 0.057416,
+       "wall_s": 0.22782
+      },
+      "result": "success",
+      "rss_mib": 891.0
+     }
+    },
+    "core": {
+     "no_cap": {
+      "meta": {
+       "command": [
+        "/home/l/overnight-rust-2-clone/tools/fuzz_measure/target/release/fuzz-measure",
+        "core",
+        "load",
+        "/home/l/overnight-rust-2-clone/evidence/stb_image/fuzz_a8b_artifacts/oom-a8bfdb8c6d4f61932d5cbe4c7d8f82298e591112"
+       ],
+       "cap_mb": 0,
+       "timeout_s": 300,
+       "exit": 0,
+       "signal": 0,
+       "maxrss_kib": 913036,
+       "user_s": 0.491262,
+       "sys_s": 0.036828,
+       "wall_s": 0.530491
+      },
+      "result": "success",
+      "rss_mib": 891.6
+     },
+     "cap": {
+      "meta": {
+       "command": [
+        "/home/l/overnight-rust-2-clone/tools/fuzz_measure/target/release/fuzz-measure",
+        "core",
+        "load",
+        "/home/l/overnight-rust-2-clone/evidence/stb_image/fuzz_a8b_artifacts/oom-a8bfdb8c6d4f61932d5cbe4c7d8f82298e591112"
+       ],
+       "cap_mb": 6144,
+       "timeout_s": 300,
+       "exit": 0,
+       "signal": 0,
+       "maxrss_kib": 913088,
+       "user_s": 0.49497,
+       "sys_s": 0.035927,
+       "wall_s": 0.534606
+      },
+      "result": "success",
+      "rss_mib": 891.7
+     }
+    },
+    "shim": {
+     "no_cap": {
+      "meta": {
+       "command": [
+        "/home/l/overnight-rust-2-clone/tools/fuzz_measure/target/release/fuzz-measure",
+        "shim",
+        "load",
+        "/home/l/overnight-rust-2-clone/evidence/stb_image/fuzz_a8b_artifacts/oom-a8bfdb8c6d4f61932d5cbe4c7d8f82298e591112"
+       ],
+       "cap_mb": 0,
+       "timeout_s": 300,
+       "exit": 0,
+       "signal": 0,
+       "maxrss_kib": 1823172,
+       "user_s": 0.530342,
+       "sys_s": 0.068763,
+       "wall_s": 0.601183
+      },
+      "result": "success",
+      "rss_mib": 1780.4
+     },
+     "cap": {
+      "meta": {
+       "command": [
+        "/home/l/overnight-rust-2-clone/tools/fuzz_measure/target/release/fuzz-measure",
+        "shim",
+        "load",
+        "/home/l/overnight-rust-2-clone/evidence/stb_image/fuzz_a8b_artifacts/oom-a8bfdb8c6d4f61932d5cbe4c7d8f82298e591112"
+       ],
+       "cap_mb": 6144,
+       "timeout_s": 300,
+       "exit": 0,
+       "signal": 0,
+       "maxrss_kib": 1823268,
+       "user_s": 0.541964,
+       "sys_s": 0.064878,
+       "wall_s": 0.609351
+      },
+      "result": "success",
+      "rss_mib": 1780.5
+     }
+    }
+   },
+   "verdict": "matches C: C 890.9 MiB and core 891.6 MiB are both under 6 GB; the fuzzer OOM is the combined C+core+ASan process, not a Rust-only OOM. The shim is 1780.4 MiB (2.00x core), also under the cap."
+  },
+  {
+   "artifact": "slow-unit-8d622564d2eeddb7314e8e01c8b5cee6b30ea589",
+   "bytes": 395,
+   "info": {
+    "c": [
+     1,
+     65292,
+     14079,
+     1
+    ],
+    "core": [
+     1,
+     65292,
+     14079,
+     1
+    ],
+    "shim": [
+     1,
+     65292,
+     14079,
+     1
+    ]
+   },
+   "impl": {
+    "c": {
+     "no_cap": {
+      "meta": {
+       "command": [
+        "/home/l/overnight-rust-2-clone/tools/fuzz_measure/target/measure/c_nosimd",
+        "load",
+        "/home/l/overnight-rust-2-clone/evidence/stb_image/fuzz_a8b_artifacts/slow-unit-8d622564d2eeddb7314e8e01c8b5cee6b30ea589"
+       ],
+       "cap_mb": 0,
+       "timeout_s": 300,
+       "exit": 0,
+       "signal": 0,
+       "maxrss_kib": 899736,
+       "user_s": 0.200252,
+       "sys_s": 0.023156,
+       "wall_s": 0.22818
+      },
+      "result": "error:outofmem",
+      "rss_mib": 878.6
+     },
+     "cap": {
+      "meta": {
+       "command": [
+        "/home/l/overnight-rust-2-clone/tools/fuzz_measure/target/measure/c_nosimd",
+        "load",
+        "/home/l/overnight-rust-2-clone/evidence/stb_image/fuzz_a8b_artifacts/slow-unit-8d622564d2eeddb7314e8e01c8b5cee6b30ea589"
+       ],
+       "cap_mb": 6144,
+       "timeout_s": 300,
+       "exit": 0,
+       "signal": 0,
+       "maxrss_kib": 899652,
+       "user_s": 0.180566,
+       "sys_s": 0.040897,
+       "wall_s": 0.222423
+      },
+      "result": "error:outofmem",
+      "rss_mib": 878.6
+     }
+    },
+    "core": {
+     "no_cap": {
+      "meta": {
+       "command": [
+        "/home/l/overnight-rust-2-clone/tools/fuzz_measure/target/release/fuzz-measure",
+        "core",
+        "load",
+        "/home/l/overnight-rust-2-clone/evidence/stb_image/fuzz_a8b_artifacts/slow-unit-8d622564d2eeddb7314e8e01c8b5cee6b30ea589"
+       ],
+       "cap_mb": 0,
+       "timeout_s": 300,
+       "exit": 0,
+       "signal": 0,
+       "maxrss_kib": 900576,
+       "user_s": 0.484801,
+       "sys_s": 0.035916,
+       "wall_s": 0.524773
+      },
+      "result": "error:Some(Msg(\"outofmem\"))",
+      "rss_mib": 879.5
+     },
+     "cap": {
+      "meta": {
+       "command": [
+        "/home/l/overnight-rust-2-clone/tools/fuzz_measure/target/release/fuzz-measure",
+        "core",
+        "load",
+        "/home/l/overnight-rust-2-clone/evidence/stb_image/fuzz_a8b_artifacts/slow-unit-8d622564d2eeddb7314e8e01c8b5cee6b30ea589"
+       ],
+       "cap_mb": 6144,
+       "timeout_s": 300,
+       "exit": 0,
+       "signal": 0,
+       "maxrss_kib": 900580,
+       "user_s": 0.478293,
+       "sys_s": 0.042842,
+       "wall_s": 0.523019
+      },
+      "result": "error:Some(Msg(\"outofmem\"))",
+      "rss_mib": 879.5
+     }
+    },
+    "shim": {
+     "no_cap": {
+      "meta": {
+       "command": [
+        "/home/l/overnight-rust-2-clone/tools/fuzz_measure/target/release/fuzz-measure",
+        "shim",
+        "load",
+        "/home/l/overnight-rust-2-clone/evidence/stb_image/fuzz_a8b_artifacts/slow-unit-8d622564d2eeddb7314e8e01c8b5cee6b30ea589"
+       ],
+       "cap_mb": 0,
+       "timeout_s": 300,
+       "exit": 0,
+       "signal": 0,
+       "maxrss_kib": 900572,
+       "user_s": 0.477697,
+       "sys_s": 0.042794,
+       "wall_s": 0.522597
+      },
+      "result": "error:outofmem",
+      "rss_mib": 879.5
+     },
+     "cap": {
+      "meta": {
+       "command": [
+        "/home/l/overnight-rust-2-clone/tools/fuzz_measure/target/release/fuzz-measure",
+        "shim",
+        "load",
+        "/home/l/overnight-rust-2-clone/evidence/stb_image/fuzz_a8b_artifacts/slow-unit-8d622564d2eeddb7314e8e01c8b5cee6b30ea589"
+       ],
+       "cap_mb": 6144,
+       "timeout_s": 300,
+       "exit": 0,
+       "signal": 0,
+       "maxrss_kib": 900592,
+       "user_s": 0.485712,
+       "sys_s": 0.035909,
+       "wall_s": 0.523859
+      },
+      "result": "error:outofmem",
+      "rss_mib": 879.5
+     }
+    }
+   },
+   "timing": {
+    "c": {
+     "user_s": 0.179,
+     "wall_s": 0.224,
+     "result": [
+      "error:outofmem",
+      "error:outofmem",
+      "error:outofmem"
+     ]
+    },
+    "core": {
+     "user_s": 0.486,
+     "wall_s": 0.526,
+     "result": [
+      "error:Some(Msg(\"outofmem\"))",
+      "error:Some(Msg(\"outofmem\"))",
+      "error:Some(Msg(\"outofmem\"))"
+     ]
+    },
+    "shim": {
+     "user_s": 0.486,
+     "wall_s": 0.526,
+     "result": [
+      "error:outofmem",
+      "error:outofmem",
+      "error:outofmem"
+     ]
+    }
+   },
+   "verdict": "matches C: all three return outofmem (size guard) at ~879 MiB; the float output would be 3.67 GB, above the int size guard. Timing: C 0.179 s, core 0.486 s, shim 0.486 s (2.72x); no crash/divergence/OOM, so no criterion-4 stop."
+  }
+ ]
+}

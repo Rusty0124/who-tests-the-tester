@@ -1,0 +1,6 @@
+run=jpeg_gen1m_a4
+commit=6267924845e144b612526dc0b9ebc45d8c3e8ef8
+date=2026-10-12T23:16:51-04:00
+oracle=worker_release_nosimd
+oracle_flags=clang -O2 -fwrapv -DSTBI_NO_SIMD -DSTBI_MALLOC(sz)=calloc(1,(sz))
+cmd=SB_ORACLE=release_nosimd sbdiff genjpeg --cases 1000000 --seed 777 --threads 4 --label jpeg_gen1m_a4

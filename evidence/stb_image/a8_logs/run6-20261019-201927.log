@@ -1,0 +1,31 @@
+== a8 run6 20261019-201927 ==
+head: 379b489 A8: freeze runs 1-3 and cross-check at the corrected freeze commit (all PASS)
+   Compiling stb_image-harness v0.1.0 (/home/l/.cache/c2r-a8-scratch/precheck/targets/stb_image/harness)
+   Compiling adler2 v2.0.1
+   Compiling stb_image-core v0.1.0 (/home/l/.cache/c2r-a8-scratch/precheck/targets/stb_image/core)
+   Compiling c2r-diff v0.1.0 (/home/l/.cache/c2r-a8-scratch/precheck/c2r-diff)
+   Compiling miniz_oxide v0.8.9
+    Finished `fastcheck` profile [optimized + debuginfo] target(s) in 3.89s
+     Running tests/diff_smoke.rs (target/fastcheck/deps/diff_smoke-fe2c3f08024b927e)
+
+running 14 tests
+test convert_format_matches_c ... ok
+test header_fixed_vectors_match_c ... ok
+test ctx_primitives_match_c ... ok
+test zlib_streams_match_c ... ok
+test zlib_block_alignment_and_exact_fit_match_c ... ok
+test all_family_headers_match_c ... ok
+test hdr_ldr_conversion_matches_c ... ok
+test generated_and_mutated_pngs_match_c ... ok
+test size_helpers_match_c ... ok
+test jpeg_prefixes_match_c ... ok
+test boundary_dimensions_match_c ... ok
+test generated_and_mutated_jpegs_match_scalar_c ... ok
+test corpus_matches_c has been running for over 60 seconds
+test truncations_match_c has been running for over 60 seconds
+test truncations_match_c ... ok
+test corpus_matches_c ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 250.44s
+
+STOP: pre-check: the unmutated suite reported zero comparisons

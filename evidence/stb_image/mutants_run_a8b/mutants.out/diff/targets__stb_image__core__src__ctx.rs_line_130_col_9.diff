@@ -1,0 +1,40 @@
+--- targets/stb_image/core/src/ctx.rs
++++ replace Ctx<'a>::from_callbacks -> Ctx<'a> with Default::default()
+@@ -122,36 +122,17 @@
+             pos: 0,
+             end: data.len(),
+             orig_end: data.len(),
+         }
+     }
+ 
+     /// `stbi__start_callbacks` (performs the first buffer refill, like C).
+     pub fn from_callbacks(src: &'a mut dyn ByteSource, cfg: Config) -> Ctx<'a> {
+-        let mut c = Ctx {
+-            img_x: 0,
+-            img_y: 0,
+-            img_n: 0,
+-            img_out_n: 0,
+-            cfg,
+-            reason: None,
+-            out: OutParams::default(),
+-            mem: &[],
+-            src: Some(src),
+-            buf: [0; BUFLEN],
+-            read_from_callbacks: true,
+-            callback_already_read: 0,
+-            pos: 0,
+-            end: 0,
+-            orig_end: 0,
+-        };
+-        c.refill_buffer();
+-        c.orig_end = c.end;
+-        c
++        Default::default() /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     /// Record a failure reason (`stbi__err`).
+     #[inline]
+     pub fn err(&mut self, msg: &'static str) {
+         self.reason = Some(Reason::Msg(msg));
+     }
+ 

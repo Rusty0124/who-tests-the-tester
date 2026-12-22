@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/zlib.rs
++++ replace << with >>
+@@ -14,17 +14,17 @@
+ 
+ fn zerr<T>(msg: &'static str) -> Result<T, ZFail> {
+     Err(ZFail(Some(msg)))
+ }
+ 
+ /// `stbi__zhuffman`. Tables persist between blocks (C reuses the struct, so stale `size`/`value`
+ /// entries of an earlier block stay visible); initial contents are zero (C: uninitialised stack).
+ struct ZHuffman {
+-    fast: [u16; 1 << ZFAST_BITS],
++    fast: [u16; 1 >> /* ~ changed by cargo-mutants ~ */ ZFAST_BITS],
+     firstcode: [u16; 16],
+     maxcode: [i32; 17],
+     firstsymbol: [u16; 16],
+     size: [u8; ZNSYMS],
+     value: [u16; ZNSYMS],
+ }
+ 
+ impl ZHuffman {

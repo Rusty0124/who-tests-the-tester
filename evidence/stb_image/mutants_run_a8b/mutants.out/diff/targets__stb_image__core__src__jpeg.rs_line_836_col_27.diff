@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace < with == in Jpeg::decode_block_prog_ac
+@@ -828,17 +828,17 @@
+                         self.refine(ctx, &mut p, bit);
+                         data[zi] = p;
+                     }
+                 }
+             } else {
+                 let mut k = self.spec_start;
+                 loop {
+                     let rs = self.huff_decode(ctx, true, ha);
+-                    if rs < 0 {
++                    if rs == /* ~ changed by cargo-mutants ~ */ 0 {
+                         return ctx.fail("bad huffman code");
+                     }
+                     let mut s = rs & 15;
+                     let mut r = rs >> 4;
+                     if s == 0 {
+                         if r < 15 {
+                             self.eob_run = (1 << r) - 1;
+                             if r != 0 {

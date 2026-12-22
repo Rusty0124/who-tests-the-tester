@@ -1,0 +1,15 @@
+| artifact | impl | info dims (w x h, comp) | no limit: result / RSS MiB | 6 GB cap: result / RSS MiB |
+|---|---|---|---|---|
+| oom-4333b1d1cf00649b4997412bdc30531f68b40464 | c | 16952x21072, 3 | success / 1364.7 | success / 1364.7 |
+| oom-4333b1d1cf00649b4997412bdc30531f68b40464 | core | 16952x21072, 3 | success / 1365.5 | success / 1365.4 |
+| oom-4333b1d1cf00649b4997412bdc30531f68b40464 | shim | 16952x21072, 3 | success / 2728.1 | success / 2728.1 |
+| oom-a8bfdb8c6d4f61932d5cbe4c7d8f82298e591112 | c | 61701x15105, 1 | success / 890.9 | success / 891.0 |
+| oom-a8bfdb8c6d4f61932d5cbe4c7d8f82298e591112 | core | 61701x15105, 1 | success / 891.6 | success / 891.7 |
+| oom-a8bfdb8c6d4f61932d5cbe4c7d8f82298e591112 | shim | 61701x15105, 1 | success / 1780.4 | success / 1780.5 |
+| slow-unit-8d622564d2eeddb7314e8e01c8b5cee6b30ea589 | c | 65292x14079, 1 | error:outofmem / 878.6 | error:outofmem / 878.6 |
+| slow-unit-8d622564d2eeddb7314e8e01c8b5cee6b30ea589 | core | 65292x14079, 1 | error:Some(Msg("outofmem")) / 879.5 | error:Some(Msg("outofmem")) / 879.5 |
+| slow-unit-8d622564d2eeddb7314e8e01c8b5cee6b30ea589 | shim | 65292x14079, 1 | error:outofmem / 879.5 | error:outofmem / 879.5 |
+
+- oom-4333b1d1cf00649b4997412bdc30531f68b40464: matches C: C 1364.7 MiB and core 1365.5 MiB are both under 6 GB; the fuzzer OOM is the combined C+core+ASan process, not a Rust-only OOM. The shim is 2728.1 MiB (2.00x core), also under the cap.
+- oom-a8bfdb8c6d4f61932d5cbe4c7d8f82298e591112: matches C: C 890.9 MiB and core 891.6 MiB are both under 6 GB; the fuzzer OOM is the combined C+core+ASan process, not a Rust-only OOM. The shim is 1780.4 MiB (2.00x core), also under the cap.
+- slow-unit-8d622564d2eeddb7314e8e01c8b5cee6b30ea589: matches C: all three return outofmem (size guard) at ~879 MiB; the float output would be 3.67 GB, above the int size guard. Timing: C 0.179 s, core 0.486 s, shim 0.486 s (2.72x); no crash/divergence/OOM, so no criterion-4 stop.

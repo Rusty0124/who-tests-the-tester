@@ -1,0 +1,131 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace Jpeg::process_frame_header -> Res<()> with Res::from(())
+@@ -344,127 +344,17 @@
+             ctx.skip(l);
+             return Ok(());
+         }
+         ctx.fail("unknown marker")
+     }
+ 
+     /// `stbi__process_frame_header` (header/type scans; the loader's allocation part is added with the loader)
+     pub fn process_frame_header(&mut self, ctx: &mut Ctx, scan: Scan) -> Res<()> {
+-        let lf = ctx.get16be();
+-        if lf < 11 {
+-            return ctx.fail("bad SOF len");
+-        }
+-        let p = ctx.get8();
+-        if p != 8 {
+-            return ctx.fail("only 8-bit");
+-        }
+-        ctx.img_y = ctx.get16be() as u32;
+-        if ctx.img_y == 0 {
+-            return ctx.fail("no header height");
+-        }
+-        ctx.img_x = ctx.get16be() as u32;
+-        if ctx.img_x == 0 {
+-            return ctx.fail("0 width");
+-        }
+-        if ctx.img_y > crate::MAX_DIMENSIONS {
+-            return ctx.fail("too large");
+-        }
+-        if ctx.img_x > crate::MAX_DIMENSIONS {
+-            return ctx.fail("too large");
+-        }
+-        let c = ctx.get8() as i32;
+-        if c != 3 && c != 1 && c != 4 {
+-            return ctx.fail("bad component count");
+-        }
+-        ctx.img_n = c;
+-        if lf != 8 + 3 * ctx.img_n {
+-            return ctx.fail("bad SOF len");
+-        }
+-        self.rgb = 0;
+-        for i in 0..ctx.img_n as usize {
+-            const RGB: [u8; 3] = *b"RGB";
+-            self.img_comp[i].id = ctx.get8() as i32;
+-            if ctx.img_n == 3 && RGB.get(i).is_some_and(|&c| self.img_comp[i].id == c as i32) {
+-                self.rgb += 1;
+-            }
+-            let q = ctx.get8() as i32;
+-            self.img_comp[i].h = q >> 4;
+-            if self.img_comp[i].h == 0 || self.img_comp[i].h > 4 {
+-                return ctx.fail("bad H");
+-            }
+-            self.img_comp[i].v = q & 15;
+-            if self.img_comp[i].v == 0 || self.img_comp[i].v > 4 {
+-                return ctx.fail("bad V");
+-            }
+-            self.img_comp[i].tq = ctx.get8() as i32;
+-            if self.img_comp[i].tq > 3 {
+-                return ctx.fail("bad TQ");
+-            }
+-        }
+-        if scan != Scan::Load {
+-            return Ok(());
+-        }
+-        if !mad3sizes_valid(ctx.img_x as i32, ctx.img_y as i32, ctx.img_n, 0) {
+-            return ctx.fail("too large");
+-        }
+-        let n = ctx.img_n as usize;
+-        let (mut h_max, mut v_max) = (1, 1);
+-        for c in &self.img_comp[..n] {
+-            h_max = h_max.max(c.h);
+-            v_max = v_max.max(c.v);
+-        }
+-        // check that plane subsampling factors are integer ratios; our resamplers can't deal with fractional ratios
+-        for c in &self.img_comp[..n] {
+-            if h_max % c.h != 0 {
+-                return ctx.fail("bad H");
+-            }
+-            if v_max % c.v != 0 {
+-                return ctx.fail("bad V");
+-            }
+-        }
+-        // compute interleaved mcu info
+-        self.img_h_max = h_max;
+-        self.img_v_max = v_max;
+-        let (mcu_w, mcu_h) = (h_max * 8, v_max * 8);
+-        self.img_mcu_x = ((ctx.img_x as i32) + mcu_w - 1) / mcu_w;
+-        self.img_mcu_y = ((ctx.img_y as i32) + mcu_h - 1) / mcu_h;
+-        for i in 0..n {
+-            let (img_x, img_y) = (ctx.img_x as i32, ctx.img_y as i32);
+-            let (mcu_x, mcu_y) = (self.img_mcu_x, self.img_mcu_y);
+-            let progressive = self.progressive;
+-            let c = &mut self.img_comp[i];
+-            // number of effective pixels (e.g. for non-interleaved MCU)
+-            c.x = (img_x * c.h + h_max - 1) / h_max;
+-            c.y = (img_y * c.v + v_max - 1) / v_max;
+-            // enough memory for the oversized data of interleaved MCUs; discarded at colorspace conversion
+-            c.w2 = mcu_x * c.h * 8;
+-            c.h2 = mcu_y * c.v * 8;
+-            c.coeff = Vec::new();
+-            c.linebuf = Vec::new();
+-            // stbi__malloc_mad2(w2, h2, 15)
+-            if !mad2sizes_valid(c.w2, c.h2, 15)
+-                || try_vec::<u8>(c.w2 as usize * c.h2 as usize + 15).is_none()
+-            {
+-                return ctx.fail("outofmem");
+-            }
+-            c.data = vec![0u8; c.w2 as usize * c.h2 as usize];
+-            if progressive {
+-                // w2, h2 are multiples of 8 (see above)
+-                c.coeff_w = c.w2 / 8;
+-                // stbi__malloc_mad3(w2, h2, sizeof(short), 15)
+-                if !mad3sizes_valid(c.w2, c.h2, 2, 15)
+-                    || try_vec::<u8>(c.w2 as usize * c.h2 as usize * 2 + 15).is_none()
+-                {
+-                    return ctx.fail("outofmem");
+-                }
+-                c.coeff = vec![0i16; c.w2 as usize * c.h2 as usize];
+-            }
+-        }
+-        Ok(())
++        Res::from(()) /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     /// `stbi__decode_jpeg_header`
+     pub fn decode_header(&mut self, ctx: &mut Ctx, scan: Scan) -> Res<()> {
+         self.jfif = false;
+         self.app14_color_transform = -1; // valid values are 0,1,2
+         self.marker = MARKER_NONE; // initialize cached marker to empty
+         let m = self.get_marker(ctx);

@@ -1,0 +1,38 @@
+[package]
+name = "stb_image-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2021"
+build = "build.rs"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+stb_image-harness = { path = "../harness" }
+stb_image-core = { path = "../core" }
+
+[workspace]
+
+[lib]
+name = "sbfuzz"
+path = "src/lib.rs"
+
+[[bin]]
+name = "fuzz_png"
+path = "fuzz_targets/fuzz_png.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "fuzz_jpeg"
+path = "fuzz_targets/fuzz_jpeg.rs"
+test = false
+doc = false
+bench = false
+
+[profile.release]
+debug = 1
+overflow-checks = true

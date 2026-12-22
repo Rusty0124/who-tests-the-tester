@@ -1,0 +1,104 @@
+
+*** targets/stb_image/core/src/png.rs:759:5: replace png_load -> Res<Samples> with Res::from_iter([Default::default()])
+
+*** mutation diff:
+--- targets/stb_image/core/src/png.rs
++++ replace png_load -> Res<Samples> with Res::from_iter([Default::default()])
+@@ -751,38 +751,17 @@
+         }
+         // end of PNG chunk, read and skip CRC
+         ctx.get32be();
+     }
+ }
+ 
+ /// `stbi__png_load` / `stbi__do_png`
+ pub(crate) fn png_load(ctx: &mut Ctx, req_comp: i32) -> Res<Samples> {
+-    if !(0..=4).contains(&req_comp) {
+-        return ctx.fail("bad req_comp");
+-    }
+-    let mut p = PngState {
+-        depth: 0,
+-        out: None,
+-    };
+-    parse_png_file(ctx, &mut p, Scan::Load, req_comp)?;
+-    let mut result = p.out.take().ok_or(Failed)?;
+-    if req_comp != 0 && req_comp != ctx.img_out_n {
+-        let (inn, x, y) = (ctx.img_out_n, ctx.img_x, ctx.img_y);
+-        let r = match result {
+-            Samples::U8(v) => convert_format(ctx, v, inn, req_comp, x, y).map(Samples::U8),
+-            Samples::U16(v) => convert_format(ctx, v, inn, req_comp, x, y).map(Samples::U16),
+-        };
+-        ctx.img_out_n = req_comp;
+-        result = r?;
+-    }
+-    ctx.out.x = Some(ctx.img_x as i32);
+-    ctx.out.y = Some(ctx.img_y as i32);
+-    ctx.out.comp = Some(ctx.img_n);
+-    Ok(result)
++    Res::from_iter([Default::default()]) /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ /// `stbi__png_test`
+ pub(crate) fn png_test(ctx: &mut Ctx) -> bool {
+     let r = check_png_header(ctx).is_ok();
+     ctx.rewind();
+     r
+ }
+
+
+*** /home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/cargo test --no-run --profile=fastcheck --verbose --package=stb_image-core@0.1.0 --package=stb_image-harness@0.1.0
+       Dirty stb_image-core v0.1.0 (/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-mR95xc.tmp/targets/stb_image/core): couldn't read metadata for file `target/fastcheck/deps/libstb_image_core-1cd49660f99cb15f.rlib`
+   Compiling stb_image-core v0.1.0 (/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-mR95xc.tmp/targets/stb_image/core)
+       Fresh adler2 v2.0.1
+       Fresh c2r-diff v0.1.0 (/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-mR95xc.tmp/c2r-diff)
+     Running `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=eb76571cfc81cac2 -C extra-filename=-1cd49660f99cb15f --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-mR95xc.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-mR95xc.tmp/target/fastcheck/deps`
+       Fresh miniz_oxide v0.8.9
+     Running `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=9900769cc9272eb7 -C extra-filename=-81619112cd17da4f --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-mR95xc.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-mR95xc.tmp/target/fastcheck/deps`
+warning: unused import: `convert_format`
+ --> targets/stb_image/core/src/png.rs:3:22
+  |
+3 | use crate::convert::{convert_format, mad2sizes_valid, mad3sizes_valid, malloc_sized, try_vec};
+  |                      ^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+error[E0277]: the trait bound `Result<_, Failed>: Default` is not satisfied
+   --> targets/stb_image/core/src/png.rs:759:21
+    |
+759 |     Res::from_iter([Default::default()]) /* ~ changed by cargo-mutants ~ */
+    |                     ^^^^^^^^^^^^^^^^^^ the trait `Default` is not implemented for `Result<_, Failed>`
+
+error[E0277]: a value of type `Samples` cannot be built from an iterator over elements of type `_`
+    --> targets/stb_image/core/src/png.rs:759:5
+     |
+ 759 |     Res::from_iter([Default::default()]) /* ~ changed by cargo-mutants ~ */
+     |     ^^^ value of type `Samples` cannot be built from `std::iter::Iterator<Item=_>`
+     |
+help: the trait `FromIterator<_>` is not implemented for `Samples`
+    --> targets/stb_image/core/src/lib.rs:36:1
+     |
+  36 | pub enum Samples {
+     | ^^^^^^^^^^^^^^^^
+help: the trait `FromIterator<Result<A, E>>` is conditionally implemented for `Result<V, E>`
+    --> /home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:2115:1
+     |
+2115 | impl<A, E, V: FromIterator<A>> FromIterator<Result<A, E>> for Result<V, E> {
+     | ^^^^^^^^^^^^^^---------------^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |               |
+     |               unsatisfied requirement introduced here: `Samples: FromIterator<_>`
+     = note: required for `Result<Samples, Failed>` to implement `FromIterator<Result<_, Failed>>`
+
+For more information about this error, try `rustc --explain E0277`.
+warning: `stb_image-core` (lib) generated 1 warning
+error: could not compile `stb_image-core` (lib) due to 2 previous errors; 1 warning emitted
+
+Caused by:
+  process didn't exit successfully: `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=eb76571cfc81cac2 -C extra-filename=-1cd49660f99cb15f --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-mR95xc.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-mR95xc.tmp/target/fastcheck/deps` (exit status: 1)
+warning: build failed, waiting for other jobs to finish...
+warning: `stb_image-core` (lib test) generated 1 warning (1 duplicate)
+error: could not compile `stb_image-core` (lib test) due to 2 previous errors; 1 warning emitted
+
+Caused by:
+  process didn't exit successfully: `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=9900769cc9272eb7 -C extra-filename=-81619112cd17da4f --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-mR95xc.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-mR95xc.tmp/target/fastcheck/deps` (exit status: 1)
+
+*** result: Failure(101)

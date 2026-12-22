@@ -1,0 +1,504 @@
+
+*** targets/stb_image/core/src/convert.rs:14:5: replace mul2sizes_valid -> bool with true
+
+*** mutation diff:
+--- targets/stb_image/core/src/convert.rs
++++ replace mul2sizes_valid -> bool with true
+@@ -6,23 +6,17 @@
+ pub(crate) fn addsizes_valid(a: i32, b: i32) -> bool {
+     if b < 0 {
+         return false;
+     }
+     a <= i32::MAX - b
+ }
+ 
+ pub(crate) fn mul2sizes_valid(a: i32, b: i32) -> bool {
+-    if a < 0 || b < 0 {
+-        return false;
+-    }
+-    if b == 0 {
+-        return true;
+-    }
+-    a <= i32::MAX / b
++    true /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ pub(crate) fn mad2sizes_valid(a: i32, b: i32, add: i32) -> bool {
+     mul2sizes_valid(a, b) && addsizes_valid(a.wrapping_mul(b), add)
+ }
+ 
+ pub(crate) fn mad3sizes_valid(a: i32, b: i32, c: i32, add: i32) -> bool {
+     mul2sizes_valid(a, b)
+
+
+*** /home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo test --no-run --profile=fastcheck --verbose --package=stb_image-core@0.1.0 --package=stb_image-harness@0.1.0
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+       Dirty stb_image-core v0.1.0 (/tmp/cargo-mutants-overnight-rust-2-Y7D8nY.tmp/targets/stb_image/core): the file `targets/stb_image/core/src/convert.rs` has changed (1791509509.358322209s, 58s after last build at 1791509451.516331175s)
+   Compiling stb_image-core v0.1.0 (/tmp/cargo-mutants-overnight-rust-2-Y7D8nY.tmp/targets/stb_image/core)
+       Fresh adler2 v2.0.1
+       Fresh miniz_oxide v0.8.9
+     Running `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=c424a3b506bb6194 -C extra-filename=-d27704e5d823bb86 --out-dir /tmp/cargo-mutants-overnight-rust-2-Y7D8nY.tmp/target/fastcheck/deps -C incremental=/tmp/cargo-mutants-overnight-rust-2-Y7D8nY.tmp/target/fastcheck/incremental -L dependency=/tmp/cargo-mutants-overnight-rust-2-Y7D8nY.tmp/target/fastcheck/deps`
+     Running `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=40718dad436ea477 -C extra-filename=-92fcb1fe14b63d93 --out-dir /tmp/cargo-mutants-overnight-rust-2-Y7D8nY.tmp/target/fastcheck/deps -C incremental=/tmp/cargo-mutants-overnight-rust-2-Y7D8nY.tmp/target/fastcheck/incremental -L dependency=/tmp/cargo-mutants-overnight-rust-2-Y7D8nY.tmp/target/fastcheck/deps`
+warning: unused variable: `a`
+  --> targets/stb_image/core/src/convert.rs:13:31
+   |
+13 | pub(crate) fn mul2sizes_valid(a: i32, b: i32) -> bool {
+   |                               ^ help: if this is intentional, prefix it with an underscore: `_a`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `b`
+  --> targets/stb_image/core/src/convert.rs:13:39
+   |
+13 | pub(crate) fn mul2sizes_valid(a: i32, b: i32) -> bool {
+   |                                       ^ help: if this is intentional, prefix it with an underscore: `_b`
+
+       Dirty stb_image-harness v0.1.0 (/tmp/cargo-mutants-overnight-rust-2-Y7D8nY.tmp/targets/stb_image/harness): the dependency `stb_image-core` was rebuilt
+   Compiling stb_image-harness v0.1.0 (/tmp/cargo-mutants-overnight-rust-2-Y7D8nY.tmp/targets/stb_image/harness)
+     Running `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name sbh --edition=2021 targets/stb_image/harness/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=f1d0ff7d4d475072 -C extra-filename=-761e5f2c52a30acf --out-dir /tmp/cargo-mutants-overnight-rust-2-Y7D8nY.tmp/target/fastcheck/deps -C incremental=/tmp/cargo-mutants-overnight-rust-2-Y7D8nY.tmp/target/fastcheck/incremental -L dependency=/tmp/cargo-mutants-overnight-rust-2-Y7D8nY.tmp/target/fastcheck/deps --extern miniz_oxide=/tmp/cargo-mutants-overnight-rust-2-Y7D8nY.tmp/target/fastcheck/deps/libminiz_oxide-600e43230f08f25e.rmeta --extern stb_image_core=/tmp/cargo-mutants-overnight-rust-2-Y7D8nY.tmp/target/fastcheck/deps/libstb_image_core-92fcb1fe14b63d93.rmeta`
+warning: `stb_image-core` (lib test) generated 2 warnings (2 duplicates)
+warning: `stb_image-core` (lib) generated 2 warnings (run `cargo fix --lib -p stb_image-core` to apply 2 suggestions)
+     Running `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name sbdiff --edition=2021 targets/stb_image/harness/src/bin/sbdiff.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=5a5f46ef771d669c -C extra-filename=-3c3d2498c1dfcae6 --out-dir /tmp/cargo-mutants-overnight-rust-2-Y7D8nY.tmp/target/fastcheck/deps -C incremental=/tmp/cargo-mutants-overnight-rust-2-Y7D8nY.tmp/target/fastcheck/incremental -L dependency=/tmp/cargo-mutants-overnight-rust-2-Y7D8nY.tmp/target/fastcheck/deps --extern miniz_oxide=/tmp/cargo-mutants-overnight-rust-2-Y7D8nY.tmp/target/fastcheck/deps/libminiz_oxide-600e43230f08f25e.rlib --extern stb_image_core=/tmp/cargo-mutants-overnight-rust-2-Y7D8nY.tmp/target/fastcheck/deps/libstb_image_core-92fcb1fe14b63d93.rlib --extern sbh=/tmp/cargo-mutants-overnight-rust-2-Y7D8nY.tmp/target/fastcheck/deps/libsbh-761e5f2c52a30acf.rlib`
+     Running `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name diff_smoke --edition=2021 targets/stb_image/harness/tests/diff_smoke.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=042cb132b591928e -C extra-filename=-fb37da852316d17e --out-dir /tmp/cargo-mutants-overnight-rust-2-Y7D8nY.tmp/target/fastcheck/deps -C incremental=/tmp/cargo-mutants-overnight-rust-2-Y7D8nY.tmp/target/fastcheck/incremental -L dependency=/tmp/cargo-mutants-overnight-rust-2-Y7D8nY.tmp/target/fastcheck/deps --extern miniz_oxide=/tmp/cargo-mutants-overnight-rust-2-Y7D8nY.tmp/target/fastcheck/deps/libminiz_oxide-600e43230f08f25e.rlib --extern stb_image_core=/tmp/cargo-mutants-overnight-rust-2-Y7D8nY.tmp/target/fastcheck/deps/libstb_image_core-92fcb1fe14b63d93.rlib --extern sbh=/tmp/cargo-mutants-overnight-rust-2-Y7D8nY.tmp/target/fastcheck/deps/libsbh-761e5f2c52a30acf.rlib`
+     Running `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name sbh --edition=2021 targets/stb_image/harness/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=a881bf00a15abe1b -C extra-filename=-1df1c0abb04ef39b --out-dir /tmp/cargo-mutants-overnight-rust-2-Y7D8nY.tmp/target/fastcheck/deps -C incremental=/tmp/cargo-mutants-overnight-rust-2-Y7D8nY.tmp/target/fastcheck/incremental -L dependency=/tmp/cargo-mutants-overnight-rust-2-Y7D8nY.tmp/target/fastcheck/deps --extern miniz_oxide=/tmp/cargo-mutants-overnight-rust-2-Y7D8nY.tmp/target/fastcheck/deps/libminiz_oxide-600e43230f08f25e.rlib --extern stb_image_core=/tmp/cargo-mutants-overnight-rust-2-Y7D8nY.tmp/target/fastcheck/deps/libstb_image_core-92fcb1fe14b63d93.rlib`
+     Running `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name sbdiff --edition=2021 targets/stb_image/harness/src/bin/sbdiff.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type bin --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=3114d48221faaaa6 -C extra-filename=-19a816c36b94d25e --out-dir /tmp/cargo-mutants-overnight-rust-2-Y7D8nY.tmp/target/fastcheck/deps -C incremental=/tmp/cargo-mutants-overnight-rust-2-Y7D8nY.tmp/target/fastcheck/incremental -L dependency=/tmp/cargo-mutants-overnight-rust-2-Y7D8nY.tmp/target/fastcheck/deps --extern miniz_oxide=/tmp/cargo-mutants-overnight-rust-2-Y7D8nY.tmp/target/fastcheck/deps/libminiz_oxide-600e43230f08f25e.rlib --extern stb_image_core=/tmp/cargo-mutants-overnight-rust-2-Y7D8nY.tmp/target/fastcheck/deps/libstb_image_core-92fcb1fe14b63d93.rlib --extern sbh=/tmp/cargo-mutants-overnight-rust-2-Y7D8nY.tmp/target/fastcheck/deps/libsbh-761e5f2c52a30acf.rlib`
+    Finished `fastcheck` profile [optimized + debuginfo] target(s) in 0.75s
+  Executable `/tmp/cargo-mutants-overnight-rust-2-Y7D8nY.tmp/target/fastcheck/deps/stb_image_core-d27704e5d823bb86`
+  Executable `/tmp/cargo-mutants-overnight-rust-2-Y7D8nY.tmp/target/fastcheck/deps/sbh-1df1c0abb04ef39b`
+  Executable `/tmp/cargo-mutants-overnight-rust-2-Y7D8nY.tmp/target/fastcheck/deps/sbdiff-3c3d2498c1dfcae6`
+  Executable `/tmp/cargo-mutants-overnight-rust-2-Y7D8nY.tmp/target/fastcheck/deps/diff_smoke-fb37da852316d17e`
+
+*** result: Success
+
+*** /home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo test --profile=fastcheck --verbose --package=stb_image-core@0.1.0 --package=stb_image-harness@0.1.0
+warning: unused variable: `a`
+  --> targets/stb_image/core/src/convert.rs:13:31
+   |
+13 | pub(crate) fn mul2sizes_valid(a: i32, b: i32) -> bool {
+   |                               ^ help: if this is intentional, prefix it with an underscore: `_a`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `b`
+  --> targets/stb_image/core/src/convert.rs:13:39
+   |
+13 | pub(crate) fn mul2sizes_valid(a: i32, b: i32) -> bool {
+   |                                       ^ help: if this is intentional, prefix it with an underscore: `_b`
+
+warning: `stb_image-core` (lib) generated 2 warnings (run `cargo fix --lib -p stb_image-core` to apply 2 suggestions)
+       Fresh adler2 v2.0.1
+       Fresh stb_image-core v0.1.0 (/tmp/cargo-mutants-overnight-rust-2-Y7D8nY.tmp/targets/stb_image/core)
+warning: `stb_image-core` (lib test) generated 2 warnings (2 duplicates)
+       Fresh miniz_oxide v0.8.9
+       Fresh stb_image-harness v0.1.0 (/tmp/cargo-mutants-overnight-rust-2-Y7D8nY.tmp/targets/stb_image/harness)
+    Finished `fastcheck` profile [optimized + debuginfo] target(s) in 0.04s
+     Running `/tmp/cargo-mutants-overnight-rust-2-Y7D8nY.tmp/target/fastcheck/deps/stb_image_core-d27704e5d823bb86`
+
+running 1 test
+test png::tests::paeth_exhaustive ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+     Running `/tmp/cargo-mutants-overnight-rust-2-Y7D8nY.tmp/target/fastcheck/deps/sbh-1df1c0abb04ef39b`
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running `/tmp/cargo-mutants-overnight-rust-2-Y7D8nY.tmp/target/fastcheck/deps/sbdiff-3c3d2498c1dfcae6`
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running `/tmp/cargo-mutants-overnight-rust-2-Y7D8nY.tmp/target/fastcheck/deps/diff_smoke-fb37da852316d17e`
+
+running 11 tests
+test convert_format_matches_c ... FAILED
+test zlib_streams_match_c ... ok
+test ctx_primitives_match_c ... ok
+test zlib_block_alignment_and_exact_fit_match_c ... ok
+test all_family_headers_match_c ... ok
+test hdr_ldr_conversion_matches_c ... FAILED
+test generated_and_mutated_pngs_match_c ... ok
+test corpus_matches_c ... ok
+test size_helpers_match_c ... FAILED
+test boundary_dimensions_match_c ... FAILED
+test truncations_match_c has been running for over 60 seconds
+test truncations_match_c ... ok
+
+failures:
+
+---- convert_format_matches_c stdout ----
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 65536 out of range for slice of length 16
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 32768 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 2147483647 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 18 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 2147483648 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 17 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 1073741824 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 17 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 46341 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 65536 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 32768 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 2147483647 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 18 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 2147483648 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 17 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 715827883 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 17 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 46341 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 65536 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 32768 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 2147483647 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 18 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 2147483648 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 17 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 536870912 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 17 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 46341 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 131072 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 65536 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 4294967294 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 20 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 4294967296 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 18 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 4294967296 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 18 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 92682 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 131072 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 65536 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 4294967294 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 20 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 4294967296 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 18 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 1431655766 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 18 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 92682 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 131072 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 65536 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 4294967294 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 20 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 4294967296 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 18 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 1073741824 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 18 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 92682 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 196608 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 98304 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 6442450941 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 18 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 6442450944 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 18 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 6442450944 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 18 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 139023 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 196608 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 98304 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 6442450941 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 18 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 6442450944 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 18 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 3221225472 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 18 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 139023 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 196608 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 98304 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 6442450941 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 18 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 6442450944 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 18 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 1610612736 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 18 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 139023 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 262144 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 131072 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 8589934588 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 24 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 8589934592 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 20 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 8589934592 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 20 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 185364 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 262144 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 131072 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 8589934588 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 24 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 8589934592 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 20 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 4294967296 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 20 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 185364 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 262144 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 131072 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 8589934588 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 24 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 8589934592 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 20 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 2863311532 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 20 out of range for slice of length 16
+
+thread '<unnamed>' (1000991) panicked at targets/stb_image/core/src/convert.rs:150:24:
+range end index 185364 out of range for slice of length 16
+
+thread 'convert_format_matches_c' (1000910) panicked at targets/stb_image/harness/tests/diff_smoke.rs:24:5:
+assertion `left == right` failed: convert: Rust panics: ["internal op=convfmt req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=1 aux2=2 len=24 | file=rustpanic_e729000aeeb79940_1.bin | rust-panic: range end index 65536 out of range for slice of length 16", "internal op=convfmt req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=1 aux2=2 len=24 | file=rustpanic_fef8b033fc7a2b64_2.bin | rust-panic: range end index 32768 out of range for slice of length 16", "internal op=convfmt req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=1 aux2=2 len=24 | file=rustpanic_fa5cae0b416aa601_3.bin | rust-panic: range end index 2147483647 out of range for slice of length 16", "internal op=convfmt req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=1 aux2=2 len=24 | file=rustpanic_e21fb1a498a5a1fa_4.bin | rust-panic: range end index 18 out of range for slice of length 16", "internal op=convfmt req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=1 aux2=2 len=24 | file=rustpanic_5d2ffd592d104179_5.bin | rust-panic: range end index 2147483648 out of range for slice of length 16", "internal op=convfmt req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=1 aux2=2 len=24 | file=rustpanic_adb85b388c48e2c2_6.bin | rust-panic: range end index 17 out of range for slice of length 16", "internal op=convfmt req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=1 aux2=2 len=24 | file=rustpanic_31ef45e31fc972cb_7.bin | rust-panic: range end index 1073741824 out of range for slice of length 16", "internal op=convfmt req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=1 aux2=2 len=24 | file=rustpanic_bf3bbdce5a86af68_8.bin | rust-panic: range end index 17 out of range for slice of length 16", "internal op=convfmt req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=1 aux2=2 len=24 | file=rustpanic_bf6cf39a63d58f75_9.bin | rust-panic: range end index 46341 out of range for slice of length 16", "internal op=convfmt req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=1 aux2=3 len=24 | file=rustpanic_701eaceedc228533_10.bin | rust-panic: range end index 65536 out of range for slice of length 16", "internal op=convfmt req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=1 aux2=3 len=24 | file=rustpanic_1c2923ba57d0efeb_11.bin | rust-panic: range end index 32768 out of range for slice of length 16", "internal op=convfmt req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=1 aux2=3 len=24 | file=rustpanic_2a00094752dd1589_12.bin | rust-panic: range end index 2147483647 out of range for slice of length 16", "internal op=convfmt req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=1 aux2=3 len=24 | file=rustpanic_8349ed9d72d7be58_13.bin | rust-panic: range end index 18 out of range for slice of length 16", "internal op=convfmt req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=1 aux2=3 len=24 | file=rustpanic_7a89d5bcc271eb31_14.bin | rust-panic: range end index 2147483648 out of range for slice of length 16", "internal op=convfmt req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=1 aux2=3 len=24 | file=rustpanic_72325b01ccc8f91b_15.bin | rust-panic: range end index 17 out of range for slice of length 16", "internal op=convfmt req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=1 aux2=3 len=24 | file=rustpanic_4e0e196c88931d3b_16.bin | rust-panic: range end index 715827883 out of range for slice of length 16", "internal op=convfmt req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=1 aux2=3 len=24 | file=rustpanic_cffd9c1346b12020_17.bin | rust-panic: range end index 17 out of range for slice of length 16", "internal op=convfmt req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=1 aux2=3 len=24 | file=rustpanic_31aafe47f51bde2a_18.bin | rust-panic: range end index 46341 out of range for slice of length 16", "internal op=convfmt req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=1 aux2=4 len=24 | file=rustpanic_a95813541e07343d_19.bin | rust-panic: range end index 65536 out of range for slice of length 16", "internal op=convfmt req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=1 aux2=4 len=24 | file=rustpanic_2187cc6a8521e5f9_20.bin | rust-panic: range end index 32768 out of range for slice of length 16", "internal op=convfmt req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=1 aux2=4 len=24 | file=rustpanic_f468dbf328ffa6af_21.bin | rust-panic: range end index 2147483647 out of range for slice of length 16", "internal op=convfmt req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=1 aux2=4 len=24 | file=rustpanic_ec2c9e25eb3f0a82_22.bin | rust-panic: range end index 18 out of range for slice of length 16", "internal op=convfmt req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=1 aux2=4 len=24 | file=rustpanic_1707517e6457a8e6_23.bin | rust-panic: range end index 2147483648 out of range for slice of length 16", "internal op=convfmt req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=1 aux2=4 len=24 | file=rustpanic_a66e8d1ef0b286eb_24.bin | rust-panic: range end index 17 out of range for slice of length 16", "internal op=convfmt req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=1 aux2=4 len=24 | file=rustpanic_590d905778e8f8ea_25.bin | rust-panic: range end index 536870912 out of range for slice of length 16", "internal op=convfmt req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=1 aux2=4 len=24 | file=rustpanic_84cd66176ecaa05d_26.bin | rust-panic: range end index 17 out of range for slice of length 16", "internal op=convfmt req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=1 aux2=4 len=24 | file=rustpanic_5394dd9c4c580bdb_27.bin | rust-panic: range end index 46341 out of range for slice of length 16", "internal op=convfmt req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=2 aux2=1 len=24 | file=rustpanic_fba4a10325d3a0b6_28.bin | rust-panic: range end index 131072 out of range for slice of length 16", "internal op=convfmt req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=2 aux2=1 len=24 | file=rustpanic_b9bc27f748c7b057_29.bin | rust-panic: range end index 65536 out of range for slice of length 16", "internal op=convfmt req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=2 aux2=1 len=24 | file=rustpanic_b8190b68e42dafd6_30.bin | rust-panic: range end index 4294967294 out of range for slice of length 16", "internal op=convfmt req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=2 aux2=1 len=24 | file=rustpanic_138a46ef3d4937af_31.bin | rust-panic: range end index 20 out of range for slice of length 16", "internal op=convfmt req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=2 aux2=1 len=24 | file=rustpanic_ae77758eb8599cae_32.bin | rust-panic: range end index 4294967296 out of range for slice of length 16", "internal op=convfmt req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=2 aux2=1 len=24 | file=rustpanic_8739466de0c4d36a_33.bin | rust-panic: range end index 18 out of range for slice of length 16", "internal op=convfmt req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=2 aux2=1 len=24 | file=rustpanic_ff82c2c3a82de85c_34.bin | rust-panic: range end index 4294967296 out of range for slice of length 16", "internal op=convfmt req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=2 aux2=1 len=24 | file=rustpanic_2c577dcbe8c1edcc_35.bin | rust-panic: range end index 18 out of range for slice of length 16", "internal op=convfmt req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=2 aux2=1 len=24 | file=rustpanic_37ecd990d0497971_36.bin | rust-panic: range end index 92682 out of range for slice of length 16", "internal op=convfmt req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=2 aux2=3 len=24 | file=rustpanic_18bc8849604770c0_37.bin | rust-panic: range end index 131072 out of range for slice of length 16", "internal op=convfmt req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=2 aux2=3 len=24 | file=rustpanic_8a4e648ac00fffd7_38.bin | rust-panic: range end index 65536 out of range for slice of length 16", "internal op=convfmt req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=2 aux2=3 len=24 | file=rustpanic_f76187b39ab10854_39.bin | rust-panic: range end index 4294967294 out of range for slice of length 16", "internal op=convfmt req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=2 aux2=3 len=24 | file=rustpanic_d74e06ee0afebc2a_40.bin | rust-panic: range end index 20 out of range for slice of length 16", "internal op=convfmt req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=2 aux2=3 len=24 | file=rustpanic_c8c45d109ef940ec_41.bin | rust-panic: range end index 4294967296 out of range for slice of length 16", "internal op=convfmt req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=2 aux2=3 len=24 | file=rustpanic_2e2ab2f2ea8d24d3_42.bin | rust-panic: range end index 18 out of range for slice of length 16", "internal op=convfmt req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=2 aux2=3 len=24 | file=rustpanic_eeaea07eef9d1797_43.bin | rust-panic: range end index 1431655766 out of range for slice of length 16", "internal op=convfmt req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=2 aux2=3 len=24 | file=rustpanic_396ee6bd5177a570_44.bin | rust-panic: range end index 18 out of range for slice of length 16", "internal op=convfmt req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=2 aux2=3 len=24 | file=rustpanic_77651374645df8f5_45.bin | rust-panic: range end index 92682 out of range for slice of length 16", "internal op=convfmt req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=2 aux2=4 len=24 | file=rustpanic_02ff24f7c1394385_46.bin | rust-panic: range end index 131072 out of range for slice of length 16", "internal op=convfmt req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=2 aux2=4 len=24 | file=rustpanic_fd0a0af023c8f642_47.bin | rust-panic: range end index 65536 out of range for slice of length 16", "internal op=convfmt req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=2 aux2=4 len=24 | file=rustpanic_5faa7978a512ce48_48.bin | rust-panic: range end index 4294967294 out of range for slice of length 16", "internal op=convfmt req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=2 aux2=4 len=24 | file=rustpanic_4ebd3d0fa96e2635_49.bin | rust-panic: range end index 20 out of range for slice of length 16", "internal op=convfmt req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=2 aux2=4 len=24 | file=rustpanic_702377fb34e898c6_50.bin | rust-panic: range end index 4294967296 out of range for slice of length 16"]
+  left: 108
+ right: 0
+
+---- hdr_ldr_conversion_matches_c stdout ----
+
+thread '<unnamed>' (1000949) panicked at targets/stb_image/core/src/convert.rs:273:42:
+attempt to multiply with overflow
+
+thread '<unnamed>' (1000949) panicked at targets/stb_image/core/src/convert.rs:247:43:
+attempt to multiply with overflow
+
+thread 'hdr_ldr_conversion_matches_c' (1000914) panicked at targets/stb_image/harness/tests/diff_smoke.rs:24:5:
+assertion `left == right` failed: hdr: Rust panics: ["internal op=h2l req_comp=3 flip=false unprem=false iphone=false mode=mem sched=[] aux=1 aux2=-5 len=16 | file=rustpanic_88201fb960ff6465_11.bin | rust-panic: attempt to multiply with overflow", "internal op=l2h req_comp=3 flip=false unprem=false iphone=false mode=mem sched=[] aux=1 aux2=-5 len=16 | file=rustpanic_88201fb960ff6465_12.bin | rust-panic: attempt to multiply with overflow"]
+  left: 2
+ right: 0
+
+---- size_helpers_match_c stdout ----
+
+thread 'size_helpers_match_c' (1000915) panicked at targets/stb_image/harness/tests/diff_smoke.rs:25:5:
+assertion `left == right` failed: helpers: divergences: ["internal | op=helper req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=1 aux2=0 len=8 | file=div_internal_3cd02a862a574321_1.bin | ret c=0 rust=1", "internal | op=helper req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=1 aux2=0 len=8 | file=div_internal_b383d3275d6db12a_2.bin | ret c=0 rust=1", "internal | op=helper req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=1 aux2=0 len=8 | file=div_internal_fbe429349ab79abb_3.bin | ret c=0 rust=1"]
+  left: 82497
+ right: 0
+
+---- boundary_dimensions_match_c stdout ----
+
+thread 'boundary_dimensions_match_c' (1000909) panicked at targets/stb_image/harness/tests/diff_smoke.rs:25:5:
+assertion `left == right` failed: dims: divergences: ["png | op=load8 req_comp=4 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=78 | file=div_png_8ed9fa6560821358_1.bin | failure_reason c=Some(\"outofmem\") rust=Some(\"not enough pixels\")", "png | op=load8 req_comp=4 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=78 | file=div_png_4643b44a387529ed_2.bin | failure_reason c=Some(\"outofmem\") rust=Some(\"too large\")", "png | op=load8 req_comp=4 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=78 | file=div_png_46ba8efa310d5140_3.bin | failure_reason c=Some(\"outofmem\") rust=Some(\"too large\")"]
+  left: 3
+ right: 0
+
+
+failures:
+    boundary_dimensions_match_c
+    convert_format_matches_c
+    hdr_ldr_conversion_matches_c
+    size_helpers_match_c
+
+test result: FAILED. 7 passed; 4 failed; 0 ignored; 0 measured; 0 filtered out; finished in 63.64s
+
+error: test failed, to rerun pass `-p stb_image-harness --test diff_smoke`
+
+*** result: Failure(101)

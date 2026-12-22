@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/png.rs
++++ replace == with != in parse_png_file
+@@ -602,17 +602,17 @@
+                     if c_length > pal_len {
+                         return ctx.fail("bad tRNS len");
+                     }
+                     pal_img_n = 4;
+                     for i in 0..c_length as usize {
+                         palette[i * 4 + 3] = ctx.get8();
+                     }
+                 } else {
+-                    if ctx.img_n & 1 == 0 {
++                    if ctx.img_n & 1 != /* ~ changed by cargo-mutants ~ */ 0 {
+                         return ctx.fail("tRNS with alpha");
+                     }
+                     if c_length != (ctx.img_n as u32) * 2 {
+                         return ctx.fail("bad tRNS len");
+                     }
+                     has_trans = true;
+                     // non-paletted with tRNS = constant alpha. if header-scanning, we can stop now.
+                     if scan == Scan::Header {

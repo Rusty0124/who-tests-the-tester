@@ -1,0 +1,66 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace Huffman::build -> Res<()> with Res::new(())
+@@ -37,62 +37,17 @@
+             size: [0; 257],
+             maxcode: [0; 18],
+             delta: [0; 17],
+         }
+     }
+ 
+     /// `stbi__build_huffman`
+     pub fn build(&mut self, ctx: &mut Ctx, count: &[i32; 16]) -> Res<()> {
+-        let mut k = 0usize;
+-        // build size list for each symbol (from JPEG spec)
+-        for (i, &c) in count.iter().enumerate() {
+-            for _ in 0..c {
+-                self.size[k] = (i + 1) as u8;
+-                k += 1;
+-                if k >= 257 {
+-                    return ctx.fail("bad size list");
+-                }
+-            }
+-        }
+-        self.size[k] = 0;
+-        // compute actual symbols (from jpeg spec)
+-        let mut code: u32 = 0;
+-        k = 0;
+-        for j in 1..=16usize {
+-            // compute delta to add to code to compute symbol id
+-            self.delta[j] = (k as u32).wrapping_sub(code) as i32;
+-            if self.size[k] as usize == j {
+-                while self.size[k] as usize == j {
+-                    self.code[k] = code as u16;
+-                    k += 1;
+-                    code = code.wrapping_add(1);
+-                }
+-                if code.wrapping_sub(1) >= (1u32 << j) {
+-                    return ctx.fail("bad code lengths");
+-                }
+-            }
+-            // compute largest code + 1 for this size, preshifted as needed later
+-            self.maxcode[j] = code << (16 - j);
+-            code <<= 1;
+-        }
+-        self.maxcode[17] = 0xffff_ffff;
+-        // build non-spec acceleration table; 255 is flag for not-accelerated
+-        self.fast = [255; 1 << FAST_BITS];
+-        for i in 0..k {
+-            let s = self.size[i] as usize;
+-            if s <= FAST_BITS {
+-                let c = (self.code[i] as usize) << (FAST_BITS - s);
+-                let m = 1usize << (FAST_BITS - s);
+-                for j in 0..m {
+-                    self.fast[c + j] = i as u8;
+-                }
+-            }
+-        }
+-        Ok(())
++        Res::new(()) /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     /// `stbi__build_fast_ac`
+     pub fn build_fast_ac(&self, fast_ac: &mut [i16; 1 << FAST_BITS]) {
+         for (i, fa) in fast_ac.iter_mut().enumerate() {
+             let fast = self.fast[i];
+             *fa = 0;
+             if fast < 255 {

@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/png.rs
++++ replace >> with << in create_png_image_raw
+@@ -103,17 +103,17 @@
+ 
+     if !mad3sizes_valid(img_n, x as i32, depth, 7) {
+         return ctx.fail("too large");
+     }
+     let img_width_bytes: u32 = ((img_n as u32)
+         .wrapping_mul(x)
+         .wrapping_mul(depth as u32)
+         .wrapping_add(7))
+-        >> 3;
++        << /* ~ changed by cargo-mutants ~ */ 3;
+     if !mad2sizes_valid(img_width_bytes as i32, y as i32, img_width_bytes as i32) {
+         return ctx.fail("too large");
+     }
+     let img_len = (img_width_bytes + 1).wrapping_mul(y);
+     // extra data after the pixels is tolerated (upstream issue #276): only raw_len < img_len is an error
+     if raw_len < img_len {
+         return ctx.fail("not enough pixels");
+     }

@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/info.rs
++++ replace - with / in hdr_gettoken
+@@ -419,17 +419,17 @@
+ const HDR_BUFLEN: usize = 1024;
+ 
+ /// `stbi__hdr_gettoken`
+ pub(crate) fn hdr_gettoken(ctx: &mut Ctx) -> Vec<u8> {
+     let mut buffer = Vec::new();
+     let mut c = ctx.get8();
+     while !ctx.at_eof() && c != b'\n' {
+         buffer.push(c);
+-        if buffer.len() == HDR_BUFLEN - 1 {
++        if buffer.len() == HDR_BUFLEN / /* ~ changed by cargo-mutants ~ */ 1 {
+             // flush to end of line
+             while !ctx.at_eof() && ctx.get8() != b'\n' {}
+             break;
+         }
+         c = ctx.get8();
+     }
+     // C string semantics: a NUL byte inside the token terminates it
+     if let Some(p) = buffer.iter().position(|&b| b == 0) {

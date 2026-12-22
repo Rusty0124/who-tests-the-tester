@@ -1,0 +1,56 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace Jpeg::decode_block_prog_dc -> Res<()> with Res::from_iter([()])
+@@ -702,52 +702,17 @@
+                 break;
+             }
+         }
+         Ok(())
+     }
+ 
+     /// `stbi__jpeg_decode_block_prog_dc`
+     fn decode_block_prog_dc(&mut self, ctx: &mut Ctx, data: &mut [i16], b: usize) -> Res<()> {
+-        let hd = self.img_comp[b].hd as usize;
+-        if self.spec_end != 0 {
+-            return ctx.fail("can't merge dc and ac");
+-        }
+-        if self.code_bits < 16 {
+-            self.grow_buffer(ctx);
+-        }
+-        if self.succ_high == 0 {
+-            // first scan for DC coefficient, must be first
+-            data[..64].fill(0); // 0 all the ac values now
+-            let t = self.huff_decode(ctx, false, hd);
+-            if !(0..=15).contains(&t) {
+-                return ctx.fail("can't merge dc and ac");
+-            }
+-            let diff = if t != 0 {
+-                self.extend_receive(ctx, t as usize)
+-            } else {
+-                0
+-            };
+-            if !addints_valid(self.img_comp[b].dc_pred, diff) {
+-                return ctx.fail("bad delta");
+-            }
+-            let dc = self.img_comp[b].dc_pred + diff;
+-            self.img_comp[b].dc_pred = dc;
+-            let sc = 1i32 << self.succ_low;
+-            if !mul2shorts_valid(dc, sc) {
+-                return ctx.fail("can't merge dc and ac");
+-            }
+-            data[0] = dc.wrapping_mul(sc) as i16;
+-        } else {
+-            // refinement scan for DC coefficient
+-            if self.get_bit(ctx) {
+-                data[0] = data[0].wrapping_add((1i32 << self.succ_low) as i16);
+-            }
+-        }
+-        Ok(())
++        Res::from_iter([()]) /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     /// refinement of one already-nonzero coefficient (shared by the AC refinement paths)
+     fn refine(&mut self, ctx: &mut Ctx, p: &mut i16, bit: i16) {
+         if self.get_bit(ctx) && (*p & bit) == 0 {
+             if *p > 0 {
+                 *p = p.wrapping_add(bit);
+             } else {

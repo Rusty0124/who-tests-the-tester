@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/info.rs
++++ delete ! in hdr_info
+@@ -489,17 +489,17 @@
+     }
+     let mut t = &token[3..];
+     let (v, used) = strtol10(t);
+     ctx.out.y = Some(v as i32);
+     t = &t[used..];
+     while t.first() == Some(&b' ') {
+         t = &t[1..];
+     }
+-    if !t.starts_with(b"+X ") {
++    if  /* ~ changed by cargo-mutants ~ */t.starts_with(b"+X ") {
+         ctx.rewind();
+         return false;
+     }
+     t = &t[3..];
+     let (v, _) = strtol10(t);
+     ctx.out.x = Some(v as i32);
+     ctx.out.comp = Some(3);
+     true

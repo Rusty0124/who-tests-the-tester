@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/convert.rs
++++ replace == with != in vertical_flip
+@@ -226,17 +226,17 @@
+     enlarged.extend(orig[..n].iter().map(|&v| ((v as u16) << 8) + v as u16));
+     Ok(enlarged)
+ }
+ 
+ /// `stbi__vertical_flip` on `T`-typed samples (`channels` samples per pixel).
+ pub(crate) fn vertical_flip<T: Copy>(img: &mut [T], w: i32, h: i32, channels: i32) {
+     let row_len = (w.max(0) as usize) * (channels.max(0) as usize);
+     let h = h.max(0) as usize;
+-    if row_len == 0 {
++    if row_len != /* ~ changed by cargo-mutants ~ */ 0 {
+         return;
+     }
+     for row in 0..(h >> 1) {
+         let a = row * row_len;
+         let b = (h - row - 1) * row_len;
+         if b + row_len > img.len() {
+             return;
+         }

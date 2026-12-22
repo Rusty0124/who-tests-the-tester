@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/formats.rs
++++ replace == with != in tga_test_inner
+@@ -146,17 +146,17 @@
+ 
+ fn tga_test_inner(ctx: &mut Ctx) -> bool {
+     ctx.get8(); // discard Offset
+     let tga_color_type = ctx.get8(); // color type
+     if tga_color_type > 1 {
+         return false; // only RGB or indexed allowed
+     }
+     let mut sz = ctx.get8(); // image type
+-    if tga_color_type == 1 {
++    if tga_color_type != /* ~ changed by cargo-mutants ~ */ 1 {
+         // colormapped (paletted) image
+         if sz != 1 && sz != 9 {
+             return false; // colortype 1 demands image type 1 or 9
+         }
+         ctx.skip(4); // skip index of first colormap entry and number of entries
+         sz = ctx.get8(); // check bits per palette color entry
+         if !matches!(sz, 8 | 15 | 16 | 24 | 32) {
+             return false;

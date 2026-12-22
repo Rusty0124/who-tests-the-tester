@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/formats.rs
++++ replace == with != in tga_test_inner
+@@ -171,17 +171,17 @@
+     }
+     if ctx.get16le() < 1 {
+         return false; // test width
+     }
+     if ctx.get16le() < 1 {
+         return false; // test height
+     }
+     sz = ctx.get8(); // bits per pixel
+-    if tga_color_type == 1 && sz != 8 && sz != 16 {
++    if tga_color_type != /* ~ changed by cargo-mutants ~ */ 1 && sz != 8 && sz != 16 {
+         return false; // for colormapped images, bpp is size of an index
+     }
+     matches!(sz, 8 | 15 | 16 | 24 | 32)
+ }
+ 
+ /// The sequence of tests of `stbi__load_main`, in order (PNG, BMP, GIF, PSD, PIC, JPEG, PNM, HDR, TGA).
+ pub fn detect(ctx: &mut Ctx) -> Family {
+     if crate::png::png_test(ctx) {

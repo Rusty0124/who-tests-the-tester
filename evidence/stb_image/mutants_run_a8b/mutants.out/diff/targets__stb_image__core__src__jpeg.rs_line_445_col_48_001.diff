@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace * with / in Jpeg::process_frame_header
+@@ -437,17 +437,17 @@
+             c.y = (img_y * c.v + v_max - 1) / v_max;
+             // enough memory for the oversized data of interleaved MCUs; discarded at colorspace conversion
+             c.w2 = mcu_x * c.h * 8;
+             c.h2 = mcu_y * c.v * 8;
+             c.coeff = Vec::new();
+             c.linebuf = Vec::new();
+             // stbi__malloc_mad2(w2, h2, 15)
+             if !mad2sizes_valid(c.w2, c.h2, 15)
+-                || try_vec::<u8>(c.w2 as usize * c.h2 as usize + 15).is_none()
++                || try_vec::<u8>(c.w2 as usize / /* ~ changed by cargo-mutants ~ */ c.h2 as usize + 15).is_none()
+             {
+                 return ctx.fail("outofmem");
+             }
+             c.data = vec![0u8; c.w2 as usize * c.h2 as usize];
+             if progressive {
+                 // w2, h2 are multiples of 8 (see above)
+                 c.coeff_w = c.w2 / 8;
+                 // stbi__malloc_mad3(w2, h2, sizeof(short), 15)

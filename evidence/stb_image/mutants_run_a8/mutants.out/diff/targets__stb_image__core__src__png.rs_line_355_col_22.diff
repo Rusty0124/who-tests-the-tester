@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/png.rs
++++ replace == with != in compute_transparency
+@@ -347,17 +347,17 @@
+     })
+ }
+ 
+ /// `stbi__compute_transparency` / `stbi__compute_transparency16`
+ fn compute_transparency(ctx: &Ctx, out: &mut Samples, tc: [u8; 3], tc16: [u16; 3], out_n: i32) {
+     let pixel_count = (ctx.img_x.wrapping_mul(ctx.img_y)) as usize;
+     match out {
+         Samples::U8(p) => {
+-            if out_n == 2 {
++            if out_n != /* ~ changed by cargo-mutants ~ */ 2 {
+                 for px in p.chunks_exact_mut(2).take(pixel_count) {
+                     px[1] = if px[0] == tc[0] { 0 } else { 255 };
+                 }
+             } else {
+                 for px in p.chunks_exact_mut(4).take(pixel_count) {
+                     if px[0] == tc[0] && px[1] == tc[1] && px[2] == tc[2] {
+                         px[3] = 0;
+                     }

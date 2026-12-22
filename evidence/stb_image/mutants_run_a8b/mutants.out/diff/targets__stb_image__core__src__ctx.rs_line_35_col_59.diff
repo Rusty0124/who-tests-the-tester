@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/ctx.rs
++++ replace == with != in Reason::to_c_bytes
+@@ -27,17 +27,17 @@
+ impl Reason {
+     /// The bytes of the C string (up to, excluding, the first NUL).
+     pub fn to_c_bytes(&self) -> Vec<u8> {
+         match self {
+             Reason::Msg(s) => s.as_bytes().to_vec(),
+             Reason::PngChunk(c) => {
+                 let mut v = c.to_vec();
+                 v.extend_from_slice(b" PNG chunk not known");
+-                if let Some(p) = v.iter().position(|&b| b == 0) {
++                if let Some(p) = v.iter().position(|&b| b != /* ~ changed by cargo-mutants ~ */ 0) {
+                     v.truncate(p);
+                 }
+                 v
+             }
+         }
+     }
+ }
+ 

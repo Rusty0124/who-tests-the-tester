@@ -1,0 +1,14 @@
+--- targets/stb_image/core/src/info.rs
++++ replace pnm_is16 -> bool with true
+@@ -583,10 +583,10 @@
+         16
+     } else {
+         8
+     }
+ }
+ 
+ /// `stbi__pnm_is16`
+ pub(crate) fn pnm_is16(ctx: &mut Ctx) -> bool {
+-    pnm_info(ctx, false) == 16
++    true /* ~ changed by cargo-mutants ~ */
+ }

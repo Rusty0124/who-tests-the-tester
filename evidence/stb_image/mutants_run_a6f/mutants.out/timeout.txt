@@ -1,0 +1,2 @@
+targets/stb_image/core/src/info.rs:429:33: replace && with || in hdr_gettoken
+targets/stb_image/core/src/info.rs:445:11: replace += with *= in strtol10

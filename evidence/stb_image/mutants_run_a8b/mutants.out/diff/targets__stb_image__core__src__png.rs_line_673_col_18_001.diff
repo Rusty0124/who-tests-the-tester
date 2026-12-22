@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/png.rs
++++ replace match guard t == png_type(b'I', b'E', b'N', b'D') with false in parse_png_file
+@@ -665,17 +665,17 @@
+                         return ctx.fail("outofmem");
+                     }
+                 }
+                 if !ctx.getn_extend(&mut idata, c_length as usize) {
+                     return ctx.fail("outofdata");
+                 }
+                 ioff += c_length;
+             }
+-            t if t == png_type(b'I', b'E', b'N', b'D') => {
++            t if false /* ~ changed by cargo-mutants ~ */ => {
+                 if first {
+                     return ctx.fail("first not IHDR");
+                 }
+                 if scan != Scan::Load {
+                     return Ok(());
+                 }
+                 if idata_limit == 0 {
+                     return ctx.fail("no IDAT");

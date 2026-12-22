@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/convert.rs
++++ replace & with ^ in ldr_to_hdr
+@@ -248,17 +248,17 @@
+ /// `stbi__ldr_to_hdr`
+ pub(crate) fn ldr_to_hdr(ctx: &mut Ctx, data: Vec<u8>, x: i32, y: i32, comp: i32) -> Res<Vec<f32>> {
+     if !mad4sizes_valid(x, y, comp, 4, 0) {
+         return ctx.fail("outofmem");
+     }
+     let Some(mut output) = try_vec::<f32>((x as usize) * (y as usize) * (comp as usize)) else {
+         return ctx.fail("outofmem");
+     };
+-    let n = if comp & 1 != 0 { comp } else { comp - 1 } as usize;
++    let n = if comp ^ /* ~ changed by cargo-mutants ~ */ 1 != 0 { comp } else { comp - 1 } as usize;
+     let comp = comp as usize;
+     let (gamma, scale) = (ctx.cfg.l2h_gamma, ctx.cfg.l2h_scale);
+     for px in data
+         .chunks_exact(comp.max(1))
+         .take((x as usize) * (y as usize))
+     {
+         for &v in &px[..n] {
+             output

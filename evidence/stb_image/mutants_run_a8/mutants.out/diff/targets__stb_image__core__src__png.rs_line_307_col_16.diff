@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/png.rs
++++ delete ! in create_png_image
+@@ -299,17 +299,17 @@
+         let y = (ctx.img_y.wrapping_sub(YORIG[p]).wrapping_add(YSPC[p] - 1) / YSPC[p]) as i32;
+         if x != 0 && y != 0 {
+             let img_len = ((((ctx.img_n.wrapping_mul(x).wrapping_mul(depth)).wrapping_add(7)) >> 3)
+                 as u32
+                 + 1)
+             .wrapping_mul(y as u32);
+             let pass =
+                 create_png_image_raw(ctx, data, data_len, out_n, x as u32, y as u32, depth, color)?;
+-            if !have_final {
++            if  /* ~ changed by cargo-mutants ~ */have_final {
+                 // the C buffer is malloc'd up front but only touched as passes are copied in
+                 if depth == 16 {
+                     final16 = <u16 as ZeroVec>::zeroed(total);
+                 } else {
+                     final8 = <u8 as ZeroVec>::zeroed(total);
+                 }
+                 have_final = true;
+             }

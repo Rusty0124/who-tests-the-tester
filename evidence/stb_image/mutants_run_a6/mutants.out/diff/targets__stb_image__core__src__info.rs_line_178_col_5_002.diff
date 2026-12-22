@@ -1,0 +1,33 @@
+--- targets/stb_image/core/src/info.rs
++++ replace tga_get_comp -> (i32, bool) with (1, true)
+@@ -170,29 +170,17 @@
+     true
+ }
+ 
+ // ------------------------------------------------------------------ TGA
+ 
+ /// `stbi__tga_get_comp`: (components, is_rgb16)
+ pub(crate) fn tga_get_comp(bits_per_pixel: i32, is_grey: bool) -> (i32, bool) {
+     // only RGB or RGBA (incl. 16bit) or grey allowed
+-    match bits_per_pixel {
+-        8 => (1, false),
+-        16 => {
+-            if is_grey {
+-                (2, false)
+-            } else {
+-                (3, true)
+-            }
+-        }
+-        15 => (3, true),
+-        24 | 32 => (bits_per_pixel / 8, false),
+-        _ => (0, false),
+-    }
++    (1, true) /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ /// `stbi__tga_info`
+ pub(crate) fn tga_info(ctx: &mut Ctx) -> bool {
+     ctx.get8(); // discard Offset
+     let tga_colormap_type = ctx.get8() as i32; // colormap type
+     if tga_colormap_type > 1 {
+         ctx.rewind();

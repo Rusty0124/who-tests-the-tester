@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/zlib.rs
++++ replace & with | in Zbuf<'a>::parse_zlib_header
+@@ -434,17 +434,17 @@
+         b.pos += len;
+         Ok(())
+     }
+ 
+     /// `stbi__parse_zlib_header`
+     fn parse_zlib_header(&mut self) -> Result<(), ZFail> {
+         let b = &mut self.bits;
+         let cmf = b.zget8() as i32;
+-        let cm = cmf & 15;
++        let cm = cmf | /* ~ changed by cargo-mutants ~ */ 15;
+         let flg = b.zget8() as i32;
+         if b.zeof() {
+             return zerr("bad zlib header");
+         }
+         if (cmf * 256 + flg) % 31 != 0 {
+             return zerr("bad zlib header");
+         }
+         if flg & 32 != 0 {

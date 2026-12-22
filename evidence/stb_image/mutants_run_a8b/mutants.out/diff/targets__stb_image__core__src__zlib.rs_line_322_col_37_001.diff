@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/zlib.rs
++++ replace - with / in Zbuf<'a>::parse_huffman_block
+@@ -314,17 +314,17 @@
+                 let mut dist = ZDIST_BASE[z as usize];
+                 if ZDIST_EXTRA[z as usize] != 0 {
+                     dist += self.bits.zreceive(ZDIST_EXTRA[z as usize]) as i32;
+                 }
+                 let (len, dist) = (len as usize, dist as usize);
+                 if self.out.len() < dist {
+                     return zerr("bad dist");
+                 }
+-                if len > self.limit - self.out.len() {
++                if len > self.limit / /* ~ changed by cargo-mutants ~ */ self.out.len() {
+                     self.zexpand(len)?;
+                 }
+                 let start = self.out.len() - dist;
+                 if dist == 1 {
+                     let v = self.out[start];
+                     let n = self.out.len() + len;
+                     self.out.resize(n, v); // run of one byte; common in images
+                 } else if dist >= len {

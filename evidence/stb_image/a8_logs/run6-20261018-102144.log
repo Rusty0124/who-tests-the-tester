@@ -1,0 +1,32 @@
+== a8 run6 20261018-102144 ==
+head: 1f283e9 A8: runs 1-3 and cross-check evidence at the freeze commit (all PASS; run-3 first gate STOP kept)
+Found 2725 mutants to test
+ok       Unmutated baseline in 0s build + 0s test
+ INFO Auto-set test timeout to 730s
+TIMEOUT  targets/stb_image/core/src/ctx.rs:224:9: replace Ctx<'a>::at_eof -> bool with false in 1s build + 730s test
+TIMEOUT  targets/stb_image/core/src/info.rs:423:5: replace hdr_gettoken -> Vec<u8> with vec![0] in 2s build + 730s test
+TIMEOUT  targets/stb_image/core/src/info.rs:423:5: replace hdr_gettoken -> Vec<u8> with vec![1] in 3s build + 730s test
+TIMEOUT  targets/stb_image/core/src/info.rs:429:33: replace && with || in hdr_gettoken in 2s build + 730s test
+TIMEOUT  targets/stb_image/core/src/info.rs:445:11: replace += with *= in strtol10 in 2s build + 730s test
+TIMEOUT  targets/stb_image/core/src/info.rs:456:11: replace += with *= in strtol10 in 2s build + 730s test
+TIMEOUT  targets/stb_image/core/src/info.rs:523:44: replace && with || in pnm_skip_whitespace in 2s build + 730s test
+TIMEOUT  targets/stb_image/core/src/info.rs:523:29: replace && with || in pnm_skip_whitespace in 2s build + 730s test
+TIMEOUT  targets/stb_image/core/src/info.rs:523:15: delete ! in pnm_skip_whitespace in 2s build + 730s test
+TIMEOUT  targets/stb_image/core/src/info.rs:523:35: replace != with == in pnm_skip_whitespace in 2s build + 730s test
+TIMEOUT  targets/stb_image/core/src/info.rs:523:50: replace != with == in pnm_skip_whitespace in 2s build + 730s test
+TIMEOUT  targets/stb_image/core/src/png.rs:503:18: replace match guard t == png_type(b'C', b'g', b'B', b'I') with true in parse_png_file in 2s build + 730s test
+TIMEOUT  targets/stb_image/core/src/png.rs:636:18: replace match guard t == png_type(b'I', b'D', b'A', b'T') with true in parse_png_file in 3s build + 730s test
+TIMEOUT  targets/stb_image/core/src/png.rs:503:20: replace == with != in parse_png_file in 2s build + 730s test
+TIMEOUT  targets/stb_image/core/src/png.rs:569:20: replace == with != in parse_png_file in 2s build + 730s test
+TIMEOUT  targets/stb_image/core/src/png.rs:636:20: replace == with != in parse_png_file in 1s build + 730s test
+TIMEOUT  targets/stb_image/core/src/png.rs:657:36: replace == with != in parse_png_file in 1s build + 730s test
+TIMEOUT  targets/stb_image/core/src/png.rs:745:27: replace & with | in parse_png_file in 2s build + 730s test
+TIMEOUT  targets/stb_image/core/src/png.rs:745:27: replace & with ^ in parse_png_file in 3s build + 730s test
+TIMEOUT  targets/stb_image/core/src/zlib.rs:82:32: replace << with >> in ZHuffman::build in 2s build + 730s test
+TIMEOUT  targets/stb_image/core/src/zlib.rs:82:27: replace += with *= in ZHuffman::build in 3s build + 730s test
+TIMEOUT  targets/stb_image/core/src/zlib.rs:177:15: replace += with *= in Bits<'_>::decode_slowpath in 2s build + 730s test
+TIMEOUT  targets/stb_image/core/src/zlib.rs:272:19: replace *= with /= in Zbuf<'a>::zexpand in 3s build + 730s test
+TIMEOUT  targets/stb_image/core/src/zlib.rs:419:15: replace += with *= in Zbuf<'a>::parse_uncompressed_block in 2s build + 730s test
+2725 mutants tested in 4h: 2500 caught, 201 unviable, 24 timeouts
+cargo-mutants rc=3
+run6: PASS

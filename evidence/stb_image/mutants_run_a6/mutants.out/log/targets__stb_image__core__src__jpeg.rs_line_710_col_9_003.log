@@ -1,0 +1,103 @@
+
+*** targets/stb_image/core/src/jpeg.rs:710:9: replace Jpeg::decode_block_prog_dc -> Res<()> with Res::from(())
+
+*** mutation diff:
+--- targets/stb_image/core/src/jpeg.rs
++++ replace Jpeg::decode_block_prog_dc -> Res<()> with Res::from(())
+@@ -702,52 +702,17 @@
+                 break;
+             }
+         }
+         Ok(())
+     }
+ 
+     /// `stbi__jpeg_decode_block_prog_dc`
+     fn decode_block_prog_dc(&mut self, ctx: &mut Ctx, data: &mut [i16], b: usize) -> Res<()> {
+-        let hd = self.img_comp[b].hd as usize;
+-        if self.spec_end != 0 {
+-            return ctx.fail("can't merge dc and ac");
+-        }
+-        if self.code_bits < 16 {
+-            self.grow_buffer(ctx);
+-        }
+-        if self.succ_high == 0 {
+-            // first scan for DC coefficient, must be first
+-            data[..64].fill(0); // 0 all the ac values now
+-            let t = self.huff_decode(ctx, false, hd);
+-            if !(0..=15).contains(&t) {
+-                return ctx.fail("can't merge dc and ac");
+-            }
+-            let diff = if t != 0 {
+-                self.extend_receive(ctx, t as usize)
+-            } else {
+-                0
+-            };
+-            if !addints_valid(self.img_comp[b].dc_pred, diff) {
+-                return ctx.fail("bad delta");
+-            }
+-            let dc = self.img_comp[b].dc_pred + diff;
+-            self.img_comp[b].dc_pred = dc;
+-            let sc = 1i32 << self.succ_low;
+-            if !mul2shorts_valid(dc, sc) {
+-                return ctx.fail("can't merge dc and ac");
+-            }
+-            data[0] = dc.wrapping_mul(sc) as i16;
+-        } else {
+-            // refinement scan for DC coefficient
+-            if self.get_bit(ctx) {
+-                data[0] = data[0].wrapping_add((1i32 << self.succ_low) as i16);
+-            }
+-        }
+-        Ok(())
++        Res::from(()) /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     /// refinement of one already-nonzero coefficient (shared by the AC refinement paths)
+     fn refine(&mut self, ctx: &mut Ctx, p: &mut i16, bit: i16) {
+         if self.get_bit(ctx) && (*p & bit) == 0 {
+             if *p > 0 {
+                 *p = p.wrapping_add(bit);
+             } else {
+
+
+*** /home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo test --no-run --profile=fastcheck --verbose --package=stb_image-core@0.1.0 --package=stb_image-harness@0.1.0
+       Dirty stb_image-core v0.1.0 (/tmp/cargo-mutants-overnight-rust-2-clone-nMnota.tmp/targets/stb_image/core): couldn't read metadata for file `target/fastcheck/deps/libstb_image_core-92fcb1fe14b63d93.rlib`
+   Compiling stb_image-core v0.1.0 (/tmp/cargo-mutants-overnight-rust-2-clone-nMnota.tmp/targets/stb_image/core)
+       Fresh adler2 v2.0.1
+     Running `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=40718dad436ea477 -C extra-filename=-92fcb1fe14b63d93 --out-dir /tmp/cargo-mutants-overnight-rust-2-clone-nMnota.tmp/target/fastcheck/deps -C incremental=/tmp/cargo-mutants-overnight-rust-2-clone-nMnota.tmp/target/fastcheck/incremental -L dependency=/tmp/cargo-mutants-overnight-rust-2-clone-nMnota.tmp/target/fastcheck/deps`
+       Fresh miniz_oxide v0.8.9
+     Running `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=c424a3b506bb6194 -C extra-filename=-d27704e5d823bb86 --out-dir /tmp/cargo-mutants-overnight-rust-2-clone-nMnota.tmp/target/fastcheck/deps -C incremental=/tmp/cargo-mutants-overnight-rust-2-clone-nMnota.tmp/target/fastcheck/incremental -L dependency=/tmp/cargo-mutants-overnight-rust-2-clone-nMnota.tmp/target/fastcheck/deps`
+error[E0308]: mismatched types
+   --> targets/stb_image/core/src/jpeg.rs:710:19
+    |
+709 |     fn decode_block_prog_dc(&mut self, ctx: &mut Ctx, data: &mut [i16], b: usize) -> Res<()> {
+    |                                                                                      ------- this return type influences the call expression's return type
+710 |         Res::from(()) /* ~ changed by cargo-mutants ~ */
+    |         --------- ^^ expected `Result<(), Failed>`, found `()`
+    |         |
+    |         arguments to this function are incorrect
+    |
+    = note:   expected enum `Result<(), Failed>`
+            found unit type `()`
+note: associated function defined here
+   --> /home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/convert/mod.rs:595:8
+    |
+595 |     fn from(value: T) -> Self;
+    |        ^^^^
+help: try wrapping the expression in `Ok`
+    |
+710 |         Res::from(Ok(())) /* ~ changed by cargo-mutants ~ */
+    |                   +++  +
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `stb_image-core` (lib) due to 1 previous error
+
+Caused by:
+  process didn't exit successfully: `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=40718dad436ea477 -C extra-filename=-92fcb1fe14b63d93 --out-dir /tmp/cargo-mutants-overnight-rust-2-clone-nMnota.tmp/target/fastcheck/deps -C incremental=/tmp/cargo-mutants-overnight-rust-2-clone-nMnota.tmp/target/fastcheck/incremental -L dependency=/tmp/cargo-mutants-overnight-rust-2-clone-nMnota.tmp/target/fastcheck/deps` (exit status: 1)
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `stb_image-core` (lib test) due to 1 previous error
+
+Caused by:
+  process didn't exit successfully: `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=c424a3b506bb6194 -C extra-filename=-d27704e5d823bb86 --out-dir /tmp/cargo-mutants-overnight-rust-2-clone-nMnota.tmp/target/fastcheck/deps -C incremental=/tmp/cargo-mutants-overnight-rust-2-clone-nMnota.tmp/target/fastcheck/incremental -L dependency=/tmp/cargo-mutants-overnight-rust-2-clone-nMnota.tmp/target/fastcheck/deps` (exit status: 1)
+
+*** result: Failure(101)

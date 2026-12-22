@@ -1,0 +1,8 @@
+== corpus (Core) 2.8s
+family        cases   compared unsupported DIVERG  c_crash uninit_dep  PANIC
+bmp             252         18         234      0        0        0/0      0
+jpeg          33936       2424       31512      0        0      0/150      0
+png           23436      23436           0      0        0     0/1467      0
+pnm             672         48         624      0        0        0/3      0
+unknown         504         36         468      0        0        0/0      0
+total 2.8s  OK: zero divergences, zero Rust panics

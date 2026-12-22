@@ -1,0 +1,65 @@
+
+*** targets/stb_image/core/src/formats.rs:219:5: replace load_untranslated -> Res<T> with Res::from_iter([Default::default()])
+
+*** mutation diff:
+--- targets/stb_image/core/src/formats.rs
++++ replace load_untranslated -> Res<T> with Res::from_iter([Default::default()])
+@@ -211,14 +211,14 @@
+     if tga_test(ctx) {
+         return Family::Tga;
+     }
+     Family::Unknown
+ }
+ 
+ /// Loader for a family that is not translated yet.
+ pub(crate) fn load_untranslated<T>(ctx: &mut Ctx, _family: Family) -> Res<T> {
+-    ctx.fail("not translated")
++    Res::from_iter([Default::default()]) /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ pub(crate) fn png_test_pub(ctx: &mut Ctx) -> bool {
+     crate::png::png_test(ctx)
+ }
+
+
+*** /home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/cargo test --no-run --profile=fastcheck --verbose --package=stb_image-core@0.1.0 --package=stb_image-harness@0.1.0
+       Fresh adler2 v2.0.1
+       Dirty stb_image-core v0.1.0 (/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-zYIHZI.tmp/targets/stb_image/core): couldn't read metadata for file `target/fastcheck/deps/libstb_image_core-1cd49660f99cb15f.rlib`
+   Compiling stb_image-core v0.1.0 (/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-zYIHZI.tmp/targets/stb_image/core)
+       Fresh miniz_oxide v0.8.9
+       Fresh c2r-diff v0.1.0 (/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-zYIHZI.tmp/c2r-diff)
+     Running `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=eb76571cfc81cac2 -C extra-filename=-1cd49660f99cb15f --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-zYIHZI.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-zYIHZI.tmp/target/fastcheck/deps`
+     Running `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=9900769cc9272eb7 -C extra-filename=-81619112cd17da4f --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-zYIHZI.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-zYIHZI.tmp/target/fastcheck/deps`
+error[E0277]: the trait bound `Result<_, Failed>: Default` is not satisfied
+   --> targets/stb_image/core/src/formats.rs:219:21
+    |
+219 |     Res::from_iter([Default::default()]) /* ~ changed by cargo-mutants ~ */
+    |                     ^^^^^^^^^^^^^^^^^^ the trait `Default` is not implemented for `Result<_, Failed>`
+
+error[E0277]: a value of type `T` cannot be built from an iterator over elements of type `_`
+    --> targets/stb_image/core/src/formats.rs:219:5
+     |
+ 219 |     Res::from_iter([Default::default()]) /* ~ changed by cargo-mutants ~ */
+     |     ^^^ value of type `T` cannot be built from `std::iter::Iterator<Item=_>`
+     |
+help: the trait `FromIterator<Result<A, E>>` is conditionally implemented for `Result<V, E>`
+    --> /home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:2115:1
+     |
+2115 | impl<A, E, V: FromIterator<A>> FromIterator<Result<A, E>> for Result<V, E> {
+     | ^^^^^^^^^^^^^^---------------^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |               |
+     |               unsatisfied requirement introduced here: `T: FromIterator<_>`
+     = note: required for `Result<T, Failed>` to implement `FromIterator<Result<_, Failed>>`
+
+For more information about this error, try `rustc --explain E0277`.
+error: could not compile `stb_image-core` (lib) due to 2 previous errors
+
+Caused by:
+  process didn't exit successfully: `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=eb76571cfc81cac2 -C extra-filename=-1cd49660f99cb15f --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-zYIHZI.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-zYIHZI.tmp/target/fastcheck/deps` (exit status: 1)
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `stb_image-core` (lib test) due to 2 previous errors
+
+Caused by:
+  process didn't exit successfully: `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=9900769cc9272eb7 -C extra-filename=-81619112cd17da4f --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-zYIHZI.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-zYIHZI.tmp/target/fastcheck/deps` (exit status: 1)
+
+*** result: Failure(101)

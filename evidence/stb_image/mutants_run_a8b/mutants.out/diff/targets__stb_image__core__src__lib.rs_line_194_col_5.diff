@@ -1,0 +1,14 @@
+--- targets/stb_image/core/src/lib.rs
++++ replace _keep with ()
+@@ -186,10 +186,10 @@
+ 
+ /// `stbi__hdr_test` on a fresh context (`stbi_is_hdr_*`)
+ pub fn is_hdr(ctx: &mut Ctx) -> bool {
+     formats::hdr_test(ctx)
+ }
+ 
+ #[allow(dead_code)]
+ fn _keep(_: Failed) {
+-    let _ = (convert_format::<u8>, hdr_to_ldr);
++    () /* ~ changed by cargo-mutants ~ */
+ }

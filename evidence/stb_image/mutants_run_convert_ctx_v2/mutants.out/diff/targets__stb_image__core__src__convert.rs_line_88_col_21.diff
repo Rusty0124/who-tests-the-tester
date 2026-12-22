@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/convert.rs
++++ replace * with + in compute_y
+@@ -80,17 +80,17 @@
+     }
+     let sz = std::mem::size_of::<T>().max(1);
+     try_vec::<T>((bytes as usize) / sz)
+ }
+ 
+ /// `stbi__compute_y`
+ #[inline]
+ pub(crate) fn compute_y(r: i32, g: i32, b: i32) -> u8 {
+-    (((r * 77) + (g * 150) + (29 * b)) >> 8) as u8
++    (((r * 77) + (g + /* ~ changed by cargo-mutants ~ */ 150) + (29 * b)) >> 8) as u8
+ }
+ 
+ #[inline]
+ fn compute_y_16(r: i32, g: i32, b: i32) -> u16 {
+     (((r * 77) + (g * 150) + (29 * b)) >> 8) as u16
+ }
+ 
+ /// Sample type for 8- and 16-bit conversion (alpha "opaque" value + luminance).

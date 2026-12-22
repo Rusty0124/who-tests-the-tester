@@ -1,0 +1,7 @@
+run6check 2026-10-20T12:13:21-04:00
+campaign: evidence/stb_image/mutants_run_a8b/mutants.out
+logs with only-N comparisons: 2324
+only-N without another failure: 0
+ICE logs: 0
+A6f missed still missed: 41/41
+A6f missed recorded as caught: 0

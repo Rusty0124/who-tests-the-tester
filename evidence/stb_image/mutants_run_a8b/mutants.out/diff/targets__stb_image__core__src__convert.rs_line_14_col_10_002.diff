@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/convert.rs
++++ replace < with <= in mul2sizes_valid
+@@ -6,17 +6,17 @@
+ pub(crate) fn addsizes_valid(a: i32, b: i32) -> bool {
+     if b < 0 {
+         return false;
+     }
+     a <= i32::MAX - b
+ }
+ 
+ pub(crate) fn mul2sizes_valid(a: i32, b: i32) -> bool {
+-    if a < 0 || b < 0 {
++    if a <= /* ~ changed by cargo-mutants ~ */ 0 || b < 0 {
+         return false;
+     }
+     if b == 0 {
+         return true;
+     }
+     a <= i32::MAX / b
+ }
+ 

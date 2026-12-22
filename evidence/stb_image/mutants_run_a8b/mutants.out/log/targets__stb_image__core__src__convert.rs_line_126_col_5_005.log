@@ -1,0 +1,126 @@
+
+*** targets/stb_image/core/src/convert.rs:126:5: replace convert_format -> Res<Vec<T>> with Res::new(vec![Default::default()])
+
+*** mutation diff:
+--- targets/stb_image/core/src/convert.rs
++++ replace convert_format -> Res<Vec<T>> with Res::new(vec![Default::default()])
+@@ -118,84 +118,17 @@
+ pub(crate) fn convert_format<T: Sample>(
+     ctx: &mut Ctx,
+     data: Vec<T>,
+     img_n: i32,
+     req_comp: i32,
+     x: u32,
+     y: u32,
+ ) -> Res<Vec<T>> {
+-    if req_comp == img_n {
+-        return Ok(data);
+-    }
+-    if !(1..=4).contains(&req_comp) || !(1..=4).contains(&img_n) {
+-        return ctx.fail("unsupported");
+-    }
+-    let (rc, inn) = (req_comp as usize, img_n as usize);
+-    let esz = std::mem::size_of::<T>() as i32;
+-    // C: stbi__malloc_mad3(req_comp, x, y, 0) (8-bit) or malloc(req_comp * x * y * 2) (16-bit; unsigned arithmetic)
+-    let ok = if esz == 1 {
+-        mad3sizes_valid(req_comp, x as i32, y as i32, 0)
+-    } else {
+-        true
+-    };
+-    let bytes: i64 = if esz == 1 {
+-        (req_comp as i64)
+-            .wrapping_mul(x as i64)
+-            .wrapping_mul(y as i64)
+-    } else {
+-        ((req_comp as u32)
+-            .wrapping_mul(x)
+-            .wrapping_mul(y)
+-            .wrapping_mul(2)) as i64
+-    };
+-    let good_cap = if ok { malloc_sized::<T>(bytes) } else { None };
+-    let Some(mut good) = good_cap else {
+-        return ctx.fail("outofmem");
+-    };
+-    let (xs, ys) = (x as usize, y as usize);
+-    for j in 0..ys {
+-        let src = &data[j * xs * inn..(j + 1) * xs * inn];
+-        match (inn, rc) {
+-            (1, 2) => src
+-                .iter()
+-                .for_each(|&s| good.extend_from_slice(&[s, T::OPAQUE])),
+-            (1, 3) => src.iter().for_each(|&s| good.extend_from_slice(&[s, s, s])),
+-            (1, 4) => src
+-                .iter()
+-                .for_each(|&s| good.extend_from_slice(&[s, s, s, T::OPAQUE])),
+-            (2, 1) => src.chunks_exact(2).for_each(|p| good.push(p[0])),
+-            (2, 3) => src
+-                .chunks_exact(2)
+-                .for_each(|p| good.extend_from_slice(&[p[0], p[0], p[0]])),
+-            (2, 4) => src
+-                .chunks_exact(2)
+-                .for_each(|p| good.extend_from_slice(&[p[0], p[0], p[0], p[1]])),
+-            (3, 4) => src
+-                .chunks_exact(3)
+-                .for_each(|p| good.extend_from_slice(&[p[0], p[1], p[2], T::OPAQUE])),
+-            (3, 1) => src
+-                .chunks_exact(3)
+-                .for_each(|p| good.push(T::lum(p[0], p[1], p[2]))),
+-            (3, 2) => src
+-                .chunks_exact(3)
+-                .for_each(|p| good.extend_from_slice(&[T::lum(p[0], p[1], p[2]), T::OPAQUE])),
+-            (4, 1) => src
+-                .chunks_exact(4)
+-                .for_each(|p| good.push(T::lum(p[0], p[1], p[2]))),
+-            (4, 2) => src
+-                .chunks_exact(4)
+-                .for_each(|p| good.extend_from_slice(&[T::lum(p[0], p[1], p[2]), p[3]])),
+-            (4, 3) => src
+-                .chunks_exact(4)
+-                .for_each(|p| good.extend_from_slice(&[p[0], p[1], p[2]])),
+-            _ => return ctx.fail("unsupported"),
+-        }
+-    }
+-    Ok(good)
++    Res::new(vec![Default::default()]) /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ /// `stbi__convert_16_to_8`
+ pub(crate) fn convert_16_to_8(
+     ctx: &mut Ctx,
+     orig: Vec<u16>,
+     w: i32,
+     h: i32,
+
+
+*** /home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/cargo test --no-run --profile=fastcheck --verbose --package=stb_image-core@0.1.0 --package=stb_image-harness@0.1.0
+       Dirty stb_image-core v0.1.0 (/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/targets/stb_image/core): couldn't read metadata for file `target/fastcheck/deps/libstb_image_core-1cd49660f99cb15f.rlib`
+   Compiling stb_image-core v0.1.0 (/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/targets/stb_image/core)
+       Fresh adler2 v2.0.1
+       Fresh c2r-diff v0.1.0 (/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/c2r-diff)
+       Fresh miniz_oxide v0.8.9
+     Running `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=eb76571cfc81cac2 -C extra-filename=-1cd49660f99cb15f --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps`
+     Running `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=9900769cc9272eb7 -C extra-filename=-81619112cd17da4f --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps`
+error[E0599]: no variant, associated function, or constant named `new` found for enum `Result<T, E>` in the current scope
+   --> targets/stb_image/core/src/convert.rs:126:10
+    |
+126 |     Res::new(vec![Default::default()]) /* ~ changed by cargo-mutants ~ */
+    |          ^^^ variant, associated function, or constant not found in `Result<_, Failed>`
+    |
+help: there is a method `ne` with a similar name
+    |
+126 -     Res::new(vec![Default::default()]) /* ~ changed by cargo-mutants ~ */
+126 +     Res::ne(vec![Default::default()]) /* ~ changed by cargo-mutants ~ */
+    |
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `stb_image-core` (lib) due to 1 previous error
+
+Caused by:
+  process didn't exit successfully: `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=eb76571cfc81cac2 -C extra-filename=-1cd49660f99cb15f --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps` (exit status: 1)
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `stb_image-core` (lib test) due to 1 previous error
+
+Caused by:
+  process didn't exit successfully: `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=9900769cc9272eb7 -C extra-filename=-81619112cd17da4f --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps` (exit status: 1)
+
+*** result: Failure(101)

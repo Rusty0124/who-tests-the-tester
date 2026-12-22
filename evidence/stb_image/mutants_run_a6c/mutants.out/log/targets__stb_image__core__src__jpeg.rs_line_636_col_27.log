@@ -1,0 +1,124 @@
+
+*** targets/stb_image/core/src/jpeg.rs:636:27: replace < with == in Jpeg::decode_block
+
+*** mutation diff:
+--- targets/stb_image/core/src/jpeg.rs
++++ replace < with == in Jpeg::decode_block
+@@ -628,17 +628,17 @@
+         self.code_bits -= 1;
+         k & 0x8000_0000 != 0
+     }
+ 
+     /// `stbi__jpeg_decode_block`
+     fn decode_block(&mut self, ctx: &mut Ctx, data: &mut [i16; 64], b: usize) -> Res<()> {
+         let (ha, tq) = (self.img_comp[b].ha as usize, self.img_comp[b].tq as usize);
+         let hd = self.img_comp[b].hd as usize;
+-        if self.code_bits < 16 {
++        if self.code_bits == /* ~ changed by cargo-mutants ~ */ 16 {
+             self.grow_buffer(ctx);
+         }
+         let t = self.huff_decode(ctx, false, hd);
+         if !(0..=15).contains(&t) {
+             return ctx.fail("bad huffman code");
+         }
+         // 0 all the ac values now
+         *data = [0; 64];
+
+
+*** /home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo test --no-run --profile=fastcheck --verbose --package=stb_image-core@0.1.0 --package=stb_image-harness@0.1.0
+       Fresh adler2 v2.0.1
+       Dirty stb_image-core v0.1.0 (/tmp/cargo-mutants-overnight-rust-2-clone-HdNjUS.tmp/targets/stb_image/core): couldn't read metadata for file `target/fastcheck/deps/libstb_image_core-1cd49660f99cb15f.rlib`
+   Compiling stb_image-core v0.1.0 (/tmp/cargo-mutants-overnight-rust-2-clone-HdNjUS.tmp/targets/stb_image/core)
+       Fresh miniz_oxide v0.8.9
+       Fresh c2r-diff v0.1.0 (/tmp/cargo-mutants-overnight-rust-2-clone-HdNjUS.tmp/c2r-diff)
+     Running `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=eb76571cfc81cac2 -C extra-filename=-1cd49660f99cb15f --out-dir /tmp/cargo-mutants-overnight-rust-2-clone-HdNjUS.tmp/target/fastcheck/deps -L dependency=/tmp/cargo-mutants-overnight-rust-2-clone-HdNjUS.tmp/target/fastcheck/deps`
+     Running `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=9900769cc9272eb7 -C extra-filename=-81619112cd17da4f --out-dir /tmp/cargo-mutants-overnight-rust-2-clone-HdNjUS.tmp/target/fastcheck/deps -L dependency=/tmp/cargo-mutants-overnight-rust-2-clone-HdNjUS.tmp/target/fastcheck/deps`
+
+
+thread 'main' (2143779) panicked at /rustc-dev/b940084d7eb6a299eb4bfeb8e34901bc051e7ac4/compiler/rustc_interface/src/util.rs:183:14:
+called `Result::unwrap()` on an `Err` value: Os { code: 11, kind: WouldBlock, message: "Resource temporarily unavailable" }
+thread 'main' (2143778) panicked at /rustc-dev/b940084d7eb6a299eb4bfeb8e34901bc051e7ac4/compiler/rustc_interface/src/util.rs:183:14:
+stack backtrace:
+called `Result::unwrap()` on an `Err` value: Os { code: 11, kind: WouldBlock, message: "Resource temporarily unavailable" }
+stack backtrace:
+   0:     0x7fa99eb1f4a6 - <<std[c29fa2d9dbea2b0e]::sys::backtrace::BacktraceLock>::print::DisplayBacktrace as core[a9090a07a7fa7517]::fmt::Display>::fmt
+   1:     0x7fa99f20bb4f - core[a9090a07a7fa7517]::fmt::write
+   0:     0x7fcda411f4a6 - <<std[c29fa2d9dbea2b0e]::sys::backtrace::BacktraceLock>::print::DisplayBacktrace as core[a9090a07a7fa7517]::fmt::Display>::fmt
+   1:     0x7fcda480bb4f - core[a9090a07a7fa7517]::fmt::write
+   2:     0x7fa9a07377ac - <std[c29fa2d9dbea2b0e]::sys::stdio::unix::Stderr as core[a9090a07a7fa7517]::io::write::Write>::write_fmt
+   3:     0x7fa99eaf290a - std[c29fa2d9dbea2b0e]::panicking::default_hook::{closure#0}
+   2:     0x7fcda5d377ac - <std[c29fa2d9dbea2b0e]::sys::stdio::unix::Stderr as core[a9090a07a7fa7517]::io::write::Write>::write_fmt
+   4:     0x7fa99eb13753 - std[c29fa2d9dbea2b0e]::panicking::default_hook
+   3:     0x7fcda40f290a - std[c29fa2d9dbea2b0e]::panicking::default_hook::{closure#0}
+   4:     0x7fcda4113753 - std[c29fa2d9dbea2b0e]::panicking::default_hook
+   5:     0x7fa99da8a66a - std[c29fa2d9dbea2b0e]::panicking::update_hook::<alloc[12ca63220423dfc2]::boxed::Box<rustc_driver_impl[ae84541ad324aac4]::install_ice_hook::{closure#1}>>::{closure#0}
+   6:     0x7fa99eb13bf2 - std[c29fa2d9dbea2b0e]::panicking::panic_with_hook
+   5:     0x7fcda308a66a - std[c29fa2d9dbea2b0e]::panicking::update_hook::<alloc[12ca63220423dfc2]::boxed::Box<rustc_driver_impl[ae84541ad324aac4]::install_ice_hook::{closure#1}>>::{closure#0}
+   7:     0x7fa99eaf29c2 - std[c29fa2d9dbea2b0e]::panicking::panic_handler::{closure#0}
+   6:     0x7fcda4113bf2 - std[c29fa2d9dbea2b0e]::panicking::panic_with_hook
+   7:     0x7fcda40f29c2 - std[c29fa2d9dbea2b0e]::panicking::panic_handler::{closure#0}
+   8:     0x7fa99eaea639 - std[c29fa2d9dbea2b0e]::sys::backtrace::__rust_end_short_backtrace::<std[c29fa2d9dbea2b0e]::panicking::panic_handler::{closure#0}, !>
+   9:     0x7fa99eaf43cd - __rustc[9d087a5ab36ea756]::rust_begin_unwind
+   8:     0x7fcda40ea639 - std[c29fa2d9dbea2b0e]::sys::backtrace::__rust_end_short_backtrace::<std[c29fa2d9dbea2b0e]::panicking::panic_handler::{closure#0}, !>
+  10:     0x7fa99aedc66c - core[a9090a07a7fa7517]::panicking::panic_fmt
+   9:     0x7fcda40f43cd - __rustc[9d087a5ab36ea756]::rust_begin_unwind
+  11:     0x7fa99af223d2 - core[a9090a07a7fa7517]::result::unwrap_failed
+  10:     0x7fcda04dc66c - core[a9090a07a7fa7517]::panicking::panic_fmt
+  12:     0x7fa9a047f64e - rustc_driver_impl[ae84541ad324aac4]::run_compiler
+  11:     0x7fcda05223d2 - core[a9090a07a7fa7517]::result::unwrap_failed
+  13:     0x7fa9a0481e46 - rustc_driver_impl[ae84541ad324aac4]::main
+  12:     0x7fcda5a7f64e - rustc_driver_impl[ae84541ad324aac4]::run_compiler
+  13:     0x7fcda5a81e46 - rustc_driver_impl[ae84541ad324aac4]::main
+  14:     0x55ece7e68e83 - std[c29fa2d9dbea2b0e]::sys::backtrace::__rust_begin_short_backtrace::<fn() -> std[c29fa2d9dbea2b0e]::process::ExitCode, std[c29fa2d9dbea2b0e]::process::ExitCode>
+  14:     0x55888f63ce83 - std[c29fa2d9dbea2b0e]::sys::backtrace::__rust_begin_short_backtrace::<fn() -> std[c29fa2d9dbea2b0e]::process::ExitCode, std[c29fa2d9dbea2b0e]::process::ExitCode>
+  15:     0x55ece7e68e79 - <std[c29fa2d9dbea2b0e]::rt::lang_start<std[c29fa2d9dbea2b0e]::process::ExitCode>::{closure#0} as core[a9090a07a7fa7517]::ops::function::FnOnce<()>>::call_once::{shim:vtable#0}
+  16:     0x7fa9a05646cc - std[c29fa2d9dbea2b0e]::rt::lang_start_internal
+  15:     0x55888f63ce79 - <std[c29fa2d9dbea2b0e]::rt::lang_start<std[c29fa2d9dbea2b0e]::process::ExitCode>::{closure#0} as core[a9090a07a7fa7517]::ops::function::FnOnce<()>>::call_once::{shim:vtable#0}
+  17:     0x55ece7ea4887 - main
+  16:     0x7fcda5b646cc - std[c29fa2d9dbea2b0e]::rt::lang_start_internal
+  17:     0x55888f678887 - main
+  18:     0x7fa999827c8e - <unknown>
+  19:     0x7fa999827dcb - __libc_start_main
+  18:     0x7fcd9ee27c8e - <unknown>
+  20:     0x55ece7ea4796 - <unknown>
+  21:                0x0 - <unknown>
+
+  19:     0x7fcd9ee27dcb - __libc_start_main
+  20:     0x55888f678796 - <unknown>
+  21:                0x0 - <unknown>
+
+error: the compiler unexpectedly panicked. This is a bug
+error: the compiler unexpectedly panicked. This is a bug
+
+
+note: we would appreciate a bug report: https://github.com/rust-lang/rust/issues/new?labels=C-bug%2C+I-ICE%2C+T-compiler&template=ice.md
+note: we would appreciate a bug report: https://github.com/rust-lang/rust/issues/new?labels=C-bug%2C+I-ICE%2C+T-compiler&template=ice.md
+
+
+note: rustc 1.99.0 (b940084d7 2026-09-28) running on x86_64-unknown-linux-gnu
+note: rustc 1.99.0 (b940084d7 2026-09-28) running on x86_64-unknown-linux-gnu
+
+
+note: compiler flags: -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on
+
+note: some of the compiler flags provided by cargo are hidden
+note: compiler flags: --crate-type lib -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on
+
+
+query stack during panic:
+note: some of the compiler flags provided by cargo are hidden
+end of query stack
+
+query stack during panic:
+end of query stack
+error: could not compile `stb_image-core` (lib)
+
+Caused by:
+  process didn't exit successfully: `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=eb76571cfc81cac2 -C extra-filename=-1cd49660f99cb15f --out-dir /tmp/cargo-mutants-overnight-rust-2-clone-HdNjUS.tmp/target/fastcheck/deps -L dependency=/tmp/cargo-mutants-overnight-rust-2-clone-HdNjUS.tmp/target/fastcheck/deps` (exit status: 101)
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `stb_image-core` (lib test)
+
+Caused by:
+  process didn't exit successfully: `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=9900769cc9272eb7 -C extra-filename=-81619112cd17da4f --out-dir /tmp/cargo-mutants-overnight-rust-2-clone-HdNjUS.tmp/target/fastcheck/deps -L dependency=/tmp/cargo-mutants-overnight-rust-2-clone-HdNjUS.tmp/target/fastcheck/deps` (exit status: 101)
+
+*** result: Failure(101)

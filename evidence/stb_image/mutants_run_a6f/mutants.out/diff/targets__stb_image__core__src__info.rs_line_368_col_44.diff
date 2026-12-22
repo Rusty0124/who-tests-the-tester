@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/info.rs
++++ replace != with == in pic_info
+@@ -360,17 +360,17 @@
+         if size != 8 {
+             ctx.rewind();
+             return false;
+         }
+         if chained == 0 {
+             break;
+         }
+     }
+-    ctx.out.comp = Some(if act_comp & 0x10 != 0 { 4 } else { 3 });
++    ctx.out.comp = Some(if act_comp & 0x10 == /* ~ changed by cargo-mutants ~ */ 0 { 4 } else { 3 });
+     true
+ }
+ 
+ // ------------------------------------------------------------------ GIF
+ 
+ /// `stbi__gif_header` (info variant: stops before the colour table)
+ pub(crate) fn gif_header_info(ctx: &mut Ctx) -> Res<(i32, i32)> {
+     if ctx.get8() != b'G' || ctx.get8() != b'I' || ctx.get8() != b'F' || ctx.get8() != b'8' {

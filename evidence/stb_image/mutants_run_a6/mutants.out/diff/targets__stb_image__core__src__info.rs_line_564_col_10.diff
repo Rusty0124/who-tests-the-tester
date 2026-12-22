@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/info.rs
++++ replace == with != in pnm_info
+@@ -556,17 +556,17 @@
+         ctx.out.comp = Some(comp);
+     }
+     let mut c = ctx.get8();
+     pnm_skip_whitespace(ctx, &mut c);
+     let x = pnm_getinteger(ctx, &mut c); // read width
+     if write_out {
+         ctx.out.x = Some(x);
+     }
+-    if x == 0 {
++    if x != /* ~ changed by cargo-mutants ~ */ 0 {
+         ctx.err("invalid width");
+         return 0;
+     }
+     pnm_skip_whitespace(ctx, &mut c);
+     let y = pnm_getinteger(ctx, &mut c); // read height
+     if write_out {
+         ctx.out.y = Some(y);
+     }

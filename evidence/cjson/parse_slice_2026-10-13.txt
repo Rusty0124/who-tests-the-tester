@@ -1,0 +1,15 @@
+# cjson parse slice differential, 2026-10-13T18:18:05-04:00, commit base 6dbf711 + uncommitted slice; cmd: CJ_SLICE_CASES=1000000 CJ_SLICE_SEED=20261013 cargo test --profile fastcheck -p cjson-harness --test parse_slice -- --nocapture
+
+running 1 test
+parse_slice cases=1000000 seed=20261013
+parse_slice corpus: Counts { compared: 52, compared_ok: 0, skipped: 64 }
+parse_slice corpus-truncations: Counts { compared: 3148, compared_ok: 0, skipped: 3144 }
+test translated_parse_path_matches_c has been running for over 60 seconds
+parse_slice targeted: Counts { compared: 3662288, compared_ok: 855466, skipped: 337712 }
+parse_slice gen-documents: Counts { compared: 1708012, compared_ok: 1063756, skipped: 2291988 }
+parse_slice mutated-targeted: Counts { compared: 3687170, compared_ok: 707277, skipped: 312830 }
+parse_slice TOTAL compared=9060670 (successful parses 2626499) skipped_not_translated=2945738 divergences=0
+test translated_parse_path_matches_c ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 160.67s
+

@@ -1,0 +1,35 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace Jpeg::skip_junk_at_end -> u8 with 0
+@@ -1112,31 +1112,17 @@
+             self.spec_end = 63;
+         }
+         Ok(())
+     }
+ 
+     /// `stbi__skip_jpeg_junk_at_end`
+     fn skip_junk_at_end(&mut self, ctx: &mut Ctx) -> u8 {
+         // some JPEGs have junk at end, skip over it but if we find what looks like a valid marker, resume there
+-        while !ctx.at_eof() {
+-            let mut x = ctx.get8();
+-            while x == 0xff {
+-                // might be a marker
+-                if ctx.at_eof() {
+-                    return MARKER_NONE;
+-                }
+-                x = ctx.get8();
+-                if x != 0x00 && x != 0xff {
+-                    // not a stuffed zero or lead-in to another marker, looks like an actual marker
+-                    return x;
+-                }
+-            }
+-        }
+-        MARKER_NONE
++        0 /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     /// `stbi__decode_jpeg_image` (decode to YCbCr planes)
+     fn decode_image(&mut self, ctx: &mut Ctx) -> Res<()> {
+         self.restart_interval = 0;
+         self.decode_header(ctx, Scan::Load)?;
+         let mut m = self.get_marker(ctx);
+         while m != 0xd9 {

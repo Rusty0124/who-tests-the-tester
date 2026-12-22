@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/png.rs
++++ replace += with -= in parse_png_file
+@@ -611,17 +611,17 @@
+                         return ctx.fail("tRNS with alpha");
+                     }
+                     if c_length != (ctx.img_n as u32) * 2 {
+                         return ctx.fail("bad tRNS len");
+                     }
+                     has_trans = true;
+                     // non-paletted with tRNS = constant alpha. if header-scanning, we can stop now.
+                     if scan == Scan::Header {
+-                        ctx.img_n += 1;
++                        ctx.img_n -= /* ~ changed by cargo-mutants ~ */ 1;
+                         return Ok(());
+                     }
+                     if z.depth == 16 {
+                         for t in tc16.iter_mut().take(ctx.img_n.min(3) as usize) {
+                             *t = ctx.get16be() as u16; // copy the values as-is
+                         }
+                     } else {
+                         for t in tc.iter_mut().take(ctx.img_n.min(3) as usize) {

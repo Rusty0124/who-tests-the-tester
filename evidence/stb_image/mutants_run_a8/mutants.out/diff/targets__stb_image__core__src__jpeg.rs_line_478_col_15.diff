@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ delete ! in Jpeg::decode_header
+@@ -470,17 +470,17 @@
+         let m = self.get_marker(ctx);
+         if m != 0xd8 {
+             return ctx.fail("no SOI");
+         }
+         if scan == Scan::Type {
+             return Ok(());
+         }
+         let mut m = self.get_marker(ctx);
+-        while !matches!(m, 0xc0..=0xc2) {
++        while  /* ~ changed by cargo-mutants ~ */matches!(m, 0xc0..=0xc2) {
+             self.process_marker(ctx, m)?;
+             m = self.get_marker(ctx);
+             while m == MARKER_NONE {
+                 // some files have extra padding after their blocks, so ok, we'll scan
+                 if ctx.at_eof() {
+                     return ctx.fail("no SOF");
+                 }
+                 m = self.get_marker(ctx);

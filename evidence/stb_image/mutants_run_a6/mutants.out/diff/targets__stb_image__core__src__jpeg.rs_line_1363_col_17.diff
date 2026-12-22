@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace >= with < in ycbcr_to_rgb_row
+@@ -1355,17 +1355,17 @@
+         let mut b = y_fixed.wrapping_add(cb.wrapping_mul(float2fixed(7258)));
+         r >>= 20;
+         g >>= 20;
+         b >>= 20;
+         let o = &mut out[i * step..];
+         o[0] = clamp(r);
+         o[1] = clamp(g);
+         o[2] = clamp(b);
+-        if step >= 4 {
++        if step < /* ~ changed by cargo-mutants ~ */ 4 {
+             o[3] = 255;
+         }
+     }
+ }
+ 
+ /// `stbi__blinn_8x8`: fast 0..255 * 0..255 => 0..255 rounded multiplication
+ #[inline]
+ fn blinn_8x8(x: u8, y: u8) -> u8 {

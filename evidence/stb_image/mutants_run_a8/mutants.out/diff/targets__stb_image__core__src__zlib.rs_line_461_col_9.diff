@@ -1,0 +1,47 @@
+--- targets/stb_image/core/src/zlib.rs
++++ replace Zbuf<'a>::parse_zlib -> Result<(), ZFail> with Ok(())
+@@ -453,43 +453,17 @@
+         if cm != 8 {
+             return zerr("bad compression");
+         }
+         Ok(())
+     }
+ 
+     /// `stbi__parse_zlib`
+     pub fn parse_zlib(&mut self, parse_header: bool) -> Result<(), ZFail> {
+-        if parse_header {
+-            self.parse_zlib_header()?;
+-        }
+-        self.bits.num_bits = 0;
+-        self.bits.code_buffer = 0;
+-        self.bits.hit_zeof_once = false;
+-        loop {
+-            let fin = self.bits.zreceive(1);
+-            let ty = self.bits.zreceive(2);
+-            if ty == 0 {
+-                self.parse_uncompressed_block()?;
+-            } else if ty == 3 {
+-                return Err(ZFail(None));
+-            } else {
+-                if ty == 1 {
+-                    // use fixed code lengths
+-                    self.z_length.build(&zdefault_length(), ZNSYMS)?;
+-                    self.z_distance.build(&[5u8; 32], 32)?;
+-                } else {
+-                    self.compute_huffman_codes()?;
+-                }
+-                self.parse_huffman_block()?;
+-            }
+-            if fin != 0 {
+-                return Ok(());
+-            }
+-        }
++        Ok(()) /* ~ changed by cargo-mutants ~ */
+     }
+ }
+ 
+ fn record(reason: &mut Option<Reason>, f: ZFail) {
+     if let Some(m) = f.0 {
+         *reason = Some(Reason::Msg(m));
+     }
+ }

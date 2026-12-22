@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/png.rs
++++ replace += with -= in parse_png_file
+@@ -663,17 +663,17 @@
+                     let extra = (idata_limit as usize).saturating_sub(idata.len());
+                     if idata.try_reserve_exact(extra).is_err() {
+                         return ctx.fail("outofmem");
+                     }
+                 }
+                 if !ctx.getn_extend(&mut idata, c_length as usize) {
+                     return ctx.fail("outofdata");
+                 }
+-                ioff += c_length;
++                ioff -= /* ~ changed by cargo-mutants ~ */ c_length;
+             }
+             t if t == png_type(b'I', b'E', b'N', b'D') => {
+                 if first {
+                     return ctx.fail("first not IHDR");
+                 }
+                 if scan != Scan::Load {
+                     return Ok(());
+                 }

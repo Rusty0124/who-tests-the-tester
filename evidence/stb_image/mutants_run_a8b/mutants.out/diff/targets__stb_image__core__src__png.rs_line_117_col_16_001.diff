@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/png.rs
++++ replace < with > in create_png_image_raw
+@@ -109,17 +109,17 @@
+         .wrapping_mul(depth as u32)
+         .wrapping_add(7))
+         >> 3;
+     if !mad2sizes_valid(img_width_bytes as i32, y as i32, img_width_bytes as i32) {
+         return ctx.fail("too large");
+     }
+     let img_len = (img_width_bytes + 1).wrapping_mul(y);
+     // extra data after the pixels is tolerated (upstream issue #276): only raw_len < img_len is an error
+-    if raw_len < img_len {
++    if raw_len > /* ~ changed by cargo-mutants ~ */ img_len {
+         return ctx.fail("not enough pixels");
+     }
+     let iwb = img_width_bytes as usize;
+     // two scan lines of filter workspace: stbi__malloc_mad2(img_width_bytes, 2, 0)
+     let Some(mut filter_buf) = malloc_sized::<u8>(iwb as i64 * 2) else {
+         return ctx.fail("outofmem");
+     };
+     filter_buf.resize(iwb * 2, 0);

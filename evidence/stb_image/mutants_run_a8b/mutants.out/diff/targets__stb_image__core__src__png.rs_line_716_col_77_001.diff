@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/png.rs
++++ replace > with < in parse_png_file
+@@ -708,17 +708,17 @@
+                     ctx.img_out_n,
+                     z.depth,
+                     color,
+                     interlace != 0,
+                 )?;
+                 if has_trans {
+                     compute_transparency(ctx, &mut out, tc, tc16, ctx.img_out_n);
+                 }
+-                if is_iphone && ctx.cfg.convert_iphone_png && ctx.img_out_n > 2 {
++                if is_iphone && ctx.cfg.convert_iphone_png && ctx.img_out_n < /* ~ changed by cargo-mutants ~ */ 2 {
+                     de_iphone(ctx, &mut out);
+                 }
+                 if pal_img_n != 0 {
+                     // pal_img_n == 3 or 4
+                     ctx.img_n = pal_img_n; // record the actual colors we had
+                     ctx.img_out_n = pal_img_n;
+                     if req_comp >= 3 {
+                         ctx.img_out_n = req_comp;

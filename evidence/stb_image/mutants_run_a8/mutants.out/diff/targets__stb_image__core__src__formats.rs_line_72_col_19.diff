@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/formats.rs
++++ replace && with || in gif_test_raw
+@@ -64,17 +64,17 @@
+     r
+ }
+ 
+ fn gif_test_raw(ctx: &mut Ctx) -> bool {
+     if ctx.get8() != b'G' || ctx.get8() != b'I' || ctx.get8() != b'F' || ctx.get8() != b'8' {
+         return false;
+     }
+     let sz = ctx.get8();
+-    if sz != b'9' && sz != b'7' {
++    if sz != b'9' || /* ~ changed by cargo-mutants ~ */ sz != b'7' {
+         return false;
+     }
+     ctx.get8() == b'a'
+ }
+ 
+ pub(crate) fn gif_test(ctx: &mut Ctx) -> bool {
+     let r = gif_test_raw(ctx);
+     ctx.rewind();

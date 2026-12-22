@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace != with == in Jpeg::decode_block
+@@ -637,17 +637,17 @@
+             self.grow_buffer(ctx);
+         }
+         let t = self.huff_decode(ctx, false, hd);
+         if !(0..=15).contains(&t) {
+             return ctx.fail("bad huffman code");
+         }
+         // 0 all the ac values now
+         *data = [0; 64];
+-        let diff = if t != 0 {
++        let diff = if t == /* ~ changed by cargo-mutants ~ */ 0 {
+             self.extend_receive(ctx, t as usize)
+         } else {
+             0
+         };
+         if !addints_valid(self.img_comp[b].dc_pred, diff) {
+             return ctx.fail("bad delta");
+         }
+         let dc = self.img_comp[b].dc_pred + diff;

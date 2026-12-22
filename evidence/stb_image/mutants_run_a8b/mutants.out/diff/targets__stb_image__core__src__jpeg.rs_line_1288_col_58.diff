@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace + with - in resample_row_v_2
+@@ -1280,17 +1280,17 @@
+ #[inline]
+ fn div16(x: i32) -> u8 {
+     (x >> 4) as u8
+ }
+ 
+ /// `stbi__resample_row_v_2`
+ fn resample_row_v_2(out: &mut [u8], near: &[u8], far: &[u8], w: usize) {
+     for i in 0..w {
+-        out[i] = div4(3 * near[i] as i32 + far[i] as i32 + 2);
++        out[i] = div4(3 * near[i] as i32 + far[i] as i32 - /* ~ changed by cargo-mutants ~ */ 2);
+     }
+ }
+ 
+ /// `stbi__resample_row_h_2`
+ fn resample_row_h_2(out: &mut [u8], input: &[u8], w: usize) {
+     if w == 1 {
+         // if only one sample, can't do any interpolation
+         out[0] = input[0];

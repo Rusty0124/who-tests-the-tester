@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/info.rs
++++ replace != with == in psd_is16
+@@ -288,17 +288,17 @@
+         return false;
+     }
+     ctx.out.comp = Some(4);
+     true
+ }
+ 
+ /// `stbi__psd_is16`
+ pub(crate) fn psd_is16(ctx: &mut Ctx) -> bool {
+-    if ctx.get32be() != 0x38425053 {
++    if ctx.get32be() == /* ~ changed by cargo-mutants ~ */ 0x38425053 {
+         ctx.rewind();
+         return false;
+     }
+     if ctx.get16be() != 1 {
+         ctx.rewind();
+         return false;
+     }
+     ctx.skip(6);

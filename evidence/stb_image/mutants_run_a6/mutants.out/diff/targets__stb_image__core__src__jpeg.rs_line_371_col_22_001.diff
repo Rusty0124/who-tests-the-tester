@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace > with < in Jpeg::process_frame_header
+@@ -363,17 +363,17 @@
+         }
+         ctx.img_x = ctx.get16be() as u32;
+         if ctx.img_x == 0 {
+             return ctx.fail("0 width");
+         }
+         if ctx.img_y > crate::MAX_DIMENSIONS {
+             return ctx.fail("too large");
+         }
+-        if ctx.img_x > crate::MAX_DIMENSIONS {
++        if ctx.img_x < /* ~ changed by cargo-mutants ~ */ crate::MAX_DIMENSIONS {
+             return ctx.fail("too large");
+         }
+         let c = ctx.get8() as i32;
+         if c != 3 && c != 1 && c != 4 {
+             return ctx.fail("bad component count");
+         }
+         ctx.img_n = c;
+         if lf != 8 + 3 * ctx.img_n {

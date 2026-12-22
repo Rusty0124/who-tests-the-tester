@@ -1,0 +1,16 @@
+anticheat cjson 2026-10-13T22:40:03-04:00
+PASS core forbids unsafe_code
+PASS core has zero 'unsafe' tokens
+PASS core has no extern "C"/#[link]/#[no_mangle]
+PASS core Cargo.toml has no cc/bindgen/libc/-sys deps
+PASS core has no dependencies at all
+PASS core has no #[path]/include! of outside code
+PASS core has no build.rs
+PASS core dep tree free of cc/bindgen/libc
+PASS shim: every unsafe block has // SAFETY:
+PASS core has no raw-pointer types
+PASS core has no std::arch / asm
+PASS core does not reference c2rust output
+PASS harness has no unsafe
+PASS harness oracle compiled from upstream C
+PASS upstream copy identical to vendor-src

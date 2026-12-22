@@ -1,0 +1,3 @@
+== a8 tagcheck 20261020-202559 ==
+head: bd60791 A8: README, MORNING and report regenerated at the freeze
+tagcheck: PASS (evidence/stb_image/a8_logs/tagcheck.9e4cd11dc74f.pass)

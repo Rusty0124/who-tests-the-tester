@@ -1,0 +1,49 @@
+--- targets/stb_image/core/src/lib.rs
++++ replace info_main -> bool with true
+@@ -138,45 +138,17 @@
+         None => {
+             ctx.err("unknown image type");
+             None
+         }
+     }
+ }
+ 
+ fn info_main(ctx: &mut Ctx) -> bool {
+-    if jpeg::jpeg_info(ctx) {
+-        return true;
+-    }
+-    if png::png_info(ctx) {
+-        return true;
+-    }
+-    if info::gif_info(ctx) {
+-        return true;
+-    }
+-    if info::bmp_info(ctx) {
+-        return true;
+-    }
+-    if info::psd_info(ctx) {
+-        return true;
+-    }
+-    if info::pic_info(ctx) {
+-        return true;
+-    }
+-    if info::pnm_info(ctx, true) != 0 {
+-        return true;
+-    }
+-    if info::hdr_info(ctx) {
+-        return true;
+-    }
+-    // test tga last because it's a crappy test!
+-    if info::tga_info(ctx) {
+-        return true;
+-    }
+-    ctx.fail::<()>("unknown image type").is_ok()
++    true /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ /// `stbi__info_main`; results in `ctx.out`.
+ pub fn info(ctx: &mut Ctx) -> bool {
+     info_main(ctx)
+ }
+ 
+ /// `stbi__is_16_main`

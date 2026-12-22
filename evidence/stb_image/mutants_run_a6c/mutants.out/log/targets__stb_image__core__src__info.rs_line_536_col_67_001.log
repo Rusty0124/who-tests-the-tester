@@ -1,0 +1,124 @@
+
+*** targets/stb_image/core/src/info.rs:536:67: replace > with < in pnm_getinteger
+
+*** mutation diff:
+--- targets/stb_image/core/src/info.rs
++++ replace > with < in pnm_getinteger
+@@ -528,17 +528,17 @@
+ 
+ /// `stbi__pnm_getinteger`; on overflow the error reason is set and 0 is returned (`return stbi__err(...)`).
+ pub(crate) fn pnm_getinteger(ctx: &mut Ctx, c: &mut u8) -> i32 {
+     let mut value: i32 = 0;
+     while !ctx.at_eof() && c.is_ascii_digit() {
+         value = value * 10 + (*c - b'0') as i32;
+         *c = ctx.get8();
+         // C compares the char as signed
+-        if value > 214748364 || (value == 214748364 && (*c as i8) > b'7' as i8) {
++        if value > 214748364 || (value == 214748364 && (*c as i8) < /* ~ changed by cargo-mutants ~ */ b'7' as i8) {
+             ctx.err("integer parse overflow");
+             return 0;
+         }
+     }
+     value
+ }
+ 
+ /// `stbi__pnm_info`: returns 0 (failure), 8 or 16 (bits per channel; "success" values), as in C.
+
+
+*** /home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo test --no-run --profile=fastcheck --verbose --package=stb_image-core@0.1.0 --package=stb_image-harness@0.1.0
+       Dirty stb_image-core v0.1.0 (/tmp/cargo-mutants-overnight-rust-2-clone-Hg6gYJ.tmp/targets/stb_image/core): couldn't read metadata for file `target/fastcheck/deps/libstb_image_core-1cd49660f99cb15f.rlib`
+   Compiling stb_image-core v0.1.0 (/tmp/cargo-mutants-overnight-rust-2-clone-Hg6gYJ.tmp/targets/stb_image/core)
+       Fresh adler2 v2.0.1
+       Fresh c2r-diff v0.1.0 (/tmp/cargo-mutants-overnight-rust-2-clone-Hg6gYJ.tmp/c2r-diff)
+     Running `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=eb76571cfc81cac2 -C extra-filename=-1cd49660f99cb15f --out-dir /tmp/cargo-mutants-overnight-rust-2-clone-Hg6gYJ.tmp/target/fastcheck/deps -L dependency=/tmp/cargo-mutants-overnight-rust-2-clone-Hg6gYJ.tmp/target/fastcheck/deps`
+       Fresh miniz_oxide v0.8.9
+     Running `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=9900769cc9272eb7 -C extra-filename=-81619112cd17da4f --out-dir /tmp/cargo-mutants-overnight-rust-2-clone-Hg6gYJ.tmp/target/fastcheck/deps -L dependency=/tmp/cargo-mutants-overnight-rust-2-clone-Hg6gYJ.tmp/target/fastcheck/deps`
+
+thread 'main' (2143276) panicked at /rustc-dev/b940084d7eb6a299eb4bfeb8e34901bc051e7ac4/compiler/rustc_driver_impl/src/lib.rs:1660:6:
+Unable to install ctrlc handler: System(Os { code: 11, kind: WouldBlock, message: "Resource temporarily unavailable" })
+stack backtrace:
+
+thread 'main' (2143277) panicked at /rustc-dev/b940084d7eb6a299eb4bfeb8e34901bc051e7ac4/compiler/rustc_interface/src/util.rs:183:14:
+called `Result::unwrap()` on an `Err` value: Os { code: 11, kind: WouldBlock, message: "Resource temporarily unavailable" }
+stack backtrace:
+   0:     0x7f236071f4a6 - <<std[c29fa2d9dbea2b0e]::sys::backtrace::BacktraceLock>::print::DisplayBacktrace as core[a9090a07a7fa7517]::fmt::Display>::fmt
+   0:     0x7f5df3f1f4a6 - <<std[c29fa2d9dbea2b0e]::sys::backtrace::BacktraceLock>::print::DisplayBacktrace as core[a9090a07a7fa7517]::fmt::Display>::fmt
+   1:     0x7f2360e0bb4f - core[a9090a07a7fa7517]::fmt::write
+   1:     0x7f5df460bb4f - core[a9090a07a7fa7517]::fmt::write
+   2:     0x7f23623377ac - <std[c29fa2d9dbea2b0e]::sys::stdio::unix::Stderr as core[a9090a07a7fa7517]::io::write::Write>::write_fmt
+   2:     0x7f5df5b377ac - <std[c29fa2d9dbea2b0e]::sys::stdio::unix::Stderr as core[a9090a07a7fa7517]::io::write::Write>::write_fmt
+   3:     0x7f23606f290a - std[c29fa2d9dbea2b0e]::panicking::default_hook::{closure#0}
+   3:     0x7f5df3ef290a - std[c29fa2d9dbea2b0e]::panicking::default_hook::{closure#0}
+   4:     0x7f2360713753 - std[c29fa2d9dbea2b0e]::panicking::default_hook
+   4:     0x7f5df3f13753 - std[c29fa2d9dbea2b0e]::panicking::default_hook
+   5:     0x7f235f68a66a - std[c29fa2d9dbea2b0e]::panicking::update_hook::<alloc[12ca63220423dfc2]::boxed::Box<rustc_driver_impl[ae84541ad324aac4]::install_ice_hook::{closure#1}>>::{closure#0}
+   5:     0x7f5df2e8a66a - std[c29fa2d9dbea2b0e]::panicking::update_hook::<alloc[12ca63220423dfc2]::boxed::Box<rustc_driver_impl[ae84541ad324aac4]::install_ice_hook::{closure#1}>>::{closure#0}
+   6:     0x7f2360713bf2 - std[c29fa2d9dbea2b0e]::panicking::panic_with_hook
+   6:     0x7f5df3f13bf2 - std[c29fa2d9dbea2b0e]::panicking::panic_with_hook
+   7:     0x7f23606f29c2 - std[c29fa2d9dbea2b0e]::panicking::panic_handler::{closure#0}
+   7:     0x7f5df3ef29c2 - std[c29fa2d9dbea2b0e]::panicking::panic_handler::{closure#0}
+   8:     0x7f23606ea639 - std[c29fa2d9dbea2b0e]::sys::backtrace::__rust_end_short_backtrace::<std[c29fa2d9dbea2b0e]::panicking::panic_handler::{closure#0}, !>
+   8:     0x7f5df3eea639 - std[c29fa2d9dbea2b0e]::sys::backtrace::__rust_end_short_backtrace::<std[c29fa2d9dbea2b0e]::panicking::panic_handler::{closure#0}, !>
+   9:     0x7f23606f43cd - __rustc[9d087a5ab36ea756]::rust_begin_unwind
+   9:     0x7f5df3ef43cd - __rustc[9d087a5ab36ea756]::rust_begin_unwind
+  10:     0x7f5df02dc66c - core[a9090a07a7fa7517]::panicking::panic_fmt
+  10:     0x7f235cadc66c - core[a9090a07a7fa7517]::panicking::panic_fmt
+  11:     0x7f5df03223d2 - core[a9090a07a7fa7517]::result::unwrap_failed
+  11:     0x7f235cb223d2 - core[a9090a07a7fa7517]::result::unwrap_failed
+  12:     0x7f236207f64e - rustc_driver_impl[ae84541ad324aac4]::run_compiler
+  12:     0x7f5df58832b2 - rustc_driver_impl[ae84541ad324aac4]::install_ctrlc_handler
+  13:     0x7f2362081e46 - rustc_driver_impl[ae84541ad324aac4]::main
+  13:     0x7f5df5881e0d - rustc_driver_impl[ae84541ad324aac4]::main
+  14:     0x5654c0262e83 - std[c29fa2d9dbea2b0e]::sys::backtrace::__rust_begin_short_backtrace::<fn() -> std[c29fa2d9dbea2b0e]::process::ExitCode, std[c29fa2d9dbea2b0e]::process::ExitCode>
+  14:     0x55a9ab736e83 - std[c29fa2d9dbea2b0e]::sys::backtrace::__rust_begin_short_backtrace::<fn() -> std[c29fa2d9dbea2b0e]::process::ExitCode, std[c29fa2d9dbea2b0e]::process::ExitCode>
+  15:     0x5654c0262e79 - <std[c29fa2d9dbea2b0e]::rt::lang_start<std[c29fa2d9dbea2b0e]::process::ExitCode>::{closure#0} as core[a9090a07a7fa7517]::ops::function::FnOnce<()>>::call_once::{shim:vtable#0}
+  15:     0x55a9ab736e79 - <std[c29fa2d9dbea2b0e]::rt::lang_start<std[c29fa2d9dbea2b0e]::process::ExitCode>::{closure#0} as core[a9090a07a7fa7517]::ops::function::FnOnce<()>>::call_once::{shim:vtable#0}
+  16:     0x7f23621646cc - std[c29fa2d9dbea2b0e]::rt::lang_start_internal
+  17:     0x5654c029e887 - main
+  16:     0x7f5df59646cc - std[c29fa2d9dbea2b0e]::rt::lang_start_internal
+  17:     0x55a9ab772887 - main
+  18:     0x7f235b427c8e - <unknown>
+  18:     0x7f5deec27c8e - <unknown>
+  19:     0x7f235b427dcb - __libc_start_main
+  20:     0x5654c029e796 - <unknown>
+  21:                0x0 - <unknown>
+  19:     0x7f5deec27dcb - __libc_start_main
+  20:     0x55a9ab772796 - <unknown>
+  21:                0x0 - <unknown>
+
+
+error: the compiler unexpectedly panicked. This is a bug
+
+error: the compiler unexpectedly panicked. This is a bug
+
+note: we would appreciate a bug report: https://github.com/rust-lang/rust/issues/new?labels=C-bug%2C+I-ICE%2C+T-compiler&template=ice.md
+note: we would appreciate a bug report: https://github.com/rust-lang/rust/issues/new?labels=C-bug%2C+I-ICE%2C+T-compiler&template=ice.md
+
+
+note: rustc 1.99.0 (b940084d7 2026-09-28) running on x86_64-unknown-linux-gnu
+note: rustc 1.99.0 (b940084d7 2026-09-28) running on x86_64-unknown-linux-gnu
+
+
+note: compiler flags: -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on
+note: compiler flags: --crate-type lib -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on
+
+
+note: some of the compiler flags provided by cargo are hidden
+
+note: some of the compiler flags provided by cargo are hidden
+query stack during panic:
+
+end of query stack
+query stack during panic:
+end of query stack
+error: could not compile `stb_image-core` (lib)
+
+Caused by:
+  process didn't exit successfully: `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=eb76571cfc81cac2 -C extra-filename=-1cd49660f99cb15f --out-dir /tmp/cargo-mutants-overnight-rust-2-clone-Hg6gYJ.tmp/target/fastcheck/deps -L dependency=/tmp/cargo-mutants-overnight-rust-2-clone-Hg6gYJ.tmp/target/fastcheck/deps` (exit status: 101)
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `stb_image-core` (lib test)
+
+Caused by:
+  process didn't exit successfully: `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=9900769cc9272eb7 -C extra-filename=-81619112cd17da4f --out-dir /tmp/cargo-mutants-overnight-rust-2-clone-Hg6gYJ.tmp/target/fastcheck/deps -L dependency=/tmp/cargo-mutants-overnight-rust-2-clone-Hg6gYJ.tmp/target/fastcheck/deps` (exit status: 101)
+
+*** result: Failure(101)

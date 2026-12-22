@@ -1,0 +1,4 @@
+== a8 report13 20261021-001828 ==
+head: 749bc56 A8: report regenerated (sha-keyed report13)
+report13: commit README.md, MORNING.md and report/index.html before tagcheck13
+report13: PASS (evidence/stb_image/a8_logs/report13.749bc568fce1.pass)

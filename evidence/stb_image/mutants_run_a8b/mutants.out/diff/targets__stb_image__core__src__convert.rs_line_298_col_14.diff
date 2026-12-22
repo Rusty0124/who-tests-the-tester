@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/convert.rs
++++ replace < with == in hdr_to_ldr
+@@ -290,17 +290,17 @@
+     for px in data
+         .chunks_exact(comp.max(1))
+         .take((x as usize) * (y as usize))
+     {
+         for &v in &px[..n] {
+             let z = ((v * scale_i) as f64).powf(gamma_i as f64) as f32 * 255.0 + 0.5;
+             output.push(clamp(z));
+         }
+-        if n < comp {
++        if n == /* ~ changed by cargo-mutants ~ */ comp {
+             output.push(clamp(px[n] * 255.0 + 0.5));
+         }
+     }
+     Ok(output)
+ }
+ 
+ #[allow(unused)]
+ fn _unused(_: Failed) {}

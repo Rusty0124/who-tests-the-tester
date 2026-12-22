@@ -1,0 +1,12 @@
+{
+ "STOP": [
+  {
+   "kind": "primary_bucket",
+   "program": "B01_synthetic/015_return_stack_buffer",
+   "vector": "/tmp/tractor-corpus/Public-Tests/B01_synthetic/015_return_stack_buffer/test_vectors/bad.json",
+   "old": "nondeterministic",
+   "new": "flagged_and_tagged"
+  }
+ ],
+ "raw_tmp": "/tmp/tractor2-work-s0o9gl0l/raw2_37960ee08a7c644ee66e29855eca33903f702e67.jsonl"
+}

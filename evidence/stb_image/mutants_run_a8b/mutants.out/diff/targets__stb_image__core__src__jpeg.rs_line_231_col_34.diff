@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace != with == in Jpeg::process_marker
+@@ -223,17 +223,17 @@
+     }
+ 
+     /// `stbi__process_marker`
+     pub fn process_marker(&mut self, ctx: &mut Ctx, m: u8) -> Res<()> {
+         match m {
+             MARKER_NONE => return ctx.fail("expected marker"),
+             0xDD => {
+                 // DRI - specify restart interval
+-                if ctx.get16be() != 4 {
++                if ctx.get16be() == /* ~ changed by cargo-mutants ~ */ 4 {
+                     return ctx.fail("bad DRI len");
+                 }
+                 self.restart_interval = ctx.get16be();
+                 return Ok(());
+             }
+             0xDB => {
+                 // DQT - define quantization table
+                 let mut l = ctx.get16be() - 2;

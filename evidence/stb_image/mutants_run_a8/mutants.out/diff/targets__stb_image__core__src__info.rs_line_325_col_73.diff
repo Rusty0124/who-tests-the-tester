@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/info.rs
++++ replace == with != in pic_info
+@@ -317,17 +317,17 @@
+     }
+     true
+ }
+ 
+ // ------------------------------------------------------------------ PIC
+ 
+ /// `stbi__pic_info`
+ pub(crate) fn pic_info(ctx: &mut Ctx) -> bool {
+-    let is4 = |ctx: &mut Ctx, s: &[u8; 4]| s.iter().all(|&b| ctx.get8() == b);
++    let is4 = |ctx: &mut Ctx, s: &[u8; 4]| s.iter().all(|&b| ctx.get8() != /* ~ changed by cargo-mutants ~ */ b);
+     if !is4(ctx, b"\x53\x80\xF6\x34") {
+         ctx.rewind();
+         return false;
+     }
+     ctx.skip(88);
+     let x = ctx.get16be();
+     let y = ctx.get16be();
+     ctx.out.x = Some(x);

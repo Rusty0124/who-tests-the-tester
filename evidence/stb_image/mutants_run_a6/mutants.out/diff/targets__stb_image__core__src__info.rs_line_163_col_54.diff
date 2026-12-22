@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/info.rs
++++ replace == with != in bmp_info
+@@ -155,17 +155,17 @@
+         ..Default::default()
+     };
+     if bmp_parse_header(ctx, &mut info).is_err() {
+         ctx.rewind();
+         return false;
+     }
+     ctx.out.x = Some(ctx.img_x as i32);
+     ctx.out.y = Some(ctx.img_y as i32);
+-    ctx.out.comp = Some(if info.bpp == 24 && info.ma == 0xff00_0000 {
++    ctx.out.comp = Some(if info.bpp == 24 && info.ma != /* ~ changed by cargo-mutants ~ */ 0xff00_0000 {
+         3
+     } else if info.ma != 0 {
+         4
+     } else {
+         3
+     });
+     true
+ }

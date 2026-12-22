@@ -1,0 +1,17 @@
+[package]
+name = "cjson-harness"
+version = "0.1.0"
+edition = "2021"
+build = "build.rs"
+
+[lib]
+name = "cjh"
+path = "src/lib.rs"
+
+[[bin]]
+name = "cjdiff"
+path = "src/bin/cjdiff.rs"
+
+[dependencies]
+verimun-diff = { path = "../../../verimun-diff" }
+cjson-core = { path = "../core" }

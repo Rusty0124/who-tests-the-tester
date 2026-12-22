@@ -1,0 +1,3 @@
+[workspace]
+members = ["case/runner_uninit", "case/runner_clean"]
+resolver = "3"

@@ -1,0 +1,36 @@
+--- targets/stb_image/core/src/png.rs
++++ replace expand_png_palette -> Res<Vec<u8>> with Res::from(vec![0])
+@@ -382,32 +382,17 @@
+ 
+ /// `stbi__expand_png_palette`
+ fn expand_png_palette(
+     ctx: &mut Ctx,
+     orig: &[u8],
+     palette: &[u8; 1024],
+     pal_img_n: i32,
+ ) -> Res<Vec<u8>> {
+-    let pixel_count = ctx.img_x.wrapping_mul(ctx.img_y);
+-    if !mad2sizes_valid(pixel_count as i32, pal_img_n, 0) {
+-        return ctx.fail("outofmem");
+-    }
+-    let Some(mut p) = try_vec::<u8>(pixel_count as usize * pal_img_n as usize) else {
+-        return ctx.fail("outofmem");
+-    };
+-    for &o in &orig[..pixel_count as usize] {
+-        let n = o as usize * 4;
+-        if pal_img_n == 3 {
+-            p.extend_from_slice(&palette[n..n + 3]);
+-        } else {
+-            p.extend_from_slice(&palette[n..n + 4]);
+-        }
+-    }
+-    Ok(p)
++    Res::from(vec![0]) /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ /// `stbi__de_iphone` on the raw byte view of the output (C reinterprets even 16-bit output as bytes).
+ fn de_iphone_bytes(p: &mut [u8], pixel_count: usize, out_n: i32, unpremultiply: bool) {
+     if out_n == 3 {
+         // convert bgr to rgb
+         for px in p.chunks_exact_mut(3).take(pixel_count) {
+             px.swap(0, 2);

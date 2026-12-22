@@ -1,0 +1,48 @@
+--- targets/stb_image/core/src/formats.rs
++++ replace detect -> Family with Default::default()
+@@ -179,44 +179,17 @@
+     if tga_color_type == 1 && sz != 8 && sz != 16 {
+         return false; // for colormapped images, bpp is size of an index
+     }
+     matches!(sz, 8 | 15 | 16 | 24 | 32)
+ }
+ 
+ /// The sequence of tests of `stbi__load_main`, in order (PNG, BMP, GIF, PSD, PIC, JPEG, PNM, HDR, TGA).
+ pub fn detect(ctx: &mut Ctx) -> Family {
+-    if crate::png::png_test(ctx) {
+-        return Family::Png;
+-    }
+-    if bmp_test(ctx) {
+-        return Family::Bmp;
+-    }
+-    if gif_test(ctx) {
+-        return Family::Gif;
+-    }
+-    if psd_test(ctx) {
+-        return Family::Psd;
+-    }
+-    if pic_test(ctx) {
+-        return Family::Pic;
+-    }
+-    if jpeg_test(ctx) {
+-        return Family::Jpeg;
+-    }
+-    if pnm_test(ctx) {
+-        return Family::Pnm;
+-    }
+-    if hdr_test(ctx) {
+-        return Family::Hdr;
+-    }
+-    if tga_test(ctx) {
+-        return Family::Tga;
+-    }
+-    Family::Unknown
++    Default::default() /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ /// Loader for a family that is not translated yet.
+ pub(crate) fn load_untranslated<T>(ctx: &mut Ctx, _family: Family) -> Res<T> {
+     ctx.fail("not translated")
+ }
+ 
+ pub(crate) fn png_test_pub(ctx: &mut Ctx) -> bool {

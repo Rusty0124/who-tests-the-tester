@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace += with *= in Jpeg::decode_block
+@@ -685,17 +685,17 @@
+                 let s = (rs & 15) as usize;
+                 let r = (rs >> 4) as usize;
+                 if s == 0 {
+                     if rs != 0xf0 {
+                         break; // end block
+                     }
+                     k += 16;
+                 } else {
+-                    k += r;
++                    k *= /* ~ changed by cargo-mutants ~ */ r;
+                     // decode into unzigzag'd location
+                     let zig = DEZIGZAG[k] as usize;
+                     k += 1;
+                     let v = self.extend_receive(ctx, s);
+                     data[zig] = v.wrapping_mul(self.dequant[tq][zig] as i32) as i16;
+                 }
+             }
+             if k >= 64 {

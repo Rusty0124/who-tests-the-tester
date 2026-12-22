@@ -1,0 +1,13 @@
+[package]
+name = "stb_image-shim"
+version = "0.1.0"
+edition = "2021"
+description = "C-ABI drop-in replacement for stb_image.h's public API, backed by the safe Rust core"
+
+[lib]
+name = "stb_image_shim"
+path = "src/lib.rs"
+crate-type = ["staticlib", "rlib"]
+
+[dependencies]
+stb_image-core = { path = "../core" }

@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/ctx.rs
++++ replace << with >> in Ctx<'a>::get16le
+@@ -316,17 +316,17 @@
+     pub fn get32be(&mut self) -> u32 {
+         let z = self.get16be() as u32;
+         (z << 16).wrapping_add(self.get16be() as u32)
+     }
+ 
+     /// `stbi__get16le`
+     pub fn get16le(&mut self) -> i32 {
+         let z = self.get8() as i32;
+-        z + ((self.get8() as i32) << 8)
++        z + ((self.get8() as i32) >> /* ~ changed by cargo-mutants ~ */ 8)
+     }
+ 
+     /// `stbi__get32le`
+     pub fn get32le(&mut self) -> u32 {
+         let z = self.get16le() as u32;
+         z.wrapping_add((self.get16le() as u32) << 16)
+     }
+ 

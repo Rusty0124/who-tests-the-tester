@@ -1,0 +1,45 @@
+--- targets/stb_image/core/src/zlib.rs
++++ replace Zbuf<'a>::zexpand -> Result<(), ZFail> with Ok(())
+@@ -247,41 +247,17 @@
+             expandable,
+             z_length: ZHuffman::new(),
+             z_distance: ZHuffman::new(),
+         }
+     }
+ 
+     /// `stbi__zexpand`: make room for `n` more bytes
+     fn zexpand(&mut self, n: usize) -> Result<(), ZFail> {
+-        if !self.expandable {
+-            return zerr("output buffer limit");
+-        }
+-        let cur = self.out.len() as u32;
+-        let mut limit = self.limit as u32;
+-        let n32 = n as u32;
+-        if u32::MAX - cur < n32 {
+-            return zerr("outofmem");
+-        }
+-        if limit == 0 {
+-            // C loops forever here (`limit *= 2` stays 0): deliberate fix, start from 1.
+-            limit = 1;
+-        }
+-        while cur.wrapping_add(n32) > limit {
+-            if limit > u32::MAX / 2 {
+-                return zerr("outofmem");
+-            }
+-            limit *= 2;
+-        }
+-        let extra = (limit as usize).saturating_sub(self.out.len());
+-        if self.out.try_reserve_exact(extra).is_err() {
+-            return zerr("outofmem");
+-        }
+-        self.limit = limit as usize;
+-        Ok(())
++        Ok(()) /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     /// `stbi__parse_huffman_block`
+     fn parse_huffman_block(&mut self) -> Result<(), ZFail> {
+         loop {
+             let mut z = self.bits.decode(&self.z_length);
+             if z < 256 {
+                 if z < 0 {

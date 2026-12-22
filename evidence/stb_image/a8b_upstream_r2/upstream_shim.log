@@ -1,0 +1,146 @@
+image_test: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/image_test.c:100: int main(int, char **): Assertion `data' failed.
+timeout: the monitored command dumped core
+image_test FAIL: /home/l/overnight-rust-2-clone/targets/stb_image/corpus/libjpeg-turbo-testimages/monkey12.jpg
+image_test: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/image_test.c:100: int main(int, char **): Assertion `data' failed.
+timeout: the monitored command dumped core
+image_test FAIL: /home/l/overnight-rust-2-clone/targets/stb_image/corpus/libjpeg-turbo-testimages/monkey16.pgm
+/home/l/overnight-rust-2-clone/targets/stb_image/corpus/libjpeg-turbo-testimages/monkey16.png
+image_test: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/image_test.c:100: int main(int, char **): Assertion `data' failed.
+timeout: the monitored command dumped core
+image_test FAIL: /home/l/overnight-rust-2-clone/targets/stb_image/corpus/libjpeg-turbo-testimages/shira_bird8.bmp
+image_test: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/image_test.c:100: int main(int, char **): Assertion `data' failed.
+timeout: the monitored command dumped core
+image_test FAIL: /home/l/overnight-rust-2-clone/targets/stb_image/corpus/libjpeg-turbo-testimages/testimgari.jpg
+/home/l/overnight-rust-2-clone/targets/stb_image/corpus/libjpeg-turbo-testimages/testimgint.jpg
+/home/l/overnight-rust-2-clone/targets/stb_image/corpus/libjpeg-turbo-testimages/testorig.jpg
+/home/l/overnight-rust-2-clone/targets/stb_image/corpus/libjpeg-turbo-testimages/testorig.png
+image_test: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/image_test.c:100: int main(int, char **): Assertion `data' failed.
+timeout: the monitored command dumped core
+image_test FAIL: /home/l/overnight-rust-2-clone/targets/stb_image/corpus/libjpeg-turbo-testimages/testorig.ppm
+/home/l/overnight-rust-2-clone/targets/stb_image/corpus/libjpeg-turbo-testimages/vgl_5674_0098.png
+image_test: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/image_test.c:100: int main(int, char **): Assertion `data' failed.
+timeout: the monitored command dumped core
+image_test FAIL: /home/l/overnight-rust-2-clone/targets/stb_image/corpus/libjpeg-turbo-testimages/vgl_6434_0018a.bmp
+image_test: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/image_test.c:100: int main(int, char **): Assertion `data' failed.
+timeout: the monitored command dumped core
+image_test FAIL: /home/l/overnight-rust-2-clone/targets/stb_image/corpus/libjpeg-turbo-testimages/vgl_6548_0026a.bmp
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/data/atari_8bit_font_revised.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/data/easy_font_raw.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/data/herringbone/template_caves_limit_connectivity.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/data/herringbone/template_caves_tiny_corridors.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/data/herringbone/template_corner_caves.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/data/herringbone/template_horizontal_corridors_v1.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/data/herringbone/template_horizontal_corridors_v2.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/data/herringbone/template_horizontal_corridors_v3.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/data/herringbone/template_limit_connectivity_fat.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/data/herringbone/template_limited_connectivity.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/data/herringbone/template_maze_2_wide.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/data/herringbone/template_maze_plus_2_wide.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/data/herringbone/template_open_areas.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/data/herringbone/template_ref2_corner_caves.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/data/herringbone/template_rooms_and_corridors_2_wide_diagonal_bias.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/data/herringbone/template_rooms_and_corridors.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/data/herringbone/template_rooms_limit_connectivity.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/data/herringbone/template_round_rooms_diagonal_corridors.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/data/herringbone/template_sean_dungeon.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/data/herringbone/template_simple_caves_2_wide.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/data/herringbone/template_square_rooms_with_random_rects.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/data/map_01.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/data/map_02.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/data/map_03.png
+image_test: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/image_test.c:100: int main(int, char **): Assertion `data' failed.
+timeout: the monitored command dumped core
+image_test FAIL: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pbm/basi0g16.pgm
+image_test: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/image_test.c:100: int main(int, char **): Assertion `data' failed.
+timeout: the monitored command dumped core
+image_test FAIL: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pbm/basi2c16.ppm
+image_test: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/image_test.c:100: int main(int, char **): Assertion `data' failed.
+timeout: the monitored command dumped core
+image_test FAIL: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pbm/cdfn2c08.ppm
+image_test: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/image_test.c:100: int main(int, char **): Assertion `data' failed.
+timeout: the monitored command dumped core
+image_test FAIL: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pbm/cdun2c08.ppm
+image_test: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/image_test.c:100: int main(int, char **): Assertion `data' failed.
+timeout: the monitored command dumped core
+image_test FAIL: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pbm/comment.pgm
+image_test: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/image_test.c:100: int main(int, char **): Assertion `data' failed.
+timeout: the monitored command dumped core
+image_test FAIL: /home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pbm/ctfn0g04.pgm
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/basi0g01.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/basi0g02.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/basi0g04.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/basi0g08.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/basi2c08.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/basi3p01.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/basi3p02.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/basi3p04.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/basi3p08.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/basi4a08.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/basi6a08.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/basn0g01.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/basn0g02.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/basn0g04.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/basn0g08.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/basn2c08.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/basn3p01.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/basn3p02.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/basn3p04.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/basn3p08.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/basn4a08.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/basn6a08.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/bgai4a08.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/bgan6a08.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/bgbn4a08.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/bgwn6a08.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/s01i3p01.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/s01n3p01.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/s02i3p01.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/s02n3p01.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/s03i3p01.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/s03n3p01.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/s04i3p01.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/s04n3p01.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/s05i3p02.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/s05n3p02.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/s06i3p02.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/s06n3p02.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/s07i3p02.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/s07n3p02.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/s08i3p02.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/s08n3p02.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/s09i3p02.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/s09n3p02.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/s32i3p04.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/s32n3p04.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/s33i3p04.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/s33n3p04.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/s34i3p04.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/s34n3p04.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/s35i3p04.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/s35n3p04.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/s36i3p04.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/s36n3p04.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/s37i3p04.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/s37n3p04.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/s38i3p04.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/s38n3p04.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/s39i3p04.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/s39n3p04.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/s40i3p04.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/s40n3p04.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/tbbn0g04.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/tbbn3p08.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/tbgn3p08.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/tbrn2c08.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/tbwn3p08.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/tbyn3p08.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/tm3n3p02.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/tp0n0g08.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/tp0n2c08.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/tp0n3p08.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/tp1n3p08.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/z00n2c08.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/z03n2c08.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/z06n2c08.png
+/home/l/overnight-rust-2-clone/targets/stb_image/upstream/tests/pngsuite/primary/z09n2c08.png
+all ok!

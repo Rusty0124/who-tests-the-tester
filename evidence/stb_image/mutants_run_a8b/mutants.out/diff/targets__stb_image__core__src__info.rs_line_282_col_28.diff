@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/info.rs
++++ replace != with == in psd_info
+@@ -274,17 +274,17 @@
+     let channel_count = ctx.get16be();
+     if !(0..=16).contains(&channel_count) {
+         ctx.rewind();
+         return false;
+     }
+     ctx.out.y = Some(ctx.get32be() as i32);
+     ctx.out.x = Some(ctx.get32be() as i32);
+     let depth = ctx.get16be();
+-    if depth != 8 && depth != 16 {
++    if depth != 8 && depth == /* ~ changed by cargo-mutants ~ */ 16 {
+         ctx.rewind();
+         return false;
+     }
+     if ctx.get16be() != 3 {
+         ctx.rewind();
+         return false;
+     }
+     ctx.out.comp = Some(4);

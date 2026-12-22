@@ -1,0 +1,23 @@
+--- targets/stb_image/core/src/formats.rs
++++ replace bmp_test -> bool with false
+@@ -54,19 +54,17 @@
+     ctx.get16le(); // discard reserved
+     ctx.get16le(); // discard reserved
+     ctx.get32le(); // discard data offset
+     let sz = ctx.get32le() as i32;
+     matches!(sz, 12 | 40 | 56 | 108 | 124)
+ }
+ 
+ pub(crate) fn bmp_test(ctx: &mut Ctx) -> bool {
+-    let r = bmp_test_raw(ctx);
+-    ctx.rewind();
+-    r
++    false /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ fn gif_test_raw(ctx: &mut Ctx) -> bool {
+     if ctx.get8() != b'G' || ctx.get8() != b'I' || ctx.get8() != b'F' || ctx.get8() != b'8' {
+         return false;
+     }
+     let sz = ctx.get8();
+     if sz != b'9' && sz != b'7' {

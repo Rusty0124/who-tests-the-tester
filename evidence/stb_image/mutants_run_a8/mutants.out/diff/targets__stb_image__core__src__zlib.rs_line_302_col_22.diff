@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/zlib.rs
++++ replace >= with < in Zbuf<'a>::parse_huffman_block
+@@ -294,17 +294,17 @@
+             } else {
+                 if z == 256 {
+                     if self.bits.hit_zeof_once && self.bits.num_bits < 16 {
+                         // consumed some of the 16 padding bits: the stream read past its end
+                         return zerr("unexpected end");
+                     }
+                     return Ok(());
+                 }
+-                if z >= 286 {
++                if z < /* ~ changed by cargo-mutants ~ */ 286 {
+                     return zerr("bad huffman code"); // length codes 286 and 287 must not appear
+                 }
+                 z -= 257;
+                 let mut len = ZLENGTH_BASE[z as usize];
+                 if ZLENGTH_EXTRA[z as usize] != 0 {
+                     len += self.bits.zreceive(ZLENGTH_EXTRA[z as usize]) as i32;
+                 }
+                 z = self.bits.decode(&self.z_distance);

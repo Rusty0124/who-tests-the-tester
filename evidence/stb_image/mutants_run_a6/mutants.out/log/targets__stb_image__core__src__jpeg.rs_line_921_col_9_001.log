@@ -1,0 +1,70 @@
+
+*** targets/stb_image/core/src/jpeg.rs:921:9: replace Jpeg::prog_block -> Res<()> with Res::from_iter([()])
+
+*** mutation diff:
+--- targets/stb_image/core/src/jpeg.rs
++++ replace Jpeg::prog_block -> Res<()> with Res::from_iter([()])
+@@ -913,25 +913,17 @@
+             }
+             self.reset();
+         }
+         false
+     }
+ 
+     /// decode one progressive block in place (the block is moved out while decoded: the decoder borrows `self`)
+     fn prog_block(&mut self, ctx: &mut Ctx, n: usize, off: usize, dc_only: bool) -> Res<()> {
+-        let mut blk = [0i16; 64];
+-        blk.copy_from_slice(&self.img_comp[n].coeff[off..off + 64]);
+-        let r = if dc_only || self.spec_start == 0 {
+-            self.decode_block_prog_dc(ctx, &mut blk, n)
+-        } else {
+-            self.decode_block_prog_ac(ctx, &mut blk, n)
+-        };
+-        self.img_comp[n].coeff[off..off + 64].copy_from_slice(&blk);
+-        r
++        Res::from_iter([()]) /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     /// `stbi__parse_entropy_coded_data`
+     fn parse_entropy_coded_data(&mut self, ctx: &mut Ctx) -> Res<()> {
+         self.reset();
+         if !self.progressive {
+             let mut data = [0i16; 64];
+             if self.scan_n == 1 {
+
+
+*** /home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo test --no-run --profile=fastcheck --verbose --package=stb_image-core@0.1.0 --package=stb_image-harness@0.1.0
+       Dirty stb_image-core v0.1.0 (/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/targets/stb_image/core): couldn't read metadata for file `target/fastcheck/deps/libstb_image_core-92fcb1fe14b63d93.rlib`
+   Compiling stb_image-core v0.1.0 (/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/targets/stb_image/core)
+       Fresh adler2 v2.0.1
+       Fresh miniz_oxide v0.8.9
+     Running `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=c424a3b506bb6194 -C extra-filename=-d27704e5d823bb86 --out-dir /tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/deps -C incremental=/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/incremental -L dependency=/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/deps`
+     Running `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=40718dad436ea477 -C extra-filename=-92fcb1fe14b63d93 --out-dir /tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/deps -C incremental=/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/incremental -L dependency=/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/deps`
+error[E0271]: type mismatch resolving `<[(); 1] as IntoIterator>::Item == Result<_, Failed>`
+   --> targets/stb_image/core/src/jpeg.rs:921:24
+    |
+921 |         Res::from_iter([()]) /* ~ changed by cargo-mutants ~ */
+    |         -------------- ^^^^ expected `Result<_, Failed>`, found `()`
+    |         |
+    |         required by a bound introduced by this call
+    |
+    = note:   expected enum `Result<_, Failed>`
+            found unit type `()`
+note: required by a bound in `std::iter::FromIterator::from_iter`
+   --> /home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/traits/collect.rs:152:34
+    |
+152 |     fn from_iter<T: IntoIterator<Item = A>>(iter: T) -> Self;
+    |                                  ^^^^^^^^ required by this bound in `FromIterator::from_iter`
+
+For more information about this error, try `rustc --explain E0271`.
+error: could not compile `stb_image-core` (lib) due to 1 previous error
+
+Caused by:
+  process didn't exit successfully: `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=40718dad436ea477 -C extra-filename=-92fcb1fe14b63d93 --out-dir /tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/deps -C incremental=/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/incremental -L dependency=/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/deps` (exit status: 1)
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `stb_image-core` (lib test) due to 1 previous error
+
+Caused by:
+  process didn't exit successfully: `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=c424a3b506bb6194 -C extra-filename=-d27704e5d823bb86 --out-dir /tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/deps -C incremental=/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/incremental -L dependency=/tmp/cargo-mutants-overnight-rust-2-clone-EKx4vj.tmp/target/fastcheck/deps` (exit status: 1)
+
+*** result: Failure(101)

@@ -1,0 +1,27 @@
+--- targets/stb_image/core/src/zlib.rs
++++ replace Bits<'_>::zget8 -> u8 with 0
+@@ -130,23 +130,17 @@
+ impl Bits<'_> {
+     #[inline]
+     fn zeof(&self) -> bool {
+         self.pos >= self.input.len()
+     }
+ 
+     #[inline]
+     fn zget8(&mut self) -> u8 {
+-        if self.zeof() {
+-            0
+-        } else {
+-            let b = self.input[self.pos];
+-            self.pos += 1;
+-            b
+-        }
++        0 /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     fn fill_bits(&mut self) {
+         loop {
+             if self.code_buffer >= 1u32.wrapping_shl(self.num_bits as u32) {
+                 self.pos = self.input.len(); // treat this as EOF so we fail
+                 return;
+             }

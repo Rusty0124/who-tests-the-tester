@@ -1,0 +1,36 @@
+--- targets/stb_image/core/src/info.rs
++++ replace hdr_gettoken -> Vec<u8> with vec![1]
+@@ -415,32 +415,17 @@
+ }
+ 
+ // ------------------------------------------------------------------ HDR
+ 
+ const HDR_BUFLEN: usize = 1024;
+ 
+ /// `stbi__hdr_gettoken`
+ pub(crate) fn hdr_gettoken(ctx: &mut Ctx) -> Vec<u8> {
+-    let mut buffer = Vec::new();
+-    let mut c = ctx.get8();
+-    while !ctx.at_eof() && c != b'\n' {
+-        buffer.push(c);
+-        if buffer.len() == HDR_BUFLEN - 1 {
+-            // flush to end of line
+-            while !ctx.at_eof() && ctx.get8() != b'\n' {}
+-            break;
+-        }
+-        c = ctx.get8();
+-    }
+-    // C string semantics: a NUL byte inside the token terminates it
+-    if let Some(p) = buffer.iter().position(|&b| b == 0) {
+-        buffer.truncate(p);
+-    }
+-    buffer
++    vec![1] /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ /// C `strtol(s, &end, 10)` on a byte slice: (value as C long, bytes consumed). Saturates like glibc on overflow.
+ pub(crate) fn strtol10(s: &[u8]) -> (i64, usize) {
+     let mut i = 0;
+     while i < s.len() && matches!(s[i], b' ' | b'\t' | b'\n' | 0x0b | 0x0c | b'\r') {
+         i += 1;
+     }

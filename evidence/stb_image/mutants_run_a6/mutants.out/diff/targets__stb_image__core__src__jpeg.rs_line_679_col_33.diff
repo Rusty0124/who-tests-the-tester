@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace >> with << in Jpeg::decode_block
+@@ -671,17 +671,17 @@
+                 if s > self.code_bits {
+                     return ctx.fail("bad huffman code");
+                 }
+                 self.code_buffer <<= s;
+                 self.code_bits -= s;
+                 // decode into unzigzag'd location
+                 let zig = DEZIGZAG[k] as usize;
+                 k += 1;
+-                data[zig] = ((r >> 8).wrapping_mul(self.dequant[tq][zig] as i32)) as i16;
++                data[zig] = ((r << /* ~ changed by cargo-mutants ~ */ 8).wrapping_mul(self.dequant[tq][zig] as i32)) as i16;
+             } else {
+                 let rs = self.huff_decode(ctx, true, ha);
+                 if rs < 0 {
+                     return ctx.fail("bad huffman code");
+                 }
+                 let s = (rs & 15) as usize;
+                 let r = (rs >> 4) as usize;
+                 if s == 0 {

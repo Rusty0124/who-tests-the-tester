@@ -1,0 +1,86 @@
+
+*** targets/stb_image/core/src/formats.rs:187:5: replace detect -> Family with Default::default()
+
+*** mutation diff:
+--- targets/stb_image/core/src/formats.rs
++++ replace detect -> Family with Default::default()
+@@ -179,44 +179,17 @@
+     if tga_color_type == 1 && sz != 8 && sz != 16 {
+         return false; // for colormapped images, bpp is size of an index
+     }
+     matches!(sz, 8 | 15 | 16 | 24 | 32)
+ }
+ 
+ /// The sequence of tests of `stbi__load_main`, in order (PNG, BMP, GIF, PSD, PIC, JPEG, PNM, HDR, TGA).
+ pub fn detect(ctx: &mut Ctx) -> Family {
+-    if crate::png::png_test(ctx) {
+-        return Family::Png;
+-    }
+-    if bmp_test(ctx) {
+-        return Family::Bmp;
+-    }
+-    if gif_test(ctx) {
+-        return Family::Gif;
+-    }
+-    if psd_test(ctx) {
+-        return Family::Psd;
+-    }
+-    if pic_test(ctx) {
+-        return Family::Pic;
+-    }
+-    if jpeg_test(ctx) {
+-        return Family::Jpeg;
+-    }
+-    if pnm_test(ctx) {
+-        return Family::Pnm;
+-    }
+-    if hdr_test(ctx) {
+-        return Family::Hdr;
+-    }
+-    if tga_test(ctx) {
+-        return Family::Tga;
+-    }
+-    Family::Unknown
++    Default::default() /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ /// Loader for a family that is not translated yet.
+ pub(crate) fn load_untranslated<T>(ctx: &mut Ctx, _family: Family) -> Res<T> {
+     ctx.fail("not translated")
+ }
+ 
+ pub(crate) fn png_test_pub(ctx: &mut Ctx) -> bool {
+
+
+*** /home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/cargo test --no-run --profile=fastcheck --verbose --package=stb_image-core@0.1.0 --package=stb_image-harness@0.1.0
+       Dirty stb_image-core v0.1.0 (/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-zYIHZI.tmp/targets/stb_image/core): the file `targets/stb_image/core/src/formats.rs` has changed (1792334234.987149972s, 2s after last build at 1792334232.632159427s)
+   Compiling stb_image-core v0.1.0 (/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-zYIHZI.tmp/targets/stb_image/core)
+       Fresh adler2 v2.0.1
+       Fresh c2r-diff v0.1.0 (/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-zYIHZI.tmp/c2r-diff)
+       Fresh miniz_oxide v0.8.9
+     Running `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=9900769cc9272eb7 -C extra-filename=-81619112cd17da4f --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-zYIHZI.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-zYIHZI.tmp/target/fastcheck/deps`
+     Running `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=eb76571cfc81cac2 -C extra-filename=-1cd49660f99cb15f --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-zYIHZI.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-zYIHZI.tmp/target/fastcheck/deps`
+error[E0277]: the trait bound `Family: Default` is not satisfied
+   --> targets/stb_image/core/src/formats.rs:187:5
+    |
+187 |     Default::default() /* ~ changed by cargo-mutants ~ */
+    |     ^^^^^^^^^^^^^^^^^^ the trait `Default` is not implemented for `Family`
+    |
+help: consider annotating `Family` with `#[derive(Default)]`
+    |
+  9 + #[derive(Default)]
+ 10 | pub enum Family {
+    |
+
+For more information about this error, try `rustc --explain E0277`.
+error: could not compile `stb_image-core` (lib) due to 1 previous error
+
+Caused by:
+  process didn't exit successfully: `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=eb76571cfc81cac2 -C extra-filename=-1cd49660f99cb15f --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-zYIHZI.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-zYIHZI.tmp/target/fastcheck/deps` (exit status: 1)
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `stb_image-core` (lib test) due to 1 previous error
+
+Caused by:
+  process didn't exit successfully: `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=9900769cc9272eb7 -C extra-filename=-81619112cd17da4f --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-zYIHZI.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-zYIHZI.tmp/target/fastcheck/deps` (exit status: 1)
+
+*** result: Failure(101)

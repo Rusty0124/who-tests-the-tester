@@ -1,0 +1,49 @@
+{
+ "groups": {
+  "png": {
+   "minutes": 31.133333333333333,
+   "execs": 9942119,
+   "crashes": 0,
+   "oom": 0,
+   "timeouts": 0,
+   "coverage_edges": 1912,
+   "target": "png_p3",
+   "artifacts": 0
+  },
+  "jpeg": {
+   "minutes": 30.233333333333334,
+   "execs": 1390984,
+   "crashes": 0,
+   "oom": 1,
+   "timeouts": 0,
+   "coverage_edges": 2069,
+   "target": "fuzz_jpeg_run2",
+   "artifacts": 3
+  }
+ },
+ "targets": {
+  "png_p3": {
+   "minutes": 31.133333333333333,
+   "execs": 9942119,
+   "coverage_edges": 1912,
+   "features": 6086,
+   "corpus_units": null,
+   "crash_artifacts": 0,
+   "divergence_messages": 0,
+   "crash_markers": 0
+  },
+  "fuzz_jpeg_run2": {
+   "minutes": 30.233333333333334,
+   "execs": 1390984,
+   "coverage_edges": 2069,
+   "features": 7889,
+   "corpus_units": null,
+   "crash_artifacts": 0,
+   "divergence_messages": 0,
+   "crash_markers": 0
+  }
+ },
+ "execs": 11333103,
+ "minutes": 30.233333333333334,
+ "crashes": 0
+}

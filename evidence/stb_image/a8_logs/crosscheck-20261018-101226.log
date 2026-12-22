@@ -1,0 +1,3 @@
+== a8 crosscheck 20261018-101226 ==
+head: 9c5deed A8: fix lock detection in a8.sh (status prints base:, not locked:)
+crosscheck: PASS

@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace -= with /= in Jpeg::process_marker
+@@ -288,17 +288,17 @@
+                     h.build(ctx, &sizes)?;
+                     for i in 0..n as usize {
+                         h.values[i] = ctx.get8();
+                     }
+                     if tc != 0 {
+                         let h = self.huff_ac[th];
+                         h.build_fast_ac(&mut self.fast_ac[th]);
+                     }
+-                    l -= n;
++                    l /= /* ~ changed by cargo-mutants ~ */ n;
+                 }
+                 return if l == 0 { Ok(()) } else { Err(Failed) };
+             }
+             _ => {}
+         }
+         // check for comment block or APP blocks
+         if (0xE0..=0xEF).contains(&m) || m == 0xFE {
+             let mut l = ctx.get16be();

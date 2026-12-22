@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace += with -= in Huffman::build
+@@ -58,17 +58,17 @@
+         let mut code: u32 = 0;
+         k = 0;
+         for j in 1..=16usize {
+             // compute delta to add to code to compute symbol id
+             self.delta[j] = (k as u32).wrapping_sub(code) as i32;
+             if self.size[k] as usize == j {
+                 while self.size[k] as usize == j {
+                     self.code[k] = code as u16;
+-                    k += 1;
++                    k -= /* ~ changed by cargo-mutants ~ */ 1;
+                     code = code.wrapping_add(1);
+                 }
+                 if code.wrapping_sub(1) >= (1u32 << j) {
+                     return ctx.fail("bad code lengths");
+                 }
+             }
+             // compute largest code + 1 for this size, preshifted as needed later
+             self.maxcode[j] = code << (16 - j);

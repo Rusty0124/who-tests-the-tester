@@ -1,0 +1,20 @@
+--- targets/stb_image/core/src/zlib.rs
++++ replace - with /
+@@ -1,16 +1,16 @@
+ //! zlib inflate exactly as in stb_image (`stbi__zbuf`): same error strings, same EOF padding quirks,
+ //! same output-buffer growth rules. `stbi_zlib_decode_*` public functions are thin wrappers.
+ 
+ use crate::convert::try_vec;
+ use crate::ctx::Reason;
+ 
+ const ZFAST_BITS: usize = 9;
+-const ZFAST_MASK: u32 = (1 << ZFAST_BITS) - 1;
++const ZFAST_MASK: u32 = (1 << ZFAST_BITS) / /* ~ changed by cargo-mutants ~ */ 1;
+ const ZNSYMS: usize = 288;
+ 
+ /// Failure of a zlib step: `Some(msg)` sets the failure reason; `None` fails silently (as C does in a few places).
+ #[derive(Clone, Copy, Debug)]
+ pub(crate) struct ZFail(pub Option<&'static str>);
+ 
+ fn zerr<T>(msg: &'static str) -> Result<T, ZFail> {
+     Err(ZFail(Some(msg)))

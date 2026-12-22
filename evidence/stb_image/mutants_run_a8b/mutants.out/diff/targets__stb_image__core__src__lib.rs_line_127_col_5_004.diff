@@ -1,0 +1,36 @@
+--- targets/stb_image/core/src/lib.rs
++++ replace load_f32 -> Option<Vec<f32>> with Some(vec![-1.0])
+@@ -119,32 +119,17 @@
+     if ctx.cfg.flip_vertically {
+         vertical_flip(&mut v, x, y, ch);
+     }
+     Some(v)
+ }
+ 
+ /// `stbi__loadf_main` (HDR float loading arrives with the HDR translation; LDR images are converted).
+ pub fn load_f32(ctx: &mut Ctx, req_comp: i32) -> Option<Vec<f32>> {
+-    if formats::hdr_test(ctx) {
+-        ctx.err("not translated");
+-        return None;
+-    }
+-    let data = load_u8(ctx, req_comp);
+-    match data {
+-        Some(d) => {
+-            let (x, y) = xy(ctx);
+-            let ch = channels_out(ctx, req_comp);
+-            ldr_to_hdr(ctx, d, x, y, ch).ok()
+-        }
+-        None => {
+-            ctx.err("unknown image type");
+-            None
+-        }
+-    }
++    Some(vec![-1.0]) /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ fn info_main(ctx: &mut Ctx) -> bool {
+     if jpeg::jpeg_info(ctx) {
+         return true;
+     }
+     if png::png_info(ctx) {
+         return true;

@@ -1,0 +1,40 @@
+--- targets/stb_image/core/src/ctx.rs
++++ replace Ctx<'a>::getn -> bool with false
+@@ -279,36 +279,17 @@
+             true
+         } else {
+             false
+         }
+     }
+ 
+     /// `stbi__getn` into a fixed slice.
+     pub fn getn(&mut self, dst: &mut [u8]) -> bool {
+-        let n = dst.len();
+-        if let Some(s) = self.src.as_mut() {
+-            let blen = self.end - self.pos;
+-            if blen < n {
+-                dst[..blen].copy_from_slice(&self.buf[self.pos..self.end]);
+-                let count = s.read(&mut dst[blen..]);
+-                self.pos = self.end;
+-                return count == n - blen;
+-            }
+-            dst.copy_from_slice(&self.buf[self.pos..self.pos + n]);
+-            self.pos += n;
+-            return true;
+-        }
+-        if self.pos + n <= self.end {
+-            dst.copy_from_slice(&self.mem[self.pos..self.pos + n]);
+-            self.pos += n;
+-            true
+-        } else {
+-            false
+-        }
++        false /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     /// `stbi__get16be`
+     pub fn get16be(&mut self) -> i32 {
+         let z = self.get8() as i32;
+         (z << 8) + self.get8() as i32
+     }
+ 

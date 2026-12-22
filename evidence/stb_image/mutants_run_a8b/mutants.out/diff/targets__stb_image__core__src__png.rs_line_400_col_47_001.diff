@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/png.rs
++++ replace + with * in expand_png_palette
+@@ -392,17 +392,17 @@
+         return ctx.fail("outofmem");
+     }
+     let Some(mut p) = try_vec::<u8>(pixel_count as usize * pal_img_n as usize) else {
+         return ctx.fail("outofmem");
+     };
+     for &o in &orig[..pixel_count as usize] {
+         let n = o as usize * 4;
+         if pal_img_n == 3 {
+-            p.extend_from_slice(&palette[n..n + 3]);
++            p.extend_from_slice(&palette[n..n * /* ~ changed by cargo-mutants ~ */ 3]);
+         } else {
+             p.extend_from_slice(&palette[n..n + 4]);
+         }
+     }
+     Ok(p)
+ }
+ 
+ /// `stbi__de_iphone` on the raw byte view of the output (C reinterprets even 16-bit output as bytes).

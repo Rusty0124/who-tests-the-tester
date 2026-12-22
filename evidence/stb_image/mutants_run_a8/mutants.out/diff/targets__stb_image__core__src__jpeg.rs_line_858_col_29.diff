@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ delete - in Jpeg::decode_block_prog_ac
+@@ -850,17 +850,17 @@
+                     } else {
+                         if s != 1 {
+                             return ctx.fail("bad huffman code");
+                         }
+                         // sign bit
+                         s = if self.get_bit(ctx) {
+                             bit as i32
+                         } else {
+-                            -(bit as i32)
++                             /* ~ changed by cargo-mutants ~ */(bit as i32)
+                         };
+                     }
+                     // advance by r
+                     while k <= self.spec_end {
+                         let zi = DEZIGZAG[k as usize] as usize;
+                         k += 1;
+                         let mut p = data[zi];
+                         if p != 0 {

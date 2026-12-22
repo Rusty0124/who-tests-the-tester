@@ -1,0 +1,2 @@
+targets/stb_image/core/src/ctx.rs:210:22: replace += with *= in Ctx<'a>::get8
+targets/stb_image/core/src/ctx.rs:225:16: delete ! in Ctx<'a>::at_eof

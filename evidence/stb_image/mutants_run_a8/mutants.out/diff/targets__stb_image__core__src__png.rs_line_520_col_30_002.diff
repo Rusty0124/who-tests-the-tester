@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/png.rs
++++ replace > with >= in parse_png_file
+@@ -512,17 +512,17 @@
+                 if c_length != 13 {
+                     return ctx.fail("bad IHDR len");
+                 }
+                 ctx.img_x = ctx.get32be();
+                 ctx.img_y = ctx.get32be();
+                 if ctx.img_y > crate::MAX_DIMENSIONS {
+                     return ctx.fail("too large");
+                 }
+-                if ctx.img_x > crate::MAX_DIMENSIONS {
++                if ctx.img_x >= /* ~ changed by cargo-mutants ~ */ crate::MAX_DIMENSIONS {
+                     return ctx.fail("too large");
+                 }
+                 z.depth = ctx.get8() as i32;
+                 if !matches!(z.depth, 1 | 2 | 4 | 8 | 16) {
+                     return ctx.fail("1/2/4/8/16-bit only");
+                 }
+                 color = ctx.get8() as i32;
+                 if color > 6 {

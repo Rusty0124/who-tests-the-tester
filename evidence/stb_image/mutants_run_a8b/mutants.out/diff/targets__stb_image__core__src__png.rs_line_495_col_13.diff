@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/png.rs
++++ replace == with != in parse_png_file
+@@ -487,17 +487,17 @@
+     let mut first = true;
+     let mut interlace = 0;
+     let mut color = 0;
+     let mut is_iphone = false;
+     let mut idata: Vec<u8> = Vec::new();
+ 
+     z.out = None;
+     check_png_header(ctx)?;
+-    if scan == Scan::Type {
++    if scan != /* ~ changed by cargo-mutants ~ */ Scan::Type {
+         return Ok(());
+     }
+ 
+     loop {
+         let c_length = ctx.get32be();
+         let c_type = ctx.get32be();
+         match c_type {
+             t if t == png_type(b'C', b'g', b'B', b'I') => {

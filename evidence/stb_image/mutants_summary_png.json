@@ -1,0 +1,1563 @@
+{
+ "caught": 862,
+ "missed": 210,
+ "unviable": 99,
+ "timeout": 45,
+ "score": 0.8119964189794091,
+ "score_excl_timeouts": 0.8041044776119403,
+ "score_definition": "(caught + timeout) / (caught + timeout + missed); unviable excluded",
+ "by_function": {
+  "?": {
+   "caught": 3,
+   "missed": 0,
+   "unviable": 2,
+   "timeout": 0
+  },
+  "load_main": {
+   "caught": 0,
+   "missed": 0,
+   "unviable": 4,
+   "timeout": 0
+  },
+  "detect_after_png": {
+   "caught": 0,
+   "missed": 0,
+   "unviable": 1,
+   "timeout": 0
+  },
+  "xy": {
+   "caught": 9,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "channels_out": {
+   "caught": 4,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "load_u8": {
+   "caught": 4,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "load_u16": {
+   "caught": 4,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "load_f32": {
+   "caught": 5,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "info_main": {
+   "caught": 3,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "info": {
+   "caught": 2,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "is_16bit": {
+   "caught": 4,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "is_hdr": {
+   "caught": 1,
+   "missed": 1,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "_keep": {
+   "caught": 0,
+   "missed": 1,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "addsizes_valid": {
+   "caught": 7,
+   "missed": 1,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "mul2sizes_valid": {
+   "caught": 6,
+   "missed": 7,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "mad2sizes_valid": {
+   "caught": 1,
+   "missed": 2,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "mad3sizes_valid": {
+   "caught": 1,
+   "missed": 3,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "mad4sizes_valid": {
+   "caught": 1,
+   "missed": 4,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "addints_valid": {
+   "caught": 0,
+   "missed": 18,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "mul2shorts_valid": {
+   "caught": 0,
+   "missed": 21,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "try_vec": {
+   "caught": 2,
+   "missed": 0,
+   "unviable": 1,
+   "timeout": 0
+  },
+  "malloc_sized": {
+   "caught": 2,
+   "missed": 5,
+   "unviable": 1,
+   "timeout": 0
+  },
+  "compute_y": {
+   "caught": 13,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "compute_y_16": {
+   "caught": 13,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "<impl Sample for u8>::lum": {
+   "caught": 2,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "<impl Sample for u16>::lum": {
+   "caught": 2,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "convert_format": {
+   "caught": 21,
+   "missed": 9,
+   "unviable": 7,
+   "timeout": 2
+  },
+  "convert_16_to_8": {
+   "caught": 3,
+   "missed": 0,
+   "unviable": 10,
+   "timeout": 0
+  },
+  "convert_8_to_16": {
+   "caught": 3,
+   "missed": 0,
+   "unviable": 10,
+   "timeout": 0
+  },
+  "vertical_flip": {
+   "caught": 19,
+   "missed": 1,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "ldr_to_hdr": {
+   "caught": 14,
+   "missed": 4,
+   "unviable": 13,
+   "timeout": 0
+  },
+  "hdr_to_ldr": {
+   "caught": 0,
+   "missed": 31,
+   "unviable": 10,
+   "timeout": 0
+  },
+  "Reason::to_c_bytes": {
+   "caught": 4,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "Ctx<'a>::from_memory": {
+   "caught": 0,
+   "missed": 0,
+   "unviable": 1,
+   "timeout": 0
+  },
+  "Ctx<'a>::from_callbacks": {
+   "caught": 0,
+   "missed": 0,
+   "unviable": 1,
+   "timeout": 0
+  },
+  "Ctx<'a>::err": {
+   "caught": 1,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "Ctx<'a>::fail": {
+   "caught": 0,
+   "missed": 0,
+   "unviable": 4,
+   "timeout": 0
+  },
+  "Ctx<'a>::unread": {
+   "caught": 0,
+   "missed": 5,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "Ctx<'a>::byte": {
+   "caught": 2,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "Ctx<'a>::refill_buffer": {
+   "caught": 2,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "Ctx<'a>::rewind": {
+   "caught": 1,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "Ctx<'a>::get8": {
+   "caught": 8,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 1
+  },
+  "Ctx<'a>::at_eof": {
+   "caught": 0,
+   "missed": 2,
+   "unviable": 0,
+   "timeout": 3
+  },
+  "Ctx<'a>::skip": {
+   "caught": 11,
+   "missed": 2,
+   "unviable": 0,
+   "timeout": 1
+  },
+  "Ctx<'a>::getn_extend": {
+   "caught": 25,
+   "missed": 1,
+   "unviable": 0,
+   "timeout": 3
+  },
+  "Ctx<'a>::getn": {
+   "caught": 0,
+   "missed": 21,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "Ctx<'a>::get16be": {
+   "caught": 6,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "Ctx<'a>::get32be": {
+   "caught": 3,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "Ctx<'a>::get16le": {
+   "caught": 2,
+   "missed": 4,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "Ctx<'a>::get32le": {
+   "caught": 0,
+   "missed": 3,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "Ctx<'a>::bytes_read_so_far": {
+   "caught": 0,
+   "missed": 3,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "paeth": {
+   "caught": 15,
+   "missed": 2,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "<impl ZeroVec for u8>::zeroed": {
+   "caught": 3,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "<impl ZeroVec for u16>::zeroed": {
+   "caught": 3,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "alpha_expand8": {
+   "caught": 4,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "create_png_image_raw": {
+   "caught": 88,
+   "missed": 15,
+   "unviable": 4,
+   "timeout": 0
+  },
+  "create_png_image": {
+   "caught": 52,
+   "missed": 6,
+   "unviable": 4,
+   "timeout": 0
+  },
+  "compute_transparency": {
+   "caught": 15,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "expand_png_palette": {
+   "caught": 8,
+   "missed": 2,
+   "unviable": 10,
+   "timeout": 0
+  },
+  "de_iphone_bytes": {
+   "caught": 23,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "de_iphone": {
+   "caught": 1,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "check_png_header": {
+   "caught": 1,
+   "missed": 0,
+   "unviable": 4,
+   "timeout": 0
+  },
+  "png_type": {
+   "caught": 10,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 1
+  },
+  "parse_png_file": {
+   "caught": 154,
+   "missed": 12,
+   "unviable": 4,
+   "timeout": 12
+  },
+  "png_load": {
+   "caught": 4,
+   "missed": 0,
+   "unviable": 4,
+   "timeout": 0
+  },
+  "png_test": {
+   "caught": 2,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "png_info_raw": {
+   "caught": 1,
+   "missed": 0,
+   "unviable": 1,
+   "timeout": 0
+  },
+  "png_info": {
+   "caught": 2,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "png_is16": {
+   "caught": 3,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "zerr": {
+   "caught": 0,
+   "missed": 0,
+   "unviable": 1,
+   "timeout": 0
+  },
+  "ZHuffman::build": {
+   "caught": 34,
+   "missed": 2,
+   "unviable": 1,
+   "timeout": 3
+  },
+  "bit_reverse": {
+   "caught": 7,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "zdefault_length": {
+   "caught": 2,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "Bits<'_>::zeof": {
+   "caught": 3,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "Bits<'_>::zget8": {
+   "caught": 3,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 1
+  },
+  "Bits<'_>::fill_bits": {
+   "caught": 6,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 2
+  },
+  "Bits<'_>::zreceive": {
+   "caught": 13,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "Bits<'_>::decode_slowpath": {
+   "caught": 17,
+   "missed": 4,
+   "unviable": 0,
+   "timeout": 3
+  },
+  "Bits<'_>::decode": {
+   "caught": 13,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 6
+  },
+  "Zbuf<'a>::zexpand": {
+   "caught": 9,
+   "missed": 7,
+   "unviable": 1,
+   "timeout": 1
+  },
+  "Zbuf<'a>::parse_huffman_block": {
+   "caught": 40,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 1
+  },
+  "Zbuf<'a>::compute_huffman_codes": {
+   "caught": 39,
+   "missed": 4,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "Zbuf<'a>::parse_uncompressed_block": {
+   "caught": 42,
+   "missed": 5,
+   "unviable": 0,
+   "timeout": 5
+  },
+  "Zbuf<'a>::parse_zlib_header": {
+   "caught": 14,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "Zbuf<'a>::parse_zlib": {
+   "caught": 5,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "record": {
+   "caught": 1,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "zlib_decode_malloc_guesssize_headerflag": {
+   "caught": 5,
+   "missed": 2,
+   "unviable": 0,
+   "timeout": 0
+  },
+  "zlib_decode_buffer": {
+   "caught": 6,
+   "missed": 0,
+   "unviable": 0,
+   "timeout": 0
+  }
+ },
+ "survivors": [
+  {
+   "loc": "targets/stb_image/core/src/lib.rs:184:5",
+   "name": "targets/stb_image/core/src/lib.rs:184:5: replace is_hdr -> bool with false"
+  },
+  {
+   "loc": "targets/stb_image/core/src/lib.rs:189:5",
+   "name": "targets/stb_image/core/src/lib.rs:189:5: replace _keep with ()"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:7:5",
+   "name": "targets/stb_image/core/src/convert.rs:7:5: replace addsizes_valid -> bool with true"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:14:5",
+   "name": "targets/stb_image/core/src/convert.rs:14:5: replace mul2sizes_valid -> bool with true"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:14:14",
+   "name": "targets/stb_image/core/src/convert.rs:14:14: replace || with && in mul2sizes_valid"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:14:10",
+   "name": "targets/stb_image/core/src/convert.rs:14:10: replace < with == in mul2sizes_valid"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:14:10",
+   "name": "targets/stb_image/core/src/convert.rs:14:10: replace < with <= in mul2sizes_valid"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:14:19",
+   "name": "targets/stb_image/core/src/convert.rs:14:19: replace < with == in mul2sizes_valid"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:14:19",
+   "name": "targets/stb_image/core/src/convert.rs:14:19: replace < with <= in mul2sizes_valid"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:17:10",
+   "name": "targets/stb_image/core/src/convert.rs:17:10: replace == with != in mul2sizes_valid"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:24:5",
+   "name": "targets/stb_image/core/src/convert.rs:24:5: replace mad2sizes_valid -> bool with true"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:24:27",
+   "name": "targets/stb_image/core/src/convert.rs:24:27: replace && with || in mad2sizes_valid"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:28:5",
+   "name": "targets/stb_image/core/src/convert.rs:28:5: replace mad3sizes_valid -> bool with true"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:30:9",
+   "name": "targets/stb_image/core/src/convert.rs:30:9: replace && with || in mad3sizes_valid"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:29:9",
+   "name": "targets/stb_image/core/src/convert.rs:29:9: replace && with || in mad3sizes_valid"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:34:5",
+   "name": "targets/stb_image/core/src/convert.rs:34:5: replace mad4sizes_valid -> bool with true"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:37:9",
+   "name": "targets/stb_image/core/src/convert.rs:37:9: replace && with || in mad4sizes_valid"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:36:9",
+   "name": "targets/stb_image/core/src/convert.rs:36:9: replace && with || in mad4sizes_valid"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:35:9",
+   "name": "targets/stb_image/core/src/convert.rs:35:9: replace && with || in mad4sizes_valid"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:43:5",
+   "name": "targets/stb_image/core/src/convert.rs:43:5: replace addints_valid -> bool with true"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:43:5",
+   "name": "targets/stb_image/core/src/convert.rs:43:5: replace addints_valid -> bool with false"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:43:17",
+   "name": "targets/stb_image/core/src/convert.rs:43:17: replace != with == in addints_valid"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:43:11",
+   "name": "targets/stb_image/core/src/convert.rs:43:11: replace >= with < in addints_valid"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:43:23",
+   "name": "targets/stb_image/core/src/convert.rs:43:23: replace >= with < in addints_valid"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:46:14",
+   "name": "targets/stb_image/core/src/convert.rs:46:14: replace && with || in addints_valid"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:46:10",
+   "name": "targets/stb_image/core/src/convert.rs:46:10: replace < with == in addints_valid"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:46:10",
+   "name": "targets/stb_image/core/src/convert.rs:46:10: replace < with > in addints_valid"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:46:10",
+   "name": "targets/stb_image/core/src/convert.rs:46:10: replace < with <= in addints_valid"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:46:19",
+   "name": "targets/stb_image/core/src/convert.rs:46:19: replace < with == in addints_valid"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:46:19",
+   "name": "targets/stb_image/core/src/convert.rs:46:19: replace < with > in addints_valid"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:46:19",
+   "name": "targets/stb_image/core/src/convert.rs:46:19: replace < with <= in addints_valid"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:47:18",
+   "name": "targets/stb_image/core/src/convert.rs:47:18: replace >= with < in addints_valid"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:47:30",
+   "name": "targets/stb_image/core/src/convert.rs:47:30: replace - with + in addints_valid"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:47:30",
+   "name": "targets/stb_image/core/src/convert.rs:47:30: replace - with / in addints_valid"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:49:7",
+   "name": "targets/stb_image/core/src/convert.rs:49:7: replace <= with > in addints_valid"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:49:19",
+   "name": "targets/stb_image/core/src/convert.rs:49:19: replace - with + in addints_valid"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:49:19",
+   "name": "targets/stb_image/core/src/convert.rs:49:19: replace - with / in addints_valid"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:55:5",
+   "name": "targets/stb_image/core/src/convert.rs:55:5: replace mul2shorts_valid -> bool with true"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:55:5",
+   "name": "targets/stb_image/core/src/convert.rs:55:5: replace mul2shorts_valid -> bool with false"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:56:15",
+   "name": "targets/stb_image/core/src/convert.rs:56:15: replace || with && in mul2shorts_valid"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:56:10",
+   "name": "targets/stb_image/core/src/convert.rs:56:10: replace == with != in mul2shorts_valid"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:56:20",
+   "name": "targets/stb_image/core/src/convert.rs:56:20: replace == with != in mul2shorts_valid"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:56:23",
+   "name": "targets/stb_image/core/src/convert.rs:56:23: delete - in mul2shorts_valid"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:59:17",
+   "name": "targets/stb_image/core/src/convert.rs:59:17: replace == with != in mul2shorts_valid"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:59:11",
+   "name": "targets/stb_image/core/src/convert.rs:59:11: replace >= with < in mul2shorts_valid"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:59:23",
+   "name": "targets/stb_image/core/src/convert.rs:59:23: replace >= with < in mul2shorts_valid"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:60:18",
+   "name": "targets/stb_image/core/src/convert.rs:60:18: replace <= with > in mul2shorts_valid"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:60:26",
+   "name": "targets/stb_image/core/src/convert.rs:60:26: replace / with % in mul2shorts_valid"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:60:26",
+   "name": "targets/stb_image/core/src/convert.rs:60:26: replace / with * in mul2shorts_valid"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:62:10",
+   "name": "targets/stb_image/core/src/convert.rs:62:10: replace < with == in mul2shorts_valid"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:62:10",
+   "name": "targets/stb_image/core/src/convert.rs:62:10: replace < with > in mul2shorts_valid"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:62:10",
+   "name": "targets/stb_image/core/src/convert.rs:62:10: replace < with <= in mul2shorts_valid"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:63:18",
+   "name": "targets/stb_image/core/src/convert.rs:63:18: replace <= with > in mul2shorts_valid"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:63:26",
+   "name": "targets/stb_image/core/src/convert.rs:63:26: replace / with % in mul2shorts_valid"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:63:26",
+   "name": "targets/stb_image/core/src/convert.rs:63:26: replace / with * in mul2shorts_valid"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:65:7",
+   "name": "targets/stb_image/core/src/convert.rs:65:7: replace >= with < in mul2shorts_valid"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:65:15",
+   "name": "targets/stb_image/core/src/convert.rs:65:15: replace / with % in mul2shorts_valid"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:65:15",
+   "name": "targets/stb_image/core/src/convert.rs:65:15: replace / with * in mul2shorts_valid"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:78:5",
+   "name": "targets/stb_image/core/src/convert.rs:78:5: replace malloc_sized -> Option<Vec<T>> with Some(vec![])"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:78:14",
+   "name": "targets/stb_image/core/src/convert.rs:78:14: replace < with == in malloc_sized"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:78:14",
+   "name": "targets/stb_image/core/src/convert.rs:78:14: replace < with <= in malloc_sized"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:82:35",
+   "name": "targets/stb_image/core/src/convert.rs:82:35: replace / with % in malloc_sized"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:82:35",
+   "name": "targets/stb_image/core/src/convert.rs:82:35: replace / with * in malloc_sized"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:129:37",
+   "name": "targets/stb_image/core/src/convert.rs:129:37: replace || with && in convert_format"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:135:21",
+   "name": "targets/stb_image/core/src/convert.rs:135:21: replace == with != in convert_format"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:140:29",
+   "name": "targets/stb_image/core/src/convert.rs:140:29: replace == with != in convert_format"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:141:40",
+   "name": "targets/stb_image/core/src/convert.rs:141:40: replace * with + in convert_format"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:141:40",
+   "name": "targets/stb_image/core/src/convert.rs:141:40: replace * with / in convert_format"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:141:27",
+   "name": "targets/stb_image/core/src/convert.rs:141:27: replace * with + in convert_format"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:141:27",
+   "name": "targets/stb_image/core/src/convert.rs:141:27: replace * with / in convert_format"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:156:13",
+   "name": "targets/stb_image/core/src/convert.rs:156:13: delete match arm (1, 2) in convert_format"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:170:13",
+   "name": "targets/stb_image/core/src/convert.rs:170:13: delete match arm (3, 4) in convert_format"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:238:14",
+   "name": "targets/stb_image/core/src/convert.rs:238:14: replace + with - in vertical_flip"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:251:71",
+   "name": "targets/stb_image/core/src/convert.rs:251:71: replace * with + in ldr_to_hdr"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:251:71",
+   "name": "targets/stb_image/core/src/convert.rs:251:71: replace * with / in ldr_to_hdr"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:251:56",
+   "name": "targets/stb_image/core/src/convert.rs:251:56: replace * with + in ldr_to_hdr"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:251:56",
+   "name": "targets/stb_image/core/src/convert.rs:251:56: replace * with / in ldr_to_hdr"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:274:8",
+   "name": "targets/stb_image/core/src/convert.rs:274:8: delete ! in hdr_to_ldr"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:277:70",
+   "name": "targets/stb_image/core/src/convert.rs:277:70: replace * with + in hdr_to_ldr"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:277:70",
+   "name": "targets/stb_image/core/src/convert.rs:277:70: replace * with / in hdr_to_ldr"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:277:55",
+   "name": "targets/stb_image/core/src/convert.rs:277:55: replace * with + in hdr_to_ldr"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:277:55",
+   "name": "targets/stb_image/core/src/convert.rs:277:55: replace * with / in hdr_to_ldr"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:280:25",
+   "name": "targets/stb_image/core/src/convert.rs:280:25: replace != with == in hdr_to_ldr"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:280:21",
+   "name": "targets/stb_image/core/src/convert.rs:280:21: replace & with | in hdr_to_ldr"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:280:21",
+   "name": "targets/stb_image/core/src/convert.rs:280:21: replace & with ^ in hdr_to_ldr"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:280:51",
+   "name": "targets/stb_image/core/src/convert.rs:280:51: replace - with + in hdr_to_ldr"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:280:51",
+   "name": "targets/stb_image/core/src/convert.rs:280:51: replace - with / in hdr_to_ldr"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:284:22",
+   "name": "targets/stb_image/core/src/convert.rs:284:22: replace < with == in hdr_to_ldr"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:284:22",
+   "name": "targets/stb_image/core/src/convert.rs:284:22: replace < with > in hdr_to_ldr"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:284:22",
+   "name": "targets/stb_image/core/src/convert.rs:284:22: replace < with <= in hdr_to_ldr"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:285:22",
+   "name": "targets/stb_image/core/src/convert.rs:285:22: replace > with == in hdr_to_ldr"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:285:22",
+   "name": "targets/stb_image/core/src/convert.rs:285:22: replace > with < in hdr_to_ldr"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:285:22",
+   "name": "targets/stb_image/core/src/convert.rs:285:22: replace > with >= in hdr_to_ldr"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:290:28",
+   "name": "targets/stb_image/core/src/convert.rs:290:28: replace * with + in hdr_to_ldr"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:290:28",
+   "name": "targets/stb_image/core/src/convert.rs:290:28: replace * with / in hdr_to_ldr"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:293:80",
+   "name": "targets/stb_image/core/src/convert.rs:293:80: replace + with - in hdr_to_ldr"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:293:80",
+   "name": "targets/stb_image/core/src/convert.rs:293:80: replace + with * in hdr_to_ldr"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:293:72",
+   "name": "targets/stb_image/core/src/convert.rs:293:72: replace * with + in hdr_to_ldr"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:293:72",
+   "name": "targets/stb_image/core/src/convert.rs:293:72: replace * with / in hdr_to_ldr"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:293:25",
+   "name": "targets/stb_image/core/src/convert.rs:293:25: replace * with + in hdr_to_ldr"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:293:25",
+   "name": "targets/stb_image/core/src/convert.rs:293:25: replace * with / in hdr_to_ldr"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:296:14",
+   "name": "targets/stb_image/core/src/convert.rs:296:14: replace < with == in hdr_to_ldr"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:296:14",
+   "name": "targets/stb_image/core/src/convert.rs:296:14: replace < with > in hdr_to_ldr"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:296:14",
+   "name": "targets/stb_image/core/src/convert.rs:296:14: replace < with <= in hdr_to_ldr"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:297:45",
+   "name": "targets/stb_image/core/src/convert.rs:297:45: replace + with - in hdr_to_ldr"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:297:45",
+   "name": "targets/stb_image/core/src/convert.rs:297:45: replace + with * in hdr_to_ldr"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:297:37",
+   "name": "targets/stb_image/core/src/convert.rs:297:37: replace * with + in hdr_to_ldr"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:297:37",
+   "name": "targets/stb_image/core/src/convert.rs:297:37: replace * with / in hdr_to_ldr"
+  },
+  {
+   "loc": "targets/stb_image/core/src/ctx.rs:168:9",
+   "name": "targets/stb_image/core/src/ctx.rs:168:9: replace Ctx<'a>::unread -> i64 with 0"
+  },
+  {
+   "loc": "targets/stb_image/core/src/ctx.rs:168:9",
+   "name": "targets/stb_image/core/src/ctx.rs:168:9: replace Ctx<'a>::unread -> i64 with 1"
+  },
+  {
+   "loc": "targets/stb_image/core/src/ctx.rs:168:9",
+   "name": "targets/stb_image/core/src/ctx.rs:168:9: replace Ctx<'a>::unread -> i64 with -1"
+  },
+  {
+   "loc": "targets/stb_image/core/src/ctx.rs:168:25",
+   "name": "targets/stb_image/core/src/ctx.rs:168:25: replace - with + in Ctx<'a>::unread"
+  },
+  {
+   "loc": "targets/stb_image/core/src/ctx.rs:168:25",
+   "name": "targets/stb_image/core/src/ctx.rs:168:25: replace - with / in Ctx<'a>::unread"
+  },
+  {
+   "loc": "targets/stb_image/core/src/ctx.rs:224:9",
+   "name": "targets/stb_image/core/src/ctx.rs:224:9: replace Ctx<'a>::at_eof -> bool with true"
+  },
+  {
+   "loc": "targets/stb_image/core/src/ctx.rs:229:16",
+   "name": "targets/stb_image/core/src/ctx.rs:229:16: delete ! in Ctx<'a>::at_eof"
+  },
+  {
+   "loc": "targets/stb_image/core/src/ctx.rs:241:14",
+   "name": "targets/stb_image/core/src/ctx.rs:241:14: replace < with <= in Ctx<'a>::skip"
+  },
+  {
+   "loc": "targets/stb_image/core/src/ctx.rs:248:21",
+   "name": "targets/stb_image/core/src/ctx.rs:248:21: replace < with <= in Ctx<'a>::skip"
+  },
+  {
+   "loc": "targets/stb_image/core/src/ctx.rs:264:38",
+   "name": "targets/stb_image/core/src/ctx.rs:264:38: replace - with + in Ctx<'a>::getn_extend"
+  },
+  {
+   "loc": "targets/stb_image/core/src/ctx.rs:287:9",
+   "name": "targets/stb_image/core/src/ctx.rs:287:9: replace Ctx<'a>::getn -> bool with true"
+  },
+  {
+   "loc": "targets/stb_image/core/src/ctx.rs:287:9",
+   "name": "targets/stb_image/core/src/ctx.rs:287:9: replace Ctx<'a>::getn -> bool with false"
+  },
+  {
+   "loc": "targets/stb_image/core/src/ctx.rs:289:33",
+   "name": "targets/stb_image/core/src/ctx.rs:289:33: replace - with + in Ctx<'a>::getn"
+  },
+  {
+   "loc": "targets/stb_image/core/src/ctx.rs:289:33",
+   "name": "targets/stb_image/core/src/ctx.rs:289:33: replace - with / in Ctx<'a>::getn"
+  },
+  {
+   "loc": "targets/stb_image/core/src/ctx.rs:290:21",
+   "name": "targets/stb_image/core/src/ctx.rs:290:21: replace < with == in Ctx<'a>::getn"
+  },
+  {
+   "loc": "targets/stb_image/core/src/ctx.rs:290:21",
+   "name": "targets/stb_image/core/src/ctx.rs:290:21: replace < with > in Ctx<'a>::getn"
+  },
+  {
+   "loc": "targets/stb_image/core/src/ctx.rs:290:21",
+   "name": "targets/stb_image/core/src/ctx.rs:290:21: replace < with <= in Ctx<'a>::getn"
+  },
+  {
+   "loc": "targets/stb_image/core/src/ctx.rs:294:30",
+   "name": "targets/stb_image/core/src/ctx.rs:294:30: replace == with != in Ctx<'a>::getn"
+  },
+  {
+   "loc": "targets/stb_image/core/src/ctx.rs:294:35",
+   "name": "targets/stb_image/core/src/ctx.rs:294:35: replace - with + in Ctx<'a>::getn"
+  },
+  {
+   "loc": "targets/stb_image/core/src/ctx.rs:294:35",
+   "name": "targets/stb_image/core/src/ctx.rs:294:35: replace - with / in Ctx<'a>::getn"
+  },
+  {
+   "loc": "targets/stb_image/core/src/ctx.rs:296:62",
+   "name": "targets/stb_image/core/src/ctx.rs:296:62: replace + with - in Ctx<'a>::getn"
+  },
+  {
+   "loc": "targets/stb_image/core/src/ctx.rs:296:62",
+   "name": "targets/stb_image/core/src/ctx.rs:296:62: replace + with * in Ctx<'a>::getn"
+  },
+  {
+   "loc": "targets/stb_image/core/src/ctx.rs:297:22",
+   "name": "targets/stb_image/core/src/ctx.rs:297:22: replace += with -= in Ctx<'a>::getn"
+  },
+  {
+   "loc": "targets/stb_image/core/src/ctx.rs:297:22",
+   "name": "targets/stb_image/core/src/ctx.rs:297:22: replace += with *= in Ctx<'a>::getn"
+  },
+  {
+   "loc": "targets/stb_image/core/src/ctx.rs:300:25",
+   "name": "targets/stb_image/core/src/ctx.rs:300:25: replace <= with > in Ctx<'a>::getn"
+  },
+  {
+   "loc": "targets/stb_image/core/src/ctx.rs:300:21",
+   "name": "targets/stb_image/core/src/ctx.rs:300:21: replace + with - in Ctx<'a>::getn"
+  },
+  {
+   "loc": "targets/stb_image/core/src/ctx.rs:300:21",
+   "name": "targets/stb_image/core/src/ctx.rs:300:21: replace + with * in Ctx<'a>::getn"
+  },
+  {
+   "loc": "targets/stb_image/core/src/ctx.rs:301:62",
+   "name": "targets/stb_image/core/src/ctx.rs:301:62: replace + with - in Ctx<'a>::getn"
+  },
+  {
+   "loc": "targets/stb_image/core/src/ctx.rs:301:62",
+   "name": "targets/stb_image/core/src/ctx.rs:301:62: replace + with * in Ctx<'a>::getn"
+  },
+  {
+   "loc": "targets/stb_image/core/src/ctx.rs:302:22",
+   "name": "targets/stb_image/core/src/ctx.rs:302:22: replace += with -= in Ctx<'a>::getn"
+  },
+  {
+   "loc": "targets/stb_image/core/src/ctx.rs:302:22",
+   "name": "targets/stb_image/core/src/ctx.rs:302:22: replace += with *= in Ctx<'a>::getn"
+  },
+  {
+   "loc": "targets/stb_image/core/src/ctx.rs:323:9",
+   "name": "targets/stb_image/core/src/ctx.rs:323:9: replace Ctx<'a>::get16le -> i32 with 1"
+  },
+  {
+   "loc": "targets/stb_image/core/src/ctx.rs:324:11",
+   "name": "targets/stb_image/core/src/ctx.rs:324:11: replace + with - in Ctx<'a>::get16le"
+  },
+  {
+   "loc": "targets/stb_image/core/src/ctx.rs:324:11",
+   "name": "targets/stb_image/core/src/ctx.rs:324:11: replace + with * in Ctx<'a>::get16le"
+  },
+  {
+   "loc": "targets/stb_image/core/src/ctx.rs:324:35",
+   "name": "targets/stb_image/core/src/ctx.rs:324:35: replace << with >> in Ctx<'a>::get16le"
+  },
+  {
+   "loc": "targets/stb_image/core/src/ctx.rs:329:9",
+   "name": "targets/stb_image/core/src/ctx.rs:329:9: replace Ctx<'a>::get32le -> u32 with 0"
+  },
+  {
+   "loc": "targets/stb_image/core/src/ctx.rs:329:9",
+   "name": "targets/stb_image/core/src/ctx.rs:329:9: replace Ctx<'a>::get32le -> u32 with 1"
+  },
+  {
+   "loc": "targets/stb_image/core/src/ctx.rs:330:48",
+   "name": "targets/stb_image/core/src/ctx.rs:330:48: replace << with >> in Ctx<'a>::get32le"
+  },
+  {
+   "loc": "targets/stb_image/core/src/ctx.rs:335:9",
+   "name": "targets/stb_image/core/src/ctx.rs:335:9: replace Ctx<'a>::bytes_read_so_far -> i32 with 0"
+  },
+  {
+   "loc": "targets/stb_image/core/src/ctx.rs:335:9",
+   "name": "targets/stb_image/core/src/ctx.rs:335:9: replace Ctx<'a>::bytes_read_so_far -> i32 with 1"
+  },
+  {
+   "loc": "targets/stb_image/core/src/ctx.rs:335:9",
+   "name": "targets/stb_image/core/src/ctx.rs:335:9: replace Ctx<'a>::bytes_read_so_far -> i32 with -1"
+  },
+  {
+   "loc": "targets/stb_image/core/src/png.rs:30:19",
+   "name": "targets/stb_image/core/src/png.rs:30:19: replace < with <= in paeth"
+  },
+  {
+   "loc": "targets/stb_image/core/src/png.rs:31:19",
+   "name": "targets/stb_image/core/src/png.rs:31:19: replace < with <= in paeth"
+  },
+  {
+   "loc": "targets/stb_image/core/src/png.rs:84:30",
+   "name": "targets/stb_image/core/src/png.rs:84:30: replace * with + in create_png_image_raw"
+  },
+  {
+   "loc": "targets/stb_image/core/src/png.rs:84:30",
+   "name": "targets/stb_image/core/src/png.rs:84:30: replace * with / in create_png_image_raw"
+  },
+  {
+   "loc": "targets/stb_image/core/src/png.rs:90:51",
+   "name": "targets/stb_image/core/src/png.rs:90:51: replace * with + in create_png_image_raw"
+  },
+  {
+   "loc": "targets/stb_image/core/src/png.rs:90:51",
+   "name": "targets/stb_image/core/src/png.rs:90:51: replace * with / in create_png_image_raw"
+  },
+  {
+   "loc": "targets/stb_image/core/src/png.rs:90:36",
+   "name": "targets/stb_image/core/src/png.rs:90:36: replace * with + in create_png_image_raw"
+  },
+  {
+   "loc": "targets/stb_image/core/src/png.rs:90:36",
+   "name": "targets/stb_image/core/src/png.rs:90:36: replace * with / in create_png_image_raw"
+  },
+  {
+   "loc": "targets/stb_image/core/src/png.rs:94:18",
+   "name": "targets/stb_image/core/src/png.rs:94:18: replace == with != in create_png_image_raw"
+  },
+  {
+   "loc": "targets/stb_image/core/src/png.rs:100:22",
+   "name": "targets/stb_image/core/src/png.rs:100:22: replace || with && in create_png_image_raw"
+  },
+  {
+   "loc": "targets/stb_image/core/src/png.rs:100:38",
+   "name": "targets/stb_image/core/src/png.rs:100:38: replace > with == in create_png_image_raw"
+  },
+  {
+   "loc": "targets/stb_image/core/src/png.rs:100:38",
+   "name": "targets/stb_image/core/src/png.rs:100:38: replace > with < in create_png_image_raw"
+  },
+  {
+   "loc": "targets/stb_image/core/src/png.rs:100:38",
+   "name": "targets/stb_image/core/src/png.rs:100:38: replace > with >= in create_png_image_raw"
+  },
+  {
+   "loc": "targets/stb_image/core/src/png.rs:122:62",
+   "name": "targets/stb_image/core/src/png.rs:122:62: replace * with + in create_png_image_raw"
+  },
+  {
+   "loc": "targets/stb_image/core/src/png.rs:122:62",
+   "name": "targets/stb_image/core/src/png.rs:122:62: replace * with / in create_png_image_raw"
+  },
+  {
+   "loc": "targets/stb_image/core/src/png.rs:139:61",
+   "name": "targets/stb_image/core/src/png.rs:139:61: replace == with != in create_png_image_raw"
+  },
+  {
+   "loc": "targets/stb_image/core/src/png.rs:227:55",
+   "name": "targets/stb_image/core/src/png.rs:227:55: replace | with ^ in create_png_image_raw"
+  },
+  {
+   "loc": "targets/stb_image/core/src/png.rs:265:31",
+   "name": "targets/stb_image/core/src/png.rs:265:31: replace == with != in create_png_image"
+  },
+  {
+   "loc": "targets/stb_image/core/src/png.rs:266:27",
+   "name": "targets/stb_image/core/src/png.rs:266:27: replace * with + in create_png_image"
+  },
+  {
+   "loc": "targets/stb_image/core/src/png.rs:266:27",
+   "name": "targets/stb_image/core/src/png.rs:266:27: replace * with / in create_png_image"
+  },
+  {
+   "loc": "targets/stb_image/core/src/png.rs:284:28",
+   "name": "targets/stb_image/core/src/png.rs:284:28: replace * with + in create_png_image"
+  },
+  {
+   "loc": "targets/stb_image/core/src/png.rs:284:28",
+   "name": "targets/stb_image/core/src/png.rs:284:28: replace * with / in create_png_image"
+  },
+  {
+   "loc": "targets/stb_image/core/src/png.rs:337:18",
+   "name": "targets/stb_image/core/src/png.rs:337:18: replace == with != in create_png_image"
+  },
+  {
+   "loc": "targets/stb_image/core/src/png.rs:394:58",
+   "name": "targets/stb_image/core/src/png.rs:394:58: replace * with + in expand_png_palette"
+  },
+  {
+   "loc": "targets/stb_image/core/src/png.rs:394:58",
+   "name": "targets/stb_image/core/src/png.rs:394:58: replace * with / in expand_png_palette"
+  },
+  {
+   "loc": "targets/stb_image/core/src/png.rs:557:70",
+   "name": "targets/stb_image/core/src/png.rs:557:70: replace < with <= in parse_png_file"
+  },
+  {
+   "loc": "targets/stb_image/core/src/png.rs:563:53",
+   "name": "targets/stb_image/core/src/png.rs:563:53: replace < with == in parse_png_file"
+  },
+  {
+   "loc": "targets/stb_image/core/src/png.rs:563:53",
+   "name": "targets/stb_image/core/src/png.rs:563:53: replace < with <= in parse_png_file"
+  },
+  {
+   "loc": "targets/stb_image/core/src/png.rs:650:29",
+   "name": "targets/stb_image/core/src/png.rs:650:29: replace > with == in parse_png_file"
+  },
+  {
+   "loc": "targets/stb_image/core/src/png.rs:650:29",
+   "name": "targets/stb_image/core/src/png.rs:650:29: replace > with >= in parse_png_file"
+  },
+  {
+   "loc": "targets/stb_image/core/src/png.rs:656:36",
+   "name": "targets/stb_image/core/src/png.rs:656:36: replace > with >= in parse_png_file"
+  },
+  {
+   "loc": "targets/stb_image/core/src/png.rs:658:51",
+   "name": "targets/stb_image/core/src/png.rs:658:51: replace > with == in parse_png_file"
+  },
+  {
+   "loc": "targets/stb_image/core/src/png.rs:658:51",
+   "name": "targets/stb_image/core/src/png.rs:658:51: replace > with < in parse_png_file"
+  },
+  {
+   "loc": "targets/stb_image/core/src/png.rs:658:51",
+   "name": "targets/stb_image/core/src/png.rs:658:51: replace > with >= in parse_png_file"
+  },
+  {
+   "loc": "targets/stb_image/core/src/png.rs:660:43",
+   "name": "targets/stb_image/core/src/png.rs:660:43: replace > with == in parse_png_file"
+  },
+  {
+   "loc": "targets/stb_image/core/src/png.rs:660:43",
+   "name": "targets/stb_image/core/src/png.rs:660:43: replace > with >= in parse_png_file"
+  },
+  {
+   "loc": "targets/stb_image/core/src/png.rs:684:84",
+   "name": "targets/stb_image/core/src/png.rs:684:84: replace / with % in parse_png_file"
+  },
+  {
+   "loc": "targets/stb_image/core/src/zlib.rs:63:25",
+   "name": "targets/stb_image/core/src/zlib.rs:63:25: replace != with == in ZHuffman::build"
+  },
+  {
+   "loc": "targets/stb_image/core/src/zlib.rs:75:39",
+   "name": "targets/stb_image/core/src/zlib.rs:75:39: replace | with ^ in ZHuffman::build"
+  },
+  {
+   "loc": "targets/stb_image/core/src/zlib.rs:175:32",
+   "name": "targets/stb_image/core/src/zlib.rs:175:32: replace + with - in Bits<'_>::decode_slowpath"
+  },
+  {
+   "loc": "targets/stb_image/core/src/zlib.rs:175:32",
+   "name": "targets/stb_image/core/src/zlib.rs:175:32: replace + with * in Bits<'_>::decode_slowpath"
+  },
+  {
+   "loc": "targets/stb_image/core/src/zlib.rs:184:20",
+   "name": "targets/stb_image/core/src/zlib.rs:184:20: delete - in Bits<'_>::decode_slowpath"
+  },
+  {
+   "loc": "targets/stb_image/core/src/zlib.rs:188:20",
+   "name": "targets/stb_image/core/src/zlib.rs:188:20: delete - in Bits<'_>::decode_slowpath"
+  },
+  {
+   "loc": "targets/stb_image/core/src/zlib.rs:261:27",
+   "name": "targets/stb_image/core/src/zlib.rs:261:27: replace < with == in Zbuf<'a>::zexpand"
+  },
+  {
+   "loc": "targets/stb_image/core/src/zlib.rs:261:27",
+   "name": "targets/stb_image/core/src/zlib.rs:261:27: replace < with <= in Zbuf<'a>::zexpand"
+  },
+  {
+   "loc": "targets/stb_image/core/src/zlib.rs:264:18",
+   "name": "targets/stb_image/core/src/zlib.rs:264:18: replace == with != in Zbuf<'a>::zexpand"
+  },
+  {
+   "loc": "targets/stb_image/core/src/zlib.rs:268:37",
+   "name": "targets/stb_image/core/src/zlib.rs:268:37: replace > with >= in Zbuf<'a>::zexpand"
+  },
+  {
+   "loc": "targets/stb_image/core/src/zlib.rs:269:22",
+   "name": "targets/stb_image/core/src/zlib.rs:269:22: replace > with == in Zbuf<'a>::zexpand"
+  },
+  {
+   "loc": "targets/stb_image/core/src/zlib.rs:269:22",
+   "name": "targets/stb_image/core/src/zlib.rs:269:22: replace > with >= in Zbuf<'a>::zexpand"
+  },
+  {
+   "loc": "targets/stb_image/core/src/zlib.rs:272:19",
+   "name": "targets/stb_image/core/src/zlib.rs:272:19: replace *= with += in Zbuf<'a>::zexpand"
+  },
+  {
+   "loc": "targets/stb_image/core/src/zlib.rs:348:43",
+   "name": "targets/stb_image/core/src/zlib.rs:348:43: replace + with * in Zbuf<'a>::compute_huffman_codes"
+  },
+  {
+   "loc": "targets/stb_image/core/src/zlib.rs:348:38",
+   "name": "targets/stb_image/core/src/zlib.rs:348:38: replace + with - in Zbuf<'a>::compute_huffman_codes"
+  },
+  {
+   "loc": "targets/stb_image/core/src/zlib.rs:348:38",
+   "name": "targets/stb_image/core/src/zlib.rs:348:38: replace + with * in Zbuf<'a>::compute_huffman_codes"
+  },
+  {
+   "loc": "targets/stb_image/core/src/zlib.rs:381:25",
+   "name": "targets/stb_image/core/src/zlib.rs:381:25: replace - with + in Zbuf<'a>::compute_huffman_codes"
+  },
+  {
+   "loc": "targets/stb_image/core/src/zlib.rs:400:23",
+   "name": "targets/stb_image/core/src/zlib.rs:400:23: replace & with | in Zbuf<'a>::parse_uncompressed_block"
+  },
+  {
+   "loc": "targets/stb_image/core/src/zlib.rs:400:23",
+   "name": "targets/stb_image/core/src/zlib.rs:400:23: replace & with ^ in Zbuf<'a>::parse_uncompressed_block"
+  },
+  {
+   "loc": "targets/stb_image/core/src/zlib.rs:406:18",
+   "name": "targets/stb_image/core/src/zlib.rs:406:18: replace < with <= in Zbuf<'a>::parse_uncompressed_block"
+  },
+  {
+   "loc": "targets/stb_image/core/src/zlib.rs:413:23",
+   "name": "targets/stb_image/core/src/zlib.rs:413:23: replace < with > in Zbuf<'a>::parse_uncompressed_block"
+  },
+  {
+   "loc": "targets/stb_image/core/src/zlib.rs:429:33",
+   "name": "targets/stb_image/core/src/zlib.rs:429:33: replace > with >= in Zbuf<'a>::parse_uncompressed_block"
+  },
+  {
+   "loc": "targets/stb_image/core/src/zlib.rs:505:21",
+   "name": "targets/stb_image/core/src/zlib.rs:505:21: replace < with == in zlib_decode_malloc_guesssize_headerflag"
+  },
+  {
+   "loc": "targets/stb_image/core/src/zlib.rs:505:21",
+   "name": "targets/stb_image/core/src/zlib.rs:505:21: replace < with <= in zlib_decode_malloc_guesssize_headerflag"
+  }
+ ],
+ "timeouts": [
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:154:27",
+   "name": "targets/stb_image/core/src/convert.rs:154:27: replace * with + in convert_format"
+  },
+  {
+   "loc": "targets/stb_image/core/src/convert.rs:154:27",
+   "name": "targets/stb_image/core/src/convert.rs:154:27: replace * with / in convert_format"
+  },
+  {
+   "loc": "targets/stb_image/core/src/ctx.rs:210:22",
+   "name": "targets/stb_image/core/src/ctx.rs:210:22: replace += with *= in Ctx<'a>::get8"
+  },
+  {
+   "loc": "targets/stb_image/core/src/ctx.rs:224:9",
+   "name": "targets/stb_image/core/src/ctx.rs:224:9: replace Ctx<'a>::at_eof -> bool with false"
+  },
+  {
+   "loc": "targets/stb_image/core/src/ctx.rs:225:16",
+   "name": "targets/stb_image/core/src/ctx.rs:225:16: delete ! in Ctx<'a>::at_eof"
+  },
+  {
+   "loc": "targets/stb_image/core/src/ctx.rs:233:18",
+   "name": "targets/stb_image/core/src/ctx.rs:233:18: replace >= with < in Ctx<'a>::at_eof"
+  },
+  {
+   "loc": "targets/stb_image/core/src/ctx.rs:254:18",
+   "name": "targets/stb_image/core/src/ctx.rs:254:18: replace += with -= in Ctx<'a>::skip"
+  },
+  {
+   "loc": "targets/stb_image/core/src/ctx.rs:273:22",
+   "name": "targets/stb_image/core/src/ctx.rs:273:22: replace += with -= in Ctx<'a>::getn_extend"
+  },
+  {
+   "loc": "targets/stb_image/core/src/ctx.rs:273:22",
+   "name": "targets/stb_image/core/src/ctx.rs:273:22: replace += with *= in Ctx<'a>::getn_extend"
+  },
+  {
+   "loc": "targets/stb_image/core/src/ctx.rs:278:22",
+   "name": "targets/stb_image/core/src/ctx.rs:278:22: replace += with -= in Ctx<'a>::getn_extend"
+  },
+  {
+   "loc": "targets/stb_image/core/src/png.rs:469:5",
+   "name": "targets/stb_image/core/src/png.rs:469:5: replace png_type -> u32 with 0"
+  },
+  {
+   "loc": "targets/stb_image/core/src/png.rs:503:18",
+   "name": "targets/stb_image/core/src/png.rs:503:18: replace match guard t == png_type(b'C', b'g', b'B', b'I') with true in parse_png_file"
+  },
+  {
+   "loc": "targets/stb_image/core/src/png.rs:569:18",
+   "name": "targets/stb_image/core/src/png.rs:569:18: replace match guard t == png_type(b'P', b'L', b'T', b'E') with true in parse_png_file"
+  },
+  {
+   "loc": "targets/stb_image/core/src/png.rs:587:18",
+   "name": "targets/stb_image/core/src/png.rs:587:18: replace match guard t == png_type(b't', b'R', b'N', b'S') with true in parse_png_file"
+  },
+  {
+   "loc": "targets/stb_image/core/src/png.rs:636:18",
+   "name": "targets/stb_image/core/src/png.rs:636:18: replace match guard t == png_type(b'I', b'D', b'A', b'T') with true in parse_png_file"
+  },
+  {
+   "loc": "targets/stb_image/core/src/png.rs:503:20",
+   "name": "targets/stb_image/core/src/png.rs:503:20: replace == with != in parse_png_file"
+  },
+  {
+   "loc": "targets/stb_image/core/src/png.rs:569:20",
+   "name": "targets/stb_image/core/src/png.rs:569:20: replace == with != in parse_png_file"
+  },
+  {
+   "loc": "targets/stb_image/core/src/png.rs:587:20",
+   "name": "targets/stb_image/core/src/png.rs:587:20: replace == with != in parse_png_file"
+  },
+  {
+   "loc": "targets/stb_image/core/src/png.rs:636:20",
+   "name": "targets/stb_image/core/src/png.rs:636:20: replace == with != in parse_png_file"
+  },
+  {
+   "loc": "targets/stb_image/core/src/png.rs:657:36",
+   "name": "targets/stb_image/core/src/png.rs:657:36: replace == with != in parse_png_file"
+  },
+  {
+   "loc": "targets/stb_image/core/src/png.rs:745:39",
+   "name": "targets/stb_image/core/src/png.rs:745:39: replace == with != in parse_png_file"
+  },
+  {
+   "loc": "targets/stb_image/core/src/png.rs:745:27",
+   "name": "targets/stb_image/core/src/png.rs:745:27: replace & with | in parse_png_file"
+  },
+  {
+   "loc": "targets/stb_image/core/src/png.rs:745:27",
+   "name": "targets/stb_image/core/src/png.rs:745:27: replace & with ^ in parse_png_file"
+  },
+  {
+   "loc": "targets/stb_image/core/src/zlib.rs:75:33",
+   "name": "targets/stb_image/core/src/zlib.rs:75:33: replace << with >> in ZHuffman::build"
+  },
+  {
+   "loc": "targets/stb_image/core/src/zlib.rs:82:27",
+   "name": "targets/stb_image/core/src/zlib.rs:82:27: replace += with *= in ZHuffman::build"
+  },
+  {
+   "loc": "targets/stb_image/core/src/zlib.rs:82:32",
+   "name": "targets/stb_image/core/src/zlib.rs:82:32: replace << with >> in ZHuffman::build"
+  },
+  {
+   "loc": "targets/stb_image/core/src/zlib.rs:142:22",
+   "name": "targets/stb_image/core/src/zlib.rs:142:22: replace += with *= in Bits<'_>::zget8"
+  },
+  {
+   "loc": "targets/stb_image/core/src/zlib.rs:154:27",
+   "name": "targets/stb_image/core/src/zlib.rs:154:27: replace += with -= in Bits<'_>::fill_bits"
+  },
+  {
+   "loc": "targets/stb_image/core/src/zlib.rs:154:27",
+   "name": "targets/stb_image/core/src/zlib.rs:154:27: replace += with *= in Bits<'_>::fill_bits"
+  },
+  {
+   "loc": "targets/stb_image/core/src/zlib.rs:174:9",
+   "name": "targets/stb_image/core/src/zlib.rs:174:9: replace Bits<'_>::decode_slowpath -> i32 with 0"
+  },
+  {
+   "loc": "targets/stb_image/core/src/zlib.rs:174:9",
+   "name": "targets/stb_image/core/src/zlib.rs:174:9: replace Bits<'_>::decode_slowpath -> i32 with 1"
+  },
+  {
+   "loc": "targets/stb_image/core/src/zlib.rs:177:15",
+   "name": "targets/stb_image/core/src/zlib.rs:177:15: replace += with *= in Bits<'_>::decode_slowpath"
+  },
+  {
+   "loc": "targets/stb_image/core/src/zlib.rs:198:9",
+   "name": "targets/stb_image/core/src/zlib.rs:198:9: replace Bits<'_>::decode -> i32 with 0"
+  },
+  {
+   "loc": "targets/stb_image/core/src/zlib.rs:198:9",
+   "name": "targets/stb_image/core/src/zlib.rs:198:9: replace Bits<'_>::decode -> i32 with 1"
+  },
+  {
+   "loc": "targets/stb_image/core/src/zlib.rs:198:26",
+   "name": "targets/stb_image/core/src/zlib.rs:198:26: replace < with == in Bits<'_>::decode"
+  },
+  {
+   "loc": "targets/stb_image/core/src/zlib.rs:198:26",
+   "name": "targets/stb_image/core/src/zlib.rs:198:26: replace < with > in Bits<'_>::decode"
+  },
+  {
+   "loc": "targets/stb_image/core/src/zlib.rs:205:28",
+   "name": "targets/stb_image/core/src/zlib.rs:205:28: delete - in Bits<'_>::decode"
+  },
+  {
+   "loc": "targets/stb_image/core/src/zlib.rs:215:27",
+   "name": "targets/stb_image/core/src/zlib.rs:215:27: replace -= with += in Bits<'_>::decode"
+  },
+  {
+   "loc": "targets/stb_image/core/src/zlib.rs:272:19",
+   "name": "targets/stb_image/core/src/zlib.rs:272:19: replace *= with /= in Zbuf<'a>::zexpand"
+  },
+  {
+   "loc": "targets/stb_image/core/src/zlib.rs:287:22",
+   "name": "targets/stb_image/core/src/zlib.rs:287:22: replace < with == in Zbuf<'a>::parse_huffman_block"
+  },
+  {
+   "loc": "targets/stb_image/core/src/zlib.rs:398:9",
+   "name": "targets/stb_image/core/src/zlib.rs:398:9: replace Zbuf<'a>::parse_uncompressed_block -> Result<(), ZFail> with Ok(())"
+  },
+  {
+   "loc": "targets/stb_image/core/src/zlib.rs:411:24",
+   "name": "targets/stb_image/core/src/zlib.rs:411:24: replace -= with += in Zbuf<'a>::parse_uncompressed_block"
+  },
+  {
+   "loc": "targets/stb_image/core/src/zlib.rs:419:15",
+   "name": "targets/stb_image/core/src/zlib.rs:419:15: replace += with *= in Zbuf<'a>::parse_uncompressed_block"
+  },
+  {
+   "loc": "targets/stb_image/core/src/zlib.rs:423:17",
+   "name": "targets/stb_image/core/src/zlib.rs:423:17: replace != with == in Zbuf<'a>::parse_uncompressed_block"
+  },
+  {
+   "loc": "targets/stb_image/core/src/zlib.rs:423:25",
+   "name": "targets/stb_image/core/src/zlib.rs:423:25: replace ^ with & in Zbuf<'a>::parse_uncompressed_block"
+  }
+ ]
+}

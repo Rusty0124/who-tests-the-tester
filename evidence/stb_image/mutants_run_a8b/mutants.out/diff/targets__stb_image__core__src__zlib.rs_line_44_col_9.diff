@@ -1,0 +1,65 @@
+--- targets/stb_image/core/src/zlib.rs
++++ replace ZHuffman::build -> Result<(), ZFail> with Ok(())
+@@ -36,61 +36,17 @@
+             firstsymbol: [0; 16],
+             size: [0; ZNSYMS],
+             value: [0; ZNSYMS],
+         })
+     }
+ 
+     /// `stbi__zbuild_huffman`
+     fn build(&mut self, sizelist: &[u8], num: usize) -> Result<(), ZFail> {
+-        let mut next_code = [0i32; 16];
+-        let mut sizes = [0i32; 17];
+-        self.fast = [0; 1 << ZFAST_BITS];
+-        for &s in &sizelist[..num] {
+-            sizes[s as usize] += 1;
+-        }
+-        sizes[0] = 0;
+-        for (i, &sz) in sizes.iter().enumerate().take(16).skip(1) {
+-            if sz > (1 << i) {
+-                return zerr("bad sizes");
+-            }
+-        }
+-        let mut code: i32 = 0;
+-        let mut k: i32 = 0;
+-        for i in 1..16 {
+-            next_code[i] = code;
+-            self.firstcode[i] = code as u16;
+-            self.firstsymbol[i] = k as u16;
+-            code += sizes[i];
+-            if sizes[i] != 0 && code > (1 << i) {
+-                return zerr("bad codelengths");
+-            }
+-            self.maxcode[i] = code << (16 - i); // preshift for inner loop
+-            code <<= 1;
+-            k += sizes[i];
+-        }
+-        self.maxcode[16] = 0x10000; // sentinel
+-        for (i, &s) in sizelist[..num].iter().enumerate() {
+-            let s = s as usize;
+-            if s != 0 {
+-                let c = next_code[s] - self.firstcode[s] as i32 + self.firstsymbol[s] as i32;
+-                let fastv = ((s << 9) | i) as u16;
+-                self.size[c as usize] = s as u8;
+-                self.value[c as usize] = i as u16;
+-                if s <= ZFAST_BITS {
+-                    let mut j = bit_reverse(next_code[s] as u32, s as u32) as usize;
+-                    while j < (1 << ZFAST_BITS) {
+-                        self.fast[j] = fastv;
+-                        j += 1 << s;
+-                    }
+-                }
+-                next_code[s] += 1;
+-            }
+-        }
+-        Ok(())
++        Ok(()) /* ~ changed by cargo-mutants ~ */
+     }
+ }
+ 
+ /// `stbi__bit_reverse(v, bits)` (only the low 16 bits of `v` matter)
+ #[inline]
+ fn bit_reverse(v: u32, bits: u32) -> u32 {
+     (((v & 0xffff) as u16).reverse_bits() as u32) >> (16 - bits)
+ }

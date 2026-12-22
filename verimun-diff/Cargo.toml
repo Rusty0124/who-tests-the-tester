@@ -1,0 +1,11 @@
+[package]
+name = "verimun-diff"
+version = "0.1.0"
+edition = "2021"
+description = "Generic differential-testing machinery for verified C-to-Rust translations"
+
+[lib]
+name = "verimun_diff"
+path = "src/lib.rs"
+
+[dependencies]

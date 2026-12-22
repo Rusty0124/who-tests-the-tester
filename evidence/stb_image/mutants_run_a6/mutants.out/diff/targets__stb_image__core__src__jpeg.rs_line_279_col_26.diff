@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace > with == in Jpeg::process_marker
+@@ -271,17 +271,17 @@
+                     let th = (q & 15) as usize;
+                     if tc > 1 || th > 3 {
+                         return ctx.fail("bad DHT header");
+                     }
+                     for s in sizes.iter_mut() {
+                         *s = ctx.get8() as i32;
+                         n += *s;
+                     }
+-                    if n > 256 {
++                    if n == /* ~ changed by cargo-mutants ~ */ 256 {
+                         return ctx.fail("bad DHT header"); // Loop over i < n would write past end of values!
+                     }
+                     l -= 17;
+                     let h = if tc == 0 {
+                         &mut self.huff_dc[th]
+                     } else {
+                         &mut self.huff_ac[th]
+                     };

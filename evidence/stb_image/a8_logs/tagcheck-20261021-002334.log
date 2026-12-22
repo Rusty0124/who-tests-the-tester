@@ -1,0 +1,3 @@
+== a8 tagcheck 20261021-002334 ==
+head: 02515a9 generated docs depend only on evidence; rename report/tagcheck steps
+tagcheck: PASS (evidence/stb_image/a8_logs/tagcheck.02515a9ede2e.pass)

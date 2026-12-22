@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace != with == in Jpeg::decode_image
+@@ -1134,17 +1134,17 @@
+         MARKER_NONE
+     }
+ 
+     /// `stbi__decode_jpeg_image` (decode to YCbCr planes)
+     fn decode_image(&mut self, ctx: &mut Ctx) -> Res<()> {
+         self.restart_interval = 0;
+         self.decode_header(ctx, Scan::Load)?;
+         let mut m = self.get_marker(ctx);
+-        while m != 0xd9 {
++        while m == /* ~ changed by cargo-mutants ~ */ 0xd9 {
+             if m == 0xda {
+                 self.process_scan_header(ctx)?;
+                 self.parse_entropy_coded_data(ctx)?;
+                 if self.marker == MARKER_NONE {
+                     self.marker = self.skip_junk_at_end(ctx);
+                     // if we reach eof without hitting a marker, get_marker() below fails and we eventually return
+                 }
+                 m = self.get_marker(ctx);

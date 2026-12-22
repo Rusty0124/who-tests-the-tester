@@ -1,0 +1,26 @@
+targets/stb_image/core/src/ctx.rs:224:9: replace Ctx<'a>::at_eof -> bool with false
+targets/stb_image/core/src/ctx.rs:225:16: delete ! in Ctx<'a>::at_eof
+targets/stb_image/core/src/info.rs:423:5: replace hdr_gettoken -> Vec<u8> with vec![0]
+targets/stb_image/core/src/info.rs:423:5: replace hdr_gettoken -> Vec<u8> with vec![1]
+targets/stb_image/core/src/info.rs:429:33: replace && with || in hdr_gettoken
+targets/stb_image/core/src/info.rs:445:11: replace += with *= in strtol10
+targets/stb_image/core/src/info.rs:456:11: replace += with *= in strtol10
+targets/stb_image/core/src/info.rs:523:44: replace && with || in pnm_skip_whitespace
+targets/stb_image/core/src/info.rs:523:29: replace && with || in pnm_skip_whitespace
+targets/stb_image/core/src/info.rs:523:15: delete ! in pnm_skip_whitespace
+targets/stb_image/core/src/info.rs:523:35: replace != with == in pnm_skip_whitespace
+targets/stb_image/core/src/info.rs:523:50: replace != with == in pnm_skip_whitespace
+targets/stb_image/core/src/png.rs:469:5: replace png_type -> u32 with 0
+targets/stb_image/core/src/png.rs:503:18: replace match guard t == png_type(b'C', b'g', b'B', b'I') with true in parse_png_file
+targets/stb_image/core/src/png.rs:569:18: replace match guard t == png_type(b'P', b'L', b'T', b'E') with true in parse_png_file
+targets/stb_image/core/src/png.rs:636:18: replace match guard t == png_type(b'I', b'D', b'A', b'T') with true in parse_png_file
+targets/stb_image/core/src/png.rs:503:20: replace == with != in parse_png_file
+targets/stb_image/core/src/png.rs:569:20: replace == with != in parse_png_file
+targets/stb_image/core/src/png.rs:657:36: replace == with != in parse_png_file
+targets/stb_image/core/src/png.rs:745:27: replace & with | in parse_png_file
+targets/stb_image/core/src/png.rs:745:27: replace & with ^ in parse_png_file
+targets/stb_image/core/src/zlib.rs:82:27: replace += with *= in ZHuffman::build
+targets/stb_image/core/src/zlib.rs:82:32: replace << with >> in ZHuffman::build
+targets/stb_image/core/src/zlib.rs:177:15: replace += with *= in Bits<'_>::decode_slowpath
+targets/stb_image/core/src/zlib.rs:272:19: replace *= with /= in Zbuf<'a>::zexpand
+targets/stb_image/core/src/zlib.rs:419:15: replace += with *= in Zbuf<'a>::parse_uncompressed_block

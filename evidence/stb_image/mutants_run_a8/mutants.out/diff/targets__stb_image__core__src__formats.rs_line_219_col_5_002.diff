@@ -1,0 +1,18 @@
+--- targets/stb_image/core/src/formats.rs
++++ replace load_untranslated -> Res<T> with Res::new(Default::default())
+@@ -211,14 +211,14 @@
+     if tga_test(ctx) {
+         return Family::Tga;
+     }
+     Family::Unknown
+ }
+ 
+ /// Loader for a family that is not translated yet.
+ pub(crate) fn load_untranslated<T>(ctx: &mut Ctx, _family: Family) -> Res<T> {
+-    ctx.fail("not translated")
++    Res::new(Default::default()) /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ pub(crate) fn png_test_pub(ctx: &mut Ctx) -> bool {
+     crate::png::png_test(ctx)
+ }

@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/png.rs
++++ replace <impl ZeroVec for u8>::zeroed -> Vec<u8> with vec![]
+@@ -39,17 +39,17 @@
+ 
+ /// A zeroed vector of `n` samples that does not touch memory eagerly (calloc-backed), after checking
+ /// that `n` elements can be allocated at all (the C `malloc` NULL check).
+ trait ZeroVec: Sized + Copy {
+     fn zeroed(n: usize) -> Vec<Self>;
+ }
+ impl ZeroVec for u8 {
+     fn zeroed(n: usize) -> Vec<u8> {
+-        vec![0u8; n]
++        vec![] /* ~ changed by cargo-mutants ~ */
+     }
+ }
+ impl ZeroVec for u16 {
+     fn zeroed(n: usize) -> Vec<u16> {
+         vec![0u16; n]
+     }
+ }
+ 

@@ -1,0 +1,1625 @@
+{
+  "outcomes": [
+    {
+      "scenario": "Baseline",
+      "summary": "Success",
+      "log_path": "log/baseline.log",
+      "diff_path": null,
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.602470346,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 0.10090979,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/convert.rs:7:5: replace addsizes_valid -> bool with true",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/convert.rs",
+          "function": {
+            "function_name": "addsizes_valid",
+            "return_type": "-> bool",
+            "span": {
+              "start": {
+                "line": 6,
+                "column": 1
+              },
+              "end": {
+                "line": 11,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 7,
+              "column": 5
+            },
+            "end": {
+              "line": 10,
+              "column": 22
+            }
+          },
+          "replacement": "true",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/targets__stb_image__core__src__convert.rs_line_7_col_5.log",
+      "diff_path": "diff/targets__stb_image__core__src__convert.rs_line_7_col_5.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 6.990699264,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 78.21248775,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/convert.rs:7:5: replace addsizes_valid -> bool with false",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/convert.rs",
+          "function": {
+            "function_name": "addsizes_valid",
+            "return_type": "-> bool",
+            "span": {
+              "start": {
+                "line": 6,
+                "column": 1
+              },
+              "end": {
+                "line": 11,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 7,
+              "column": 5
+            },
+            "end": {
+              "line": 10,
+              "column": 22
+            }
+          },
+          "replacement": "false",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "Timeout",
+      "log_path": "log/targets__stb_image__core__src__convert.rs_line_7_col_5_001.log",
+      "diff_path": "diff/targets__stb_image__core__src__convert.rs_line_7_col_5_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 10.650705936,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 90.071849017,
+          "process_status": "Timeout",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/convert.rs:7:10: replace < with == in addsizes_valid",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/convert.rs",
+          "function": {
+            "function_name": "addsizes_valid",
+            "return_type": "-> bool",
+            "span": {
+              "start": {
+                "line": 6,
+                "column": 1
+              },
+              "end": {
+                "line": 11,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 7,
+              "column": 10
+            },
+            "end": {
+              "line": 7,
+              "column": 11
+            }
+          },
+          "replacement": "==",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/targets__stb_image__core__src__convert.rs_line_7_col_10.log",
+      "diff_path": "diff/targets__stb_image__core__src__convert.rs_line_7_col_10.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.262444847,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 83.528867815,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/convert.rs:7:10: replace < with > in addsizes_valid",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/convert.rs",
+          "function": {
+            "function_name": "addsizes_valid",
+            "return_type": "-> bool",
+            "span": {
+              "start": {
+                "line": 6,
+                "column": 1
+              },
+              "end": {
+                "line": 11,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 7,
+              "column": 10
+            },
+            "end": {
+              "line": 7,
+              "column": 11
+            }
+          },
+          "replacement": ">",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/targets__stb_image__core__src__convert.rs_line_7_col_10_001.log",
+      "diff_path": "diff/targets__stb_image__core__src__convert.rs_line_7_col_10_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.780371331,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 66.631373562,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/convert.rs:10:7: replace <= with > in addsizes_valid",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/convert.rs",
+          "function": {
+            "function_name": "addsizes_valid",
+            "return_type": "-> bool",
+            "span": {
+              "start": {
+                "line": 6,
+                "column": 1
+              },
+              "end": {
+                "line": 11,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 10,
+              "column": 7
+            },
+            "end": {
+              "line": 10,
+              "column": 9
+            }
+          },
+          "replacement": ">",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/targets__stb_image__core__src__convert.rs_line_10_col_7.log",
+      "diff_path": "diff/targets__stb_image__core__src__convert.rs_line_10_col_7.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.452749382,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 82.874908205,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/convert.rs:7:10: replace < with <= in addsizes_valid",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/convert.rs",
+          "function": {
+            "function_name": "addsizes_valid",
+            "return_type": "-> bool",
+            "span": {
+              "start": {
+                "line": 6,
+                "column": 1
+              },
+              "end": {
+                "line": 11,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 7,
+              "column": 10
+            },
+            "end": {
+              "line": 7,
+              "column": 11
+            }
+          },
+          "replacement": "<=",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/targets__stb_image__core__src__convert.rs_line_7_col_10_002.log",
+      "diff_path": "diff/targets__stb_image__core__src__convert.rs_line_7_col_10_002.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.709142349,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 82.898245277,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/convert.rs:10:19: replace - with / in addsizes_valid",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/convert.rs",
+          "function": {
+            "function_name": "addsizes_valid",
+            "return_type": "-> bool",
+            "span": {
+              "start": {
+                "line": 6,
+                "column": 1
+              },
+              "end": {
+                "line": 11,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 10,
+              "column": 19
+            },
+            "end": {
+              "line": 10,
+              "column": 20
+            }
+          },
+          "replacement": "/",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/targets__stb_image__core__src__convert.rs_line_10_col_19_001.log",
+      "diff_path": "diff/targets__stb_image__core__src__convert.rs_line_10_col_19_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.653453019,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 57.212663249,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/convert.rs:10:19: replace - with + in addsizes_valid",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/convert.rs",
+          "function": {
+            "function_name": "addsizes_valid",
+            "return_type": "-> bool",
+            "span": {
+              "start": {
+                "line": 6,
+                "column": 1
+              },
+              "end": {
+                "line": 11,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 10,
+              "column": 19
+            },
+            "end": {
+              "line": 10,
+              "column": 20
+            }
+          },
+          "replacement": "+",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/targets__stb_image__core__src__convert.rs_line_10_col_19.log",
+      "diff_path": "diff/targets__stb_image__core__src__convert.rs_line_10_col_19.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.654052453,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 57.212042275,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/convert.rs:14:5: replace mul2sizes_valid -> bool with true",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/convert.rs",
+          "function": {
+            "function_name": "mul2sizes_valid",
+            "return_type": "-> bool",
+            "span": {
+              "start": {
+                "line": 13,
+                "column": 1
+              },
+              "end": {
+                "line": 21,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 14,
+              "column": 5
+            },
+            "end": {
+              "line": 20,
+              "column": 22
+            }
+          },
+          "replacement": "true",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/targets__stb_image__core__src__convert.rs_line_14_col_5.log",
+      "diff_path": "diff/targets__stb_image__core__src__convert.rs_line_14_col_5.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.811700852,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 63.983368923,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/convert.rs:14:5: replace mul2sizes_valid -> bool with false",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/convert.rs",
+          "function": {
+            "function_name": "mul2sizes_valid",
+            "return_type": "-> bool",
+            "span": {
+              "start": {
+                "line": 13,
+                "column": 1
+              },
+              "end": {
+                "line": 21,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 14,
+              "column": 5
+            },
+            "end": {
+              "line": 20,
+              "column": 22
+            }
+          },
+          "replacement": "false",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/targets__stb_image__core__src__convert.rs_line_14_col_5_001.log",
+      "diff_path": "diff/targets__stb_image__core__src__convert.rs_line_14_col_5_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.708589344,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 87.810754482,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/convert.rs:14:14: replace || with && in mul2sizes_valid",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/convert.rs",
+          "function": {
+            "function_name": "mul2sizes_valid",
+            "return_type": "-> bool",
+            "span": {
+              "start": {
+                "line": 13,
+                "column": 1
+              },
+              "end": {
+                "line": 21,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 14,
+              "column": 14
+            },
+            "end": {
+              "line": 14,
+              "column": 16
+            }
+          },
+          "replacement": "&&",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/targets__stb_image__core__src__convert.rs_line_14_col_14.log",
+      "diff_path": "diff/targets__stb_image__core__src__convert.rs_line_14_col_14.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.313876031,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 52.220502357,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/convert.rs:14:10: replace < with == in mul2sizes_valid",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/convert.rs",
+          "function": {
+            "function_name": "mul2sizes_valid",
+            "return_type": "-> bool",
+            "span": {
+              "start": {
+                "line": 13,
+                "column": 1
+              },
+              "end": {
+                "line": 21,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 14,
+              "column": 10
+            },
+            "end": {
+              "line": 14,
+              "column": 11
+            }
+          },
+          "replacement": "==",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/targets__stb_image__core__src__convert.rs_line_14_col_10.log",
+      "diff_path": "diff/targets__stb_image__core__src__convert.rs_line_14_col_10.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.466091119,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 60.802827588,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/convert.rs:14:10: replace < with <= in mul2sizes_valid",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/convert.rs",
+          "function": {
+            "function_name": "mul2sizes_valid",
+            "return_type": "-> bool",
+            "span": {
+              "start": {
+                "line": 13,
+                "column": 1
+              },
+              "end": {
+                "line": 21,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 14,
+              "column": 10
+            },
+            "end": {
+              "line": 14,
+              "column": 11
+            }
+          },
+          "replacement": "<=",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/targets__stb_image__core__src__convert.rs_line_14_col_10_002.log",
+      "diff_path": "diff/targets__stb_image__core__src__convert.rs_line_14_col_10_002.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.4637831829999999,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 47.686848554,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/convert.rs:14:10: replace < with > in mul2sizes_valid",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/convert.rs",
+          "function": {
+            "function_name": "mul2sizes_valid",
+            "return_type": "-> bool",
+            "span": {
+              "start": {
+                "line": 13,
+                "column": 1
+              },
+              "end": {
+                "line": 21,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 14,
+              "column": 10
+            },
+            "end": {
+              "line": 14,
+              "column": 11
+            }
+          },
+          "replacement": ">",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "Timeout",
+      "log_path": "log/targets__stb_image__core__src__convert.rs_line_14_col_10_001.log",
+      "diff_path": "diff/targets__stb_image__core__src__convert.rs_line_14_col_10_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.462576198,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 90.053780421,
+          "process_status": "Timeout",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/convert.rs:14:19: replace < with == in mul2sizes_valid",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/convert.rs",
+          "function": {
+            "function_name": "mul2sizes_valid",
+            "return_type": "-> bool",
+            "span": {
+              "start": {
+                "line": 13,
+                "column": 1
+              },
+              "end": {
+                "line": 21,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 14,
+              "column": 19
+            },
+            "end": {
+              "line": 14,
+              "column": 20
+            }
+          },
+          "replacement": "==",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/targets__stb_image__core__src__convert.rs_line_14_col_19.log",
+      "diff_path": "diff/targets__stb_image__core__src__convert.rs_line_14_col_19.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.262365872,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 57.898328307,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/convert.rs:14:19: replace < with > in mul2sizes_valid",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/convert.rs",
+          "function": {
+            "function_name": "mul2sizes_valid",
+            "return_type": "-> bool",
+            "span": {
+              "start": {
+                "line": 13,
+                "column": 1
+              },
+              "end": {
+                "line": 21,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 14,
+              "column": 19
+            },
+            "end": {
+              "line": 14,
+              "column": 20
+            }
+          },
+          "replacement": ">",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "Timeout",
+      "log_path": "log/targets__stb_image__core__src__convert.rs_line_14_col_19_001.log",
+      "diff_path": "diff/targets__stb_image__core__src__convert.rs_line_14_col_19_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.365713359,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 90.033902248,
+          "process_status": "Timeout",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/convert.rs:14:19: replace < with <= in mul2sizes_valid",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/convert.rs",
+          "function": {
+            "function_name": "mul2sizes_valid",
+            "return_type": "-> bool",
+            "span": {
+              "start": {
+                "line": 13,
+                "column": 1
+              },
+              "end": {
+                "line": 21,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 14,
+              "column": 19
+            },
+            "end": {
+              "line": 14,
+              "column": 20
+            }
+          },
+          "replacement": "<=",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/targets__stb_image__core__src__convert.rs_line_14_col_19_002.log",
+      "diff_path": "diff/targets__stb_image__core__src__convert.rs_line_14_col_19_002.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.2608233549999999,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 41.206463235,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/convert.rs:17:10: replace == with != in mul2sizes_valid",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/convert.rs",
+          "function": {
+            "function_name": "mul2sizes_valid",
+            "return_type": "-> bool",
+            "span": {
+              "start": {
+                "line": 13,
+                "column": 1
+              },
+              "end": {
+                "line": 21,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 17,
+              "column": 10
+            },
+            "end": {
+              "line": 17,
+              "column": 12
+            }
+          },
+          "replacement": "!=",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/targets__stb_image__core__src__convert.rs_line_17_col_10.log",
+      "diff_path": "diff/targets__stb_image__core__src__convert.rs_line_17_col_10.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.815852916,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 60.70119798,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/convert.rs:20:7: replace <= with > in mul2sizes_valid",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/convert.rs",
+          "function": {
+            "function_name": "mul2sizes_valid",
+            "return_type": "-> bool",
+            "span": {
+              "start": {
+                "line": 13,
+                "column": 1
+              },
+              "end": {
+                "line": 21,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 20,
+              "column": 7
+            },
+            "end": {
+              "line": 20,
+              "column": 9
+            }
+          },
+          "replacement": ">",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "Timeout",
+      "log_path": "log/targets__stb_image__core__src__convert.rs_line_20_col_7.log",
+      "diff_path": "diff/targets__stb_image__core__src__convert.rs_line_20_col_7.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.553571685,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 90.038621161,
+          "process_status": "Timeout",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/convert.rs:20:19: replace / with * in mul2sizes_valid",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/convert.rs",
+          "function": {
+            "function_name": "mul2sizes_valid",
+            "return_type": "-> bool",
+            "span": {
+              "start": {
+                "line": 13,
+                "column": 1
+              },
+              "end": {
+                "line": 21,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 20,
+              "column": 19
+            },
+            "end": {
+              "line": 20,
+              "column": 20
+            }
+          },
+          "replacement": "*",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/targets__stb_image__core__src__convert.rs_line_20_col_19_001.log",
+      "diff_path": "diff/targets__stb_image__core__src__convert.rs_line_20_col_19_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.5182249429999999,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 46.08165729,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/convert.rs:20:19: replace / with % in mul2sizes_valid",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/convert.rs",
+          "function": {
+            "function_name": "mul2sizes_valid",
+            "return_type": "-> bool",
+            "span": {
+              "start": {
+                "line": 13,
+                "column": 1
+              },
+              "end": {
+                "line": 21,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 20,
+              "column": 19
+            },
+            "end": {
+              "line": 20,
+              "column": 20
+            }
+          },
+          "replacement": "%",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/targets__stb_image__core__src__convert.rs_line_20_col_19.log",
+      "diff_path": "diff/targets__stb_image__core__src__convert.rs_line_20_col_19.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.361454832,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 85.904631878,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/convert.rs:24:5: replace mad2sizes_valid -> bool with true",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/convert.rs",
+          "function": {
+            "function_name": "mad2sizes_valid",
+            "return_type": "-> bool",
+            "span": {
+              "start": {
+                "line": 23,
+                "column": 1
+              },
+              "end": {
+                "line": 25,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 24,
+              "column": 5
+            },
+            "end": {
+              "line": 24,
+              "column": 68
+            }
+          },
+          "replacement": "true",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/targets__stb_image__core__src__convert.rs_line_24_col_5.log",
+      "diff_path": "diff/targets__stb_image__core__src__convert.rs_line_24_col_5.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.263699541,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 66.918196409,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "targets/stb_image/core/src/convert.rs:24:5: replace mad2sizes_valid -> bool with false",
+          "package": "stb_image-core",
+          "file": "targets/stb_image/core/src/convert.rs",
+          "function": {
+            "function_name": "mad2sizes_valid",
+            "return_type": "-> bool",
+            "span": {
+              "start": {
+                "line": 23,
+                "column": 1
+              },
+              "end": {
+                "line": 25,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 24,
+              "column": 5
+            },
+            "end": {
+              "line": 24,
+              "column": 68
+            }
+          },
+          "replacement": "false",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/targets__stb_image__core__src__convert.rs_line_24_col_5_001.log",
+      "diff_path": "diff/targets__stb_image__core__src__convert.rs_line_24_col_5_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.315877927,
+          "process_status": "Success",
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--no-run",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 87.423565665,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--profile=fastcheck",
+            "--verbose",
+            "--package=stb_image-core@0.1.0",
+            "--package=stb_image-harness@0.1.0"
+          ]
+        }
+      ]
+    }
+  ],
+  "total_mutants": 23,
+  "missed": 0,
+  "caught": 19,
+  "timeout": 4,
+  "unviable": 0,
+  "success": 0,
+  "start_time": "2026-10-09T01:26:35.604002171Z",
+  "end_time": null,
+  "cargo_mutants_version": "27.1.0"
+}

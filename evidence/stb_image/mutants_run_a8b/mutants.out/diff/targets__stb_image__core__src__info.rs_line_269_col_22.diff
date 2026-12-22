@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/info.rs
++++ replace != with == in psd_info
+@@ -261,17 +261,17 @@
+ // ------------------------------------------------------------------ PSD
+ 
+ /// `stbi__psd_info`
+ pub(crate) fn psd_info(ctx: &mut Ctx) -> bool {
+     if ctx.get32be() != 0x38425053 {
+         ctx.rewind();
+         return false;
+     }
+-    if ctx.get16be() != 1 {
++    if ctx.get16be() == /* ~ changed by cargo-mutants ~ */ 1 {
+         ctx.rewind();
+         return false;
+     }
+     ctx.skip(6);
+     let channel_count = ctx.get16be();
+     if !(0..=16).contains(&channel_count) {
+         ctx.rewind();
+         return false;

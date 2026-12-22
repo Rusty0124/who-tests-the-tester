@@ -1,0 +1,12 @@
+[package]
+name = "stb_image-core"
+version = "0.1.0"
+edition = "2021"
+description = "Safe-Rust translation of stb_image.h v2.30 (default configuration)"
+license = "MIT OR Unlicense"
+
+[lib]
+name = "stb_image_core"
+path = "src/lib.rs"
+
+# No dependencies, no build.rs (enforced by tools/verify_anticheat.sh).

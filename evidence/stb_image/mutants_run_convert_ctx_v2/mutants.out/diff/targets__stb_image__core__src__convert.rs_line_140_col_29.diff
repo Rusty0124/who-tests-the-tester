@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/convert.rs
++++ replace == with != in convert_format
+@@ -132,17 +132,17 @@
+     let (rc, inn) = (req_comp as usize, img_n as usize);
+     let esz = std::mem::size_of::<T>() as i32;
+     // C: stbi__malloc_mad3(req_comp, x, y, 0) (8-bit) or malloc(req_comp * x * y * 2) (16-bit; unsigned arithmetic)
+     let ok = if esz == 1 {
+         mad3sizes_valid(req_comp, x as i32, y as i32, 0)
+     } else {
+         true
+     };
+-    let bytes: i64 = if esz == 1 {
++    let bytes: i64 = if esz != /* ~ changed by cargo-mutants ~ */ 1 {
+         (req_comp as i64)
+             .wrapping_mul(x as i64)
+             .wrapping_mul(y as i64)
+     } else {
+         ((req_comp as u32)
+             .wrapping_mul(x)
+             .wrapping_mul(y)
+             .wrapping_mul(2)) as i64

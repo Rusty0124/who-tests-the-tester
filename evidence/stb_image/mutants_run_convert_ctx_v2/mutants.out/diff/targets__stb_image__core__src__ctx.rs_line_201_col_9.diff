@@ -1,0 +1,22 @@
+--- targets/stb_image/core/src/ctx.rs
++++ replace Ctx<'a>::rewind with ()
+@@ -193,18 +193,17 @@
+         } else {
+             self.pos = 0;
+             self.end = n;
+         }
+     }
+ 
+     /// `stbi__rewind`
+     pub fn rewind(&mut self) {
+-        self.pos = 0;
+-        self.end = self.orig_end;
++        () /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     /// `stbi__get8`
+     #[inline]
+     pub fn get8(&mut self) -> u8 {
+         if self.pos < self.end {
+             let b = self.byte(self.pos);
+             self.pos += 1;

@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace != with == in Jpeg::decode_block_prog_dc
+@@ -716,17 +716,17 @@
+         }
+         if self.succ_high == 0 {
+             // first scan for DC coefficient, must be first
+             data[..64].fill(0); // 0 all the ac values now
+             let t = self.huff_decode(ctx, false, hd);
+             if !(0..=15).contains(&t) {
+                 return ctx.fail("can't merge dc and ac");
+             }
+-            let diff = if t != 0 {
++            let diff = if t == /* ~ changed by cargo-mutants ~ */ 0 {
+                 self.extend_receive(ctx, t as usize)
+             } else {
+                 0
+             };
+             if !addints_valid(self.img_comp[b].dc_pred, diff) {
+                 return ctx.fail("bad delta");
+             }
+             let dc = self.img_comp[b].dc_pred + diff;

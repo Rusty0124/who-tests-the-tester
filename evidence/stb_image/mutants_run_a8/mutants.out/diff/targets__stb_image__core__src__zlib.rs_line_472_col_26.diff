@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/zlib.rs
++++ replace == with != in Zbuf<'a>::parse_zlib
+@@ -464,17 +464,17 @@
+         self.bits.num_bits = 0;
+         self.bits.code_buffer = 0;
+         self.bits.hit_zeof_once = false;
+         loop {
+             let fin = self.bits.zreceive(1);
+             let ty = self.bits.zreceive(2);
+             if ty == 0 {
+                 self.parse_uncompressed_block()?;
+-            } else if ty == 3 {
++            } else if ty != /* ~ changed by cargo-mutants ~ */ 3 {
+                 return Err(ZFail(None));
+             } else {
+                 if ty == 1 {
+                     // use fixed code lengths
+                     self.z_length.build(&zdefault_length(), ZNSYMS)?;
+                     self.z_distance.build(&[5u8; 32], 32)?;
+                 } else {
+                     self.compute_huffman_codes()?;

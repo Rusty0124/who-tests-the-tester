@@ -1,0 +1,327 @@
+{
+  "corpus_commit": "37960ee08a7c644ee66e29855eca33903f702e67",
+  "run1_raw": "raw_37960ee08a7c644ee66e29855eca33903f702e67.jsonl",
+  "run2_raw": "raw2_37960ee08a7c644ee66e29855eca33903f702e67.jsonl",
+  "clang": "clang version 23.1.3",
+  "harness_sha": "a7044d43ea3a57235f061041dbd53519955d3a05",
+  "controls": [
+    {
+      "name": "toy_uninit",
+      "a_stdout": "0 0",
+      "b_stdout": "-1431655766 165",
+      "flag": true
+    },
+    {
+      "name": "toy_clean",
+      "a_stdout": "7 9",
+      "b_stdout": "7 9",
+      "flag": false
+    }
+  ],
+  "run_log": "run2_37960ee08a7c644ee66e29855eca33903f702e67.log",
+  "old": {
+    "flagged_and_tagged": 5,
+    "flagged_not_tagged": 0,
+    "tagged_not_flagged": 42,
+    "neither": 1087,
+    "nondeterministic": 34,
+    "build_failed": 0,
+    "bad_json": 0,
+    "stderr_only": 1,
+    "untagged_expected_one_build": 0
+  },
+  "new": {
+    "flagged_and_tagged": 5,
+    "flagged_not_tagged": 0,
+    "tagged_not_flagged": 42,
+    "neither": 1123,
+    "nondeterministic": 35,
+    "build_failed": 0,
+    "bad_json": 0,
+    "stderr_only": 0,
+    "untagged_expected_one_build": 0
+  },
+  "changed": [
+    {
+      "program": "B01_synthetic/007_errno_pow",
+      "vector": "/tmp/tractor-corpus/Public-Tests/B01_synthetic/007_errno_pow/test_vectors/test10.json",
+      "changes": {
+        "stderr_only": [
+          true,
+          false
+        ],
+        "match_a": [
+          false,
+          true
+        ],
+        "match_b": [
+          false,
+          true
+        ]
+      }
+    },
+    {
+      "program": "B01_synthetic/009_stack_buffer_overflow",
+      "vector": "/tmp/tractor-corpus/Public-Tests/B01_synthetic/009_stack_buffer_overflow/test_vectors/test09_overflow_int2.json",
+      "changes": {
+        "bucket": [
+          "tagged_not_flagged",
+          "nondeterministic"
+        ],
+        "stderr_only": [
+          false,
+          null
+        ],
+        "match_a": [
+          true,
+          null
+        ],
+        "match_b": [
+          true,
+          null
+        ]
+      }
+    }
+  ],
+  "unstable": [
+    {
+      "program": "B01_synthetic/009_stack_buffer_overflow",
+      "vector": "/tmp/tractor-corpus/Public-Tests/B01_synthetic/009_stack_buffer_overflow/test_vectors/test09_overflow_int2.json",
+      "old_bucket": "tagged_not_flagged",
+      "new_bucket": "nondeterministic",
+      "old": {
+        "stderr_only": false,
+        "match_a": true,
+        "match_b": true
+      },
+      "new": {
+        "stderr_only": null,
+        "match_a": null,
+        "match_b": null
+      }
+    },
+    {
+      "program": "B01_synthetic/015_return_stack_buffer",
+      "vector": "/tmp/tractor-corpus/Public-Tests/B01_synthetic/015_return_stack_buffer/test_vectors/bad.json",
+      "old_bucket": "nondeterministic",
+      "new_bucket": "nondeterministic",
+      "old": {
+        "stderr_only": null,
+        "match_a": null,
+        "match_b": null
+      },
+      "new": {
+        "stderr_only": null,
+        "match_a": null,
+        "match_b": null
+      }
+    },
+    {
+      "program": "B02_synthetic/strcpy",
+      "vector": "/tmp/tractor-corpus/Public-Tests/B02_synthetic/strcpy/test_vectors/61.json",
+      "old_bucket": "nondeterministic",
+      "new_bucket": "nondeterministic",
+      "old": {
+        "stderr_only": null,
+        "match_a": null,
+        "match_b": null
+      },
+      "new": {
+        "stderr_only": null,
+        "match_a": null,
+        "match_b": null
+      }
+    }
+  ],
+  "new_vectors": [
+    {
+      "program": "B02_synthetic/container_of",
+      "vector": "/tmp/tractor-corpus/Public-Tests/B02_synthetic/container_of/test_vectors/test0.json",
+      "bucket": "tagged_not_flagged"
+    },
+    {
+      "program": "B02_synthetic/macrodepth_add_5",
+      "vector": "/tmp/tractor-corpus/Public-Tests/B02_synthetic/macrodepth_add_5/test_vectors/test1.json",
+      "bucket": "neither"
+    },
+    {
+      "program": "B02_synthetic/macrodepth_add_5",
+      "vector": "/tmp/tractor-corpus/Public-Tests/B02_synthetic/macrodepth_add_5/test_vectors/test10.json",
+      "bucket": "neither"
+    },
+    {
+      "program": "B02_synthetic/macrodepth_add_5",
+      "vector": "/tmp/tractor-corpus/Public-Tests/B02_synthetic/macrodepth_add_5/test_vectors/test11.json",
+      "bucket": "neither"
+    },
+    {
+      "program": "B02_synthetic/macrodepth_add_5",
+      "vector": "/tmp/tractor-corpus/Public-Tests/B02_synthetic/macrodepth_add_5/test_vectors/test12.json",
+      "bucket": "neither"
+    },
+    {
+      "program": "B02_synthetic/macrodepth_add_5",
+      "vector": "/tmp/tractor-corpus/Public-Tests/B02_synthetic/macrodepth_add_5/test_vectors/test2.json",
+      "bucket": "neither"
+    },
+    {
+      "program": "B02_synthetic/macrodepth_add_5",
+      "vector": "/tmp/tractor-corpus/Public-Tests/B02_synthetic/macrodepth_add_5/test_vectors/test3.json",
+      "bucket": "neither"
+    },
+    {
+      "program": "B02_synthetic/macrodepth_add_5",
+      "vector": "/tmp/tractor-corpus/Public-Tests/B02_synthetic/macrodepth_add_5/test_vectors/test4.json",
+      "bucket": "neither"
+    },
+    {
+      "program": "B02_synthetic/macrodepth_add_5",
+      "vector": "/tmp/tractor-corpus/Public-Tests/B02_synthetic/macrodepth_add_5/test_vectors/test5.json",
+      "bucket": "neither"
+    },
+    {
+      "program": "B02_synthetic/macrodepth_add_5",
+      "vector": "/tmp/tractor-corpus/Public-Tests/B02_synthetic/macrodepth_add_5/test_vectors/test6.json",
+      "bucket": "neither"
+    },
+    {
+      "program": "B02_synthetic/macrodepth_add_5",
+      "vector": "/tmp/tractor-corpus/Public-Tests/B02_synthetic/macrodepth_add_5/test_vectors/test7.json",
+      "bucket": "neither"
+    },
+    {
+      "program": "B02_synthetic/macrodepth_add_5",
+      "vector": "/tmp/tractor-corpus/Public-Tests/B02_synthetic/macrodepth_add_5/test_vectors/test8.json",
+      "bucket": "neither"
+    },
+    {
+      "program": "B02_synthetic/macrodepth_add_5",
+      "vector": "/tmp/tractor-corpus/Public-Tests/B02_synthetic/macrodepth_add_5/test_vectors/test9.json",
+      "bucket": "neither"
+    },
+    {
+      "program": "B02_synthetic/macrodepth_mul_4",
+      "vector": "/tmp/tractor-corpus/Public-Tests/B02_synthetic/macrodepth_mul_4/test_vectors/test1.json",
+      "bucket": "neither"
+    },
+    {
+      "program": "B02_synthetic/macrodepth_mul_4",
+      "vector": "/tmp/tractor-corpus/Public-Tests/B02_synthetic/macrodepth_mul_4/test_vectors/test10.json",
+      "bucket": "neither"
+    },
+    {
+      "program": "B02_synthetic/macrodepth_mul_4",
+      "vector": "/tmp/tractor-corpus/Public-Tests/B02_synthetic/macrodepth_mul_4/test_vectors/test11.json",
+      "bucket": "neither"
+    },
+    {
+      "program": "B02_synthetic/macrodepth_mul_4",
+      "vector": "/tmp/tractor-corpus/Public-Tests/B02_synthetic/macrodepth_mul_4/test_vectors/test12.json",
+      "bucket": "neither"
+    },
+    {
+      "program": "B02_synthetic/macrodepth_mul_4",
+      "vector": "/tmp/tractor-corpus/Public-Tests/B02_synthetic/macrodepth_mul_4/test_vectors/test2.json",
+      "bucket": "neither"
+    },
+    {
+      "program": "B02_synthetic/macrodepth_mul_4",
+      "vector": "/tmp/tractor-corpus/Public-Tests/B02_synthetic/macrodepth_mul_4/test_vectors/test3.json",
+      "bucket": "neither"
+    },
+    {
+      "program": "B02_synthetic/macrodepth_mul_4",
+      "vector": "/tmp/tractor-corpus/Public-Tests/B02_synthetic/macrodepth_mul_4/test_vectors/test4.json",
+      "bucket": "neither"
+    },
+    {
+      "program": "B02_synthetic/macrodepth_mul_4",
+      "vector": "/tmp/tractor-corpus/Public-Tests/B02_synthetic/macrodepth_mul_4/test_vectors/test5.json",
+      "bucket": "neither"
+    },
+    {
+      "program": "B02_synthetic/macrodepth_mul_4",
+      "vector": "/tmp/tractor-corpus/Public-Tests/B02_synthetic/macrodepth_mul_4/test_vectors/test6.json",
+      "bucket": "neither"
+    },
+    {
+      "program": "B02_synthetic/macrodepth_mul_4",
+      "vector": "/tmp/tractor-corpus/Public-Tests/B02_synthetic/macrodepth_mul_4/test_vectors/test7.json",
+      "bucket": "neither"
+    },
+    {
+      "program": "B02_synthetic/macrodepth_mul_4",
+      "vector": "/tmp/tractor-corpus/Public-Tests/B02_synthetic/macrodepth_mul_4/test_vectors/test8.json",
+      "bucket": "neither"
+    },
+    {
+      "program": "B02_synthetic/macrodepth_mul_4",
+      "vector": "/tmp/tractor-corpus/Public-Tests/B02_synthetic/macrodepth_mul_4/test_vectors/test9.json",
+      "bucket": "neither"
+    },
+    {
+      "program": "B02_synthetic/macrodepth_sub_6",
+      "vector": "/tmp/tractor-corpus/Public-Tests/B02_synthetic/macrodepth_sub_6/test_vectors/test1.json",
+      "bucket": "neither"
+    },
+    {
+      "program": "B02_synthetic/macrodepth_sub_6",
+      "vector": "/tmp/tractor-corpus/Public-Tests/B02_synthetic/macrodepth_sub_6/test_vectors/test10.json",
+      "bucket": "neither"
+    },
+    {
+      "program": "B02_synthetic/macrodepth_sub_6",
+      "vector": "/tmp/tractor-corpus/Public-Tests/B02_synthetic/macrodepth_sub_6/test_vectors/test11.json",
+      "bucket": "neither"
+    },
+    {
+      "program": "B02_synthetic/macrodepth_sub_6",
+      "vector": "/tmp/tractor-corpus/Public-Tests/B02_synthetic/macrodepth_sub_6/test_vectors/test12.json",
+      "bucket": "neither"
+    },
+    {
+      "program": "B02_synthetic/macrodepth_sub_6",
+      "vector": "/tmp/tractor-corpus/Public-Tests/B02_synthetic/macrodepth_sub_6/test_vectors/test2.json",
+      "bucket": "neither"
+    },
+    {
+      "program": "B02_synthetic/macrodepth_sub_6",
+      "vector": "/tmp/tractor-corpus/Public-Tests/B02_synthetic/macrodepth_sub_6/test_vectors/test3.json",
+      "bucket": "neither"
+    },
+    {
+      "program": "B02_synthetic/macrodepth_sub_6",
+      "vector": "/tmp/tractor-corpus/Public-Tests/B02_synthetic/macrodepth_sub_6/test_vectors/test4.json",
+      "bucket": "neither"
+    },
+    {
+      "program": "B02_synthetic/macrodepth_sub_6",
+      "vector": "/tmp/tractor-corpus/Public-Tests/B02_synthetic/macrodepth_sub_6/test_vectors/test5.json",
+      "bucket": "neither"
+    },
+    {
+      "program": "B02_synthetic/macrodepth_sub_6",
+      "vector": "/tmp/tractor-corpus/Public-Tests/B02_synthetic/macrodepth_sub_6/test_vectors/test6.json",
+      "bucket": "neither"
+    },
+    {
+      "program": "B02_synthetic/macrodepth_sub_6",
+      "vector": "/tmp/tractor-corpus/Public-Tests/B02_synthetic/macrodepth_sub_6/test_vectors/test7.json",
+      "bucket": "neither"
+    },
+    {
+      "program": "B02_synthetic/macrodepth_sub_6",
+      "vector": "/tmp/tractor-corpus/Public-Tests/B02_synthetic/macrodepth_sub_6/test_vectors/test8.json",
+      "bucket": "neither"
+    },
+    {
+      "program": "B02_synthetic/macrodepth_sub_6",
+      "vector": "/tmp/tractor-corpus/Public-Tests/B02_synthetic/macrodepth_sub_6/test_vectors/test9.json",
+      "bucket": "neither"
+    }
+  ],
+  "totals": {
+    "cases": 57,
+    "vectors": 1205
+  }
+}

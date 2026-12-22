@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace == with != in Jpeg::decode_image
+@@ -1146,17 +1146,17 @@
+                 if self.marker == MARKER_NONE {
+                     self.marker = self.skip_junk_at_end(ctx);
+                     // if we reach eof without hitting a marker, get_marker() below fails and we eventually return
+                 }
+                 m = self.get_marker(ctx);
+                 if is_restart(m) {
+                     m = self.get_marker(ctx);
+                 }
+-            } else if m == 0xdc {
++            } else if m != /* ~ changed by cargo-mutants ~ */ 0xdc {
+                 let ld = ctx.get16be();
+                 let nl = ctx.get16be() as u32;
+                 if ld != 4 {
+                     return ctx.fail("bad DNL len");
+                 }
+                 if nl != ctx.img_y {
+                     return ctx.fail("bad DNL height");
+                 }

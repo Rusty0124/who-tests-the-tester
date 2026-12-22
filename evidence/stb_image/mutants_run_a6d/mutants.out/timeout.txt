@@ -1,0 +1,6 @@
+targets/stb_image/core/src/info.rs:456:11: replace += with *= in strtol10
+targets/stb_image/core/src/info.rs:523:44: replace && with || in pnm_skip_whitespace
+targets/stb_image/core/src/info.rs:523:29: replace && with || in pnm_skip_whitespace
+targets/stb_image/core/src/info.rs:523:15: delete ! in pnm_skip_whitespace
+targets/stb_image/core/src/info.rs:523:35: replace != with == in pnm_skip_whitespace
+targets/stb_image/core/src/info.rs:523:50: replace != with == in pnm_skip_whitespace

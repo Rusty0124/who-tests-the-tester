@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/convert.rs
++++ replace || with && in mul2shorts_valid
+@@ -48,17 +48,17 @@
+     }
+     a <= i32::MAX - b
+ }
+ 
+ /// `stbi__mul2shorts_valid`
+ #[allow(dead_code)]
+ pub(crate) fn mul2shorts_valid(a: i32, b: i32) -> bool {
+     let (smax, smin) = (i16::MAX as i32, i16::MIN as i32);
+-    if b == 0 || b == -1 {
++    if b == 0 && /* ~ changed by cargo-mutants ~ */ b == -1 {
+         return true;
+     }
+     if (a >= 0) == (b >= 0) {
+         return a <= smax / b;
+     }
+     if b < 0 {
+         return a <= smin / b;
+     }

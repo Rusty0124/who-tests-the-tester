@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/info.rs
++++ replace < with <= in bmp_parse_header
+@@ -59,17 +59,17 @@
+     info.offset = ctx.get32le() as i32;
+     let hsz = ctx.get32le() as i32;
+     info.hsz = hsz;
+     info.mr = 0;
+     info.mg = 0;
+     info.mb = 0;
+     info.ma = 0;
+     info.extra_read = 14;
+-    if info.offset < 0 {
++    if info.offset <= /* ~ changed by cargo-mutants ~ */ 0 {
+         return ctx.fail("bad BMP");
+     }
+     if !matches!(hsz, 12 | 40 | 56 | 108 | 124) {
+         return ctx.fail("unknown BMP");
+     }
+     if hsz == 12 {
+         ctx.img_x = ctx.get16le() as u32;
+         ctx.img_y = ctx.get16le() as u32;

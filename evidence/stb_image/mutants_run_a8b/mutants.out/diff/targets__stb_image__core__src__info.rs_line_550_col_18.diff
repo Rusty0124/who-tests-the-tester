@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/info.rs
++++ replace || with && in pnm_info
+@@ -542,17 +542,17 @@
+ }
+ 
+ /// `stbi__pnm_info`: returns 0 (failure), 8 or 16 (bits per channel; "success" values), as in C.
+ pub(crate) fn pnm_info(ctx: &mut Ctx, write_out: bool) -> i32 {
+     ctx.rewind();
+     // Get identifier
+     let p = ctx.get8();
+     let t = ctx.get8();
+-    if p != b'P' || (t != b'5' && t != b'6') {
++    if p != b'P' && /* ~ changed by cargo-mutants ~ */ (t != b'5' && t != b'6') {
+         ctx.rewind();
+         return 0;
+     }
+     let comp = if t == b'6' { 3 } else { 1 }; // '5' is 1-component .pgm; '6' is 3-component .ppm
+     if write_out {
+         ctx.out.comp = Some(comp);
+     }
+     let mut c = ctx.get8();

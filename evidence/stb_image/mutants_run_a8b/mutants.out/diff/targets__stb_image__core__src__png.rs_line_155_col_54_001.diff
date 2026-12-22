@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/png.rs
++++ replace - with / in create_png_image_raw
+@@ -147,17 +147,17 @@
+             filter = FIRST_ROW_FILTER[filter as usize];
+         }
+         let r = &raw[rp..rp + nk];
+         match filter {
+             F_NONE => cur[..nk].copy_from_slice(r),
+             F_SUB => {
+                 cur[..fb].copy_from_slice(&r[..fb]);
+                 for k in fb..nk {
+-                    cur[k] = r[k].wrapping_add(cur[k - fb]);
++                    cur[k] = r[k].wrapping_add(cur[k / /* ~ changed by cargo-mutants ~ */ fb]);
+                 }
+             }
+             F_UP => {
+                 for k in 0..nk {
+                     cur[k] = r[k].wrapping_add(prior[k]);
+                 }
+             }
+             F_AVG => {

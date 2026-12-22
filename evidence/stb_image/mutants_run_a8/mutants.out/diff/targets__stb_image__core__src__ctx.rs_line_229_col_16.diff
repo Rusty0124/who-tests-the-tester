@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/ctx.rs
++++ delete ! in Ctx<'a>::at_eof
+@@ -221,17 +221,17 @@
+ 
+     /// `stbi__at_eof`
+     pub fn at_eof(&mut self) -> bool {
+         if let Some(s) = self.src.as_mut() {
+             if !s.eof() {
+                 return false;
+             }
+             // if feof() is true, check if buffer = end; special case: only the sentinel 0 byte is left
+-            if !self.read_from_callbacks {
++            if  /* ~ changed by cargo-mutants ~ */self.read_from_callbacks {
+                 return true;
+             }
+         }
+         self.pos >= self.end
+     }
+ 
+     /// `stbi__skip`
+     pub fn skip(&mut self, n: i32) {

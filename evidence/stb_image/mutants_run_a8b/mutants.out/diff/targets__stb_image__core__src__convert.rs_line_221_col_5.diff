@@ -1,0 +1,27 @@
+--- targets/stb_image/core/src/convert.rs
++++ replace convert_8_to_16 -> Res<Vec<u16>> with Res::new()
+@@ -213,23 +213,17 @@
+ /// `stbi__convert_8_to_16`
+ pub(crate) fn convert_8_to_16(
+     ctx: &mut Ctx,
+     orig: Vec<u8>,
+     w: i32,
+     h: i32,
+     channels: i32,
+ ) -> Res<Vec<u16>> {
+-    let img_len = w.wrapping_mul(h).wrapping_mul(channels);
+-    let Some(mut enlarged) = malloc_sized::<u16>(img_len.wrapping_mul(2) as i64) else {
+-        return ctx.fail("outofmem");
+-    };
+-    let n = (img_len.max(0) as usize).min(orig.len());
+-    enlarged.extend(orig[..n].iter().map(|&v| ((v as u16) << 8) + v as u16));
+-    Ok(enlarged)
++    Res::new() /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ /// `stbi__vertical_flip` on `T`-typed samples (`channels` samples per pixel).
+ pub(crate) fn vertical_flip<T: Copy>(img: &mut [T], w: i32, h: i32, channels: i32) {
+     let row_len = (w.max(0) as usize) * (channels.max(0) as usize);
+     let h = h.max(0) as usize;
+     if row_len == 0 {
+         return;

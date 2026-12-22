@@ -1,0 +1,57 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ delete match arm 0xC4 in Jpeg::process_marker
+@@ -255,53 +255,17 @@
+                             ctx.get8() as i32
+                         };
+                         self.dequant[t][z as usize] = v as u16;
+                     }
+                     l -= if sixteen { 129 } else { 65 };
+                 }
+                 return if l == 0 { Ok(()) } else { Err(Failed) };
+             }
+-            0xC4 => {
+-                // DHT - define huffman table
+-                let mut l = ctx.get16be() - 2;
+-                while l > 0 {
+-                    let mut sizes = [0i32; 16];
+-                    let mut n = 0i32;
+-                    let q = ctx.get8() as i32;
+-                    let tc = q >> 4;
+-                    let th = (q & 15) as usize;
+-                    if tc > 1 || th > 3 {
+-                        return ctx.fail("bad DHT header");
+-                    }
+-                    for s in sizes.iter_mut() {
+-                        *s = ctx.get8() as i32;
+-                        n += *s;
+-                    }
+-                    if n > 256 {
+-                        return ctx.fail("bad DHT header"); // Loop over i < n would write past end of values!
+-                    }
+-                    l -= 17;
+-                    let h = if tc == 0 {
+-                        &mut self.huff_dc[th]
+-                    } else {
+-                        &mut self.huff_ac[th]
+-                    };
+-                    h.build(ctx, &sizes)?;
+-                    for i in 0..n as usize {
+-                        h.values[i] = ctx.get8();
+-                    }
+-                    if tc != 0 {
+-                        let h = self.huff_ac[th];
+-                        h.build_fast_ac(&mut self.fast_ac[th]);
+-                    }
+-                    l -= n;
+-                }
+-                return if l == 0 { Ok(()) } else { Err(Failed) };
+-            }
++             /* ~ changed by cargo-mutants ~ */
+             _ => {}
+         }
+         // check for comment block or APP blocks
+         if (0xE0..=0xEF).contains(&m) || m == 0xFE {
+             let mut l = ctx.get16be();
+             if l < 2 {
+                 return if m == 0xFE {
+                     ctx.fail("bad COM len")

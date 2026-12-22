@@ -1,0 +1,181 @@
+
+*** targets/stb_image/core/src/jpeg.rs:761:9: replace Jpeg::decode_block_prog_ac -> Res<()> with Res::new()
+
+*** mutation diff:
+--- targets/stb_image/core/src/jpeg.rs
++++ replace Jpeg::decode_block_prog_ac -> Res<()> with Res::new()
+@@ -753,139 +753,17 @@
+             } else {
+                 *p = p.wrapping_sub(bit);
+             }
+         }
+     }
+ 
+     /// `stbi__jpeg_decode_block_prog_ac`
+     fn decode_block_prog_ac(&mut self, ctx: &mut Ctx, data: &mut [i16], b: usize) -> Res<()> {
+-        let ha = self.img_comp[b].ha as usize;
+-        if self.spec_start == 0 {
+-            return ctx.fail("can't merge dc and ac");
+-        }
+-        if self.succ_high == 0 {
+-            let shift = self.succ_low as u32;
+-            if self.eob_run != 0 {
+-                self.eob_run -= 1;
+-                return Ok(());
+-            }
+-            let mut k = self.spec_start as usize;
+-            loop {
+-                if self.code_bits < 16 {
+-                    self.grow_buffer(ctx);
+-                }
+-                let c = ((self.code_buffer >> (32 - FAST_BITS)) & ((1 << FAST_BITS) - 1)) as usize;
+-                let r = self.fast_ac[ha][c] as i32;
+-                if r != 0 {
+-                    // fast-AC path
+-                    k += ((r >> 4) & 15) as usize; // run
+-                    let s = r & 15; // combined length
+-                    if s > self.code_bits {
+-                        return ctx.fail("bad huffman code");
+-                    }
+-                    self.code_buffer <<= s;
+-                    self.code_bits -= s;
+-                    let zig = DEZIGZAG[k] as usize;
+-                    k += 1;
+-                    data[zig] = ((r >> 8).wrapping_mul(1i32 << shift)) as i16;
+-                } else {
+-                    let rs = self.huff_decode(ctx, true, ha);
+-                    if rs < 0 {
+-                        return ctx.fail("bad huffman code");
+-                    }
+-                    let s = (rs & 15) as usize;
+-                    let r = (rs >> 4) as usize;
+-                    if s == 0 {
+-                        if r < 15 {
+-                            self.eob_run = 1 << r;
+-                            if r != 0 {
+-                                self.eob_run += self.get_bits(ctx, r);
+-                            }
+-                            self.eob_run -= 1;
+-                            break;
+-                        }
+-                        k += 16;
+-                    } else {
+-                        k += r;
+-                        let zig = DEZIGZAG[k] as usize;
+-                        k += 1;
+-                        let v = self.extend_receive(ctx, s);
+-                        data[zig] = v.wrapping_mul(1i32 << shift) as i16;
+-                    }
+-                }
+-                if k as i32 > self.spec_end {
+-                    break;
+-                }
+-            }
+-        } else {
+-            // refinement scan for these AC coefficients
+-            let bit = (1i32 << self.succ_low) as i16;
+-            if self.eob_run != 0 {
+-                self.eob_run -= 1;
+-                for k in self.spec_start..=self.spec_end {
+-                    let zi = DEZIGZAG[k as usize] as usize;
+-                    let mut p = data[zi];
+-                    if p != 0 {
+-                        self.refine(ctx, &mut p, bit);
+-                        data[zi] = p;
+-                    }
+-                }
+-            } else {
+-                let mut k = self.spec_start;
+-                loop {
+-                    let rs = self.huff_decode(ctx, true, ha);
+-                    if rs < 0 {
+-                        return ctx.fail("bad huffman code");
+-                    }
+-                    let mut s = rs & 15;
+-                    let mut r = rs >> 4;
+-                    if s == 0 {
+-                        if r < 15 {
+-                            self.eob_run = (1 << r) - 1;
+-                            if r != 0 {
+-                                self.eob_run += self.get_bits(ctx, r as usize);
+-                            }
+-                            r = 64; // force end of block
+-                        }
+-                        // r=15 s=0 should write 16 0s, so we just do a run of 15 0s and then write s (which is 0)
+-                    } else {
+-                        if s != 1 {
+-                            return ctx.fail("bad huffman code");
+-                        }
+-                        // sign bit
+-                        s = if self.get_bit(ctx) {
+-                            bit as i32
+-                        } else {
+-                            -(bit as i32)
+-                        };
+-                    }
+-                    // advance by r
+-                    while k <= self.spec_end {
+-                        let zi = DEZIGZAG[k as usize] as usize;
+-                        k += 1;
+-                        let mut p = data[zi];
+-                        if p != 0 {
+-                            self.refine(ctx, &mut p, bit);
+-                            data[zi] = p;
+-                        } else {
+-                            if r == 0 {
+-                                data[zi] = s as i16;
+-                                break;
+-                            }
+-                            r -= 1;
+-                        }
+-                    }
+-                    if k > self.spec_end {
+-                        break;
+-                    }
+-                }
+-            }
+-        }
+-        Ok(())
++        Res::new() /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     /// `stbi__jpeg_reset`
+     fn reset(&mut self) {
+         self.code_bits = 0;
+         self.code_buffer = 0;
+         self.nomore = false;
+         for c in self.img_comp.iter_mut() {
+
+
+*** /home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/cargo test --no-run --profile=fastcheck --verbose --package=stb_image-core@0.1.0 --package=stb_image-harness@0.1.0
+       Dirty stb_image-core v0.1.0 (/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-mR95xc.tmp/targets/stb_image/core): the file `targets/stb_image/core/src/jpeg.rs` has changed (1792339246.818168453s, 3s after last build at 1792339243.539184830s)
+   Compiling stb_image-core v0.1.0 (/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-mR95xc.tmp/targets/stb_image/core)
+     Running `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=eb76571cfc81cac2 -C extra-filename=-1cd49660f99cb15f --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-mR95xc.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-mR95xc.tmp/target/fastcheck/deps`
+       Fresh adler2 v2.0.1
+       Fresh miniz_oxide v0.8.9
+       Fresh c2r-diff v0.1.0 (/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-mR95xc.tmp/c2r-diff)
+     Running `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=9900769cc9272eb7 -C extra-filename=-81619112cd17da4f --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-mR95xc.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-mR95xc.tmp/target/fastcheck/deps`
+error[E0599]: no variant, associated function, or constant named `new` found for enum `Result<T, E>` in the current scope
+   --> targets/stb_image/core/src/jpeg.rs:761:14
+    |
+761 |         Res::new() /* ~ changed by cargo-mutants ~ */
+    |              ^^^ variant, associated function, or constant not found in `Result<_, Failed>`
+    |
+help: there is a method `ne` with a similar name, but with different arguments
+   --> /home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:275:5
+    |
+275 |     fn ne(&self, other: &Rhs) -> bool {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `stb_image-core` (lib) due to 1 previous error
+
+Caused by:
+  process didn't exit successfully: `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=eb76571cfc81cac2 -C extra-filename=-1cd49660f99cb15f --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-mR95xc.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-mR95xc.tmp/target/fastcheck/deps` (exit status: 1)
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `stb_image-core` (lib test) due to 1 previous error
+
+Caused by:
+  process didn't exit successfully: `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=9900769cc9272eb7 -C extra-filename=-81619112cd17da4f --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-mR95xc.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-mR95xc.tmp/target/fastcheck/deps` (exit status: 1)
+
+*** result: Failure(101)

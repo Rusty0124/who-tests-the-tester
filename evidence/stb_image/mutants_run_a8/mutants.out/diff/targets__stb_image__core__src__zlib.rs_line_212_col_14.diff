@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/zlib.rs
++++ replace != with == in Bits<'_>::decode
+@@ -204,17 +204,17 @@
+                 } else {
+                     return -1; // stream actually prematurely terminated
+                 }
+             } else {
+                 self.fill_bits();
+             }
+         }
+         let b = z.fast[(self.code_buffer & ZFAST_MASK) as usize] as i32;
+-        if b != 0 {
++        if b == /* ~ changed by cargo-mutants ~ */ 0 {
+             let s = b >> 9;
+             self.code_buffer >>= s;
+             self.num_bits -= s;
+             return b & 511;
+         }
+         self.decode_slowpath(z)
+     }
+ }

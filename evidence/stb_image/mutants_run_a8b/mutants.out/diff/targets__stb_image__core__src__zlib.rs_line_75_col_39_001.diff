@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/zlib.rs
++++ replace | with ^ in ZHuffman::build
+@@ -67,17 +67,17 @@
+             code <<= 1;
+             k += sizes[i];
+         }
+         self.maxcode[16] = 0x10000; // sentinel
+         for (i, &s) in sizelist[..num].iter().enumerate() {
+             let s = s as usize;
+             if s != 0 {
+                 let c = next_code[s] - self.firstcode[s] as i32 + self.firstsymbol[s] as i32;
+-                let fastv = ((s << 9) | i) as u16;
++                let fastv = ((s << 9) ^ /* ~ changed by cargo-mutants ~ */ i) as u16;
+                 self.size[c as usize] = s as u8;
+                 self.value[c as usize] = i as u16;
+                 if s <= ZFAST_BITS {
+                     let mut j = bit_reverse(next_code[s] as u32, s as u32) as usize;
+                     while j < (1 << ZFAST_BITS) {
+                         self.fast[j] = fastv;
+                         j += 1 << s;
+                     }

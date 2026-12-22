@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace -= with /= in Jpeg::process_marker
+@@ -274,17 +274,17 @@
+                     }
+                     for s in sizes.iter_mut() {
+                         *s = ctx.get8() as i32;
+                         n += *s;
+                     }
+                     if n > 256 {
+                         return ctx.fail("bad DHT header"); // Loop over i < n would write past end of values!
+                     }
+-                    l -= 17;
++                    l /= /* ~ changed by cargo-mutants ~ */ 17;
+                     let h = if tc == 0 {
+                         &mut self.huff_dc[th]
+                     } else {
+                         &mut self.huff_ac[th]
+                     };
+                     h.build(ctx, &sizes)?;
+                     for i in 0..n as usize {
+                         h.values[i] = ctx.get8();

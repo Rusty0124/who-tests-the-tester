@@ -1,0 +1,4 @@
+== a8 report13 20261020-233733 ==
+head: b749514 a8.sh: add report13/tagcheck13 with fresh outputs and markers
+report13: commit README.md, MORNING.md and report/index.html before tagcheck13
+report13: PASS (evidence/stb_image/a8_logs/report13.9e4cd11dc74f.pass)

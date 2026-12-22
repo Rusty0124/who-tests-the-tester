@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/convert.rs
++++ replace == with != in convert_format
+@@ -118,17 +118,17 @@
+ pub(crate) fn convert_format<T: Sample>(
+     ctx: &mut Ctx,
+     data: Vec<T>,
+     img_n: i32,
+     req_comp: i32,
+     x: u32,
+     y: u32,
+ ) -> Res<Vec<T>> {
+-    if req_comp == img_n {
++    if req_comp != /* ~ changed by cargo-mutants ~ */ img_n {
+         return Ok(data);
+     }
+     if !(1..=4).contains(&req_comp) || !(1..=4).contains(&img_n) {
+         return ctx.fail("unsupported");
+     }
+     let (rc, inn) = (req_comp as usize, img_n as usize);
+     let esz = std::mem::size_of::<T>() as i32;
+     // C: stbi__malloc_mad3(req_comp, x, y, 0) (8-bit) or malloc(req_comp * x * y * 2) (16-bit; unsigned arithmetic)

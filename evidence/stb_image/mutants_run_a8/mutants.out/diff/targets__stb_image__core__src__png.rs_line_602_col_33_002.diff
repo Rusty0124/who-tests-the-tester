@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/png.rs
++++ replace > with >= in parse_png_file
+@@ -594,17 +594,17 @@
+                 if pal_img_n != 0 {
+                     if scan == Scan::Header {
+                         ctx.img_n = 4;
+                         return Ok(());
+                     }
+                     if pal_len == 0 {
+                         return ctx.fail("tRNS before PLTE");
+                     }
+-                    if c_length > pal_len {
++                    if c_length >= /* ~ changed by cargo-mutants ~ */ pal_len {
+                         return ctx.fail("bad tRNS len");
+                     }
+                     pal_img_n = 4;
+                     for i in 0..c_length as usize {
+                         palette[i * 4 + 3] = ctx.get8();
+                     }
+                 } else {
+                     if ctx.img_n & 1 == 0 {

@@ -1,0 +1,198 @@
+
+*** targets/stb_image/core/src/convert.rs:71:5: replace try_vec -> Option<Vec<T>> with None
+
+*** mutation diff:
+--- targets/stb_image/core/src/convert.rs
++++ replace try_vec -> Option<Vec<T>> with None
+@@ -63,19 +63,17 @@
+         return a <= smin / b;
+     }
+     a >= smin / b
+ }
+ 
+ /// A `malloc(bytes)` that can fail without aborting: an empty vector with that capacity (nothing is touched,
+ /// like an untouched malloc block). `None` = allocation failure.
+ pub(crate) fn try_vec<T>(elems: usize) -> Option<Vec<T>> {
+-    let mut v = Vec::new();
+-    v.try_reserve_exact(elems).ok()?;
+-    Some(v)
++    None /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ /// `stbi__malloc(size)` where `size` is a C `int`-derived value converted to `size_t` (negative => huge => NULL).
+ pub(crate) fn malloc_sized<T>(bytes: i64) -> Option<Vec<T>> {
+     if bytes < 0 {
+         return None;
+     }
+     let sz = std::mem::size_of::<T>().max(1);
+
+
+*** /home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo test --no-run --profile=fastcheck --verbose --package=stb_image-core@0.1.0 --package=stb_image-harness@0.1.0
+       Dirty stb_image-core v0.1.0 (/tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/targets/stb_image/core): the file `targets/stb_image/core/src/convert.rs` has changed (1791510304.407023431s, 3s after last build at 1791510301.905024860s)
+   Compiling stb_image-core v0.1.0 (/tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/targets/stb_image/core)
+       Fresh adler2 v2.0.1
+       Fresh miniz_oxide v0.8.9
+     Running `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=c424a3b506bb6194 -C extra-filename=-d27704e5d823bb86 --out-dir /tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/deps -C incremental=/tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/incremental -L dependency=/tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/deps`
+     Running `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=40718dad436ea477 -C extra-filename=-92fcb1fe14b63d93 --out-dir /tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/deps -C incremental=/tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/incremental -L dependency=/tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/deps`
+warning: unused variable: `elems`
+  --> targets/stb_image/core/src/convert.rs:70:26
+   |
+70 | pub(crate) fn try_vec<T>(elems: usize) -> Option<Vec<T>> {
+   |                          ^^^^^ help: if this is intentional, prefix it with an underscore: `_elems`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+       Dirty stb_image-harness v0.1.0 (/tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/targets/stb_image/harness): the dependency `stb_image-core` was rebuilt
+   Compiling stb_image-harness v0.1.0 (/tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/targets/stb_image/harness)
+     Running `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name sbh --edition=2021 targets/stb_image/harness/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=f1d0ff7d4d475072 -C extra-filename=-761e5f2c52a30acf --out-dir /tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/deps -C incremental=/tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/incremental -L dependency=/tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/deps --extern miniz_oxide=/tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/deps/libminiz_oxide-600e43230f08f25e.rmeta --extern stb_image_core=/tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/deps/libstb_image_core-92fcb1fe14b63d93.rmeta`
+warning: `stb_image-core` (lib test) generated 1 warning (1 duplicate)
+warning: `stb_image-core` (lib) generated 1 warning (run `cargo fix --lib -p stb_image-core` to apply 1 suggestion)
+     Running `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name sbh --edition=2021 targets/stb_image/harness/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=a881bf00a15abe1b -C extra-filename=-1df1c0abb04ef39b --out-dir /tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/deps -C incremental=/tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/incremental -L dependency=/tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/deps --extern miniz_oxide=/tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/deps/libminiz_oxide-600e43230f08f25e.rlib --extern stb_image_core=/tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/deps/libstb_image_core-92fcb1fe14b63d93.rlib`
+     Running `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name sbdiff --edition=2021 targets/stb_image/harness/src/bin/sbdiff.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type bin --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=3114d48221faaaa6 -C extra-filename=-19a816c36b94d25e --out-dir /tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/deps -C incremental=/tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/incremental -L dependency=/tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/deps --extern miniz_oxide=/tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/deps/libminiz_oxide-600e43230f08f25e.rlib --extern stb_image_core=/tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/deps/libstb_image_core-92fcb1fe14b63d93.rlib --extern sbh=/tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/deps/libsbh-761e5f2c52a30acf.rlib`
+     Running `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name sbdiff --edition=2021 targets/stb_image/harness/src/bin/sbdiff.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=5a5f46ef771d669c -C extra-filename=-3c3d2498c1dfcae6 --out-dir /tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/deps -C incremental=/tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/incremental -L dependency=/tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/deps --extern miniz_oxide=/tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/deps/libminiz_oxide-600e43230f08f25e.rlib --extern stb_image_core=/tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/deps/libstb_image_core-92fcb1fe14b63d93.rlib --extern sbh=/tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/deps/libsbh-761e5f2c52a30acf.rlib`
+     Running `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name diff_smoke --edition=2021 targets/stb_image/harness/tests/diff_smoke.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=042cb132b591928e -C extra-filename=-fb37da852316d17e --out-dir /tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/deps -C incremental=/tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/incremental -L dependency=/tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/deps --extern miniz_oxide=/tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/deps/libminiz_oxide-600e43230f08f25e.rlib --extern stb_image_core=/tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/deps/libstb_image_core-92fcb1fe14b63d93.rlib --extern sbh=/tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/deps/libsbh-761e5f2c52a30acf.rlib`
+    Finished `fastcheck` profile [optimized + debuginfo] target(s) in 0.97s
+  Executable `/tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/deps/stb_image_core-d27704e5d823bb86`
+  Executable `/tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/deps/sbh-1df1c0abb04ef39b`
+  Executable `/tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/deps/sbdiff-3c3d2498c1dfcae6`
+  Executable `/tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/deps/diff_smoke-fb37da852316d17e`
+
+*** result: Success
+
+*** /home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo test --profile=fastcheck --verbose --package=stb_image-core@0.1.0 --package=stb_image-harness@0.1.0
+warning: unused variable: `elems`
+  --> targets/stb_image/core/src/convert.rs:70:26
+   |
+70 | pub(crate) fn try_vec<T>(elems: usize) -> Option<Vec<T>> {
+   |                          ^^^^^ help: if this is intentional, prefix it with an underscore: `_elems`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `stb_image-core` (lib) generated 1 warning (run `cargo fix --lib -p stb_image-core` to apply 1 suggestion)
+       Fresh adler2 v2.0.1
+       Fresh stb_image-core v0.1.0 (/tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/targets/stb_image/core)
+warning: `stb_image-core` (lib test) generated 1 warning (1 duplicate)
+       Fresh miniz_oxide v0.8.9
+       Fresh stb_image-harness v0.1.0 (/tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/targets/stb_image/harness)
+    Finished `fastcheck` profile [optimized + debuginfo] target(s) in 0.01s
+     Running `/tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/deps/stb_image_core-d27704e5d823bb86`
+
+running 1 test
+test png::tests::paeth_exhaustive ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running `/tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/deps/sbh-1df1c0abb04ef39b`
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running `/tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/deps/sbdiff-3c3d2498c1dfcae6`
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running `/tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/deps/diff_smoke-fb37da852316d17e`
+
+running 11 tests
+test ctx_primitives_match_c ... FAILED
+test hdr_ldr_conversion_matches_c ... FAILED
+test convert_format_matches_c ... FAILED
+test all_family_headers_match_c ... FAILED
+test zlib_block_alignment_and_exact_fit_match_c ... FAILED
+test boundary_dimensions_match_c ... FAILED
+test size_helpers_match_c ... FAILED
+test corpus_matches_c ... FAILED
+test zlib_streams_match_c ... FAILED
+test generated_and_mutated_pngs_match_c ... FAILED
+test truncations_match_c ... FAILED
+
+failures:
+
+---- ctx_primitives_match_c stdout ----
+
+thread 'ctx_primitives_match_c' (1041858) panicked at targets/stb_image/harness/tests/diff_smoke.rs:32:5:
+ctx: only 91 comparisons
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- hdr_ldr_conversion_matches_c stdout ----
+
+thread 'hdr_ldr_conversion_matches_c' (1041860) panicked at targets/stb_image/harness/tests/diff_smoke.rs:26:5:
+assertion `left == right` failed: hdr: divergences: ["internal | op=h2l req_comp=4 flip=false unprem=false iphone=false mode=mem sched=[] aux=4 aux2=2 len=128 | file=div_internal_9fd1b1382df7ab98_1.bin | null_result c=false rust=true; failure_reason c=None rust=Some(\"outofmem\"); pixels len c=32 rust=0 first_diff=None hash c=acafdd41db00b48f rust=cbf29ce484222325"]
+  left: 1
+ right: 0
+
+---- convert_format_matches_c stdout ----
+
+thread 'convert_format_matches_c' (1041856) panicked at targets/stb_image/harness/tests/diff_smoke.rs:26:5:
+assertion `left == right` failed: convert: divergences: ["internal | op=convfmt req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=1 aux2=2 len=9 | file=div_internal_5f490a070d4493dd_1.bin | null_result c=false rust=true; failure_reason c=None rust=Some(\"outofmem\"); pixels len c=2 rust=0 first_diff=None hash c=088bc907b5380736 rust=cbf29ce484222325"]
+  left: 1
+ right: 0
+
+---- all_family_headers_match_c stdout ----
+
+thread 'all_family_headers_match_c' (1041854) panicked at targets/stb_image/harness/tests/diff_smoke.rs:32:5:
+headers: only 2 comparisons
+
+---- zlib_block_alignment_and_exact_fit_match_c stdout ----
+
+thread 'zlib_block_alignment_and_exact_fit_match_c' (1041863) panicked at targets/stb_image/harness/tests/diff_smoke.rs:26:5:
+assertion `left == right` failed: zlib2: divergences: ["zlib | op=zlib req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=14 aux2=1 len=23 | file=div_zlib_d88d6d2596f2dc2b_1.bin | null_result c=false rust=true; x c=13 rust=-12345; pixels len c=13 rust=0 first_diff=None hash c=cc72fffe778e6e51 rust=cbf29ce484222325", "zlib | op=zlib req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=34 aux2=1 len=44 | file=div_zlib_d47ccbc97bd58fe4_1.bin | null_result c=false rust=true; x c=33 rust=-12345; pixels len c=33 rust=0 first_diff=None hash c=ea4ddb4b7f845bf9 rust=cbf29ce484222325"]
+  left: 2
+ right: 0
+
+---- boundary_dimensions_match_c stdout ----
+
+thread 'boundary_dimensions_match_c' (1041855) panicked at targets/stb_image/harness/tests/diff_smoke.rs:32:5:
+dims: only 0 comparisons
+
+---- size_helpers_match_c stdout ----
+
+thread 'size_helpers_match_c' (1041861) panicked at targets/stb_image/harness/tests/diff_smoke.rs:32:5:
+helpers: only 0 comparisons
+
+---- corpus_matches_c stdout ----
+
+thread 'corpus_matches_c' (1041857) panicked at targets/stb_image/harness/tests/diff_smoke.rs:32:5:
+corpus: only 0 comparisons
+
+---- zlib_streams_match_c stdout ----
+
+thread 'zlib_streams_match_c' (1041864) panicked at targets/stb_image/harness/tests/diff_smoke.rs:26:5:
+assertion `left == right` failed: zlib: divergences: ["zlib | op=zlib req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=34054 aux2=0 len=476 | file=div_zlib_6a5ea61d90d4335c_1.bin | failure_reason c=Some(\"zlib corrupt\") rust=None", "zlib | op=zlib req_comp=0 flip=false unprem=false iphone=false mode=mem sched=[] aux=22226 aux2=0 len=52 | file=div_zlib_9a585429e247c5af_1.bin | failure_reason c=Some(\"zlib corrupt\") rust=None"]
+  left: 2
+ right: 0
+
+---- generated_and_mutated_pngs_match_c stdout ----
+
+thread 'generated_and_mutated_pngs_match_c' (1041859) panicked at targets/stb_image/harness/tests/diff_smoke.rs:26:5:
+assertion `left == right` failed: gen: divergences: ["png | op=loadf req_comp=2 flip=true unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=546 | file=div_png_db6a8cfc4abd1b07_1.bin | null_result c=false rust=true; x c=29 rust=-12345; y c=2 rust=-12345; comp c=4 rust=-12345; failure_reason c=None rust=Some(\"unknown image type\"); pixels len c=464 rust=0 first_diff=None hash c=d44282dd2795bfc8 rust=cbf29ce484222325", "png | op=load16 req_comp=4 flip=false unprem=true iphone=false mode=mem sched=[] aux=0 aux2=0 len=350 | file=div_png_5d62a70ebcacb57a_1.bin | failure_reason c=Some(\"zlib corrupt\") rust=None", "png | op=load8 req_comp=3 flip=false unprem=false iphone=false mode=mem sched=[] aux=0 aux2=0 len=294 | file=div_png_9ba498a8bce0afc9_1.bin | null_result c=false rust=true; x c=18 rust=-12345; y c=2 rust=-12345; comp c=4 rust=-12345; pixels len c=108 rust=0 first_diff=None hash c=e18d4d91f7e92d4d rust=cbf29ce484222325"]
+  left: 3
+ right: 0
+
+---- truncations_match_c stdout ----
+
+thread 'truncations_match_c' (1041862) panicked at targets/stb_image/harness/tests/diff_smoke.rs:32:5:
+trunc: only 110 comparisons
+
+
+failures:
+    all_family_headers_match_c
+    boundary_dimensions_match_c
+    convert_format_matches_c
+    corpus_matches_c
+    ctx_primitives_match_c
+    generated_and_mutated_pngs_match_c
+    hdr_ldr_conversion_matches_c
+    size_helpers_match_c
+    truncations_match_c
+    zlib_block_alignment_and_exact_fit_match_c
+    zlib_streams_match_c
+
+test result: FAILED. 0 passed; 11 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.70s
+
+error: test failed, to rerun pass `-p stb_image-harness --test diff_smoke`
+
+*** result: Failure(101)

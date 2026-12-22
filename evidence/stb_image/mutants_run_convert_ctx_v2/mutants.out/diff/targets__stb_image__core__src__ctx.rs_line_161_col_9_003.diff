@@ -1,0 +1,22 @@
+--- targets/stb_image/core/src/ctx.rs
++++ replace Ctx<'a>::fail -> Res<T> with Res::from(Default::default())
+@@ -153,18 +153,17 @@
+     #[inline]
+     pub fn err(&mut self, msg: &'static str) {
+         self.reason = Some(Reason::Msg(msg));
+     }
+ 
+     /// `stbi__err` + failure.
+     #[inline]
+     pub fn fail<T>(&mut self, msg: &'static str) -> Res<T> {
+-        self.reason = Some(Reason::Msg(msg));
+-        Err(Failed)
++        Res::from(Default::default()) /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     /// Bytes fetched from the buffer but not yet consumed (C: `img_buffer_end - img_buffer`);
+     /// `stbi_load_from_file` seeks the FILE back by this amount on success.
+     pub fn unread(&self) -> i64 {
+         self.end as i64 - self.pos as i64
+     }
+ 

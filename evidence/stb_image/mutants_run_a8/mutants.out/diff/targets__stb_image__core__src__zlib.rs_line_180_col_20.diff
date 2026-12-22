@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/zlib.rs
++++ delete - in Bits<'_>::decode_slowpath
+@@ -172,17 +172,17 @@
+     fn decode_slowpath(&mut self, z: &ZHuffman) -> i32 {
+         // not resolved by fast table, so compute it the slow way; use jpeg approach, which requires MSbits at top
+         let k = bit_reverse(self.code_buffer, 16) as i32;
+         let mut s = ZFAST_BITS + 1;
+         while k >= z.maxcode[s] {
+             s += 1;
+         }
+         if s >= 16 {
+-            return -1; // invalid code!
++            return  /* ~ changed by cargo-mutants ~ */1; // invalid code!
+         }
+         let b = (k >> (16 - s)) - z.firstcode[s] as i32 + z.firstsymbol[s] as i32;
+         if !(0..ZNSYMS as i32).contains(&b) {
+             return -1; // some data was corrupt somewhere!
+         }
+         let b = b as usize;
+         if z.size[b] as usize != s {
+             return -1;

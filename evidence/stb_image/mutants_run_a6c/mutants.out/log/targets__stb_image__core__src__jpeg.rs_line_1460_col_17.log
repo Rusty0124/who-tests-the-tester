@@ -1,0 +1,43 @@
+
+*** targets/stb_image/core/src/jpeg.rs:1460:17: delete match arm (1, 1) in jpeg_load
+
+*** mutation diff:
+--- targets/stb_image/core/src/jpeg.rs
++++ delete match arm (1, 1) in jpeg_load
+@@ -1452,17 +1452,17 @@
+             } else {
+                 (r.line0, r.line1)
+             };
+             let w2 = c.w2 as usize;
+             let w = r.w_lores;
+             let (nr, fr) = (&c.data[near..near + w2], &c.data[far..far + w2]);
+             let dst = &mut rows[k][..];
+             match (r.hs, r.vs) {
+-                (1, 1) => dst[..w].copy_from_slice(&nr[..w]),
++                 /* ~ changed by cargo-mutants ~ */
+                 (1, 2) => resample_row_v_2(dst, nr, fr, w),
+                 (2, 1) => resample_row_h_2(dst, nr, w),
+                 (2, 2) => resample_row_hv_2(dst, nr, fr, w),
+                 _ => resample_row_generic(dst, nr, w, r.hs),
+             }
+             r.ystep += 1;
+             if r.ystep >= r.vs {
+                 r.ystep = 0;
+
+
+*** /home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo test --no-run --profile=fastcheck --verbose --package=stb_image-core@0.1.0 --package=stb_image-harness@0.1.0
+       Dirty stb_image-core v0.1.0 (/tmp/cargo-mutants-overnight-rust-2-clone-HdNjUS.tmp/targets/stb_image/core): couldn't read metadata for file `target/fastcheck/deps/libstb_image_core-1cd49660f99cb15f.rlib`
+   Compiling stb_image-core v0.1.0 (/tmp/cargo-mutants-overnight-rust-2-clone-HdNjUS.tmp/targets/stb_image/core)
+       Fresh adler2 v2.0.1
+       Fresh c2r-diff v0.1.0 (/tmp/cargo-mutants-overnight-rust-2-clone-HdNjUS.tmp/c2r-diff)
+     Running `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=eb76571cfc81cac2 -C extra-filename=-1cd49660f99cb15f --out-dir /tmp/cargo-mutants-overnight-rust-2-clone-HdNjUS.tmp/target/fastcheck/deps -L dependency=/tmp/cargo-mutants-overnight-rust-2-clone-HdNjUS.tmp/target/fastcheck/deps`
+       Fresh miniz_oxide v0.8.9
+     Running `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=9900769cc9272eb7 -C extra-filename=-81619112cd17da4f --out-dir /tmp/cargo-mutants-overnight-rust-2-clone-HdNjUS.tmp/target/fastcheck/deps -L dependency=/tmp/cargo-mutants-overnight-rust-2-clone-HdNjUS.tmp/target/fastcheck/deps`
+       Dirty stb_image-harness v0.1.0 (/tmp/cargo-mutants-overnight-rust-2-clone-HdNjUS.tmp/targets/stb_image/harness): the dependency `stb_image-core` was rebuilt
+   Compiling stb_image-harness v0.1.0 (/tmp/cargo-mutants-overnight-rust-2-clone-HdNjUS.tmp/targets/stb_image/harness)
+
+thread 'main' (2144210) panicked at /rustc/b940084d7eb6a299eb4bfeb8e34901bc051e7ac4/library/std/src/thread/scoped.rs:206:46:
+failed to spawn thread: Os { code: 11, kind: WouldBlock, message: "Resource temporarily unavailable" }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+*** result: Failure(101)

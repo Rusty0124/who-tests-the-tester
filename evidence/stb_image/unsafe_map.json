@@ -1,0 +1,518 @@
+{
+ "items": [
+  {
+   "file": "/home/l/overnight-rust-2-clone/targets/stb_image/shim/src/lib.rs",
+   "line": 46,
+   "kind": "fn",
+   "lines": 9,
+   "safety": null
+  },
+  {
+   "file": "/home/l/overnight-rust-2-clone/targets/stb_image/shim/src/lib.rs",
+   "line": 47,
+   "kind": "fn",
+   "lines": 8,
+   "safety": null
+  },
+  {
+   "file": "/home/l/overnight-rust-2-clone/targets/stb_image/shim/src/lib.rs",
+   "line": 48,
+   "kind": "fn",
+   "lines": 7,
+   "safety": null
+  },
+  {
+   "file": "/home/l/overnight-rust-2-clone/targets/stb_image/shim/src/lib.rs",
+   "line": 180,
+   "kind": "fn",
+   "lines": 5,
+   "safety": "`p` is NULL or a pointer obtained from this library's `malloc`-backed allocators (the documented"
+  },
+  {
+   "file": "/home/l/overnight-rust-2-clone/targets/stb_image/shim/src/lib.rs",
+   "line": 183,
+   "kind": "block",
+   "lines": 1,
+   "safety": "`p` is NULL or a pointer obtained from this library's `malloc`-backed allocators (the documented     // contract of stbi_image_free); free(NULL) is a no-op.     unsafe { free(p) } }"
+  },
+  {
+   "file": "/home/l/overnight-rust-2-clone/targets/stb_image/shim/src/lib.rs",
+   "line": 200,
+   "kind": "block",
+   "lines": 1,
+   "safety": "the user supplied `read` callback is called with a writable buffer of `want` bytes, per the         // stbi_io_callbacks contract; its return value is clamped to [0, want] before use.         let n = unsafe { read(self.user, buf.as_mut_ptr() as *mut c_char, want as c_int) };         n.clamp(0, want as c_int) as usize"
+  },
+  {
+   "file": "/home/l/overnight-rust-2-clone/targets/stb_image/shim/src/lib.rs",
+   "line": 206,
+   "kind": "block",
+   "lines": 1,
+   "safety": "user callback per the stbi_io_callbacks contract.             unsafe { skip(self.user, n) }         }"
+  },
+  {
+   "file": "/home/l/overnight-rust-2-clone/targets/stb_image/shim/src/lib.rs",
+   "line": 212,
+   "kind": "block",
+   "lines": 1,
+   "safety": "user callback per the stbi_io_callbacks contract.             Some(eof) => unsafe { eof(self.user) != 0 },             None => true,"
+  },
+  {
+   "file": "/home/l/overnight-rust-2-clone/targets/stb_image/shim/src/lib.rs",
+   "line": 224,
+   "kind": "block",
+   "lines": 1,
+   "safety": "`self.0` is a valid FILE* supplied by the caller of stbi_*_from_file; `buf` is writable for buf.len() bytes.         unsafe { fread(buf.as_mut_ptr() as *mut c_void, 1, buf.len(), self.0) }     }"
+  },
+  {
+   "file": "/home/l/overnight-rust-2-clone/targets/stb_image/shim/src/lib.rs",
+   "line": 228,
+   "kind": "block",
+   "lines": 7,
+   "safety": "valid FILE* (see read). The fgetc/ungetc pair resets feof() exactly like stbi__stdio_skip.         unsafe {             fseek(self.0, n as i64, SEEK_CUR);"
+  },
+  {
+   "file": "/home/l/overnight-rust-2-clone/targets/stb_image/shim/src/lib.rs",
+   "line": 238,
+   "kind": "block",
+   "lines": 1,
+   "safety": "valid FILE* (see read).         unsafe { feof(self.0) != 0 || ferror(self.0) != 0 }     }"
+  },
+  {
+   "file": "/home/l/overnight-rust-2-clone/targets/stb_image/shim/src/lib.rs",
+   "line": 273,
+   "kind": "block",
+   "lines": 11,
+   "safety": "the out pointers are either NULL or valid `int*` supplied by the caller, as the stb_image API requires.         unsafe {             if let (Some(v), false) = (ctx.out.x, outs.x.is_null()) {"
+  },
+  {
+   "file": "/home/l/overnight-rust-2-clone/targets/stb_image/shim/src/lib.rs",
+   "line": 291,
+   "kind": "block",
+   "lines": 1,
+   "safety": "the caller guarantees `p` points to `len` readable bytes (stbi_*_from_memory contract).                 unsafe { std::slice::from_raw_parts(p, len as usize) }             };"
+  },
+  {
+   "file": "/home/l/overnight-rust-2-clone/targets/stb_image/shim/src/lib.rs",
+   "line": 320,
+   "kind": "block",
+   "lines": 1,
+   "safety": "malloc has no preconditions; size is at least 1 so that an empty image still yields a unique pointer.     let p = unsafe { malloc(bytes.max(1)) };     if !p.is_null() && bytes > 0 {"
+  },
+  {
+   "file": "/home/l/overnight-rust-2-clone/targets/stb_image/shim/src/lib.rs",
+   "line": 323,
+   "kind": "block",
+   "lines": 1,
+   "safety": "malloc has no preconditions; size is at least 1 so that an empty image still yields a unique pointer.     let p = unsafe { malloc(bytes.max(1)) };     if !p.is_null() && bytes > 0 {         // SAFETY: `p` is a fresh allocation of `bytes` bytes, `v` is `bytes` readable bytes, and they cannot overlap.         unsafe { std::ptr::copy_nonoverlapping(v.as_ptr() as *const u8, p as *mut u8, bytes) };     }"
+  },
+  {
+   "file": "/home/l/overnight-rust-2-clone/targets/stb_image/shim/src/lib.rs",
+   "line": 350,
+   "kind": "block",
+   "lines": 3,
+   "safety": "`fp` is the valid FILE* the load just read from.     unsafe {         fseek(fp, -unread, SEEK_CUR);"
+  },
+  {
+   "file": "/home/l/overnight-rust-2-clone/targets/stb_image/shim/src/lib.rs",
+   "line": 387,
+   "kind": "fn",
+   "lines": 10,
+   "safety": null
+  },
+  {
+   "file": "/home/l/overnight-rust-2-clone/targets/stb_image/shim/src/lib.rs",
+   "line": 400,
+   "kind": "fn",
+   "lines": 15,
+   "safety": null
+  },
+  {
+   "file": "/home/l/overnight-rust-2-clone/targets/stb_image/shim/src/lib.rs",
+   "line": 412,
+   "kind": "block",
+   "lines": 1,
+   "safety": "non-NULL by the check above; the caller guarantees it points to a valid stbi_io_callbacks.     let cb = unsafe { &*clbk };     load_generic::<u8>(Input::Cb(cb, user), x, y, comp, req, core::load_u8) as *mut u8"
+  },
+  {
+   "file": "/home/l/overnight-rust-2-clone/targets/stb_image/shim/src/lib.rs",
+   "line": 418,
+   "kind": "fn",
+   "lines": 9,
+   "safety": null
+  },
+  {
+   "file": "/home/l/overnight-rust-2-clone/targets/stb_image/shim/src/lib.rs",
+   "line": 430,
+   "kind": "fn",
+   "lines": 18,
+   "safety": null
+  },
+  {
+   "file": "/home/l/overnight-rust-2-clone/targets/stb_image/shim/src/lib.rs",
+   "line": 438,
+   "kind": "block",
+   "lines": 1,
+   "safety": "filename validity is the caller's obligation (documented); \"rb\" is a valid NUL-terminated literal.     let f = unsafe { fopen(filename, c\"rb\".as_ptr()) };     if f.is_null() {"
+  },
+  {
+   "file": "/home/l/overnight-rust-2-clone/targets/stb_image/shim/src/lib.rs",
+   "line": 445,
+   "kind": "block",
+   "lines": 1,
+   "safety": "`f` was returned by fopen and is closed exactly once.     unsafe { fclose(f) };     r"
+  },
+  {
+   "file": "/home/l/overnight-rust-2-clone/targets/stb_image/shim/src/lib.rs",
+   "line": 452,
+   "kind": "fn",
+   "lines": 10,
+   "safety": null
+  },
+  {
+   "file": "/home/l/overnight-rust-2-clone/targets/stb_image/shim/src/lib.rs",
+   "line": 465,
+   "kind": "fn",
+   "lines": 15,
+   "safety": null
+  },
+  {
+   "file": "/home/l/overnight-rust-2-clone/targets/stb_image/shim/src/lib.rs",
+   "line": 477,
+   "kind": "block",
+   "lines": 1,
+   "safety": "non-NULL by the check above; the caller guarantees validity.     let cb = unsafe { &*clbk };     load_generic::<u16>(Input::Cb(cb, user), x, y, comp, req, core::load_u16) as *mut u16"
+  },
+  {
+   "file": "/home/l/overnight-rust-2-clone/targets/stb_image/shim/src/lib.rs",
+   "line": 483,
+   "kind": "fn",
+   "lines": 9,
+   "safety": null
+  },
+  {
+   "file": "/home/l/overnight-rust-2-clone/targets/stb_image/shim/src/lib.rs",
+   "line": 495,
+   "kind": "fn",
+   "lines": 18,
+   "safety": null
+  },
+  {
+   "file": "/home/l/overnight-rust-2-clone/targets/stb_image/shim/src/lib.rs",
+   "line": 503,
+   "kind": "block",
+   "lines": 1,
+   "safety": "see stbi_load.     let f = unsafe { fopen(filename, c\"rb\".as_ptr()) };     if f.is_null() {"
+  },
+  {
+   "file": "/home/l/overnight-rust-2-clone/targets/stb_image/shim/src/lib.rs",
+   "line": 510,
+   "kind": "block",
+   "lines": 1,
+   "safety": "`f` came from fopen and is closed once.     unsafe { fclose(f) };     r"
+  },
+  {
+   "file": "/home/l/overnight-rust-2-clone/targets/stb_image/shim/src/lib.rs",
+   "line": 517,
+   "kind": "fn",
+   "lines": 10,
+   "safety": null
+  },
+  {
+   "file": "/home/l/overnight-rust-2-clone/targets/stb_image/shim/src/lib.rs",
+   "line": 530,
+   "kind": "fn",
+   "lines": 15,
+   "safety": null
+  },
+  {
+   "file": "/home/l/overnight-rust-2-clone/targets/stb_image/shim/src/lib.rs",
+   "line": 542,
+   "kind": "block",
+   "lines": 1,
+   "safety": "non-NULL by the check above; the caller guarantees validity.     let cb = unsafe { &*clbk };     load_generic::<f32>(Input::Cb(cb, user), x, y, comp, req, core::load_f32) as *mut c_float"
+  },
+  {
+   "file": "/home/l/overnight-rust-2-clone/targets/stb_image/shim/src/lib.rs",
+   "line": 548,
+   "kind": "fn",
+   "lines": 12,
+   "safety": null
+  },
+  {
+   "file": "/home/l/overnight-rust-2-clone/targets/stb_image/shim/src/lib.rs",
+   "line": 563,
+   "kind": "fn",
+   "lines": 19,
+   "safety": null
+  },
+  {
+   "file": "/home/l/overnight-rust-2-clone/targets/stb_image/shim/src/lib.rs",
+   "line": 571,
+   "kind": "block",
+   "lines": 1,
+   "safety": "see stbi_load.     let f = unsafe { fopen(filename, c\"rb\".as_ptr()) };     if f.is_null() {"
+  },
+  {
+   "file": "/home/l/overnight-rust-2-clone/targets/stb_image/shim/src/lib.rs",
+   "line": 577,
+   "kind": "block",
+   "lines": 1,
+   "safety": "`f` is a valid FILE* just opened.     let r = unsafe { stbi_loadf_from_file(f, x, y, comp, req) };     // SAFETY: `f` came from fopen and is closed once."
+  },
+  {
+   "file": "/home/l/overnight-rust-2-clone/targets/stb_image/shim/src/lib.rs",
+   "line": 579,
+   "kind": "block",
+   "lines": 1,
+   "safety": "`f` is a valid FILE* just opened.     let r = unsafe { stbi_loadf_from_file(f, x, y, comp, req) };     // SAFETY: `f` came from fopen and is closed once.     unsafe { fclose(f) };     r"
+  },
+  {
+   "file": "/home/l/overnight-rust-2-clone/targets/stb_image/shim/src/lib.rs",
+   "line": 586,
+   "kind": "fn",
+   "lines": 13,
+   "safety": null
+  },
+  {
+   "file": "/home/l/overnight-rust-2-clone/targets/stb_image/shim/src/lib.rs",
+   "line": 611,
+   "kind": "block",
+   "lines": 1,
+   "safety": "valid FILE* supplied by the caller.         Some(fp) => unsafe { ftell(fp) },         None => 0,"
+  },
+  {
+   "file": "/home/l/overnight-rust-2-clone/targets/stb_image/shim/src/lib.rs",
+   "line": 617,
+   "kind": "block",
+   "lines": 1,
+   "safety": "valid FILE* supplied by the caller.         unsafe { fseek(fp, pos, SEEK_SET) };     }"
+  },
+  {
+   "file": "/home/l/overnight-rust-2-clone/targets/stb_image/shim/src/lib.rs",
+   "line": 630,
+   "kind": "block",
+   "lines": 1,
+   "safety": "valid FILE* supplied by the caller.         Some(fp) => unsafe { ftell(fp) },         None => 0,"
+  },
+  {
+   "file": "/home/l/overnight-rust-2-clone/targets/stb_image/shim/src/lib.rs",
+   "line": 636,
+   "kind": "block",
+   "lines": 1,
+   "safety": "valid FILE* supplied by the caller.         unsafe { fseek(fp, pos, SEEK_SET) };     }"
+  },
+  {
+   "file": "/home/l/overnight-rust-2-clone/targets/stb_image/shim/src/lib.rs",
+   "line": 644,
+   "kind": "fn",
+   "lines": 9,
+   "safety": null
+  },
+  {
+   "file": "/home/l/overnight-rust-2-clone/targets/stb_image/shim/src/lib.rs",
+   "line": 656,
+   "kind": "fn",
+   "lines": 14,
+   "safety": null
+  },
+  {
+   "file": "/home/l/overnight-rust-2-clone/targets/stb_image/shim/src/lib.rs",
+   "line": 667,
+   "kind": "block",
+   "lines": 1,
+   "safety": "non-NULL by the check above; the caller guarantees validity.     let cb = unsafe { &*clbk };     info_generic(Input::Cb(cb, user), x, y, comp)"
+  },
+  {
+   "file": "/home/l/overnight-rust-2-clone/targets/stb_image/shim/src/lib.rs",
+   "line": 673,
+   "kind": "fn",
+   "lines": 8,
+   "safety": null
+  },
+  {
+   "file": "/home/l/overnight-rust-2-clone/targets/stb_image/shim/src/lib.rs",
+   "line": 684,
+   "kind": "fn",
+   "lines": 17,
+   "safety": null
+  },
+  {
+   "file": "/home/l/overnight-rust-2-clone/targets/stb_image/shim/src/lib.rs",
+   "line": 691,
+   "kind": "block",
+   "lines": 1,
+   "safety": "see stbi_load.     let f = unsafe { fopen(filename, c\"rb\".as_ptr()) };     if f.is_null() {"
+  },
+  {
+   "file": "/home/l/overnight-rust-2-clone/targets/stb_image/shim/src/lib.rs",
+   "line": 698,
+   "kind": "block",
+   "lines": 1,
+   "safety": "`f` came from fopen and is closed once.     unsafe { fclose(f) };     r"
+  },
+  {
+   "file": "/home/l/overnight-rust-2-clone/targets/stb_image/shim/src/lib.rs",
+   "line": 705,
+   "kind": "fn",
+   "lines": 3,
+   "safety": null
+  },
+  {
+   "file": "/home/l/overnight-rust-2-clone/targets/stb_image/shim/src/lib.rs",
+   "line": 711,
+   "kind": "fn",
+   "lines": 11,
+   "safety": null
+  },
+  {
+   "file": "/home/l/overnight-rust-2-clone/targets/stb_image/shim/src/lib.rs",
+   "line": 719,
+   "kind": "block",
+   "lines": 1,
+   "safety": "non-NULL by the check above; the caller guarantees validity.     let cb = unsafe { &*clbk };     flag_generic(Input::Cb(cb, user), core::is_16bit)"
+  },
+  {
+   "file": "/home/l/overnight-rust-2-clone/targets/stb_image/shim/src/lib.rs",
+   "line": 725,
+   "kind": "fn",
+   "lines": 3,
+   "safety": null
+  },
+  {
+   "file": "/home/l/overnight-rust-2-clone/targets/stb_image/shim/src/lib.rs",
+   "line": 731,
+   "kind": "fn",
+   "lines": 12,
+   "safety": "see stbi_load."
+  },
+  {
+   "file": "/home/l/overnight-rust-2-clone/targets/stb_image/shim/src/lib.rs",
+   "line": 733,
+   "kind": "block",
+   "lines": 1,
+   "safety": "see stbi_load.     let f = unsafe { fopen(filename, c\"rb\".as_ptr()) };     if f.is_null() {"
+  },
+  {
+   "file": "/home/l/overnight-rust-2-clone/targets/stb_image/shim/src/lib.rs",
+   "line": 740,
+   "kind": "block",
+   "lines": 1,
+   "safety": "`f` came from fopen and is closed once.     unsafe { fclose(f) };     r"
+  },
+  {
+   "file": "/home/l/overnight-rust-2-clone/targets/stb_image/shim/src/lib.rs",
+   "line": 747,
+   "kind": "fn",
+   "lines": 3,
+   "safety": null
+  },
+  {
+   "file": "/home/l/overnight-rust-2-clone/targets/stb_image/shim/src/lib.rs",
+   "line": 753,
+   "kind": "fn",
+   "lines": 11,
+   "safety": null
+  },
+  {
+   "file": "/home/l/overnight-rust-2-clone/targets/stb_image/shim/src/lib.rs",
+   "line": 761,
+   "kind": "block",
+   "lines": 1,
+   "safety": "non-NULL by the check above; the caller guarantees validity.     let cb = unsafe { &*clbk };     flag_generic(Input::Cb(cb, user), core::is_hdr)"
+  },
+  {
+   "file": "/home/l/overnight-rust-2-clone/targets/stb_image/shim/src/lib.rs",
+   "line": 767,
+   "kind": "fn",
+   "lines": 3,
+   "safety": null
+  },
+  {
+   "file": "/home/l/overnight-rust-2-clone/targets/stb_image/shim/src/lib.rs",
+   "line": 773,
+   "kind": "fn",
+   "lines": 11,
+   "safety": "see stbi_load."
+  },
+  {
+   "file": "/home/l/overnight-rust-2-clone/targets/stb_image/shim/src/lib.rs",
+   "line": 775,
+   "kind": "block",
+   "lines": 1,
+   "safety": "see stbi_load.     let f = unsafe { fopen(filename, c\"rb\".as_ptr()) };     if f.is_null() {"
+  },
+  {
+   "file": "/home/l/overnight-rust-2-clone/targets/stb_image/shim/src/lib.rs",
+   "line": 781,
+   "kind": "block",
+   "lines": 1,
+   "safety": "`f` came from fopen and is closed once.     unsafe { fclose(f) };     r"
+  },
+  {
+   "file": "/home/l/overnight-rust-2-clone/targets/stb_image/shim/src/lib.rs",
+   "line": 798,
+   "kind": "block",
+   "lines": 1,
+   "safety": "`outlen` is NULL or a valid int* (API contract); checked non-NULL above.                 unsafe { *outlen = v.len() as c_int };             }"
+  },
+  {
+   "file": "/home/l/overnight-rust-2-clone/targets/stb_image/shim/src/lib.rs",
+   "line": 810,
+   "kind": "block",
+   "lines": 1,
+   "safety": "caller guarantees `buffer` points to `len` readable bytes (stbi_zlib_decode_* contract).         unsafe { std::slice::from_raw_parts(buffer as *const u8, len as usize) }     }"
+  },
+  {
+   "file": "/home/l/overnight-rust-2-clone/targets/stb_image/shim/src/lib.rs",
+   "line": 854,
+   "kind": "block",
+   "lines": 1,
+   "safety": "the decoder never produces more than `olen` bytes (non-expandable output) and the caller guarantees         // `obuffer` has room for `olen` bytes.         unsafe { std::ptr::copy_nonoverlapping(out.as_ptr(), obuffer as *mut u8, out.len()) };     }"
+  },
+  {
+   "file": "/home/l/overnight-rust-2-clone/targets/stb_image/shim/src/lib.rs",
+   "line": 866,
+   "kind": "fn",
+   "lines": 8,
+   "safety": null
+  },
+  {
+   "file": "/home/l/overnight-rust-2-clone/targets/stb_image/shim/src/lib.rs",
+   "line": 877,
+   "kind": "fn",
+   "lines": 9,
+   "safety": null
+  },
+  {
+   "file": "/home/l/overnight-rust-2-clone/targets/stb_image/shim/src/lib.rs",
+   "line": 889,
+   "kind": "fn",
+   "lines": 7,
+   "safety": null
+  },
+  {
+   "file": "/home/l/overnight-rust-2-clone/targets/stb_image/shim/src/lib.rs",
+   "line": 899,
+   "kind": "fn",
+   "lines": 8,
+   "safety": null
+  },
+  {
+   "file": "/home/l/overnight-rust-2-clone/targets/stb_image/shim/src/lib.rs",
+   "line": 910,
+   "kind": "fn",
+   "lines": 7,
+   "safety": null
+  },
+  {
+   "file": "/home/l/overnight-rust-2-clone/targets/stb_image/shim/src/lib.rs",
+   "line": 920,
+   "kind": "fn",
+   "lines": 8,
+   "safety": null
+  }
+ ],
+ "blocks": 73,
+ "lines": 410,
+ "missing_safety": 0
+}

@@ -1,0 +1,54 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace Jpeg::decode_image -> Res<()> with Res::new(())
+@@ -1131,50 +1131,17 @@
+                 }
+             }
+         }
+         MARKER_NONE
+     }
+ 
+     /// `stbi__decode_jpeg_image` (decode to YCbCr planes)
+     fn decode_image(&mut self, ctx: &mut Ctx) -> Res<()> {
+-        self.restart_interval = 0;
+-        self.decode_header(ctx, Scan::Load)?;
+-        let mut m = self.get_marker(ctx);
+-        while m != 0xd9 {
+-            if m == 0xda {
+-                self.process_scan_header(ctx)?;
+-                self.parse_entropy_coded_data(ctx)?;
+-                if self.marker == MARKER_NONE {
+-                    self.marker = self.skip_junk_at_end(ctx);
+-                    // if we reach eof without hitting a marker, get_marker() below fails and we eventually return
+-                }
+-                m = self.get_marker(ctx);
+-                if is_restart(m) {
+-                    m = self.get_marker(ctx);
+-                }
+-            } else if m == 0xdc {
+-                let ld = ctx.get16be();
+-                let nl = ctx.get16be() as u32;
+-                if ld != 4 {
+-                    return ctx.fail("bad DNL len");
+-                }
+-                if nl != ctx.img_y {
+-                    return ctx.fail("bad DNL height");
+-                }
+-                m = self.get_marker(ctx);
+-            } else {
+-                if self.process_marker(ctx, m).is_err() {
+-                    return Ok(());
+-                }
+-                m = self.get_marker(ctx);
+-            }
+-        }
+-        self.finish(ctx);
+-        Ok(())
++        Res::new(()) /* ~ changed by cargo-mutants ~ */
+     }
+ }
+ 
+ #[inline]
+ fn clamp(x: i32) -> u8 {
+     x.clamp(0, 255) as u8
+ }
+ 

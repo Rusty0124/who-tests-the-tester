@@ -1,0 +1,7 @@
+== a8 run2 20261018-100925 ==
+head: 9c5deed A8: fix lock detection in a8.sh (status prints base:, not locked:)
+family     field          baseline        run    delta
+png        divergences         273          0     -273
+TOTAL      divergences         273          0     -273
+PASS: per-family shape matches the baseline (declared moves only)
+run2: PASS

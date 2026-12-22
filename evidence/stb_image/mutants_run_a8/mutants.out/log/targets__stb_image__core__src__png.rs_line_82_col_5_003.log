@@ -1,0 +1,233 @@
+
+*** targets/stb_image/core/src/png.rs:82:5: replace create_png_image_raw -> Res<Samples> with Res::from(Default::default())
+
+*** mutation diff:
+--- targets/stb_image/core/src/png.rs
++++ replace create_png_image_raw -> Res<Samples> with Res::from(Default::default())
+@@ -74,187 +74,17 @@
+     raw: &[u8],
+     raw_len: u32,
+     out_n: i32,
+     x: u32,
+     y: u32,
+     depth: i32,
+     color: i32,
+ ) -> Res<Samples> {
+-    let bytes: i32 = if depth == 16 { 2 } else { 1 };
+-    let img_n = ctx.img_n;
+-    let output_bytes = out_n * bytes;
+-    let mut filter_bytes = img_n * bytes;
+-    let mut width = x as i32;
+-
+-    // a->out = malloc_mad3(x, y, output_bytes, 0)
+-    let out_alloc_ok = mad3sizes_valid(x as i32, y as i32, output_bytes, 0);
+-    let out_samples = (x as usize) * (y as usize) * (out_n as usize);
+-    let mut out8: Vec<u8> = Vec::new();
+-    let mut out16: Vec<u16> = Vec::new();
+-    if out_alloc_ok {
+-        if depth == 16 {
+-            out16 = try_vec::<u16>(out_samples).unwrap_or_default();
+-        } else {
+-            out8 = try_vec::<u8>(out_samples).unwrap_or_default();
+-        }
+-    }
+-    if !out_alloc_ok || (out_samples > 0 && out8.capacity() == 0 && out16.capacity() == 0) {
+-        return ctx.fail("outofmem");
+-    }
+-
+-    if !mad3sizes_valid(img_n, x as i32, depth, 7) {
+-        return ctx.fail("too large");
+-    }
+-    let img_width_bytes: u32 = ((img_n as u32)
+-        .wrapping_mul(x)
+-        .wrapping_mul(depth as u32)
+-        .wrapping_add(7))
+-        >> 3;
+-    if !mad2sizes_valid(img_width_bytes as i32, y as i32, img_width_bytes as i32) {
+-        return ctx.fail("too large");
+-    }
+-    let img_len = (img_width_bytes + 1).wrapping_mul(y);
+-    // extra data after the pixels is tolerated (upstream issue #276): only raw_len < img_len is an error
+-    if raw_len < img_len {
+-        return ctx.fail("not enough pixels");
+-    }
+-    let iwb = img_width_bytes as usize;
+-    // two scan lines of filter workspace: stbi__malloc_mad2(img_width_bytes, 2, 0)
+-    let Some(mut filter_buf) = malloc_sized::<u8>(iwb as i64 * 2) else {
+-        return ctx.fail("outofmem");
+-    };
+-    filter_buf.resize(iwb * 2, 0);
+-
+-    // filtering for low-bit-depth images
+-    if depth < 8 {
+-        filter_bytes = 1;
+-        width = img_width_bytes as i32;
+-    }
+-    let fb = filter_bytes as usize;
+-    let nk = (width as usize) * fb;
+-    let xs = x as usize;
+-    let mut rp = 0usize;
+-
+-    for j in 0..y {
+-        let (lo, hi) = filter_buf.split_at_mut(iwb);
+-        let (cur, prior): (&mut [u8], &mut [u8]) = if j & 1 == 0 { (lo, hi) } else { (hi, lo) };
+-        let mut filter = raw[rp];
+-        rp += 1;
+-        if filter > 4 {
+-            return ctx.fail("invalid filter");
+-        }
+-        // if first row, use special filter that doesn't sample previous row
+-        if j == 0 {
+-            filter = FIRST_ROW_FILTER[filter as usize];
+-        }
+-        let r = &raw[rp..rp + nk];
+-        match filter {
+-            F_NONE => cur[..nk].copy_from_slice(r),
+-            F_SUB => {
+-                cur[..fb].copy_from_slice(&r[..fb]);
+-                for k in fb..nk {
+-                    cur[k] = r[k].wrapping_add(cur[k - fb]);
+-                }
+-            }
+-            F_UP => {
+-                for k in 0..nk {
+-                    cur[k] = r[k].wrapping_add(prior[k]);
+-                }
+-            }
+-            F_AVG => {
+-                for k in 0..fb {
+-                    cur[k] = r[k].wrapping_add(prior[k] >> 1);
+-                }
+-                for k in fb..nk {
+-                    cur[k] = r[k].wrapping_add(((prior[k] as u32 + cur[k - fb] as u32) >> 1) as u8);
+-                }
+-            }
+-            F_PAETH => {
+-                for k in 0..fb {
+-                    cur[k] = r[k].wrapping_add(prior[k]); // prior[k] == paeth(0, prior[k], 0)
+-                }
+-                for k in fb..nk {
+-                    let p = paeth(cur[k - fb] as i32, prior[k] as i32, prior[k - fb] as i32);
+-                    cur[k] = r[k].wrapping_add(p as u8);
+-                }
+-            }
+-            _ => {
+-                // F_AVG_FIRST
+-                cur[..fb].copy_from_slice(&r[..fb]);
+-                for k in fb..nk {
+-                    cur[k] = r[k].wrapping_add(cur[k - fb] >> 1);
+-                }
+-            }
+-        }
+-        rp += nk;
+-
+-        // expand decoded bits in cur to the output row, also adding an extra alpha channel if desired
+-        if depth < 8 {
+-            let scale: u8 = if color == 0 {
+-                DEPTH_SCALE_TABLE[depth as usize]
+-            } else {
+-                1
+-            };
+-            let nsmp = xs * img_n as usize;
+-            let mut row: Vec<u8> = Vec::with_capacity(nsmp);
+-            let mut inb: u8 = 0;
+-            let mut ip = 0usize;
+-            let (shift_step, mask, top): (u32, usize, u32) = match depth {
+-                4 => (4, 1, 4),
+-                2 => (2, 3, 6),
+-                _ => (1, 7, 7),
+-            };
+-            for i in 0..nsmp {
+-                if i & mask == 0 {
+-                    inb = cur[ip];
+-                    ip += 1;
+-                }
+-                row.push(scale.wrapping_mul(inb >> top));
+-                inb <<= shift_step;
+-            }
+-            if img_n != out_n {
+-                alpha_expand8(&mut out8, &row, xs, img_n);
+-            } else {
+-                out8.extend_from_slice(&row);
+-            }
+-        } else if depth == 8 {
+-            if img_n == out_n {
+-                out8.extend_from_slice(&cur[..xs * img_n as usize]);
+-            } else {
+-                alpha_expand8(&mut out8, cur, xs, img_n);
+-            }
+-        } else {
+-            // 16: convert from big-endian to native
+-            let be = |a: u8, b: u8| ((a as u16) << 8) | b as u16;
+-            if img_n == out_n {
+-                for p in cur[..xs * img_n as usize * 2].chunks_exact(2) {
+-                    out16.push(be(p[0], p[1]));
+-                }
+-            } else if img_n == 1 {
+-                for p in cur[..xs * 2].chunks_exact(2) {
+-                    out16.extend_from_slice(&[be(p[0], p[1]), 0xffff]);
+-                }
+-            } else {
+-                for p in cur[..xs * 6].chunks_exact(6) {
+-                    out16.extend_from_slice(&[
+-                        be(p[0], p[1]),
+-                        be(p[2], p[3]),
+-                        be(p[4], p[5]),
+-                        0xffff,
+-                    ]);
+-                }
+-            }
+-        }
+-    }
+-    Ok(if depth == 16 {
+-        Samples::U16(out16)
+-    } else {
+-        Samples::U8(out8)
+-    })
++    Res::from(Default::default()) /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ /// `stbi__create_png_image`
+ fn create_png_image(
+     ctx: &mut Ctx,
+     image_data: &[u8],
+     image_data_len: u32,
+     out_n: i32,
+
+
+*** /home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/cargo test --no-run --profile=fastcheck --verbose --package=stb_image-core@0.1.0 --package=stb_image-harness@0.1.0
+       Dirty stb_image-core v0.1.0 (/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-mR95xc.tmp/targets/stb_image/core): couldn't read metadata for file `target/fastcheck/deps/libstb_image_core-1cd49660f99cb15f.rlib`
+   Compiling stb_image-core v0.1.0 (/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-mR95xc.tmp/targets/stb_image/core)
+     Running `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=eb76571cfc81cac2 -C extra-filename=-1cd49660f99cb15f --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-mR95xc.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-mR95xc.tmp/target/fastcheck/deps`
+       Fresh adler2 v2.0.1
+       Fresh c2r-diff v0.1.0 (/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-mR95xc.tmp/c2r-diff)
+       Fresh miniz_oxide v0.8.9
+     Running `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=9900769cc9272eb7 -C extra-filename=-81619112cd17da4f --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-mR95xc.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-mR95xc.tmp/target/fastcheck/deps`
+warning: unused import: `malloc_sized`
+ --> targets/stb_image/core/src/png.rs:3:72
+  |
+3 | use crate::convert::{convert_format, mad2sizes_valid, mad3sizes_valid, malloc_sized, try_vec};
+  |                                                                        ^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+error[E0277]: the trait bound `Result<Samples, Failed>: Default` is not satisfied
+  --> targets/stb_image/core/src/png.rs:82:15
+   |
+82 |     Res::from(Default::default()) /* ~ changed by cargo-mutants ~ */
+   |               ^^^^^^^^^^^^^^^^^^ the trait `Default` is not implemented for `Result<Samples, Failed>`
+
+For more information about this error, try `rustc --explain E0277`.
+warning: `stb_image-core` (lib) generated 1 warning
+error: could not compile `stb_image-core` (lib) due to 1 previous error; 1 warning emitted
+
+Caused by:
+  process didn't exit successfully: `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=eb76571cfc81cac2 -C extra-filename=-1cd49660f99cb15f --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-mR95xc.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-mR95xc.tmp/target/fastcheck/deps` (exit status: 1)
+warning: build failed, waiting for other jobs to finish...
+warning: `stb_image-core` (lib test) generated 1 warning (1 duplicate)
+error: could not compile `stb_image-core` (lib test) due to 1 previous error; 1 warning emitted
+
+Caused by:
+  process didn't exit successfully: `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=9900769cc9272eb7 -C extra-filename=-81619112cd17da4f --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-mR95xc.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-mR95xc.tmp/target/fastcheck/deps` (exit status: 1)
+
+*** result: Failure(101)

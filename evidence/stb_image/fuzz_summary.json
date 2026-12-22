@@ -1,0 +1,26 @@
+{
+ "groups": {
+  "png": {
+   "minutes": 10.116666666666667,
+   "execs": 15853094,
+   "crashes": 3,
+   "coverage_edges": 1811,
+   "target": "fuzz_png"
+  }
+ },
+ "targets": {
+  "fuzz_png": {
+   "minutes": 10.116666666666667,
+   "execs": 15853094,
+   "coverage_edges": 1811,
+   "features": 5750,
+   "corpus_units": null,
+   "crash_artifacts": 3,
+   "divergence_messages": 0,
+   "crash_markers": 0
+  }
+ },
+ "execs": 15853094,
+ "minutes": 10.116666666666667,
+ "crashes": 3
+}

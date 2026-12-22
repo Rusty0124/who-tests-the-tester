@@ -1,0 +1,23 @@
+--- targets/stb_image/core/src/formats.rs
++++ replace pic_test -> bool with true
+@@ -97,19 +97,17 @@
+     }
+     for _ in 0..84 {
+         ctx.get8();
+     }
+     pic_is4(ctx, b"PICT")
+ }
+ 
+ pub(crate) fn pic_test(ctx: &mut Ctx) -> bool {
+-    let r = pic_test_core(ctx);
+-    ctx.rewind();
+-    r
++    true /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ /// `stbi__pnm_test`: note that a successful test does NOT rewind (the loader continues after "P5"/"P6").
+ pub(crate) fn pnm_test(ctx: &mut Ctx) -> bool {
+     let p = ctx.get8();
+     let t = ctx.get8();
+     if p != b'P' || (t != b'5' && t != b'6') {
+         ctx.rewind();

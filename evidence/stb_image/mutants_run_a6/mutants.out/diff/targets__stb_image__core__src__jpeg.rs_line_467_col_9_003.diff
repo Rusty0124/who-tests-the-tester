@@ -1,0 +1,44 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace Jpeg::decode_header -> Res<()> with Res::from(())
+@@ -459,40 +459,17 @@
+                 c.coeff = vec![0i16; c.w2 as usize * c.h2 as usize];
+             }
+         }
+         Ok(())
+     }
+ 
+     /// `stbi__decode_jpeg_header`
+     pub fn decode_header(&mut self, ctx: &mut Ctx, scan: Scan) -> Res<()> {
+-        self.jfif = false;
+-        self.app14_color_transform = -1; // valid values are 0,1,2
+-        self.marker = MARKER_NONE; // initialize cached marker to empty
+-        let m = self.get_marker(ctx);
+-        if m != 0xd8 {
+-            return ctx.fail("no SOI");
+-        }
+-        if scan == Scan::Type {
+-            return Ok(());
+-        }
+-        let mut m = self.get_marker(ctx);
+-        while !matches!(m, 0xc0..=0xc2) {
+-            self.process_marker(ctx, m)?;
+-            m = self.get_marker(ctx);
+-            while m == MARKER_NONE {
+-                // some files have extra padding after their blocks, so ok, we'll scan
+-                if ctx.at_eof() {
+-                    return ctx.fail("no SOF");
+-                }
+-                m = self.get_marker(ctx);
+-            }
+-        }
+-        self.progressive = m == 0xc2;
+-        self.process_frame_header(ctx, scan)
++        Res::from(()) /* ~ changed by cargo-mutants ~ */
+     }
+ }
+ 
+ const BMASK: [u32; 17] = [
+     0, 1, 3, 7, 15, 31, 63, 127, 255, 511, 1023, 2047, 4095, 8191, 16383, 32767, 65535,
+ ];
+ const JBIAS: [i32; 16] = [
+     0, -1, -3, -7, -15, -31, -63, -127, -255, -511, -1023, -2047, -4095, -8191, -16383, -32767,

@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace > with >= in Jpeg::decode_block_prog_ac
+@@ -774,17 +774,17 @@
+                     self.grow_buffer(ctx);
+                 }
+                 let c = ((self.code_buffer >> (32 - FAST_BITS)) & ((1 << FAST_BITS) - 1)) as usize;
+                 let r = self.fast_ac[ha][c] as i32;
+                 if r != 0 {
+                     // fast-AC path
+                     k += ((r >> 4) & 15) as usize; // run
+                     let s = r & 15; // combined length
+-                    if s > self.code_bits {
++                    if s >= /* ~ changed by cargo-mutants ~ */ self.code_bits {
+                         return ctx.fail("bad huffman code");
+                     }
+                     self.code_buffer <<= s;
+                     self.code_bits -= s;
+                     let zig = DEZIGZAG[k] as usize;
+                     k += 1;
+                     data[zig] = ((r >> 8).wrapping_mul(1i32 << shift)) as i16;
+                 } else {

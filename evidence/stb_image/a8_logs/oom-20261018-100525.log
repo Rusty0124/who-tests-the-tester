@@ -1,0 +1,11 @@
+== a8 oom 20261018-100525 ==
+head: b753bb3 Review fixes: gate declares png:divergences=-273; need_clean tracks tracked files only; worker rewinds the FILE after the loader probe (file-mode loads started mid-stream); a8.sh never overwrites evidence and labels the OOM branches correctly; 100k smoke passes and a shim-subject corpus smoke including file mode is 0 divergences
+[sbdiff] corpus replaced by --file: evidence/stb_image/oom/oom-6b0c7bc3 (839 bytes)
+grep: warning: stray \ before "
+grep: warning: stray \ before "
+aggregate: {"run":"oom-replay","cmd":"corpus","subject":"Core","family":"unknown","seed":1,"cases":84,"compared":6,"unsupported":78,"divergences":0,"c_crash":0,"c_timeout":0,"c_uninit":0,"uninit_dep":0,"pattern_sampled":0,"rust_panic":0,"rust_clean_after_c_crash":0,"secs":0.0}
+grep: warning: stray \ before "
+grep: warning: stray \ before "
+sample: 
+criterion 4: not reproduced outside the fuzzer (C and Rust agree under the cap)
+oom: PASS

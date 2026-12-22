@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/png.rs
++++ replace * with + in alpha_expand8
+@@ -56,17 +56,17 @@
+ /// `stbi__create_png_alpha_expand8` for one row, appending to `out`: img_n 1 or 3, adds an all-255 alpha.
+ fn alpha_expand8(out: &mut Vec<u8>, src: &[u8], x: usize, img_n: i32) {
+     if img_n == 1 {
+         for &s in &src[..x] {
+             out.push(s);
+             out.push(255);
+         }
+     } else {
+-        for p in src[..x * 3].chunks_exact(3) {
++        for p in src[..x + /* ~ changed by cargo-mutants ~ */ 3].chunks_exact(3) {
+             out.extend_from_slice(&[p[0], p[1], p[2], 255]);
+         }
+     }
+ }
+ 
+ /// `stbi__create_png_image_raw`
+ #[allow(clippy::too_many_arguments)]
+ fn create_png_image_raw(

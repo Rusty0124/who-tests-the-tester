@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/convert.rs
++++ replace + with * in vertical_flip
+@@ -236,17 +236,17 @@
+     }
+     for row in 0..(h >> 1) {
+         let a = row * row_len;
+         let b = (h - row - 1) * row_len;
+         if b + row_len > img.len() {
+             return;
+         }
+         let (lo, hi) = img.split_at_mut(b);
+-        lo[a..a + row_len].swap_with_slice(&mut hi[..row_len]);
++        lo[a..a * /* ~ changed by cargo-mutants ~ */ row_len].swap_with_slice(&mut hi[..row_len]);
+     }
+ }
+ 
+ /// `stbi__ldr_to_hdr`
+ pub(crate) fn ldr_to_hdr(ctx: &mut Ctx, data: Vec<u8>, x: i32, y: i32, comp: i32) -> Res<Vec<f32>> {
+     if !mad4sizes_valid(x, y, comp, 4, 0) {
+         return ctx.fail("outofmem");
+     }

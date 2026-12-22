@@ -1,0 +1,141 @@
+
+*** targets/stb_image/core/src/png.rs:265:5: replace create_png_image -> Res<Samples> with Res::new()
+
+*** mutation diff:
+--- targets/stb_image/core/src/png.rs
++++ replace create_png_image -> Res<Samples> with Res::new()
+@@ -257,99 +257,17 @@
+     ctx: &mut Ctx,
+     image_data: &[u8],
+     image_data_len: u32,
+     out_n: i32,
+     depth: i32,
+     color: i32,
+     interlaced: bool,
+ ) -> Res<Samples> {
+-    let bytes: i32 = if depth == 16 { 2 } else { 1 };
+-    let out_bytes = out_n * bytes;
+-    if !interlaced {
+-        return create_png_image_raw(
+-            ctx,
+-            image_data,
+-            image_data_len,
+-            out_n,
+-            ctx.img_x,
+-            ctx.img_y,
+-            depth,
+-            color,
+-        );
+-    }
+-    // de-interlacing
+-    if !mad3sizes_valid(ctx.img_x as i32, ctx.img_y as i32, out_bytes, 0) {
+-        return ctx.fail("outofmem");
+-    }
+-    let total = (ctx.img_x as usize) * (ctx.img_y as usize) * (out_n as usize);
+-    if try_vec::<u8>(total * bytes as usize).is_none() {
+-        return ctx.fail("outofmem");
+-    }
+-    let mut final8: Vec<u8> = Vec::new();
+-    let mut final16: Vec<u16> = Vec::new();
+-    let mut have_final = false;
+-    const XORIG: [u32; 7] = [0, 4, 0, 2, 0, 1, 0];
+-    const YORIG: [u32; 7] = [0, 0, 4, 0, 2, 0, 1];
+-    const XSPC: [u32; 7] = [8, 8, 4, 4, 2, 2, 1];
+-    const YSPC: [u32; 7] = [8, 8, 8, 4, 4, 2, 2];
+-    let mut data = image_data;
+-    let mut data_len = image_data_len;
+-    for p in 0..7 {
+-        // pass1_x[4] = 0, pass1_x[5] = 1, pass1_x[12] = 1
+-        let x = (ctx.img_x.wrapping_sub(XORIG[p]).wrapping_add(XSPC[p] - 1) / XSPC[p]) as i32;
+-        let y = (ctx.img_y.wrapping_sub(YORIG[p]).wrapping_add(YSPC[p] - 1) / YSPC[p]) as i32;
+-        if x != 0 && y != 0 {
+-            let img_len = ((((ctx.img_n.wrapping_mul(x).wrapping_mul(depth)).wrapping_add(7)) >> 3)
+-                as u32
+-                + 1)
+-            .wrapping_mul(y as u32);
+-            let pass =
+-                create_png_image_raw(ctx, data, data_len, out_n, x as u32, y as u32, depth, color)?;
+-            if !have_final {
+-                // the C buffer is malloc'd up front but only touched as passes are copied in
+-                if depth == 16 {
+-                    final16 = <u16 as ZeroVec>::zeroed(total);
+-                } else {
+-                    final8 = <u8 as ZeroVec>::zeroed(total);
+-                }
+-                have_final = true;
+-            }
+-            let (xs, ys, on) = (x as usize, y as usize, out_n as usize);
+-            let (ix, iy) = (ctx.img_x as usize, ctx.img_y as usize);
+-            let _ = iy;
+-            for j in 0..ys {
+-                for i in 0..xs {
+-                    let out_y = j * YSPC[p] as usize + YORIG[p] as usize;
+-                    let out_x = i * XSPC[p] as usize + XORIG[p] as usize;
+-                    let d = (out_y * ix + out_x) * on;
+-                    let s = (j * xs + i) * on;
+-                    match &pass {
+-                        Samples::U8(v) => final8[d..d + on].copy_from_slice(&v[s..s + on]),
+-                        Samples::U16(v) => final16[d..d + on].copy_from_slice(&v[s..s + on]),
+-                    }
+-                }
+-            }
+-            data = &data[(img_len as usize).min(data.len())..];
+-            data_len = data_len.wrapping_sub(img_len);
+-        }
+-    }
+-    if !have_final {
+-        // cannot happen for a valid image (pass 0 is never empty); keep the shape of the C code
+-        if depth == 16 {
+-            final16 = <u16 as ZeroVec>::zeroed(total);
+-        } else {
+-            final8 = <u8 as ZeroVec>::zeroed(total);
+-        }
+-    }
+-    Ok(if depth == 16 {
+-        Samples::U16(final16)
+-    } else {
+-        Samples::U8(final8)
+-    })
++    Res::new() /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ /// `stbi__compute_transparency` / `stbi__compute_transparency16`
+ fn compute_transparency(ctx: &Ctx, out: &mut Samples, tc: [u8; 3], tc16: [u16; 3], out_n: i32) {
+     let pixel_count = (ctx.img_x.wrapping_mul(ctx.img_y)) as usize;
+     match out {
+         Samples::U8(p) => {
+             if out_n == 2 {
+
+
+*** /home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/cargo test --no-run --profile=fastcheck --verbose --package=stb_image-core@0.1.0 --package=stb_image-harness@0.1.0
+       Dirty stb_image-core v0.1.0 (/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-mR95xc.tmp/targets/stb_image/core): the file `targets/stb_image/core/src/png.rs` has changed (1792340570.808235698s, 3s after last build at 1792340567.623252746s)
+   Compiling stb_image-core v0.1.0 (/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-mR95xc.tmp/targets/stb_image/core)
+       Fresh adler2 v2.0.1
+       Fresh c2r-diff v0.1.0 (/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-mR95xc.tmp/c2r-diff)
+       Fresh miniz_oxide v0.8.9
+     Running `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=9900769cc9272eb7 -C extra-filename=-81619112cd17da4f --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-mR95xc.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-mR95xc.tmp/target/fastcheck/deps`
+     Running `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=eb76571cfc81cac2 -C extra-filename=-1cd49660f99cb15f --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-mR95xc.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-mR95xc.tmp/target/fastcheck/deps`
+error[E0599]: no variant, associated function, or constant named `new` found for enum `Result<T, E>` in the current scope
+   --> targets/stb_image/core/src/png.rs:265:10
+    |
+265 |     Res::new() /* ~ changed by cargo-mutants ~ */
+    |          ^^^ variant, associated function, or constant not found in `Result<_, Failed>`
+    |
+help: there is a method `ne` with a similar name, but with different arguments
+   --> /home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:275:5
+    |
+275 |     fn ne(&self, other: &Rhs) -> bool {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `stb_image-core` (lib) due to 1 previous error
+
+Caused by:
+  process didn't exit successfully: `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=eb76571cfc81cac2 -C extra-filename=-1cd49660f99cb15f --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-mR95xc.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-mR95xc.tmp/target/fastcheck/deps` (exit status: 1)
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `stb_image-core` (lib test) due to 1 previous error
+
+Caused by:
+  process didn't exit successfully: `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=9900769cc9272eb7 -C extra-filename=-81619112cd17da4f --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-mR95xc.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-mR95xc.tmp/target/fastcheck/deps` (exit status: 1)
+
+*** result: Failure(101)

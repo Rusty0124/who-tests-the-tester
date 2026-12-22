@@ -1,0 +1,36 @@
+--- targets/stb_image/core/src/png.rs
++++ replace de_iphone with ()
+@@ -431,32 +431,17 @@
+     } else {
+         for px in p.chunks_exact_mut(4).take(pixel_count) {
+             px.swap(0, 2);
+         }
+     }
+ }
+ 
+ fn de_iphone(ctx: &Ctx, out: &mut Samples) {
+-    let pixel_count = ctx.img_x.wrapping_mul(ctx.img_y) as usize;
+-    match out {
+-        Samples::U8(p) => de_iphone_bytes(p, pixel_count, ctx.img_out_n, ctx.cfg.unpremultiply),
+-        Samples::U16(p) => {
+-            let mut bytes: Vec<u8> = p.iter().flat_map(|v| v.to_le_bytes()).collect();
+-            de_iphone_bytes(
+-                &mut bytes,
+-                pixel_count,
+-                ctx.img_out_n,
+-                ctx.cfg.unpremultiply,
+-            );
+-            for (v, b) in p.iter_mut().zip(bytes.chunks_exact(2)) {
+-                *v = u16::from_le_bytes([b[0], b[1]]);
+-            }
+-        }
+-    }
++    () /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ /// `stbi__check_png_header`
+ fn check_png_header(ctx: &mut Ctx) -> Res<()> {
+     const SIG: [u8; 8] = [137, 80, 78, 71, 13, 10, 26, 10];
+     for &s in &SIG {
+         if ctx.get8() != s {
+             return ctx.fail("bad png sig");

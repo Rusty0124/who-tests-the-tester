@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/png.rs
++++ replace == with != in parse_png_file
+@@ -561,17 +561,17 @@
+                     // if paletted, then pal_n is our final components, and img_n is # components to decompress/filter.
+                     ctx.img_n = 1;
+                     if (1u32 << 30) / ctx.img_x / 4 < ctx.img_y {
+                         return ctx.fail("too large");
+                     }
+                 }
+                 // even with SCAN_header, have to scan to see if we have a tRNS
+             }
+-            t if t == png_type(b'P', b'L', b'T', b'E') => {
++            t if t != /* ~ changed by cargo-mutants ~ */ png_type(b'P', b'L', b'T', b'E') => {
+                 if first {
+                     return ctx.fail("first not IHDR");
+                 }
+                 if c_length > 256 * 3 {
+                     return ctx.fail("invalid PLTE");
+                 }
+                 pal_len = c_length / 3;
+                 if pal_len * 3 != c_length {

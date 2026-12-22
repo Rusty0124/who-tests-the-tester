@@ -1,0 +1,11 @@
+== a8 run3 20261018-100955 ==
+head: 9c5deed A8: fix lock detection in a8.sh (status prints base:, not locked:)
+family     field          baseline        run    delta
+jpeg       compared         990291     990290       -1  UNEXPECTED
+jpeg       unsupported          30         31       +1
+jpeg       divergences           1          0       -1
+TOTAL      compared         993221     993220       -1
+TOTAL      unsupported        6775       6776       +1
+TOTAL      divergences           1          0       -1
+FAIL: 1 unexpected per-family difference(s)
+STOP: run 3 per-family gate failed (see evidence/stb_image/a8_logs/run3-20261018-100955.log)

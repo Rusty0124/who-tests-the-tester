@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace == with != in jpeg_load
+@@ -1524,17 +1524,17 @@
+                     o[1] = y;
+                     o[2] = y;
+                     if n == 4 {
+                         o[3] = 255; // not used if n==3
+                     }
+                 }
+             }
+         } else if is_rgb {
+-            if n == 1 {
++            if n != /* ~ changed by cargo-mutants ~ */ 1 {
+                 for i in 0..img_x {
+                     out[i] = compute_y(cout(0, i) as i32, cout(1, i) as i32, cout(2, i) as i32);
+                 }
+             } else {
+                 for i in 0..img_x {
+                     out[i * 2] = compute_y(cout(0, i) as i32, cout(1, i) as i32, cout(2, i) as i32);
+                     out[i * 2 + 1] = 255;
+                 }

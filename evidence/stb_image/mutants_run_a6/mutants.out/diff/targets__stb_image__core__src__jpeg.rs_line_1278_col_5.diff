@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace div4 -> u8 with 0
+@@ -1270,17 +1270,17 @@
+         o[5] = clamp(x2.wrapping_sub(t1) >> 17);
+         o[3] = clamp(x3.wrapping_add(t0) >> 17);
+         o[4] = clamp(x3.wrapping_sub(t0) >> 17);
+     }
+ }
+ 
+ #[inline]
+ fn div4(x: i32) -> u8 {
+-    (x >> 2) as u8
++    0 /* ~ changed by cargo-mutants ~ */
+ }
+ #[inline]
+ fn div16(x: i32) -> u8 {
+     (x >> 4) as u8
+ }
+ 
+ /// `stbi__resample_row_v_2`
+ fn resample_row_v_2(out: &mut [u8], near: &[u8], far: &[u8], w: usize) {

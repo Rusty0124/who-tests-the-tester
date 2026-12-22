@@ -1,0 +1,15 @@
+== a8 check 20261019-201422 ==
+head: c1f6472 a8.sh: re-attest existing corpus/OOM evidence instead of stopping
+family     field          baseline        run    delta
+png        divergences         273          0     -273
+TOTAL      divergences         273          0     -273
+PASS: per-family shape matches the baseline (declared moves only)
+family     field          baseline        run    delta
+jpeg       compared         990291     990290       -1
+jpeg       unsupported          30         31       +1
+jpeg       divergences           1          0       -1
+TOTAL      compared         993221     993220       -1
+TOTAL      unsupported        6775       6776       +1
+TOTAL      divergences           1          0       -1
+PASS: per-family shape matches the baseline (declared moves only)
+check: PASS (evidence/stb_image/a8_logs/check.9e4cd11dc74f.pass)

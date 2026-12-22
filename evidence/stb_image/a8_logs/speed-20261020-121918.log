@@ -1,0 +1,498 @@
+== a8 speed 20261020-121918 ==
+head: 3a4edad a8.sh speed: bash the sse2 script and add a JPEG core/shim vs C benchmark
+image                          bytes  C -O2 (ns)  C -O3 (ns)   core (ns)   shim (ns)  core/O2  shim/O2
+upstream/map_01.png            30625     2421794     2417172     2573091     2587466    1.06x    1.07x
+upstream/map_02.png             3243      231744      232988      256448      273808    1.11x    1.18x
+upstream/map_03.png             9620      445689      446953      490889      507412    1.10x    1.14x
+upstream/atari_8bit_font_revised.png      1769        6356        6018        6810        6883    1.07x    1.08x
+rgba8_1024_f5_smooth           73056     1982478     1987400     2983651     3121119    1.51x    1.57x
+rgb8_1024_noise              3147315     1509715     1509986     1988994     2039715    1.32x    1.35x
+rgb8_1024_to_rgba              45222     2201283     2207975     2851335     2936996    1.30x    1.33x
+gray8_2048                     39165    10186612    10199824    12242465    12279544    1.20x    1.21x
+rgba16_512                    244205     2124370     2118655     3006917     3032047    1.42x    1.43x
+rgb8_interlaced_768            22607     2294601     2234614     2629744     2658761    1.15x    1.16x
+palette8_1024                 474131     5097392     5040360     4943274     5002825    0.97x    0.98x
+gray1_2048                    406184     3861887     3860498     6210340     6184601    1.61x    1.60x
+rgb8_stored_blocks            787132       45553       45616       44892       58217    0.99x    1.28x
+small_32x32_rgba                4196        1606        1627        2563        2610    1.60x    1.63x
+{"ext_shim_geomean": 1.3084073920034387, "ext_c2rust_geomean": 1.0217034375549736, "core_geomean": 1.2245358967020339, "core_median": 1.2018}
+compiler: gcc
+JPEG files tested: 404  (generated: 400, other: 4)
+SSE2 differs from scalar: 56  (generated: 56, other: 0)
+max per-channel difference over all differing files: 255
+per-file max difference: median 255, 90th pct 255, files with max<=1: 0, max<=4: 0, max>16: 56
+fraction of bytes that differ inside a differing file: median 0.1739, max 0.8030
+shape/status differences (size, channels or fail/ok differs): 0
+files where the scalar build aborts on signed overflow (UB): 13; of those, files that also differ SSE2 vs scalar: 11
+cross-check vs interop_jpeg_sse2.txt: logged 56, ours 56, in both 56, only logged [], only ours []
+
+per-file (name, max diff, fraction bytes differing, scalar-UB-abort rc):
+build/stb_image/gen_corpus/jpeg/gen_0002.jpg 255 0.6118 0 
+build/stb_image/gen_corpus/jpeg/gen_0012.jpg 255 0.1 0 
+build/stb_image/gen_corpus/jpeg/gen_0013.jpg 253 0.047 0 
+build/stb_image/gen_corpus/jpeg/gen_0014.jpg 247 0.0545 0 
+build/stb_image/gen_corpus/jpeg/gen_0019.jpg 255 0.3641 0 
+build/stb_image/gen_corpus/jpeg/gen_0021.jpg 255 0.6821 1 
+build/stb_image/gen_corpus/jpeg/gen_0035.jpg 255 0.803 1 
+build/stb_image/gen_corpus/jpeg/gen_0039.jpg 250 0.0769 0 
+build/stb_image/gen_corpus/jpeg/gen_0042.jpg 255 0.4121 0 
+build/stb_image/gen_corpus/jpeg/gen_0045.jpg 255 0.682 1 
+build/stb_image/gen_corpus/jpeg/gen_0049.jpg 255 0.125 0 
+build/stb_image/gen_corpus/jpeg/gen_0054.jpg 255 0.2829 0 
+build/stb_image/gen_corpus/jpeg/gen_0068.jpg 255 0.1765 0 
+build/stb_image/gen_corpus/jpeg/gen_0071.jpg 46 0.0147 0 
+build/stb_image/gen_corpus/jpeg/gen_0074.jpg 255 0.7326 1 
+build/stb_image/gen_corpus/jpeg/gen_0085.jpg 255 0.4585 1 
+build/stb_image/gen_corpus/jpeg/gen_0098.jpg 255 0.1429 1 
+build/stb_image/gen_corpus/jpeg/gen_0116.jpg 255 0.0303 0 
+build/stb_image/gen_corpus/jpeg/gen_0123.jpg 255 0.1239 0 
+build/stb_image/gen_corpus/jpeg/gen_0124.jpg 255 0.0714 0 
+build/stb_image/gen_corpus/jpeg/gen_0139.jpg 255 0.1854 0 
+build/stb_image/gen_corpus/jpeg/gen_0144.jpg 255 0.0137 0 
+build/stb_image/gen_corpus/jpeg/gen_0147.jpg 255 0.3931 1 
+build/stb_image/gen_corpus/jpeg/gen_0156.jpg 255 0.1024 0 
+build/stb_image/gen_corpus/jpeg/gen_0159.jpg 255 0.0236 0 
+build/stb_image/gen_corpus/jpeg/gen_0166.jpg 255 0.3652 0 
+build/stb_image/gen_corpus/jpeg/gen_0167.jpg 255 0.0473 0 
+build/stb_image/gen_corpus/jpeg/gen_0169.jpg 255 0.1905 0 
+build/stb_image/gen_corpus/jpeg/gen_0173.jpg 255 0.0289 0 
+build/stb_image/gen_corpus/jpeg/gen_0174.jpg 255 0.0053 0 
+build/stb_image/gen_corpus/jpeg/gen_0193.jpg 255 0.0224 0 
+build/stb_image/gen_corpus/jpeg/gen_0195.jpg 255 0.0403 0 
+build/stb_image/gen_corpus/jpeg/gen_0196.jpg 255 0.3216 0 
+build/stb_image/gen_corpus/jpeg/gen_0205.jpg 255 0.0889 0 
+build/stb_image/gen_corpus/jpeg/gen_0213.jpg 255 0.3968 0 
+build/stb_image/gen_corpus/jpeg/gen_0219.jpg 255 0.75 1 
+build/stb_image/gen_corpus/jpeg/gen_0224.jpg 255 0.0565 0 
+build/stb_image/gen_corpus/jpeg/gen_0225.jpg 255 0.1087 0 
+build/stb_image/gen_corpus/jpeg/gen_0226.jpg 62 0.004 0 
+build/stb_image/gen_corpus/jpeg/gen_0232.jpg 255 0.2121 0 
+build/stb_image/gen_corpus/jpeg/gen_0237.jpg 255 0.752 1 
+build/stb_image/gen_corpus/jpeg/gen_0238.jpg 255 0.2238 0 
+build/stb_image/gen_corpus/jpeg/gen_0239.jpg 255 0.1739 0 
+build/stb_image/gen_corpus/jpeg/gen_0244.jpg 255 0.0667 0 
+build/stb_image/gen_corpus/jpeg/gen_0256.jpg 255 0.2534 0 
+build/stb_image/gen_corpus/jpeg/gen_0261.jpg 255 0.2152 0 
+build/stb_image/gen_corpus/jpeg/gen_0276.jpg 255 0.2502 0 
+build/stb_image/gen_corpus/jpeg/gen_0288.jpg 255 0.4948 1 
+build/stb_image/gen_corpus/jpeg/gen_0335.jpg 255 0.0072 0 
+build/stb_image/gen_corpus/jpeg/gen_0343.jpg 255 0.0707 0 
+build/stb_image/gen_corpus/jpeg/gen_0346.jpg 255 0.1429 0 
+build/stb_image/gen_corpus/jpeg/gen_0350.jpg 255 0.1939 0 
+build/stb_image/gen_corpus/jpeg/gen_0385.jpg 255 0.0095 0 
+build/stb_image/gen_corpus/jpeg/gen_0386.jpg 255 0.7442 1 
+build/stb_image/gen_corpus/jpeg/gen_0392.jpg 255 0.2214 0 
+build/stb_image/gen_corpus/jpeg/gen_0399.jpg 255 0.0404 0 
+
+report written to: /home/l/overnight-rust-2-clone/evidence/stb_image/sse2_magnitude_gcc_20261020_122005.txt
+building Rust core/shim benchmark
+wrote evidence/stb_image/a8b_speed_r2/jpeg_table.txt and evidence/stb_image/a8b_speed_r2/jpeg.json
+file                                                          bytes   C noSIMD     C SSE2       core       shim  core/no core/sse2  shim/no shim/sse2
+targets/stb_image/corpus/libjpeg-turbo-testimages/monkey12.jpg    32831        399        376        958       1012     2.40     2.55     2.54     2.69
+targets/stb_image/corpus/libjpeg-turbo-testimages/testimgari.jpg     5126        406        382        973       1000     2.40     2.55     2.46     2.62
+targets/stb_image/corpus/libjpeg-turbo-testimages/testimgint.jpg     5756     195048     138733     197026     220684     1.01     1.42     1.13     1.59
+targets/stb_image/corpus/libjpeg-turbo-testimages/testorig.jpg     5770     195338     139052     199183     221498     1.02     1.43     1.13     1.59
+build/stb_image/gen_corpus/jpeg/gen_0000.jpg                   2312       2051       2336       3584       3780     1.75     1.53     1.84     1.62
+build/stb_image/gen_corpus/jpeg/gen_0001.jpg                    324       2877       2214       3583       3624     1.25     1.62     1.26     1.64
+build/stb_image/gen_corpus/jpeg/gen_0002.jpg                   1205       8833       7093      12498      12496     1.41     1.76     1.41     1.76
+build/stb_image/gen_corpus/jpeg/gen_0003.jpg                    460       1600       1559       2919       2936     1.82     1.87     1.83     1.88
+build/stb_image/gen_corpus/jpeg/gen_0004.jpg                    665       2212       2257       3391       3410     1.53     1.50     1.54     1.51
+build/stb_image/gen_corpus/jpeg/gen_0005.jpg                   1109       5091       4212       7402       7388     1.45     1.76     1.45     1.75
+build/stb_image/gen_corpus/jpeg/gen_0006.jpg                    602       7069       4512       7650       7669     1.08     1.70     1.08     1.70
+build/stb_image/gen_corpus/jpeg/gen_0007.jpg                    325       2082       1795       2982       3036     1.43     1.66     1.46     1.69
+build/stb_image/gen_corpus/jpeg/gen_0008.jpg                   1915       2285       2546       3898       3965     1.71     1.53     1.74     1.56
+build/stb_image/gen_corpus/jpeg/gen_0009.jpg                    455       2556       2253       3906       3976     1.53     1.73     1.56     1.76
+build/stb_image/gen_corpus/jpeg/gen_0010.jpg                    578       3460       3036       5052       5116     1.46     1.66     1.48     1.69
+build/stb_image/gen_corpus/jpeg/gen_0011.jpg                    552       3454       3062       4492       4541     1.30     1.47     1.31     1.48
+build/stb_image/gen_corpus/jpeg/gen_0012.jpg                    444       2665       2337       4186       4251     1.57     1.79     1.60     1.82
+build/stb_image/gen_corpus/jpeg/gen_0013.jpg                   1347      14313      11133      19127      19124     1.34     1.72     1.34     1.72
+build/stb_image/gen_corpus/jpeg/gen_0014.jpg                    951       7684       5745       8661       8746     1.13     1.51     1.14     1.52
+build/stb_image/gen_corpus/jpeg/gen_0015.jpg                    506       3775       3122       4525       4590     1.20     1.45     1.22     1.47
+build/stb_image/gen_corpus/jpeg/gen_0016.jpg                   1490       6328       5073       8507       8552     1.34     1.68     1.35     1.69
+build/stb_image/gen_corpus/jpeg/gen_0017.jpg                    517       1253       1262       2141       2194     1.71     1.70     1.75     1.74
+build/stb_image/gen_corpus/jpeg/gen_0018.jpg                    298       3382       2523       4092       4142     1.21     1.62     1.22     1.64
+build/stb_image/gen_corpus/jpeg/gen_0019.jpg                    251       1773       1613       2649       2701     1.49     1.64     1.52     1.67
+build/stb_image/gen_corpus/jpeg/gen_0020.jpg                   1351       6194       5373       7838       7902     1.27     1.46     1.28     1.47
+build/stb_image/gen_corpus/jpeg/gen_0021.jpg                   2626      14365      11600      18211      18282     1.27     1.57     1.27     1.58
+build/stb_image/gen_corpus/jpeg/gen_0022.jpg                    402       1103       1140       2010       2058     1.82     1.76     1.87     1.81
+build/stb_image/gen_corpus/jpeg/gen_0023.jpg                    243       1627       1315       2394       2456     1.47     1.82     1.51     1.87
+build/stb_image/gen_corpus/jpeg/gen_0024.jpg                    531       3056       2526       3928       4013     1.29     1.56     1.31     1.59
+build/stb_image/gen_corpus/jpeg/gen_0025.jpg                    967      10494       8170      10974      11027     1.05     1.34     1.05     1.35
+build/stb_image/gen_corpus/jpeg/gen_0026.jpg                   1274      15415      12321      16048      16072     1.04     1.30     1.04     1.30
+build/stb_image/gen_corpus/jpeg/gen_0027.jpg                   3358       1913       2091       3324       3534     1.74     1.59     1.85     1.69
+build/stb_image/gen_corpus/jpeg/gen_0028.jpg                   1561      10497       8872      14564      14579     1.39     1.64     1.39     1.64
+build/stb_image/gen_corpus/jpeg/gen_0029.jpg                    852       7523       5804       8030       7872     1.07     1.38     1.05     1.36
+build/stb_image/gen_corpus/jpeg/gen_0030.jpg                   1180       7097       6392       9376       9389     1.32     1.47     1.32     1.47
+build/stb_image/gen_corpus/jpeg/gen_0031.jpg                    428       2287       2082       3502       3555     1.53     1.68     1.55     1.71
+build/stb_image/gen_corpus/jpeg/gen_0032.jpg                    722       5795       4751       6052       6123     1.04     1.27     1.06     1.29
+build/stb_image/gen_corpus/jpeg/gen_0033.jpg                   1133      10098       8583      13918      13998     1.38     1.62     1.39     1.63
+build/stb_image/gen_corpus/jpeg/gen_0034.jpg                   1209       4086       3929       5790       5853     1.42     1.47     1.43     1.49
+build/stb_image/gen_corpus/jpeg/gen_0035.jpg                   1437       6850       6043       9633       9663     1.41     1.59     1.41     1.60
+build/stb_image/gen_corpus/jpeg/gen_0036.jpg                    586       4999       3768       5995       6054     1.20     1.59     1.21     1.61
+build/stb_image/gen_corpus/jpeg/gen_0037.jpg                    747       3400       3030       5200       5253     1.53     1.72     1.54     1.73
+build/stb_image/gen_corpus/jpeg/gen_0038.jpg                    798       6518       5106       7353       7375     1.13     1.44     1.13     1.44
+build/stb_image/gen_corpus/jpeg/gen_0039.jpg                   1042       6842       5921       9152       9213     1.34     1.55     1.35     1.56
+build/stb_image/gen_corpus/jpeg/gen_0040.jpg                    539       4375       3658       5418       5509     1.24     1.48     1.26     1.51
+build/stb_image/gen_corpus/jpeg/gen_0041.jpg                    764       6932       4942      10372      10419     1.50     2.10     1.50     2.11
+build/stb_image/gen_corpus/jpeg/gen_0042.jpg                   1466      10759       8312      12903      13021     1.20     1.55     1.21     1.57
+build/stb_image/gen_corpus/jpeg/gen_0043.jpg                    370       2341       2136       3079       3163     1.32     1.44     1.35     1.48
+build/stb_image/gen_corpus/jpeg/gen_0044.jpg                    272       1732       1536       2423       2502     1.40     1.58     1.44     1.63
+build/stb_image/gen_corpus/jpeg/gen_0045.jpg                   3126      19844      16520      25949      25970     1.31     1.57     1.31     1.57
+build/stb_image/gen_corpus/jpeg/gen_0046.jpg                    413       3240       2675       3950       4030     1.22     1.48     1.24     1.51
+build/stb_image/gen_corpus/jpeg/gen_0047.jpg                   1035       3566       3501       5527       5612     1.55     1.58     1.57     1.60
+build/stb_image/gen_corpus/jpeg/gen_0048.jpg                    987       9252       7231      10742      10732     1.16     1.49     1.16     1.48
+build/stb_image/gen_corpus/jpeg/gen_0049.jpg                   1803      12040       9580      16978      16887     1.41     1.77     1.40     1.76
+build/stb_image/gen_corpus/jpeg/gen_0050.jpg                    333       2384       2000       3719       3843     1.56     1.86     1.61     1.92
+build/stb_image/gen_corpus/jpeg/gen_0051.jpg                    569       4879       4003       6840       6917     1.40     1.71     1.42     1.73
+build/stb_image/gen_corpus/jpeg/gen_0052.jpg                    877      10807       8193      11177      11291     1.03     1.36     1.04     1.38
+build/stb_image/gen_corpus/jpeg/gen_0053.jpg                   2592      13570      11055      18080      18163     1.33     1.64     1.34     1.64
+build/stb_image/gen_corpus/jpeg/gen_0054.jpg                    407       3772       2892       4549       4640     1.21     1.57     1.23     1.60
+build/stb_image/gen_corpus/jpeg/gen_0055.jpg                   1026       9344       7173       9784       9935     1.05     1.36     1.06     1.39
+build/stb_image/gen_corpus/jpeg/gen_0056.jpg                   1231      16823      11794      17399      17520     1.03     1.48     1.04     1.49
+build/stb_image/gen_corpus/jpeg/gen_0057.jpg                   2185       1897       2079       3232       3326     1.70     1.55     1.75     1.60
+build/stb_image/gen_corpus/jpeg/gen_0058.jpg                   1532       2561       2684       4615       4644     1.80     1.72     1.81     1.73
+build/stb_image/gen_corpus/jpeg/gen_0059.jpg                    254       1829       1592       2697       2749     1.47     1.69     1.50     1.73
+build/stb_image/gen_corpus/jpeg/gen_0060.jpg                    244       1529       1433       2309       2396     1.51     1.61     1.57     1.67
+build/stb_image/gen_corpus/jpeg/gen_0061.jpg                   1089       5839       4850       7755       7796     1.33     1.60     1.34     1.61
+build/stb_image/gen_corpus/jpeg/gen_0062.jpg                   1150      11235       8694      11669      11776     1.04     1.34     1.05     1.35
+build/stb_image/gen_corpus/jpeg/gen_0063.jpg                    250       1809       1625       2608       2686     1.44     1.60     1.48     1.65
+build/stb_image/gen_corpus/jpeg/gen_0064.jpg                   1678       4905       4532       7678       7762     1.57     1.69     1.58     1.71
+build/stb_image/gen_corpus/jpeg/gen_0065.jpg                    858       1671       1815       2700       2953     1.62     1.49     1.77     1.63
+build/stb_image/gen_corpus/jpeg/gen_0066.jpg                    540       4481       4073       5520       5607     1.23     1.36     1.25     1.38
+build/stb_image/gen_corpus/jpeg/gen_0067.jpg                   2058       2608       2690       4219       4296     1.62     1.57     1.65     1.60
+build/stb_image/gen_corpus/jpeg/gen_0068.jpg                    387       2936       2357       3726       3798     1.27     1.58     1.29     1.61
+build/stb_image/gen_corpus/jpeg/gen_0069.jpg                    610       3884       3086       4919       4997     1.27     1.59     1.29     1.62
+build/stb_image/gen_corpus/jpeg/gen_0070.jpg                    623       3909       3334       4799       4885     1.23     1.44     1.25     1.47
+build/stb_image/gen_corpus/jpeg/gen_0071.jpg                    516       4145       3459       5825       5928     1.41     1.68     1.43     1.71
+build/stb_image/gen_corpus/jpeg/gen_0072.jpg                    957       4830       4104       6975       6961     1.44     1.70     1.44     1.70
+build/stb_image/gen_corpus/jpeg/gen_0073.jpg                   1158      11521       8985      16049      16127     1.39     1.79     1.40     1.79
+build/stb_image/gen_corpus/jpeg/gen_0074.jpg                   1851      12136      10153      15531      15612     1.28     1.53     1.29     1.54
+build/stb_image/gen_corpus/jpeg/gen_0075.jpg                    264       2015       1762       2768       2823     1.37     1.57     1.40     1.60
+build/stb_image/gen_corpus/jpeg/gen_0076.jpg                   1074       5467       4178       7252       7337     1.33     1.74     1.34     1.76
+build/stb_image/gen_corpus/jpeg/gen_0077.jpg                   1369       2386       2440       4115       4192     1.72     1.69     1.76     1.72
+build/stb_image/gen_corpus/jpeg/gen_0078.jpg                    354       2455       2167       3137       3219     1.28     1.45     1.31     1.49
+build/stb_image/gen_corpus/jpeg/gen_0079.jpg                   1403       7045       5259       8957       9013     1.27     1.70     1.28     1.71
+build/stb_image/gen_corpus/jpeg/gen_0080.jpg                   1394       8409       6943      11789      11855     1.40     1.70     1.41     1.71
+build/stb_image/gen_corpus/jpeg/gen_0081.jpg                    708       6942       5186       7562       7624     1.09     1.46     1.10     1.47
+build/stb_image/gen_corpus/jpeg/gen_0082.jpg                    566       4709       3658       5342       5416     1.13     1.46     1.15     1.48
+build/stb_image/gen_corpus/jpeg/gen_0083.jpg                    891       6913       5827       8287       8348     1.20     1.42     1.21     1.43
+build/stb_image/gen_corpus/jpeg/gen_0084.jpg                    399        978       1062       1850       1920     1.89     1.74     1.96     1.81
+build/stb_image/gen_corpus/jpeg/gen_0085.jpg                   1016       5665       4390       7653       7737     1.35     1.74     1.37     1.76
+build/stb_image/gen_corpus/jpeg/gen_0086.jpg                    554       2527       2089       4168       4242     1.65     2.00     1.68     2.03
+build/stb_image/gen_corpus/jpeg/gen_0087.jpg                   1034       3444       2900       4584       4654     1.33     1.58     1.35     1.60
+build/stb_image/gen_corpus/jpeg/gen_0088.jpg                   1159       1688       1864       2982       3033     1.77     1.60     1.80     1.63
+build/stb_image/gen_corpus/jpeg/gen_0089.jpg                    354       2532       2186       3830       3903     1.51     1.75     1.54     1.79
+build/stb_image/gen_corpus/jpeg/gen_0090.jpg                   1523      16305      12982      21414      21470     1.31     1.65     1.32     1.65
+build/stb_image/gen_corpus/jpeg/gen_0091.jpg                   1618      15508      10398      16029      16151     1.03     1.54     1.04     1.55
+build/stb_image/gen_corpus/jpeg/gen_0092.jpg                    377       3778       2892       5810       5774     1.54     2.01     1.53     2.00
+build/stb_image/gen_corpus/jpeg/gen_0093.jpg                    249       2272       1858       2912       3000     1.28     1.57     1.32     1.61
+build/stb_image/gen_corpus/jpeg/gen_0094.jpg                    721       6095       4938       6960       7054     1.14     1.41     1.16     1.43
+build/stb_image/gen_corpus/jpeg/gen_0095.jpg                    958       8431       6759       8473       8390     1.00     1.25     1.00     1.24
+build/stb_image/gen_corpus/jpeg/gen_0096.jpg                   1270       4367       4077       6399       6546     1.47     1.57     1.50     1.61
+build/stb_image/gen_corpus/jpeg/gen_0097.jpg                    545       5948       4415       6635       6549     1.12     1.50     1.10     1.48
+build/stb_image/gen_corpus/jpeg/gen_0098.jpg                    604       1779       1708       2954       3049     1.66     1.73     1.71     1.79
+build/stb_image/gen_corpus/jpeg/gen_0099.jpg                    215       1236       1206       2091       2136     1.69     1.73     1.73     1.77
+build/stb_image/gen_corpus/jpeg/gen_0100.jpg                    738       5132       4059       5896       5972     1.15     1.45     1.16     1.47
+build/stb_image/gen_corpus/jpeg/gen_0101.jpg                    513       5123       4072       6261       6222     1.22     1.54     1.21     1.53
+build/stb_image/gen_corpus/jpeg/gen_0102.jpg                    545       5217       4014       6059       6147     1.16     1.51     1.18     1.53
+build/stb_image/gen_corpus/jpeg/gen_0103.jpg                   1160       5472       4997       7187       7264     1.31     1.44     1.33     1.45
+build/stb_image/gen_corpus/jpeg/gen_0104.jpg                    219       1561       1371       2307       2403     1.48     1.68     1.54     1.75
+build/stb_image/gen_corpus/jpeg/gen_0105.jpg                   1876      19916      15684      27038      27116     1.36     1.72     1.36     1.73
+build/stb_image/gen_corpus/jpeg/gen_0106.jpg                    599       5000       4269       6513       6561     1.30     1.53     1.31     1.54
+build/stb_image/gen_corpus/jpeg/gen_0107.jpg                   1110       1418       1503       2629       2701     1.85     1.75     1.90     1.80
+build/stb_image/gen_corpus/jpeg/gen_0108.jpg                    613       6279       5034       8214       8262     1.31     1.63     1.32     1.64
+build/stb_image/gen_corpus/jpeg/gen_0109.jpg                    369       3302       2744       4782       4834     1.45     1.74     1.46     1.76
+build/stb_image/gen_corpus/jpeg/gen_0110.jpg                   1966      10438       8946      12320      12306     1.18     1.38     1.18     1.38
+build/stb_image/gen_corpus/jpeg/gen_0111.jpg                    394       2098       1703       2799       2871     1.33     1.64     1.37     1.69
+build/stb_image/gen_corpus/jpeg/gen_0112.jpg                    256       1311       1336       2020       2093     1.54     1.51     1.60     1.57
+build/stb_image/gen_corpus/jpeg/gen_0113.jpg                   1002       9674       8102      12698      12738     1.31     1.57     1.32     1.57
+build/stb_image/gen_corpus/jpeg/gen_0114.jpg                    504       3577       3102       4669       4752     1.31     1.51     1.33     1.53
+build/stb_image/gen_corpus/jpeg/gen_0115.jpg                    407       3332       2712       3996       4082     1.20     1.47     1.23     1.51
+build/stb_image/gen_corpus/jpeg/gen_0116.jpg                    523       2183       1931       3537       3570     1.62     1.83     1.64     1.85
+build/stb_image/gen_corpus/jpeg/gen_0117.jpg                    645       3705       3036       4903       4984     1.32     1.61     1.35     1.64
+build/stb_image/gen_corpus/jpeg/gen_0118.jpg                   1405      14634      10985      19633      19658     1.34     1.79     1.34     1.79
+build/stb_image/gen_corpus/jpeg/gen_0119.jpg                    969       7816       6707      10385      10410     1.33     1.55     1.33     1.55
+build/stb_image/gen_corpus/jpeg/gen_0120.jpg                    501       2993       2603       4019       4114     1.34     1.54     1.37     1.58
+build/stb_image/gen_corpus/jpeg/gen_0121.jpg                    609       2148       2044       3555       3637     1.66     1.74     1.69     1.78
+build/stb_image/gen_corpus/jpeg/gen_0122.jpg                    314       3311       2514       4095       4187     1.24     1.63     1.26     1.67
+build/stb_image/gen_corpus/jpeg/gen_0123.jpg                    839       7929       5782       9308       9342     1.17     1.61     1.18     1.62
+build/stb_image/gen_corpus/jpeg/gen_0124.jpg                    533       2217       1983       3561       3659     1.61     1.80     1.65     1.85
+build/stb_image/gen_corpus/jpeg/gen_0125.jpg                    285       1846       1660       2709       2784     1.47     1.63     1.51     1.68
+build/stb_image/gen_corpus/jpeg/gen_0126.jpg                   1873      14778      12113      18758      18842     1.27     1.55     1.28     1.56
+build/stb_image/gen_corpus/jpeg/gen_0127.jpg                   1219       3510       3400       5857       5896     1.67     1.72     1.68     1.73
+build/stb_image/gen_corpus/jpeg/gen_0128.jpg                    666       7643       5697       8513       8600     1.11     1.49     1.13     1.51
+build/stb_image/gen_corpus/jpeg/gen_0129.jpg                    991       3042       2892       4902       5009     1.61     1.70     1.65     1.73
+build/stb_image/gen_corpus/jpeg/gen_0130.jpg                    312       1526       1356       2660       2740     1.74     1.96     1.80     2.02
+build/stb_image/gen_corpus/jpeg/gen_0131.jpg                    497       1881       1710       3110       3190     1.65     1.82     1.70     1.87
+build/stb_image/gen_corpus/jpeg/gen_0132.jpg                    430       2591       2278       3862       3967     1.49     1.70     1.53     1.74
+build/stb_image/gen_corpus/jpeg/gen_0133.jpg                    516       1825       1751       2855       2926     1.56     1.63     1.60     1.67
+build/stb_image/gen_corpus/jpeg/gen_0134.jpg                    763       6807       5095       7936       8000     1.17     1.56     1.18     1.57
+build/stb_image/gen_corpus/jpeg/gen_0135.jpg                    270       2007       1715       2766       2847     1.38     1.61     1.42     1.66
+build/stb_image/gen_corpus/jpeg/gen_0136.jpg                    466        968        978       1730       1821     1.79     1.77     1.88     1.86
+build/stb_image/gen_corpus/jpeg/gen_0137.jpg                   1629       8717       7542      12874      12910     1.48     1.71     1.48     1.71
+build/stb_image/gen_corpus/jpeg/gen_0138.jpg                   2317      13857      11872      18414      18414     1.33     1.55     1.33     1.55
+build/stb_image/gen_corpus/jpeg/gen_0139.jpg                    703       5311       4046       6384       6481     1.20     1.58     1.22     1.60
+build/stb_image/gen_corpus/jpeg/gen_0140.jpg                    274       1775       1510       2508       2547     1.41     1.66     1.43     1.69
+build/stb_image/gen_corpus/jpeg/gen_0141.jpg                    233       1068       1040       1868       1932     1.75     1.80     1.81     1.86
+build/stb_image/gen_corpus/jpeg/gen_0142.jpg                    354       2573       2194       3528       3624     1.37     1.61     1.41     1.65
+build/stb_image/gen_corpus/jpeg/gen_0143.jpg                    643       4870       4078       6152       6231     1.26     1.51     1.28     1.53
+build/stb_image/gen_corpus/jpeg/gen_0144.jpg                   3930      25508      21103      32456      32821     1.27     1.54     1.29     1.56
+build/stb_image/gen_corpus/jpeg/gen_0145.jpg                    904       7069       5483      10033      10116     1.42     1.83     1.43     1.84
+build/stb_image/gen_corpus/jpeg/gen_0146.jpg                    256       1819       1563       2612       2655     1.44     1.67     1.46     1.70
+build/stb_image/gen_corpus/jpeg/gen_0147.jpg                    899       5057       3886       6789       6780     1.34     1.75     1.34     1.74
+build/stb_image/gen_corpus/jpeg/gen_0148.jpg                    563       2332       1991       3571       3638     1.53     1.79     1.56     1.83
+build/stb_image/gen_corpus/jpeg/gen_0149.jpg                    243       1834       1662       2696       2769     1.47     1.62     1.51     1.67
+build/stb_image/gen_corpus/jpeg/gen_0150.jpg                   1894      16444      13388      22830      22692     1.39     1.71     1.38     1.69
+build/stb_image/gen_corpus/jpeg/gen_0151.jpg                    553       4586       4103       5836       5927     1.27     1.42     1.29     1.44
+build/stb_image/gen_corpus/jpeg/gen_0152.jpg                    552       3245       2916       4280       4354     1.32     1.47     1.34     1.49
+build/stb_image/gen_corpus/jpeg/gen_0153.jpg                    551       5755       4734       8833       8842     1.53     1.87     1.54     1.87
+build/stb_image/gen_corpus/jpeg/gen_0154.jpg                    316       3568       2470       4337       4441     1.22     1.76     1.24     1.80
+build/stb_image/gen_corpus/jpeg/gen_0155.jpg                   1102       6757       5113       8558       8643     1.27     1.67     1.28     1.69
+build/stb_image/gen_corpus/jpeg/gen_0156.jpg                   1086       5642       5023       8044       8095     1.43     1.60     1.43     1.61
+build/stb_image/gen_corpus/jpeg/gen_0157.jpg                    342       2325       2043       3221       3280     1.39     1.58     1.41     1.61
+build/stb_image/gen_corpus/jpeg/gen_0158.jpg                    606       4870       3408       5783       5852     1.19     1.70     1.20     1.72
+build/stb_image/gen_corpus/jpeg/gen_0159.jpg                    961       9357       6730      10313      10432     1.10     1.53     1.11     1.55
+build/stb_image/gen_corpus/jpeg/gen_0160.jpg                    602       3135       2656       4493       4590     1.43     1.69     1.46     1.73
+build/stb_image/gen_corpus/jpeg/gen_0161.jpg                   2627      20311      15812      20110      20323     0.99     1.27     1.00     1.29
+build/stb_image/gen_corpus/jpeg/gen_0162.jpg                    710       1993       2223       3173       3217     1.59     1.43     1.61     1.45
+build/stb_image/gen_corpus/jpeg/gen_0163.jpg                    255       1453       1374       2215       2266     1.52     1.61     1.56     1.65
+build/stb_image/gen_corpus/jpeg/gen_0164.jpg                    292       2080       1751       2991       3051     1.44     1.71     1.47     1.74
+build/stb_image/gen_corpus/jpeg/gen_0165.jpg                    314       2074       1796       2864       2920     1.38     1.59     1.41     1.63
+build/stb_image/gen_corpus/jpeg/gen_0166.jpg                   1629      10610       9139      14700      14828     1.39     1.61     1.40     1.62
+build/stb_image/gen_corpus/jpeg/gen_0167.jpg                    991      12926       9381      13837      13908     1.07     1.48     1.08     1.48
+build/stb_image/gen_corpus/jpeg/gen_0168.jpg                    619       2751       2510       3960       4031     1.44     1.58     1.47     1.61
+build/stb_image/gen_corpus/jpeg/gen_0169.jpg                    294       1737       1575       2510       2561     1.45     1.59     1.47     1.63
+build/stb_image/gen_corpus/jpeg/gen_0170.jpg                    652       2623       2531       3666       3731     1.40     1.45     1.42     1.47
+build/stb_image/gen_corpus/jpeg/gen_0171.jpg                   1057       3862       3621       5467       5534     1.42     1.51     1.43     1.53
+build/stb_image/gen_corpus/jpeg/gen_0172.jpg                    235       1461       1329       2186       2244     1.50     1.64     1.54     1.69
+build/stb_image/gen_corpus/jpeg/gen_0173.jpg                    901       4851       3850       6703       6837     1.38     1.74     1.41     1.78
+build/stb_image/gen_corpus/jpeg/gen_0174.jpg                   1071      10867       7542      11681      11798     1.07     1.55     1.09     1.56
+build/stb_image/gen_corpus/jpeg/gen_0175.jpg                   1143      11150       9300      14970      14959     1.34     1.61     1.34     1.61
+build/stb_image/gen_corpus/jpeg/gen_0176.jpg                    802      10964       8614      12208      12375     1.11     1.42     1.13     1.44
+build/stb_image/gen_corpus/jpeg/gen_0177.jpg                   1038       5253       4113       7149       7218     1.36     1.74     1.37     1.75
+build/stb_image/gen_corpus/jpeg/gen_0178.jpg                    470       1017       1100       1848       1897     1.82     1.68     1.87     1.72
+build/stb_image/gen_corpus/jpeg/gen_0179.jpg                   2293      23886      17591      31221      31352     1.31     1.77     1.31     1.78
+build/stb_image/gen_corpus/jpeg/gen_0180.jpg                   1295       7209       5840       9186       9289     1.27     1.57     1.29     1.59
+build/stb_image/gen_corpus/jpeg/gen_0181.jpg                    593       1410       1474       2684       2726     1.90     1.82     1.93     1.85
+build/stb_image/gen_corpus/jpeg/gen_0182.jpg                    609       4434       3473       5283       5315     1.19     1.52     1.20     1.53
+build/stb_image/gen_corpus/jpeg/gen_0183.jpg                    275       3096       2293       3925       3977     1.27     1.71     1.28     1.73
+build/stb_image/gen_corpus/jpeg/gen_0184.jpg                    832       7863       5937       8968       9051     1.14     1.51     1.15     1.52
+build/stb_image/gen_corpus/jpeg/gen_0185.jpg                    513       3593       3058       4649       4720     1.29     1.52     1.31     1.54
+build/stb_image/gen_corpus/jpeg/gen_0186.jpg                    224       1419       1372       2258       2313     1.59     1.65     1.63     1.69
+build/stb_image/gen_corpus/jpeg/gen_0187.jpg                    726       6121       4171       6913       6986     1.13     1.66     1.14     1.67
+build/stb_image/gen_corpus/jpeg/gen_0188.jpg                   1270      11732       9274      15905      15953     1.36     1.72     1.36     1.72
+build/stb_image/gen_corpus/jpeg/gen_0189.jpg                    861       6548       5672       8506       8540     1.30     1.50     1.30     1.51
+build/stb_image/gen_corpus/jpeg/gen_0190.jpg                    690       2085       2031       3613       3679     1.73     1.78     1.76     1.81
+build/stb_image/gen_corpus/jpeg/gen_0191.jpg                    403       7664       4633       8210       8287     1.07     1.77     1.08     1.79
+build/stb_image/gen_corpus/jpeg/gen_0192.jpg                    474       1832       1714       2891       2951     1.58     1.69     1.61     1.72
+build/stb_image/gen_corpus/jpeg/gen_0193.jpg                    819       7411       5921      10107      10183     1.36     1.71     1.37     1.72
+build/stb_image/gen_corpus/jpeg/gen_0194.jpg                    687       2914       2678       4615       4674     1.58     1.72     1.60     1.75
+build/stb_image/gen_corpus/jpeg/gen_0195.jpg                    606       4099       3498       6245       6271     1.52     1.79     1.53     1.79
+build/stb_image/gen_corpus/jpeg/gen_0196.jpg                    925       9365       6518      10055      10138     1.07     1.54     1.08     1.56
+build/stb_image/gen_corpus/jpeg/gen_0197.jpg                    574       6973       4165       7397       7458     1.06     1.78     1.07     1.79
+build/stb_image/gen_corpus/jpeg/gen_0198.jpg                    510       3732       3147       5625       5635     1.51     1.79     1.51     1.79
+build/stb_image/gen_corpus/jpeg/gen_0199.jpg                    516       1268       1270       2165       2209     1.71     1.70     1.74     1.74
+build/stb_image/gen_corpus/jpeg/gen_0200.jpg                    612       3739       3019       4998       5073     1.34     1.66     1.36     1.68
+build/stb_image/gen_corpus/jpeg/gen_0201.jpg                    486        998       1070       1881       1922     1.88     1.76     1.93     1.80
+build/stb_image/gen_corpus/jpeg/gen_0202.jpg                    900       4143       3492       6043       6116     1.46     1.73     1.48     1.75
+build/stb_image/gen_corpus/jpeg/gen_0203.jpg                    888       3808       3580       5443       5498     1.43     1.52     1.44     1.54
+build/stb_image/gen_corpus/jpeg/gen_0204.jpg                    439        993       1091       1905       1950     1.92     1.75     1.96     1.79
+build/stb_image/gen_corpus/jpeg/gen_0205.jpg                    747       6283       4413       6999       7047     1.11     1.59     1.12     1.60
+build/stb_image/gen_corpus/jpeg/gen_0206.jpg                   1064       5069       4242       6124       6170     1.21     1.44     1.22     1.45
+build/stb_image/gen_corpus/jpeg/gen_0207.jpg                   1237      11713       9575      15604      15673     1.33     1.63     1.34     1.64
+build/stb_image/gen_corpus/jpeg/gen_0208.jpg                   1271       5090       4604       7168       7251     1.41     1.56     1.42     1.57
+build/stb_image/gen_corpus/jpeg/gen_0209.jpg                    879       7887       6564      10881      10974     1.38     1.66     1.39     1.67
+build/stb_image/gen_corpus/jpeg/gen_0210.jpg                   1423      13805      10572      14683      14822     1.06     1.39     1.07     1.40
+build/stb_image/gen_corpus/jpeg/gen_0211.jpg                   2584       1697       1880       2847       2893     1.68     1.51     1.70     1.54
+build/stb_image/gen_corpus/jpeg/gen_0212.jpg                   1322      11926      10085      18194      18163     1.53     1.80     1.52     1.80
+build/stb_image/gen_corpus/jpeg/gen_0213.jpg                    787       4700       3849       5878       5962     1.25     1.53     1.27     1.55
+build/stb_image/gen_corpus/jpeg/gen_0214.jpg                    256       1631       1478       2442       2500     1.50     1.65     1.53     1.69
+build/stb_image/gen_corpus/jpeg/gen_0215.jpg                    484       3984       2998       5532       5618     1.39     1.85     1.41     1.87
+build/stb_image/gen_corpus/jpeg/gen_0216.jpg                    365       1442       1367       2490       2567     1.73     1.82     1.78     1.88
+build/stb_image/gen_corpus/jpeg/gen_0217.jpg                    249       1646       1502       2470       2520     1.50     1.64     1.53     1.68
+build/stb_image/gen_corpus/jpeg/gen_0218.jpg                    294       3095       2305       3774       3839     1.22     1.64     1.24     1.67
+build/stb_image/gen_corpus/jpeg/gen_0219.jpg                   1618       4899       4482       7362       7388     1.50     1.64     1.51     1.65
+build/stb_image/gen_corpus/jpeg/gen_0220.jpg                   1733       1756       1907       2953       3004     1.68     1.55     1.71     1.58
+build/stb_image/gen_corpus/jpeg/gen_0221.jpg                    534       1813       1768       3137       3187     1.73     1.77     1.76     1.80
+build/stb_image/gen_corpus/jpeg/gen_0222.jpg                    549       3817       3357       4975       5032     1.30     1.48     1.32     1.50
+build/stb_image/gen_corpus/jpeg/gen_0223.jpg                    973       3681       3428       5521       5574     1.50     1.61     1.51     1.63
+build/stb_image/gen_corpus/jpeg/gen_0224.jpg                   1603      19774      13652      20397      20575     1.03     1.49     1.04     1.51
+build/stb_image/gen_corpus/jpeg/gen_0225.jpg                    839       4383       3731       6368       6413     1.45     1.71     1.46     1.72
+build/stb_image/gen_corpus/jpeg/gen_0226.jpg                    984       6541       5629       9154       9220     1.40     1.63     1.41     1.64
+build/stb_image/gen_corpus/jpeg/gen_0227.jpg                    636       3502       3128       4622       4694     1.32     1.48     1.34     1.50
+build/stb_image/gen_corpus/jpeg/gen_0228.jpg                   1010      11770       8620      11864      11969     1.01     1.38     1.02     1.39
+build/stb_image/gen_corpus/jpeg/gen_0229.jpg                    669       5745       3762       6317       6404     1.10     1.68     1.11     1.70
+build/stb_image/gen_corpus/jpeg/gen_0230.jpg                   2082      19311      15482      26302      26469     1.36     1.70     1.37     1.71
+build/stb_image/gen_corpus/jpeg/gen_0231.jpg                   1116       4217       3966       6158       6213     1.46     1.55     1.47     1.57
+build/stb_image/gen_corpus/jpeg/gen_0232.jpg                    611       4687       3658       5694       5745     1.21     1.56     1.23     1.57
+build/stb_image/gen_corpus/jpeg/gen_0233.jpg                    638       4630       3849       6869       6877     1.48     1.78     1.49     1.79
+build/stb_image/gen_corpus/jpeg/gen_0234.jpg                   1427      12035      10207      16920      16826     1.41     1.66     1.40     1.65
+build/stb_image/gen_corpus/jpeg/gen_0235.jpg                    274       1983       1667       2741       2798     1.38     1.64     1.41     1.68
+build/stb_image/gen_corpus/jpeg/gen_0236.jpg                   1445       6441       5408       8375       8480     1.30     1.55     1.32     1.57
+build/stb_image/gen_corpus/jpeg/gen_0237.jpg                   3439      25470      21280      31777      31745     1.25     1.49     1.25     1.49
+build/stb_image/gen_corpus/jpeg/gen_0238.jpg                   1787      24688      18756      26901      27122     1.09     1.43     1.10     1.45
+build/stb_image/gen_corpus/jpeg/gen_0239.jpg                    506       2250       2025       3556       3588     1.58     1.76     1.59     1.77
+build/stb_image/gen_corpus/jpeg/gen_0240.jpg                   1480      10031       7649      11913      11919     1.19     1.56     1.19     1.56
+build/stb_image/gen_corpus/jpeg/gen_0241.jpg                    443       6183       4822       6970       7066     1.13     1.45     1.14     1.47
+build/stb_image/gen_corpus/jpeg/gen_0242.jpg                    595       5769       4931       7320       7411     1.27     1.48     1.28     1.50
+build/stb_image/gen_corpus/jpeg/gen_0243.jpg                   1668       9480       7531      12111      12297     1.28     1.61     1.30     1.63
+build/stb_image/gen_corpus/jpeg/gen_0244.jpg                    407       3797       2749       4454       4537     1.17     1.62     1.19     1.65
+build/stb_image/gen_corpus/jpeg/gen_0245.jpg                    223       1315       1193       2093       2141     1.59     1.75     1.63     1.79
+build/stb_image/gen_corpus/jpeg/gen_0246.jpg                    431       2849       2310       3792       3840     1.33     1.64     1.35     1.66
+build/stb_image/gen_corpus/jpeg/gen_0247.jpg                    467       1906       1665       3173       3249     1.66     1.91     1.70     1.95
+build/stb_image/gen_corpus/jpeg/gen_0248.jpg                    354       1757       1632       2784       2845     1.58     1.71     1.62     1.74
+build/stb_image/gen_corpus/jpeg/gen_0249.jpg                    913       3910       3773       5467       5542     1.40     1.45     1.42     1.47
+build/stb_image/gen_corpus/jpeg/gen_0250.jpg                   2093       2394       2418       3710       3779     1.55     1.53     1.58     1.56
+build/stb_image/gen_corpus/jpeg/gen_0251.jpg                   1373       7958       6179       9275       9403     1.17     1.50     1.18     1.52
+build/stb_image/gen_corpus/jpeg/gen_0252.jpg                    482       2722       2558       3798       3864     1.40     1.48     1.42     1.51
+build/stb_image/gen_corpus/jpeg/gen_0253.jpg                    702       1039       1120       1972       2016     1.90     1.76     1.94     1.80
+build/stb_image/gen_corpus/jpeg/gen_0254.jpg                    874       3927       3266       5662       5741     1.44     1.73     1.46     1.76
+build/stb_image/gen_corpus/jpeg/gen_0255.jpg                    447       2416       2048       3330       3425     1.38     1.63     1.42     1.67
+build/stb_image/gen_corpus/jpeg/gen_0256.jpg                    537       4683       3472       5452       5501     1.16     1.57     1.17     1.58
+build/stb_image/gen_corpus/jpeg/gen_0257.jpg                    320       3309       2458       4018       4098     1.21     1.63     1.24     1.67
+build/stb_image/gen_corpus/jpeg/gen_0258.jpg                   2334       1852       2039       3062       3112     1.65     1.50     1.68     1.53
+build/stb_image/gen_corpus/jpeg/gen_0259.jpg                    299       1925       1673       2732       2791     1.42     1.63     1.45     1.67
+build/stb_image/gen_corpus/jpeg/gen_0260.jpg                    658       7012       5322      10445      10516     1.49     1.96     1.50     1.98
+build/stb_image/gen_corpus/jpeg/gen_0261.jpg                   1953       6018       5699       9484       9547     1.58     1.66     1.59     1.68
+build/stb_image/gen_corpus/jpeg/gen_0262.jpg                    516       3118       2861       4012       4076     1.29     1.40     1.31     1.42
+build/stb_image/gen_corpus/jpeg/gen_0263.jpg                   1388       9618       8163      12996      13060     1.35     1.59     1.36     1.60
+build/stb_image/gen_corpus/jpeg/gen_0264.jpg                    691       6290       4631       7524       7602     1.20     1.62     1.21     1.64
+build/stb_image/gen_corpus/jpeg/gen_0265.jpg                    701       6894       4760       7331       7500     1.06     1.54     1.09     1.58
+build/stb_image/gen_corpus/jpeg/gen_0266.jpg                   2196       2543       2712       4397       4458     1.73     1.62     1.75     1.64
+build/stb_image/gen_corpus/jpeg/gen_0267.jpg                    399       3453       2770       5209       5265     1.51     1.88     1.52     1.90
+build/stb_image/gen_corpus/jpeg/gen_0268.jpg                   1159       4907       3897       6965       7028     1.42     1.79     1.43     1.80
+build/stb_image/gen_corpus/jpeg/gen_0269.jpg                    274       1833       1616       2686       2735     1.47     1.66     1.49     1.69
+build/stb_image/gen_corpus/jpeg/gen_0270.jpg                   1687      14331      10276      16390      16499     1.14     1.59     1.15     1.61
+build/stb_image/gen_corpus/jpeg/gen_0271.jpg                    563       4573       4022       6406       6469     1.40     1.59     1.41     1.61
+build/stb_image/gen_corpus/jpeg/gen_0272.jpg                    288       1455       1407       2333       2393     1.60     1.66     1.64     1.70
+build/stb_image/gen_corpus/jpeg/gen_0273.jpg                    539       4763       3600       5706       5793     1.20     1.58     1.22     1.61
+build/stb_image/gen_corpus/jpeg/gen_0274.jpg                    962       7366       6004       8378       8461     1.14     1.40     1.15     1.41
+build/stb_image/gen_corpus/jpeg/gen_0275.jpg                   2031      11278      10055      16525      16539     1.47     1.64     1.47     1.64
+build/stb_image/gen_corpus/jpeg/gen_0276.jpg                   1127       7091       5986      10268      10304     1.45     1.72     1.45     1.72
+build/stb_image/gen_corpus/jpeg/gen_0277.jpg                   1730      13141      10108      15625      15774     1.19     1.55     1.20     1.56
+build/stb_image/gen_corpus/jpeg/gen_0278.jpg                    244       1893       1604       2708       2685     1.43     1.69     1.42     1.67
+build/stb_image/gen_corpus/jpeg/gen_0279.jpg                   1128      10157       8291      13983      14105     1.38     1.69     1.39     1.70
+build/stb_image/gen_corpus/jpeg/gen_0280.jpg                    887       5959       4698       8777       8717     1.47     1.87     1.46     1.86
+build/stb_image/gen_corpus/jpeg/gen_0281.jpg                    796       3952       3385       6632       6699     1.68     1.96     1.70     1.98
+build/stb_image/gen_corpus/jpeg/gen_0282.jpg                    394       2015       1845       3124       3171     1.55     1.69     1.57     1.72
+build/stb_image/gen_corpus/jpeg/gen_0283.jpg                    504       3800       3036       4953       4994     1.30     1.63     1.31     1.64
+build/stb_image/gen_corpus/jpeg/gen_0284.jpg                   1463       8880       7241      11788      11918     1.33     1.63     1.34     1.65
+build/stb_image/gen_corpus/jpeg/gen_0285.jpg                   1066       7180       5961       9809       9842     1.37     1.65     1.37     1.65
+build/stb_image/gen_corpus/jpeg/gen_0286.jpg                    513       3793       3227       4770       4846     1.26     1.48     1.28     1.50
+build/stb_image/gen_corpus/jpeg/gen_0287.jpg                    236       1304       1176       2117       2181     1.62     1.80     1.67     1.85
+build/stb_image/gen_corpus/jpeg/gen_0288.jpg                    566       2721       2375       4138       4243     1.52     1.74     1.56     1.79
+build/stb_image/gen_corpus/jpeg/gen_0289.jpg                   1469      13645      10306      17594      17565     1.29     1.71     1.29     1.70
+build/stb_image/gen_corpus/jpeg/gen_0290.jpg                    570       1608       1556       2852       2900     1.77     1.83     1.80     1.86
+build/stb_image/gen_corpus/jpeg/gen_0291.jpg                    379       3204       2446       4003       4026     1.25     1.64     1.26     1.65
+build/stb_image/gen_corpus/jpeg/gen_0292.jpg                    506       4518       3633       5281       5329     1.17     1.45     1.18     1.47
+build/stb_image/gen_corpus/jpeg/gen_0293.jpg                    393        971       1051       1783       1824     1.84     1.70     1.88     1.74
+build/stb_image/gen_corpus/jpeg/gen_0294.jpg                    638       6709       5155       8815       8859     1.31     1.71     1.32     1.72
+build/stb_image/gen_corpus/jpeg/gen_0295.jpg                    884       7827       6033       8562       8672     1.09     1.42     1.11     1.44
+build/stb_image/gen_corpus/jpeg/gen_0296.jpg                    542       6201       4193       6651       6749     1.07     1.59     1.09     1.61
+build/stb_image/gen_corpus/jpeg/gen_0297.jpg                    666       6817       5404       7569       7629     1.11     1.40     1.12     1.41
+build/stb_image/gen_corpus/jpeg/gen_0298.jpg                   1741      16036      12984      23049      23140     1.44     1.78     1.44     1.78
+build/stb_image/gen_corpus/jpeg/gen_0299.jpg                    540       6119       4643       6699       6770     1.09     1.44     1.11     1.46
+build/stb_image/gen_corpus/jpeg/gen_0300.jpg                    320       2555       2066       4042       4087     1.58     1.96     1.60     1.98
+build/stb_image/gen_corpus/jpeg/gen_0301.jpg                   1553       1596       1762       2950       2997     1.85     1.67     1.88     1.70
+build/stb_image/gen_corpus/jpeg/gen_0302.jpg                    391       3661       2905       5288       5396     1.44     1.82     1.47     1.86
+build/stb_image/gen_corpus/jpeg/gen_0303.jpg                    238       1353       1347       2188       2240     1.62     1.62     1.66     1.66
+build/stb_image/gen_corpus/jpeg/gen_0304.jpg                   1054       9373       7951      12527      12581     1.34     1.58     1.34     1.58
+build/stb_image/gen_corpus/jpeg/gen_0305.jpg                    557       8205       5933       8578       8719     1.05     1.45     1.06     1.47
+build/stb_image/gen_corpus/jpeg/gen_0306.jpg                    954       7649       6111      10772      10817     1.41     1.76     1.41     1.77
+build/stb_image/gen_corpus/jpeg/gen_0307.jpg                    336       1665       1589       2633       2699     1.58     1.66     1.62     1.70
+build/stb_image/gen_corpus/jpeg/gen_0308.jpg                   1023       6693       5680       9261       9335     1.38     1.63     1.39     1.64
+build/stb_image/gen_corpus/jpeg/gen_0309.jpg                    512       3477       3266       4559       4629     1.31     1.40     1.33     1.42
+build/stb_image/gen_corpus/jpeg/gen_0310.jpg                    738       2210       2122       3841       3895     1.74     1.81     1.76     1.84
+build/stb_image/gen_corpus/jpeg/gen_0311.jpg                    281       2530       2061       3176       3238     1.26     1.54     1.28     1.57
+build/stb_image/gen_corpus/jpeg/gen_0312.jpg                   1545      10009       8676      13376      13381     1.34     1.54     1.34     1.54
+build/stb_image/gen_corpus/jpeg/gen_0313.jpg                    721       7885       5733       8580       8544     1.09     1.50     1.08     1.49
+build/stb_image/gen_corpus/jpeg/gen_0314.jpg                    549       3503       2593       4571       4714     1.30     1.76     1.35     1.82
+build/stb_image/gen_corpus/jpeg/gen_0315.jpg                    330       1396       1354       2330       2388     1.67     1.72     1.71     1.76
+build/stb_image/gen_corpus/jpeg/gen_0316.jpg                   1288       7741       6684      11121      11173     1.44     1.66     1.44     1.67
+build/stb_image/gen_corpus/jpeg/gen_0317.jpg                    390       1981       1777       3125       3180     1.58     1.76     1.61     1.79
+build/stb_image/gen_corpus/jpeg/gen_0318.jpg                    293       1324       1334       2069       2101     1.56     1.55     1.59     1.57
+build/stb_image/gen_corpus/jpeg/gen_0319.jpg                   1425       7342       6005       8870       8951     1.21     1.48     1.22     1.49
+build/stb_image/gen_corpus/jpeg/gen_0320.jpg                   1113       6482       5515       9038       9084     1.39     1.64     1.40     1.65
+build/stb_image/gen_corpus/jpeg/gen_0321.jpg                    303       1955       1702       2689       2773     1.38     1.58     1.42     1.63
+build/stb_image/gen_corpus/jpeg/gen_0322.jpg                    822       4621       4006       6596       6663     1.43     1.65     1.44     1.66
+build/stb_image/gen_corpus/jpeg/gen_0323.jpg                    358       3551       2611       4974       5059     1.40     1.91     1.42     1.94
+build/stb_image/gen_corpus/jpeg/gen_0324.jpg                    502       1842       1714       3162       3215     1.72     1.84     1.75     1.88
+build/stb_image/gen_corpus/jpeg/gen_0325.jpg                   1508      16480      12904      20694      20742     1.26     1.60     1.26     1.61
+build/stb_image/gen_corpus/jpeg/gen_0326.jpg                    470       4357       3629       6712       6813     1.54     1.85     1.56     1.88
+build/stb_image/gen_corpus/jpeg/gen_0327.jpg                    419       2193       1942       3340       3356     1.52     1.72     1.53     1.73
+build/stb_image/gen_corpus/jpeg/gen_0328.jpg                    649       5937       4374       6426       6486     1.08     1.47     1.09     1.48
+build/stb_image/gen_corpus/jpeg/gen_0329.jpg                    874       6267       5241       8227       8265     1.31     1.57     1.32     1.58
+build/stb_image/gen_corpus/jpeg/gen_0330.jpg                    559       3856       2999       5275       5204     1.37     1.76     1.35     1.74
+build/stb_image/gen_corpus/jpeg/gen_0331.jpg                   1056       2493       2325       3663       3717     1.47     1.58     1.49     1.60
+build/stb_image/gen_corpus/jpeg/gen_0332.jpg                    934       4063       3583       5137       5173     1.26     1.43     1.27     1.44
+build/stb_image/gen_corpus/jpeg/gen_0333.jpg                   1353      11905       9379      16294      16307     1.37     1.74     1.37     1.74
+build/stb_image/gen_corpus/jpeg/gen_0334.jpg                    583       3401       3140       4368       4440     1.28     1.39     1.31     1.41
+build/stb_image/gen_corpus/jpeg/gen_0335.jpg                   1280      12542       9835      16698      16654     1.33     1.70     1.33     1.69
+build/stb_image/gen_corpus/jpeg/gen_0336.jpg                    612       1864       1811       3336       3409     1.79     1.84     1.83     1.88
+build/stb_image/gen_corpus/jpeg/gen_0337.jpg                   1175       4155       3285       5031       5103     1.21     1.53     1.23     1.55
+build/stb_image/gen_corpus/jpeg/gen_0338.jpg                   2997      21046      16567      27115      27180     1.29     1.64     1.29     1.64
+build/stb_image/gen_corpus/jpeg/gen_0339.jpg                    623       6493       5026       7172       7254     1.10     1.43     1.12     1.44
+build/stb_image/gen_corpus/jpeg/gen_0340.jpg                    911       1708       1902       2888       2940     1.69     1.52     1.72     1.55
+build/stb_image/gen_corpus/jpeg/gen_0341.jpg                    381       2460       2099       3625       3672     1.47     1.73     1.49     1.75
+build/stb_image/gen_corpus/jpeg/gen_0342.jpg                   1528       5986       5650       9419       9493     1.57     1.67     1.59     1.68
+build/stb_image/gen_corpus/jpeg/gen_0343.jpg                    645       5145       3908       5880       5939     1.14     1.50     1.15     1.52
+build/stb_image/gen_corpus/jpeg/gen_0344.jpg                    647       2796       2672       4109       4186     1.47     1.54     1.50     1.57
+build/stb_image/gen_corpus/jpeg/gen_0345.jpg                    376       2532       2131       3124       3140     1.23     1.47     1.24     1.47
+build/stb_image/gen_corpus/jpeg/gen_0346.jpg                    266       1585       1478       2487       2509     1.57     1.68     1.58     1.70
+build/stb_image/gen_corpus/jpeg/gen_0347.jpg                    565       4039       3723       5078       5157     1.26     1.36     1.28     1.39
+build/stb_image/gen_corpus/jpeg/gen_0348.jpg                    485       1532       1548       2766       2829     1.81     1.79     1.85     1.83
+build/stb_image/gen_corpus/jpeg/gen_0349.jpg                    495       3174       2813       4236       4293     1.33     1.51     1.35     1.53
+build/stb_image/gen_corpus/jpeg/gen_0350.jpg                   1260      14513       9902      14945      15073     1.03     1.51     1.04     1.52
+build/stb_image/gen_corpus/jpeg/gen_0351.jpg                   1836      10823       9131      16424      16318     1.52     1.80     1.51     1.79
+build/stb_image/gen_corpus/jpeg/gen_0352.jpg                    482       1758       1643       3049       3084     1.73     1.86     1.75     1.88
+build/stb_image/gen_corpus/jpeg/gen_0353.jpg                    669       2865       2604       3956       4023     1.38     1.52     1.40     1.54
+build/stb_image/gen_corpus/jpeg/gen_0354.jpg                   1584       8772       7319      12875      12975     1.47     1.76     1.48     1.77
+build/stb_image/gen_corpus/jpeg/gen_0355.jpg                   1295      19837      14904      27541      27623     1.39     1.85     1.39     1.85
+build/stb_image/gen_corpus/jpeg/gen_0356.jpg                    472       2594       2272       3974       4035     1.53     1.75     1.56     1.78
+build/stb_image/gen_corpus/jpeg/gen_0357.jpg                    860       5752       4164       7564       7646     1.32     1.82     1.33     1.84
+build/stb_image/gen_corpus/jpeg/gen_0358.jpg                    240       1641       1518       2486       2546     1.51     1.64     1.55     1.68
+build/stb_image/gen_corpus/jpeg/gen_0359.jpg                    252       1429       1251       2166       2210     1.52     1.73     1.55     1.77
+build/stb_image/gen_corpus/jpeg/gen_0360.jpg                    741       2190       2204       3403       3435     1.55     1.54     1.57     1.56
+build/stb_image/gen_corpus/jpeg/gen_0361.jpg                    635       6020       4738       6473       6567     1.08     1.37     1.09     1.39
+build/stb_image/gen_corpus/jpeg/gen_0362.jpg                    355       2422       2155       3058       3122     1.26     1.42     1.29     1.45
+build/stb_image/gen_corpus/jpeg/gen_0363.jpg                   1634       9054       7677      12519      12574     1.38     1.63     1.39     1.64
+build/stb_image/gen_corpus/jpeg/gen_0364.jpg                    814       4890       4390       7280       7313     1.49     1.66     1.50     1.67
+build/stb_image/gen_corpus/jpeg/gen_0365.jpg                    633       5593       4607       6259       6315     1.12     1.36     1.13     1.37
+build/stb_image/gen_corpus/jpeg/gen_0366.jpg                    311       5810       4409       7242       7220     1.25     1.64     1.24     1.64
+build/stb_image/gen_corpus/jpeg/gen_0367.jpg                    549       3934       2862       4859       4992     1.24     1.70     1.27     1.74
+build/stb_image/gen_corpus/jpeg/gen_0368.jpg                   1119      11997       8094      12113      12239     1.01     1.50     1.02     1.51
+build/stb_image/gen_corpus/jpeg/gen_0369.jpg                   1034       1424       1593       2487       2542     1.75     1.56     1.79     1.60
+build/stb_image/gen_corpus/jpeg/gen_0370.jpg                    283       1782       1606       2687       2650     1.51     1.67     1.49     1.65
+build/stb_image/gen_corpus/jpeg/gen_0371.jpg                    513       3777       3389       4831       4895     1.28     1.43     1.30     1.44
+build/stb_image/gen_corpus/jpeg/gen_0372.jpg                   2433      21235      17253      27923      28033     1.31     1.62     1.32     1.62
+build/stb_image/gen_corpus/jpeg/gen_0373.jpg                    574       4387       3649       5937       6025     1.35     1.63     1.37     1.65
+build/stb_image/gen_corpus/jpeg/gen_0374.jpg                    606       9795       6561      11468      11538     1.17     1.75     1.18     1.76
+build/stb_image/gen_corpus/jpeg/gen_0375.jpg                    260       1551       1418       2320       2366     1.50     1.64     1.53     1.67
+build/stb_image/gen_corpus/jpeg/gen_0376.jpg                    316       1346       1222       2360       2415     1.75     1.93     1.79     1.98
+build/stb_image/gen_corpus/jpeg/gen_0377.jpg                    330       1715       1635       2562       2629     1.49     1.57     1.53     1.61
+build/stb_image/gen_corpus/jpeg/gen_0378.jpg                    469       6608       3951       7006       7083     1.06     1.77     1.07     1.79
+build/stb_image/gen_corpus/jpeg/gen_0379.jpg                    668       6361       4526       6508       6478     1.02     1.44     1.02     1.43
+build/stb_image/gen_corpus/jpeg/gen_0380.jpg                    702       3681       3020       4449       4524     1.21     1.47     1.23     1.50
+build/stb_image/gen_corpus/jpeg/gen_0381.jpg                    684       5817       4522       7071       7150     1.22     1.56     1.23     1.58
+build/stb_image/gen_corpus/jpeg/gen_0382.jpg                    572       2403       2102       3610       3676     1.50     1.72     1.53     1.75
+build/stb_image/gen_corpus/jpeg/gen_0383.jpg                   1052      16788      11849      16891      16934     1.01     1.43     1.01     1.43
+build/stb_image/gen_corpus/jpeg/gen_0384.jpg                    398       2363       2094       3459       3522     1.46     1.65     1.49     1.68
+build/stb_image/gen_corpus/jpeg/gen_0385.jpg                    778       7628       6029       9054       9151     1.19     1.50     1.20     1.52
+build/stb_image/gen_corpus/jpeg/gen_0386.jpg                   2335      12417      10651      16124      16219     1.30     1.51     1.31     1.52
+build/stb_image/gen_corpus/jpeg/gen_0387.jpg                   1408       6018       5331       8675       8756     1.44     1.63     1.45     1.64
+build/stb_image/gen_corpus/jpeg/gen_0388.jpg                   1024       6064       5240       8441       8473     1.39     1.61     1.40     1.62
+build/stb_image/gen_corpus/jpeg/gen_0389.jpg                    947       7262       6053       9385       9454     1.29     1.55     1.30     1.56
+build/stb_image/gen_corpus/jpeg/gen_0390.jpg                    530       5852       3941       6478       6577     1.11     1.64     1.12     1.67
+build/stb_image/gen_corpus/jpeg/gen_0391.jpg                    978       7211       5635       7696       7766     1.07     1.37     1.08     1.38
+build/stb_image/gen_corpus/jpeg/gen_0392.jpg                    535       2002       1816       3282       3343     1.64     1.81     1.67     1.84
+build/stb_image/gen_corpus/jpeg/gen_0393.jpg                    540       4083       3153       4375       4437     1.07     1.39     1.09     1.41
+build/stb_image/gen_corpus/jpeg/gen_0394.jpg                    612       4353       3101       5530       5661     1.27     1.78     1.30     1.83
+build/stb_image/gen_corpus/jpeg/gen_0395.jpg                    629       5610       4559       6645       6655     1.18     1.46     1.19     1.46
+build/stb_image/gen_corpus/jpeg/gen_0396.jpg                   1166      10054       7419      10029      10151     1.00     1.35     1.01     1.37
+build/stb_image/gen_corpus/jpeg/gen_0397.jpg                    823       3517       3273       5396       5457     1.53     1.65     1.55     1.67
+build/stb_image/gen_corpus/jpeg/gen_0398.jpg                   1441       9122       7938      12692      12757     1.39     1.60     1.40     1.61
+build/stb_image/gen_corpus/jpeg/gen_0399.jpg                   1325      11187       8511      15268      15382     1.36     1.79     1.37     1.81
+
+median ratios: core/noSIMD 1.37  core/SSE2 1.62  shim/noSIMD 1.39  shim/SSE2 1.64  (n=404)
+speed: PNG bench + SSE2 magnitude + JPEG core/shim vs C NO_SIMD/SSE2 under evidence/stb_image/a8b_speed_r2
+speed: PASS (evidence/stb_image/a8_logs/speed.9e4cd11dc74f.pass)

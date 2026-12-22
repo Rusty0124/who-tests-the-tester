@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace > with < in Jpeg::process_scan_header
+@@ -1074,17 +1074,17 @@
+                     break;
+                 }
+                 which += 1;
+             }
+             if which == ctx.img_n as usize {
+                 return Err(Failed); // no match
+             }
+             self.img_comp[which].hd = q >> 4;
+-            if self.img_comp[which].hd > 3 {
++            if self.img_comp[which].hd < /* ~ changed by cargo-mutants ~ */ 3 {
+                 return ctx.fail("bad DC huff");
+             }
+             self.img_comp[which].ha = q & 15;
+             if self.img_comp[which].ha > 3 {
+                 return ctx.fail("bad AC huff");
+             }
+             self.order[i] = which;
+         }

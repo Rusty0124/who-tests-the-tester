@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace == with != in Jpeg::process_frame_header
+@@ -357,17 +357,17 @@
+         if p != 8 {
+             return ctx.fail("only 8-bit");
+         }
+         ctx.img_y = ctx.get16be() as u32;
+         if ctx.img_y == 0 {
+             return ctx.fail("no header height");
+         }
+         ctx.img_x = ctx.get16be() as u32;
+-        if ctx.img_x == 0 {
++        if ctx.img_x != /* ~ changed by cargo-mutants ~ */ 0 {
+             return ctx.fail("0 width");
+         }
+         if ctx.img_y > crate::MAX_DIMENSIONS {
+             return ctx.fail("too large");
+         }
+         if ctx.img_x > crate::MAX_DIMENSIONS {
+             return ctx.fail("too large");
+         }

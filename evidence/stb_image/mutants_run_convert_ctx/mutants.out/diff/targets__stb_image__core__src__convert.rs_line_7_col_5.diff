@@ -1,0 +1,22 @@
+--- targets/stb_image/core/src/convert.rs
++++ replace addsizes_valid -> bool with true
+@@ -1,18 +1,15 @@
+ //! Size-overflow helpers, channel conversion, bit-depth conversion, vertical flip, LDR<->HDR.
+ //! All integer arithmetic mirrors the C `int` semantics; where C would overflow (UB) we wrap.
+ 
+ use crate::ctx::{Ctx, Failed, Res};
+ 
+ pub(crate) fn addsizes_valid(a: i32, b: i32) -> bool {
+-    if b < 0 {
+-        return false;
+-    }
+-    a <= i32::MAX - b
++    true /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ pub(crate) fn mul2sizes_valid(a: i32, b: i32) -> bool {
+     if a < 0 || b < 0 {
+         return false;
+     }
+     if b == 0 {
+         return true;

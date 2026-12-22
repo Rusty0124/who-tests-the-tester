@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/png.rs
++++ replace < with <= in create_png_image_raw
+@@ -120,17 +120,17 @@
+     let iwb = img_width_bytes as usize;
+     // two scan lines of filter workspace: stbi__malloc_mad2(img_width_bytes, 2, 0)
+     let Some(mut filter_buf) = malloc_sized::<u8>(iwb as i64 * 2) else {
+         return ctx.fail("outofmem");
+     };
+     filter_buf.resize(iwb * 2, 0);
+ 
+     // filtering for low-bit-depth images
+-    if depth < 8 {
++    if depth <= /* ~ changed by cargo-mutants ~ */ 8 {
+         filter_bytes = 1;
+         width = img_width_bytes as i32;
+     }
+     let fb = filter_bytes as usize;
+     let nk = (width as usize) * fb;
+     let xs = x as usize;
+     let mut rp = 0usize;
+ 

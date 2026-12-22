@@ -1,0 +1,33 @@
+{
+ "caught": 2357,
+ "missed": 141,
+ "timeout": 26,
+ "unviable": 201,
+ "real_gap": 117,
+ "equivalent": 6,
+ "untestable_at_scale": 23,
+ "unconfirmed": 21,
+ "equivalent_confirmed": 6,
+ "capacity_only": 23,
+ "classes": {
+  "E": 6,
+  "K": 110,
+  "C": 23,
+  "U": 21,
+  "G": 7
+ },
+ "carry_classes": {
+  "U": 20,
+  "K": 10,
+  "G": 2,
+  "C": 8,
+  "E": 1
+ },
+ "new_classes": {
+  "E": 5,
+  "K": 100,
+  "C": 15,
+  "U": 1,
+  "G": 5
+ }
+}

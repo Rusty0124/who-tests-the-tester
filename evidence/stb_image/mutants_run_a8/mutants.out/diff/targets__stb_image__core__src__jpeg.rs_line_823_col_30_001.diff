@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace -= with /= in Jpeg::decode_block_prog_ac
+@@ -815,17 +815,17 @@
+                 if k as i32 > self.spec_end {
+                     break;
+                 }
+             }
+         } else {
+             // refinement scan for these AC coefficients
+             let bit = (1i32 << self.succ_low) as i16;
+             if self.eob_run != 0 {
+-                self.eob_run -= 1;
++                self.eob_run /= /* ~ changed by cargo-mutants ~ */ 1;
+                 for k in self.spec_start..=self.spec_end {
+                     let zi = DEZIGZAG[k as usize] as usize;
+                     let mut p = data[zi];
+                     if p != 0 {
+                         self.refine(ctx, &mut p, bit);
+                         data[zi] = p;
+                     }
+                 }

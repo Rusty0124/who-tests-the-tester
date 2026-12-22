@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/zlib.rs
++++ replace < with <= in Zbuf<'a>::compute_huffman_codes
+@@ -351,17 +351,17 @@
+         let hdist = self.bits.zreceive(5) as usize + 1;
+         let hclen = self.bits.zreceive(4) as usize + 4;
+         let ntot = hlit + hdist;
+         for &dz in &LENGTH_DEZIGZAG[..hclen] {
+             codelength_sizes[dz as usize] = self.bits.zreceive(3) as u8;
+         }
+         z_codelength.build(&codelength_sizes, 19)?;
+         let mut n = 0usize;
+-        while n < ntot {
++        while n <= /* ~ changed by cargo-mutants ~ */ ntot {
+             let mut c = self.bits.decode(&z_codelength);
+             if !(0..19).contains(&c) {
+                 return zerr("bad codelengths");
+             }
+             if c < 16 {
+                 lencodes[n] = c as u8;
+                 n += 1;
+             } else {

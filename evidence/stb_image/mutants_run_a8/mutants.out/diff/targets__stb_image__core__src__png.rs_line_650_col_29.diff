@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/png.rs
++++ replace > with == in parse_png_file
+@@ -642,17 +642,17 @@
+                 }
+                 if scan == Scan::Header {
+                     // header scan definitely stops at first IDAT
+                     if pal_img_n != 0 {
+                         ctx.img_n = pal_img_n;
+                     }
+                     return Ok(());
+                 }
+-                if c_length > (1u32 << 30) {
++                if c_length == /* ~ changed by cargo-mutants ~ */ (1u32 << 30) {
+                     return ctx.fail("IDAT size limit");
+                 }
+                 if (ioff.wrapping_add(c_length) as i32) < (ioff as i32) {
+                     return Err(Failed); // C returns 0 without setting a reason
+                 }
+                 if ioff + c_length > idata_limit {
+                     if idata_limit == 0 {
+                         idata_limit = if c_length > 4096 { c_length } else { 4096 };

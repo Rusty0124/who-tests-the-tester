@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/lib.rs
++++ replace << with >>
+@@ -25,17 +25,17 @@
+ pub use formats::{detect, Family};
+ pub use zlib::{zlib_decode_buffer, zlib_decode_malloc_guesssize_headerflag};
+ 
+ use convert::{
+     convert_16_to_8, convert_8_to_16, convert_format, hdr_to_ldr, ldr_to_hdr, vertical_flip,
+ };
+ 
+ /// `STBI_MAX_DIMENSIONS`
+-pub const MAX_DIMENSIONS: u32 = 1 << 24;
++pub const MAX_DIMENSIONS: u32 = 1 >> /* ~ changed by cargo-mutants ~ */ 24;
+ 
+ /// Decoded samples as produced by a loader (C: `void*` + `ri.bits_per_channel`).
+ pub enum Samples {
+     U8(Vec<u8>),
+     U16(Vec<u16>),
+ }
+ 
+ fn load_main(ctx: &mut Ctx, req_comp: i32) -> ctx::Res<Samples> {

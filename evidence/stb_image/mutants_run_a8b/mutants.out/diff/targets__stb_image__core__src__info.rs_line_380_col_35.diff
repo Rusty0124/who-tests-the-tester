@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/info.rs
++++ replace != with == in gif_header_info
+@@ -372,17 +372,17 @@
+ // ------------------------------------------------------------------ GIF
+ 
+ /// `stbi__gif_header` (info variant: stops before the colour table)
+ pub(crate) fn gif_header_info(ctx: &mut Ctx) -> Res<(i32, i32)> {
+     if ctx.get8() != b'G' || ctx.get8() != b'I' || ctx.get8() != b'F' || ctx.get8() != b'8' {
+         return ctx.fail("not GIF");
+     }
+     let version = ctx.get8();
+-    if version != b'7' && version != b'9' {
++    if version != b'7' && version == /* ~ changed by cargo-mutants ~ */ b'9' {
+         return ctx.fail("not GIF");
+     }
+     if ctx.get8() != b'a' {
+         return ctx.fail("not GIF");
+     }
+     ctx.err(""); // C: stbi__g_failure_reason = ""
+     let w = ctx.get16le();
+     let h = ctx.get16le();

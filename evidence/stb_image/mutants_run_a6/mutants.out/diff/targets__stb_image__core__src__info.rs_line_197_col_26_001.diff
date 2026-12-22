@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/info.rs
++++ replace > with < in tga_info
+@@ -189,17 +189,17 @@
+         _ => (0, false),
+     }
+ }
+ 
+ /// `stbi__tga_info`
+ pub(crate) fn tga_info(ctx: &mut Ctx) -> bool {
+     ctx.get8(); // discard Offset
+     let tga_colormap_type = ctx.get8() as i32; // colormap type
+-    if tga_colormap_type > 1 {
++    if tga_colormap_type < /* ~ changed by cargo-mutants ~ */ 1 {
+         ctx.rewind();
+         return false; // only RGB or indexed allowed
+     }
+     let tga_image_type = ctx.get8() as i32; // image type
+     let tga_colormap_bpp = if tga_colormap_type == 1 {
+         // colormapped (paletted) image
+         if tga_image_type != 1 && tga_image_type != 9 {
+             ctx.rewind();

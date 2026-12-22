@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/zlib.rs
++++ replace >= with < in Zbuf<'a>::parse_huffman_block
+@@ -282,17 +282,17 @@
+     /// `stbi__parse_huffman_block`
+     fn parse_huffman_block(&mut self) -> Result<(), ZFail> {
+         loop {
+             let mut z = self.bits.decode(&self.z_length);
+             if z < 256 {
+                 if z < 0 {
+                     return zerr("bad huffman code");
+                 }
+-                if self.out.len() >= self.limit {
++                if self.out.len() < /* ~ changed by cargo-mutants ~ */ self.limit {
+                     self.zexpand(1)?;
+                 }
+                 self.out.push(z as u8);
+             } else {
+                 if z == 256 {
+                     if self.bits.hit_zeof_once && self.bits.num_bits < 16 {
+                         // consumed some of the 16 padding bits: the stream read past its end
+                         return zerr("unexpected end");

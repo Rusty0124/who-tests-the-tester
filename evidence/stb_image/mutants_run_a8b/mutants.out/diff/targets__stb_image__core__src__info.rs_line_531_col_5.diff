@@ -1,0 +1,31 @@
+--- targets/stb_image/core/src/info.rs
++++ replace pnm_getinteger -> i32 with 0
+@@ -523,27 +523,17 @@
+         while !ctx.at_eof() && *c != b'\n' && *c != b'\r' {
+             *c = ctx.get8();
+         }
+     }
+ }
+ 
+ /// `stbi__pnm_getinteger`; on overflow the error reason is set and 0 is returned (`return stbi__err(...)`).
+ pub(crate) fn pnm_getinteger(ctx: &mut Ctx, c: &mut u8) -> i32 {
+-    let mut value: i32 = 0;
+-    while !ctx.at_eof() && c.is_ascii_digit() {
+-        value = value * 10 + (*c - b'0') as i32;
+-        *c = ctx.get8();
+-        // C compares the char as signed
+-        if value > 214748364 || (value == 214748364 && (*c as i8) > b'7' as i8) {
+-            ctx.err("integer parse overflow");
+-            return 0;
+-        }
+-    }
+-    value
++    0 /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ /// `stbi__pnm_info`: returns 0 (failure), 8 or 16 (bits per channel; "success" values), as in C.
+ pub(crate) fn pnm_info(ctx: &mut Ctx, write_out: bool) -> i32 {
+     ctx.rewind();
+     // Get identifier
+     let p = ctx.get8();
+     let t = ctx.get8();

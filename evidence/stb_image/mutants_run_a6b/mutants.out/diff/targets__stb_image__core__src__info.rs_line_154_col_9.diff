@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/info.rs
++++ delete field all_a from struct BmpData expression in bmp_info
+@@ -146,17 +146,17 @@
+         }
+     }
+     Ok(())
+ }
+ 
+ /// `stbi__bmp_info`
+ pub(crate) fn bmp_info(ctx: &mut Ctx) -> bool {
+     let mut info = BmpData {
+-        all_a: 255,
++         /* ~ changed by cargo-mutants ~ */
+         ..Default::default()
+     };
+     if bmp_parse_header(ctx, &mut info).is_err() {
+         ctx.rewind();
+         return false;
+     }
+     ctx.out.x = Some(ctx.img_x as i32);
+     ctx.out.y = Some(ctx.img_y as i32);

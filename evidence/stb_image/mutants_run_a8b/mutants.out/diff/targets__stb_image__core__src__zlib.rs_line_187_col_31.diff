@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/zlib.rs
++++ replace != with == in Bits<'_>::decode_slowpath
+@@ -179,17 +179,17 @@
+         if s >= 16 {
+             return -1; // invalid code!
+         }
+         let b = (k >> (16 - s)) - z.firstcode[s] as i32 + z.firstsymbol[s] as i32;
+         if !(0..ZNSYMS as i32).contains(&b) {
+             return -1; // some data was corrupt somewhere!
+         }
+         let b = b as usize;
+-        if z.size[b] as usize != s {
++        if z.size[b] as usize == /* ~ changed by cargo-mutants ~ */ s {
+             return -1;
+         }
+         self.code_buffer >>= s;
+         self.num_bits -= s as i32;
+         z.value[b] as i32
+     }
+ 
+     /// `stbi__zhuffman_decode`

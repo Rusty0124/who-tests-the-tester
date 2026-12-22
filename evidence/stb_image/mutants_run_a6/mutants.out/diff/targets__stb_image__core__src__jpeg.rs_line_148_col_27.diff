@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace << with >>
+@@ -140,17 +140,17 @@
+     pub linebuf: Vec<u8>,
+ }
+ 
+ /// `stbi__jpeg` (header-level state; decode state is added with the loader)
+ pub(crate) struct Jpeg {
+     pub huff_dc: [Huffman; 4],
+     pub huff_ac: [Huffman; 4],
+     pub dequant: [[u16; 64]; 4],
+-    pub fast_ac: [[i16; 1 << FAST_BITS]; 4],
++    pub fast_ac: [[i16; 1 >> /* ~ changed by cargo-mutants ~ */ FAST_BITS]; 4],
+     pub img_comp: [Comp; 4],
+     pub marker: u8,
+     pub progressive: bool,
+     pub jfif: bool,
+     pub app14_color_transform: i32,
+     pub rgb: i32,
+     pub restart_interval: i32,
+     // entropy decoder state

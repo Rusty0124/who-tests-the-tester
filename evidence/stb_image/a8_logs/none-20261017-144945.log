@@ -1,0 +1,3 @@
+== a8  20261017-144945 ==
+head: 9bc521a A12 applied before the freeze commit: a separate loader_family byte (from the request reader, never compared) plus a counted skip only when the load succeeded through an untranslated loader; per-family divergence-sample cap; unit tests, div_unknown replays at 0, and a 100k PNG smoke matching the pre-A12 shape exactly (the smoke caught and fixed a 1,484-case over-skip); gate allow lines committed in A12
+STOP: unknown subcommand ''; expected oom|lock|run2|run3|crosscheck|run6|check

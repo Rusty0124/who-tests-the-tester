@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/zlib.rs
++++ replace += with -= in Zbuf<'a>::compute_huffman_codes
+@@ -358,17 +358,17 @@
+         let mut n = 0usize;
+         while n < ntot {
+             let mut c = self.bits.decode(&z_codelength);
+             if !(0..19).contains(&c) {
+                 return zerr("bad codelengths");
+             }
+             if c < 16 {
+                 lencodes[n] = c as u8;
+-                n += 1;
++                n -= /* ~ changed by cargo-mutants ~ */ 1;
+             } else {
+                 let mut fill = 0u8;
+                 if c == 16 {
+                     c = self.bits.zreceive(2) as i32 + 3;
+                     if n == 0 {
+                         return zerr("bad codelengths");
+                     }
+                     fill = lencodes[n - 1];

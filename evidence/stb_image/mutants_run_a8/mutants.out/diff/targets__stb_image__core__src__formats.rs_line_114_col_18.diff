@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/formats.rs
++++ replace || with && in pnm_test
+@@ -106,17 +106,17 @@
+     ctx.rewind();
+     r
+ }
+ 
+ /// `stbi__pnm_test`: note that a successful test does NOT rewind (the loader continues after "P5"/"P6").
+ pub(crate) fn pnm_test(ctx: &mut Ctx) -> bool {
+     let p = ctx.get8();
+     let t = ctx.get8();
+-    if p != b'P' || (t != b'5' && t != b'6') {
++    if p != b'P' && /* ~ changed by cargo-mutants ~ */ (t != b'5' && t != b'6') {
+         ctx.rewind();
+         return false;
+     }
+     true
+ }
+ 
+ fn hdr_test_core(ctx: &mut Ctx, signature: &[u8]) -> bool {
+     for &c in signature {

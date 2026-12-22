@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/png.rs
++++ replace * with / in create_png_image_raw
+@@ -229,17 +229,17 @@
+                 for p in cur[..xs * img_n as usize * 2].chunks_exact(2) {
+                     out16.push(be(p[0], p[1]));
+                 }
+             } else if img_n == 1 {
+                 for p in cur[..xs * 2].chunks_exact(2) {
+                     out16.extend_from_slice(&[be(p[0], p[1]), 0xffff]);
+                 }
+             } else {
+-                for p in cur[..xs * 6].chunks_exact(6) {
++                for p in cur[..xs / /* ~ changed by cargo-mutants ~ */ 6].chunks_exact(6) {
+                     out16.extend_from_slice(&[
+                         be(p[0], p[1]),
+                         be(p[2], p[3]),
+                         be(p[4], p[5]),
+                         0xffff,
+                     ]);
+                 }
+             }

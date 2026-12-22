@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace * with / in Jpeg::finish
+@@ -1041,17 +1041,17 @@
+                         // data[i] *= dequant[i] (short *= unsigned short: computed in int, truncated to short)
+                         *d = (self.img_comp[n].coeff[off + t] as i32)
+                             .wrapping_mul(self.dequant[tq][t] as i32)
+                             as i16;
+                     }
+                     self.img_comp[n].coeff[off..off + 64].copy_from_slice(&blk);
+                     idct_block(
+                         &mut self.img_comp[n].data,
+-                        (w2 * j * 8 + i * 8) as usize,
++                        (w2 / /* ~ changed by cargo-mutants ~ */ j * 8 + i * 8) as usize,
+                         w2 as usize,
+                         &blk,
+                     );
+                 }
+             }
+         }
+     }
+ 

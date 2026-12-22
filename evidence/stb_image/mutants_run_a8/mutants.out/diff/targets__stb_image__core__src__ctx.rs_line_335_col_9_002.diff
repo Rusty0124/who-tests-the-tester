@@ -1,0 +1,15 @@
+--- targets/stb_image/core/src/ctx.rs
++++ replace Ctx<'a>::bytes_read_so_far -> i32 with -1
+@@ -327,11 +327,11 @@
+     /// `stbi__get32le`
+     pub fn get32le(&mut self) -> u32 {
+         let z = self.get16le() as u32;
+         z.wrapping_add((self.get16le() as u32) << 16)
+     }
+ 
+     /// Bytes consumed so far including refilled buffers (`callback_already_read + img_buffer - original`).
+     pub fn bytes_read_so_far(&self) -> i32 {
+-        self.callback_already_read.wrapping_add(self.pos as i32)
++        -1 /* ~ changed by cargo-mutants ~ */
+     }
+ }

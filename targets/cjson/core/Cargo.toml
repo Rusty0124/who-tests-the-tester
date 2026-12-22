@@ -1,0 +1,12 @@
+[package]
+name = "cjson-core"
+version = "0.1.0"
+edition = "2021"
+description = "Safe-Rust translation of cJSON v1.7.19 (default configuration)"
+license = "MIT"
+
+[lib]
+name = "cjson_core"
+path = "src/lib.rs"
+
+# No dependencies, no build.rs (enforced by tools/verify_anticheat.sh).

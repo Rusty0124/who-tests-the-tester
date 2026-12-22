@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace + with * in blinn_8x8
+@@ -1365,17 +1365,17 @@
+         }
+     }
+ }
+ 
+ /// `stbi__blinn_8x8`: fast 0..255 * 0..255 => 0..255 rounded multiplication
+ #[inline]
+ fn blinn_8x8(x: u8, y: u8) -> u8 {
+     let t = x as u32 * y as u32 + 128;
+-    ((t + (t >> 8)) >> 8) as u8
++    ((t * /* ~ changed by cargo-mutants ~ */ (t >> 8)) >> 8) as u8
+ }
+ 
+ /// per-component resampler state (`stbi__resample`)
+ struct Resample {
+     hs: usize,
+     vs: usize,
+     w_lores: usize,
+     ystep: usize,

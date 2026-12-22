@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace > with >= in Jpeg::process_marker
+@@ -258,17 +258,17 @@
+                     }
+                     l -= if sixteen { 129 } else { 65 };
+                 }
+                 return if l == 0 { Ok(()) } else { Err(Failed) };
+             }
+             0xC4 => {
+                 // DHT - define huffman table
+                 let mut l = ctx.get16be() - 2;
+-                while l > 0 {
++                while l >= /* ~ changed by cargo-mutants ~ */ 0 {
+                     let mut sizes = [0i32; 16];
+                     let mut n = 0i32;
+                     let q = ctx.get8() as i32;
+                     let tc = q >> 4;
+                     let th = (q & 15) as usize;
+                     if tc > 1 || th > 3 {
+                         return ctx.fail("bad DHT header");
+                     }

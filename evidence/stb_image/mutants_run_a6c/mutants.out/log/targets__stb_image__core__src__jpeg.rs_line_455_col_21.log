@@ -1,0 +1,38 @@
+
+*** targets/stb_image/core/src/jpeg.rs:455:21: replace || with && in Jpeg::process_frame_header
+
+*** mutation diff:
+--- targets/stb_image/core/src/jpeg.rs
++++ replace || with && in Jpeg::process_frame_header
+@@ -447,17 +447,17 @@
+                 return ctx.fail("outofmem");
+             }
+             c.data = vec![0u8; c.w2 as usize * c.h2 as usize];
+             if progressive {
+                 // w2, h2 are multiples of 8 (see above)
+                 c.coeff_w = c.w2 / 8;
+                 // stbi__malloc_mad3(w2, h2, sizeof(short), 15)
+                 if !mad3sizes_valid(c.w2, c.h2, 2, 15)
+-                    || try_vec::<u8>(c.w2 as usize * c.h2 as usize * 2 + 15).is_none()
++                    && /* ~ changed by cargo-mutants ~ */ try_vec::<u8>(c.w2 as usize * c.h2 as usize * 2 + 15).is_none()
+                 {
+                     return ctx.fail("outofmem");
+                 }
+                 c.coeff = vec![0i16; c.w2 as usize * c.h2 as usize];
+             }
+         }
+         Ok(())
+     }
+
+
+*** /home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo test --no-run --profile=fastcheck --verbose --package=stb_image-core@0.1.0 --package=stb_image-harness@0.1.0
+       Dirty stb_image-core v0.1.0 (/tmp/cargo-mutants-overnight-rust-2-clone-Hg6gYJ.tmp/targets/stb_image/core): couldn't read metadata for file `target/fastcheck/deps/libstb_image_core-1cd49660f99cb15f.rlib`
+   Compiling stb_image-core v0.1.0 (/tmp/cargo-mutants-overnight-rust-2-clone-Hg6gYJ.tmp/targets/stb_image/core)
+       Fresh adler2 v2.0.1
+       Fresh c2r-diff v0.1.0 (/tmp/cargo-mutants-overnight-rust-2-clone-Hg6gYJ.tmp/c2r-diff)
+
+thread 'main' (2143499) panicked at /rustc/b940084d7eb6a299eb4bfeb8e34901bc051e7ac4/library/std/src/thread/scoped.rs:206:46:
+failed to spawn thread: Os { code: 11, kind: WouldBlock, message: "Resource temporarily unavailable" }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+*** result: Failure(101)

@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/png.rs
++++ replace += with *= in parse_png_file
+@@ -725,17 +725,17 @@
+                     }
+                     let Samples::U8(orig) = &out else {
+                         return Err(Failed);
+                     };
+                     let expanded_pal = expand_png_palette(ctx, orig, &palette, ctx.img_out_n)?;
+                     out = Samples::U8(expanded_pal);
+                 } else if has_trans {
+                     // non-paletted image with tRNS -> source image has (constant) alpha
+-                    ctx.img_n += 1;
++                    ctx.img_n *= /* ~ changed by cargo-mutants ~ */ 1;
+                 }
+                 z.out = Some(out);
+                 // end of PNG chunk, read and skip CRC
+                 ctx.get32be();
+                 return Ok(());
+             }
+             _ => {
+                 // if critical, fail

@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/lib.rs
++++ replace != with == in info_main
+@@ -156,17 +156,17 @@
+         return true;
+     }
+     if info::psd_info(ctx) {
+         return true;
+     }
+     if info::pic_info(ctx) {
+         return true;
+     }
+-    if info::pnm_info(ctx, true) != 0 {
++    if info::pnm_info(ctx, true) == /* ~ changed by cargo-mutants ~ */ 0 {
+         return true;
+     }
+     if info::hdr_info(ctx) {
+         return true;
+     }
+     // test tga last because it's a crappy test!
+     if info::tga_info(ctx) {
+         return true;

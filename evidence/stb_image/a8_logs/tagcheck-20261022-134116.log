@@ -1,0 +1,10 @@
+== a8 tagcheck 20261022-134116 ==
+head: 43cbc8b A8: SSE2 denominator wording (audit row 52)
+freeze commit: c1f6472639cda163fa03d142c1eae81efd70351d
+HEAD: 43cbc8b87eb33a5768a7e22f5b4f0d9e25872dde
+ targets/stb_image/build_worker.sh | 13 ++++++-------
+ targets/stb_image/fuzz/Cargo.lock |  5 +++++
+ 2 files changed, 11 insertions(+), 7 deletions(-)
+targets/stb_image/build_worker.sh: blob matches its blob at the pinned commit
+targets/stb_image/fuzz/Cargo.lock: blob matches its blob at the pinned commit
+tagcheck: PASS (evidence/stb_image/a8_logs/tagcheck.43cbc8b87eb3.pass)

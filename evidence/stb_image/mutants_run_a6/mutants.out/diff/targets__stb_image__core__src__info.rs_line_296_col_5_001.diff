@@ -1,0 +1,43 @@
+--- targets/stb_image/core/src/info.rs
++++ replace psd_is16 -> bool with false
+@@ -288,39 +288,17 @@
+         return false;
+     }
+     ctx.out.comp = Some(4);
+     true
+ }
+ 
+ /// `stbi__psd_is16`
+ pub(crate) fn psd_is16(ctx: &mut Ctx) -> bool {
+-    if ctx.get32be() != 0x38425053 {
+-        ctx.rewind();
+-        return false;
+-    }
+-    if ctx.get16be() != 1 {
+-        ctx.rewind();
+-        return false;
+-    }
+-    ctx.skip(6);
+-    let channel_count = ctx.get16be();
+-    if !(0..=16).contains(&channel_count) {
+-        ctx.rewind();
+-        return false;
+-    }
+-    // C: `STBI_NOTUSED(stbi__get32be(s))` twice. On non-MSVC compilers that expands to `(void)sizeof(expr)`, which does
+-    // NOT evaluate `expr`, so upstream never skips the height/width and reads `depth` from right after the channel
+-    // count. Bug-compatible on purpose (found by the header differential test, FINDINGS.md).
+-    let depth = ctx.get16be();
+-    if depth != 16 {
+-        ctx.rewind();
+-        return false;
+-    }
+-    true
++    false /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ // ------------------------------------------------------------------ PIC
+ 
+ /// `stbi__pic_info`
+ pub(crate) fn pic_info(ctx: &mut Ctx) -> bool {
+     let is4 = |ctx: &mut Ctx, s: &[u8; 4]| s.iter().all(|&b| ctx.get8() == b);
+     if !is4(ctx, b"\x53\x80\xF6\x34") {

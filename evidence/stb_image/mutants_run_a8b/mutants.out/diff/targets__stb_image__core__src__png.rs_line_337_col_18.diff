@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/png.rs
++++ replace == with != in create_png_image
+@@ -329,17 +329,17 @@
+                 }
+             }
+             data = &data[(img_len as usize).min(data.len())..];
+             data_len = data_len.wrapping_sub(img_len);
+         }
+     }
+     if !have_final {
+         // cannot happen for a valid image (pass 0 is never empty); keep the shape of the C code
+-        if depth == 16 {
++        if depth != /* ~ changed by cargo-mutants ~ */ 16 {
+             final16 = <u16 as ZeroVec>::zeroed(total);
+         } else {
+             final8 = <u8 as ZeroVec>::zeroed(total);
+         }
+     }
+     Ok(if depth == 16 {
+         Samples::U16(final16)
+     } else {

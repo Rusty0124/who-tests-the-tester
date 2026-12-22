@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/zlib.rs
++++ replace Bits<'_>::zeof -> bool with true
+@@ -125,17 +125,17 @@
+     num_bits: i32,
+     hit_zeof_once: bool,
+     code_buffer: u32,
+ }
+ 
+ impl Bits<'_> {
+     #[inline]
+     fn zeof(&self) -> bool {
+-        self.pos >= self.input.len()
++        true /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     #[inline]
+     fn zget8(&mut self) -> u8 {
+         if self.zeof() {
+             0
+         } else {
+             let b = self.input[self.pos];

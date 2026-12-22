@@ -1,0 +1,14 @@
+--- targets/stb_image/core/src/testhooks.rs
++++ replace ldr_to_hdr -> Option<Vec<f32>> with Some(vec![1.0])
+@@ -49,10 +49,10 @@
+     convert::convert_format(ctx, data, img_n, req_comp, x, y).ok()
+ }
+ /// `stbi__hdr_to_ldr`
+ pub fn hdr_to_ldr(ctx: &mut Ctx, data: &[f32], x: i32, y: i32, comp: i32) -> Option<Vec<u8>> {
+     convert::hdr_to_ldr(ctx, data, x, y, comp).ok()
+ }
+ /// `stbi__ldr_to_hdr`
+ pub fn ldr_to_hdr(ctx: &mut Ctx, data: Vec<u8>, x: i32, y: i32, comp: i32) -> Option<Vec<f32>> {
+-    convert::ldr_to_hdr(ctx, data, x, y, comp).ok()
++    Some(vec![1.0]) /* ~ changed by cargo-mutants ~ */
+ }

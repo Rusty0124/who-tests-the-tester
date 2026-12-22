@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/png.rs
++++ replace * with / in parse_png_file
+@@ -622,17 +622,17 @@
+                     if z.depth == 16 {
+                         for t in tc16.iter_mut().take(ctx.img_n.min(3) as usize) {
+                             *t = ctx.get16be() as u16; // copy the values as-is
+                         }
+                     } else {
+                         for t in tc.iter_mut().take(ctx.img_n.min(3) as usize) {
+                             // non 8-bit images will be larger
+                             *t = ((ctx.get16be() & 255) as u32
+-                                * DEPTH_SCALE_TABLE[z.depth as usize] as u32)
++                                / /* ~ changed by cargo-mutants ~ */ DEPTH_SCALE_TABLE[z.depth as usize] as u32)
+                                 as u8;
+                         }
+                     }
+                 }
+             }
+             t if t == png_type(b'I', b'D', b'A', b'T') => {
+                 if first {
+                     return ctx.fail("first not IHDR");

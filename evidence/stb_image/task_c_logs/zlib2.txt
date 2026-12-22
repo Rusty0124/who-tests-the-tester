@@ -1,0 +1,4 @@
+== zlib2 (Core) 0.2s
+family        cases   compared unsupported DIVERG  c_crash uninit_dep  PANIC
+zlib          20000      20000           0      0        0     0/1248      0
+total 0.2s  OK: zero divergences, zero Rust panics

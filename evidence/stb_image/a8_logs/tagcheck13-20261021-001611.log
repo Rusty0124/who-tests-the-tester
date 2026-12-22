@@ -1,0 +1,3 @@
+== a8 tagcheck13 20261021-001611 ==
+head: c8e65d4 Remove temporary benchmark file and add new report and trace logs for a8
+STOP: previous step report13 has not passed at HEAD c8e65d48486b (missing evidence/stb_image/a8_logs/report13.c8e65d48486b.pass)

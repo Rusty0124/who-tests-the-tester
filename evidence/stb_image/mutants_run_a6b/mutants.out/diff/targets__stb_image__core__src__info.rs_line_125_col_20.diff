@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/info.rs
++++ replace != with == in bmp_parse_header
+@@ -117,17 +117,17 @@
+                         return ctx.fail("bad BMP"); // ?!?!?
+                     }
+                 } else {
+                     return ctx.fail("bad BMP");
+                 }
+             }
+         } else {
+             // V4/V5 header
+-            if hsz != 108 && hsz != 124 {
++            if hsz == /* ~ changed by cargo-mutants ~ */ 108 && hsz != 124 {
+                 return ctx.fail("bad BMP");
+             }
+             info.mr = ctx.get32le();
+             info.mg = ctx.get32le();
+             info.mb = ctx.get32le();
+             info.ma = ctx.get32le();
+             if compress != 3 {
+                 // override mr/mg/mb unless in BI_BITFIELDS mode, as per docs

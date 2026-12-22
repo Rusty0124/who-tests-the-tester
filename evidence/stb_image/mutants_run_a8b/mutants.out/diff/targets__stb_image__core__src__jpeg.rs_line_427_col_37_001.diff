@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace * with / in Jpeg::process_frame_header
+@@ -419,17 +419,17 @@
+             }
+             if v_max % c.v != 0 {
+                 return ctx.fail("bad V");
+             }
+         }
+         // compute interleaved mcu info
+         self.img_h_max = h_max;
+         self.img_v_max = v_max;
+-        let (mcu_w, mcu_h) = (h_max * 8, v_max * 8);
++        let (mcu_w, mcu_h) = (h_max / /* ~ changed by cargo-mutants ~ */ 8, v_max * 8);
+         self.img_mcu_x = ((ctx.img_x as i32) + mcu_w - 1) / mcu_w;
+         self.img_mcu_y = ((ctx.img_y as i32) + mcu_h - 1) / mcu_h;
+         for i in 0..n {
+             let (img_x, img_y) = (ctx.img_x as i32, ctx.img_y as i32);
+             let (mcu_x, mcu_y) = (self.img_mcu_x, self.img_mcu_y);
+             let progressive = self.progressive;
+             let c = &mut self.img_comp[i];
+             // number of effective pixels (e.g. for non-interleaved MCU)

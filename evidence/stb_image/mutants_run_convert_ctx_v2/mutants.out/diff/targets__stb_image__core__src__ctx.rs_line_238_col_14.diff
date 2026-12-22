@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/ctx.rs
++++ replace == with != in Ctx<'a>::skip
+@@ -230,17 +230,17 @@
+                 return true;
+             }
+         }
+         self.pos >= self.end
+     }
+ 
+     /// `stbi__skip`
+     pub fn skip(&mut self, n: i32) {
+-        if n == 0 {
++        if n != /* ~ changed by cargo-mutants ~ */ 0 {
+             return;
+         }
+         if n < 0 {
+             self.pos = self.end;
+             return;
+         }
+         let n = n as usize;
+         if let Some(s) = self.src.as_mut() {

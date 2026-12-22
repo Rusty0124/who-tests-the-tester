@@ -1,0 +1,36 @@
+# JPEG (M5) status — phase 2 Task F
+
+**Honest summary:** the JPEG decoder from the earlier session (`git stash@{0}`, treated as untrusted) is now wired in, runs under a hard per-case time limit everywhere it is tested, and matches the **scalar** (`STBI_NO_SIMD`) sanitized C on every compared case I generated. It does **not** match the default SSE2 C bit-for-bit, because the C's own SSE2 and scalar paths differ (rule 10: Rust matches scalar; the SSE2 differences are counted below). Items that are NOT done are listed at the end. This is a PNG+JPEG-for-loads state; GIF/BMP/TGA/PSD/HDR/PIC/PNM loads are still "not translated".
+
+
+**Build naming.** `worker_release_nosimd` is `-O2 -fwrapv -DSTBI_NO_SIMD` with `STBI_MALLOC=calloc(1,sz)` (zeroed heap) and no sanitisers (`targets/stb_image/build_worker.sh`). `calloc` is used so that the build has a deterministic heap; the reason is not recorded anywhere beyond that (git log, night.log and NOTES_FROM_MAIN.md say nothing), so: reason not recorded.
+
+## What was changed
+* `core/src/jpeg.rs`: replaced by the stash version (1119 added lines); `lib.rs` dispatches `Family::Jpeg` to `jpeg::jpeg_load`; `Family::translated` and the harness `translated()` include JPEG (family 5).
+* Hang protection: `harness/src/subject.rs::run_core` runs every JPEG-looking input (starts with `FF D8`) in a worker thread with a 20 s limit (`CASE_TIME_LIMIT_SECS`); a timeout is reported as a Rust failure. `tools/fuzz.sh` passes `-timeout=20` to libFuzzer. **No timeout occurred** in any run below (truncation sweeps over the whole corpus included).
+* Harness: SSE2-vs-scalar reference logic (`Runner::reference`), `sbdiff simd|simdgen|genjpeg|writejpegs`, JPEG generator `harness/src/jpeggen.rs` (from the stash), `cargo test generated_and_mutated_jpegs_match_scalar_c`.
+* `compare::is_cb_prefix_quirk`: a callback-mode case where a tiny read size makes an earlier format's `*_test` fire on a JPEG prefix, so the C runs an untranslated loader. These cases are counted (`cb_prefix_took_untranslated_loader`: 22 of 975,346 in the 1M run), not compared. For `loadf` the reason is overwritten by C, so the rule re-asks the Rust core as `load8`. Attribution of the `loadf` cases rests on that rule, not on a replay of each (the 1M run saved no repro files).
+
+## Evidence (all vs sanitized C, scalar reference, default config otherwise)
+| run | result |
+|---|---|
+| corpus matrix (`corpus`, 33,102 JPEG requests: 5 req_comp × 8/16/float × flip × mem/cb + iPhone/unpremultiply variants) | **0 divergences**, 0 panics, 0 timeouts; 834 requests where the sanitized scalar C aborts on signed overflow in the IDCT: Rust equals the `worker_release_nosimd` build in all 834 |
+| truncation sweep (`trunc`, final code, `jpeg_trunc_core.jsonl`): every prefix of small corpus files + coarse sweep of large ones, 1,736,739 JPEG requests | **0 divergences**, 0 panics, 0 timeouts, 1,736,730 compared; 9 callback-prefix-quirk cases not compared; 5,556 UB-abort cases where Rust equals the `worker_release_nosimd` build in all 5,556 (an earlier run before the quirk rule: 9 divergences, all that quirk; `jpeg_logs/trunc_3.txt`) |
+| generated + mutated JPEGs (`genjpeg --cases 1000000 --seed 777`, final code) | 975,324 compared, **0 divergences**, 0 Rust panics, 0 Rust timeouts; 22 quirk cases not compared; 14,858 cases where the C aborts (14,857 IDCT signed overflow, 1 `STBI_ASSERT(req_comp)` with req_comp=9 = pre-registered deliberate fix): Rust equals the `worker_release_nosimd` build in 14,857 of them; 1 earlier-run C timeout (60 s) did not recur. Raw: `jpeg_gen1m.jsonl`; run before the `loadf` rule: `jpeg_gen1m_run1_before_loadf_rule.jsonl` (4 divergences, all `loadf` + callbacks + `src_pos` only) |
+| libFuzzer `fuzz_jpeg`, 30 min × 2 runs, 2 forks, scalar-C ASan oracle, per-input `-timeout` | run 1 (`fuzz_fuzz_jpeg.log`, ~1.7M execs): 1 crash = the callback quirk (the fuzz driver lacked the rule; fixed), 1 slow unit = a 106-byte file that legitimately decodes to 49692×8447 (420 MB), identical in C and Rust (19 s under ASan). Run 2 (`fuzz_fuzz_jpeg_run2.log`, ~1.39M execs, quirk rule in place): **0 crashes, 0 timeouts, 1 oom, 2 slow units**. The oom input is a progressive JPEG declaring 10262×65314, 3 components; both C and Rust allocate multi-GB for it (output ≈2 GB plus coefficient buffers), libFuzzer's 6 GB RSS limit counts both in one process. I classify it as legitimate large allocation by reasoning from the dimensions; I did **not** measure Rust vs C peak separately, and the replay of the whole request matrix takes >400 s |
+
+## SIMD pre-registration (rule 10)
+SSE2 C vs scalar C on the same requests: corpus `simd`: 33,936 requests, 30,018 identical, 2,964 different, 954 crash mismatches; generated `simdgen` (60,000): 55,862 identical, 2,899 different, 1,239 crash mismatches; 1M run: SSE2 differs from scalar in 35,324 of 975,346. **Not bit-identical**, so per the pre-registration the Rust core matches the scalar C and every SSE2 difference is "implementation-defined in C". `std::arch` is not used (core is `forbid(unsafe_code)`). Speed cost vs SSE2 C is **not measured** in this phase.
+
+## Not done / unverified
+* The corpus run (0 divergences) predates the final `is_cb_prefix_quirk` refactor (the rule only suppresses, it cannot add divergences); all later runs used the final code.
+* Per-family target "≥1,000,000 generated cases" is met (975,324 + 22 quirk + ~1.7M truncation) only if truncation sweeps count; strictly, generated+mutated compared cases are 975,324 (slightly below 1M).
+* Differential testing against the SSE2 C was not done (only scalar), by design.
+* No mutation testing of jpeg.rs (forbidden this phase). jpeg.rs has had no independent review except red team #1's scope, which did not cover it (it ran before the dispatch).
+* Perf (JPEG vs scalar-C pass/fail criterion 6) not run.
+* JPEG upstream tests (`upstream_tests.sh`) via the shim and `make interop` for JPEG files: not re-run after enabling JPEG (the shim is not expected to differ, but the evidence files in `evidence/stb_image/` predate it).
+* progressive/12-bit/CMYK-Adobe coverage depends on `jpeggen.rs` and the libjpeg-turbo test images; no coverage measurement was made.
+
+## make verify-quick (THREADS=4) after enabling JPEG
+anti-cheat ok, rustfmt ok, clippy ok, unit tests ok (12 tests, ~250 s), core corpus/zlib/gen ok, internal-op differentials ok, shim corpus/zlib/gen ok, upstream tests ok, ABI ok, interop ok (279 PNG + 404 JPEG byte-identical against the scalar C), threaded ok. The two `trunc` steps (core, shim) were killed by the script's 3000 s timeout (JPEG prefix sweeps are ~55 min each now); that is a timeout, not a divergence. `verify_target.sh` now allows 10800 s for them. The core sweep was then run on its own (row above). The shim sweep was also run on its own (`jpeg_trunc_shim.jsonl`): JPEG 1,736,730 compared / 0 divergences / 9 quirk cases, PNG 859,225 / 0. Full (non-quick) `make verify` was not run.
+`make interop` against the default SSE2 C: 56 of 404 JPEG files differ (`INTEROP_C_DEFS= make interop`, log `jpeg_logs/interop_jpeg_sse2.txt`); `interop.sh` therefore builds its reference C with `-DSTBI_NO_SIMD` by default (rule 10).

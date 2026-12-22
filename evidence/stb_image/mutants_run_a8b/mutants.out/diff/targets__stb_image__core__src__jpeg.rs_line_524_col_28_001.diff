@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace += with *= in Jpeg::grow_buffer
+@@ -516,17 +516,17 @@
+                 if c != 0 {
+                     self.marker = c;
+                     self.nomore = true;
+                     return;
+                 }
+             }
+             // (C: `b << (24 - code_bits)`; the shift count is always in 0..=24 here)
+             self.code_buffer |= b.wrapping_shl((24 - self.code_bits) as u32);
+-            self.code_bits += 8;
++            self.code_bits *= /* ~ changed by cargo-mutants ~ */ 8;
+             if self.code_bits > 24 {
+                 break;
+             }
+         }
+     }
+ 
+     fn table(&self, ac: bool, idx: usize) -> &Huffman {
+         if ac {

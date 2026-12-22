@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/ctx.rs
++++ replace + with - in Ctx<'a>::getn
+@@ -293,17 +293,17 @@
+                 self.pos = self.end;
+                 return count == n - blen;
+             }
+             dst.copy_from_slice(&self.buf[self.pos..self.pos + n]);
+             self.pos += n;
+             return true;
+         }
+         if self.pos + n <= self.end {
+-            dst.copy_from_slice(&self.mem[self.pos..self.pos + n]);
++            dst.copy_from_slice(&self.mem[self.pos..self.pos - /* ~ changed by cargo-mutants ~ */ n]);
+             self.pos += n;
+             true
+         } else {
+             false
+         }
+     }
+ 
+     /// `stbi__get16be`

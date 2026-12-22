@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace + with *
+@@ -4,17 +4,17 @@
+     addints_valid, compute_y, mad2sizes_valid, mad3sizes_valid, mul2shorts_valid, try_vec,
+ };
+ use crate::ctx::{Ctx, Failed, Res};
+ use crate::png::Scan;
+ use crate::Samples;
+ 
+ pub(crate) const FAST_BITS: usize = 9;
+ 
+-pub(crate) const DEZIGZAG: [u8; 64 + 15] = [
++pub(crate) const DEZIGZAG: [u8; 64 * /* ~ changed by cargo-mutants ~ */ 15] = [
+     0, 1, 8, 16, 9, 2, 3, 10, 17, 24, 32, 25, 18, 11, 4, 5, 12, 19, 26, 33, 40, 48, 41, 34, 27, 20,
+     13, 6, 7, 14, 21, 28, 35, 42, 49, 56, 57, 50, 43, 36, 29, 22, 15, 23, 30, 37, 44, 51, 58, 59,
+     52, 45, 38, 31, 39, 46, 53, 60, 61, 54, 47, 55, 62, 63,
+     // let corrupt input sample past end
+     63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63,
+ ];
+ 
+ /// `stbi__huffman`

@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/info.rs
++++ replace pnm_isspace -> bool with false
+@@ -503,17 +503,17 @@
+     ctx.out.x = Some(v as i32);
+     ctx.out.comp = Some(3);
+     true
+ }
+ 
+ // ------------------------------------------------------------------ PNM
+ 
+ pub(crate) fn pnm_isspace(c: u8) -> bool {
+-    matches!(c, b' ' | b'\t' | b'\n' | 0x0b | 0x0c | b'\r')
++    false /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ /// `stbi__pnm_skip_whitespace`
+ pub(crate) fn pnm_skip_whitespace(ctx: &mut Ctx, c: &mut u8) {
+     loop {
+         while !ctx.at_eof() && pnm_isspace(*c) {
+             *c = ctx.get8();
+         }

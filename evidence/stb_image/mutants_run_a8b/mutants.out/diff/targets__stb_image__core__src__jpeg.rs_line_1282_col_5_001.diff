@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace div16 -> u8 with 1
+@@ -1274,17 +1274,17 @@
+ }
+ 
+ #[inline]
+ fn div4(x: i32) -> u8 {
+     (x >> 2) as u8
+ }
+ #[inline]
+ fn div16(x: i32) -> u8 {
+-    (x >> 4) as u8
++    1 /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ /// `stbi__resample_row_v_2`
+ fn resample_row_v_2(out: &mut [u8], near: &[u8], far: &[u8], w: usize) {
+     for i in 0..w {
+         out[i] = div4(3 * near[i] as i32 + far[i] as i32 + 2);
+     }
+ }

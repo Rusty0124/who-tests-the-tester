@@ -1,0 +1,44 @@
+--- targets/stb_image/core/src/info.rs
++++ replace gif_header_info -> Res<(i32, i32)> with Res::from_iter([(0, -1)])
+@@ -368,40 +368,17 @@
+     ctx.out.comp = Some(if act_comp & 0x10 != 0 { 4 } else { 3 });
+     true
+ }
+ 
+ // ------------------------------------------------------------------ GIF
+ 
+ /// `stbi__gif_header` (info variant: stops before the colour table)
+ pub(crate) fn gif_header_info(ctx: &mut Ctx) -> Res<(i32, i32)> {
+-    if ctx.get8() != b'G' || ctx.get8() != b'I' || ctx.get8() != b'F' || ctx.get8() != b'8' {
+-        return ctx.fail("not GIF");
+-    }
+-    let version = ctx.get8();
+-    if version != b'7' && version != b'9' {
+-        return ctx.fail("not GIF");
+-    }
+-    if ctx.get8() != b'a' {
+-        return ctx.fail("not GIF");
+-    }
+-    ctx.err(""); // C: stbi__g_failure_reason = ""
+-    let w = ctx.get16le();
+-    let h = ctx.get16le();
+-    let _flags = ctx.get8();
+-    let _bgindex = ctx.get8();
+-    let _ratio = ctx.get8();
+-    if w as u32 > crate::MAX_DIMENSIONS {
+-        return ctx.fail("too large");
+-    }
+-    if h as u32 > crate::MAX_DIMENSIONS {
+-        return ctx.fail("too large");
+-    }
+-    ctx.out.comp = Some(4); // can't actually tell whether it's 3 or 4 until we parse the comments
+-    Ok((w, h))
++    Res::from_iter([(0, -1)]) /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ /// `stbi__gif_info`
+ pub(crate) fn gif_info(ctx: &mut Ctx) -> bool {
+     match gif_header_info(ctx) {
+         Ok((w, h)) => {
+             ctx.out.x = Some(w);
+             ctx.out.y = Some(h);

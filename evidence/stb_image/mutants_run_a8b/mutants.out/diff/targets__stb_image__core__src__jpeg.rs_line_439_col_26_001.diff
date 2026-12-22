@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace * with / in Jpeg::process_frame_header
+@@ -431,17 +431,17 @@
+             let (img_x, img_y) = (ctx.img_x as i32, ctx.img_y as i32);
+             let (mcu_x, mcu_y) = (self.img_mcu_x, self.img_mcu_y);
+             let progressive = self.progressive;
+             let c = &mut self.img_comp[i];
+             // number of effective pixels (e.g. for non-interleaved MCU)
+             c.x = (img_x * c.h + h_max - 1) / h_max;
+             c.y = (img_y * c.v + v_max - 1) / v_max;
+             // enough memory for the oversized data of interleaved MCUs; discarded at colorspace conversion
+-            c.w2 = mcu_x * c.h * 8;
++            c.w2 = mcu_x / /* ~ changed by cargo-mutants ~ */ c.h * 8;
+             c.h2 = mcu_y * c.v * 8;
+             c.coeff = Vec::new();
+             c.linebuf = Vec::new();
+             // stbi__malloc_mad2(w2, h2, 15)
+             if !mad2sizes_valid(c.w2, c.h2, 15)
+                 || try_vec::<u8>(c.w2 as usize * c.h2 as usize + 15).is_none()
+             {
+                 return ctx.fail("outofmem");

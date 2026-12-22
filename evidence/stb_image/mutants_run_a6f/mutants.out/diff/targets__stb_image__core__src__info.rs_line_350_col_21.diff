@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/info.rs
++++ replace += with *= in pic_info
+@@ -342,17 +342,17 @@
+     }
+     ctx.skip(8);
+     let mut act_comp = 0i32;
+     let mut num_packets = 0usize;
+     loop {
+         if num_packets == 10 {
+             return false;
+         }
+-        num_packets += 1;
++        num_packets *= /* ~ changed by cargo-mutants ~ */ 1;
+         let chained = ctx.get8();
+         let size = ctx.get8();
+         let _ty = ctx.get8();
+         let channel = ctx.get8();
+         act_comp |= channel as i32;
+         if ctx.at_eof() {
+             ctx.rewind();
+             return false;

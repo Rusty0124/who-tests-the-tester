@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/zlib.rs
++++ replace > with >= in Zbuf<'a>::zexpand
+@@ -261,17 +261,17 @@
+         if u32::MAX - cur < n32 {
+             return zerr("outofmem");
+         }
+         if limit == 0 {
+             // C loops forever here (`limit *= 2` stays 0): deliberate fix, start from 1.
+             limit = 1;
+         }
+         while cur.wrapping_add(n32) > limit {
+-            if limit > u32::MAX / 2 {
++            if limit >= /* ~ changed by cargo-mutants ~ */ u32::MAX / 2 {
+                 return zerr("outofmem");
+             }
+             limit *= 2;
+         }
+         let extra = (limit as usize).saturating_sub(self.out.len());
+         if self.out.try_reserve_exact(extra).is_err() {
+             return zerr("outofmem");
+         }

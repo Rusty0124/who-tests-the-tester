@@ -1,0 +1,67 @@
+
+*** targets/stb_image/core/src/jpeg.rs:148:27: replace << with >>
+
+*** mutation diff:
+--- targets/stb_image/core/src/jpeg.rs
++++ replace << with >>
+@@ -140,17 +140,17 @@
+     pub linebuf: Vec<u8>,
+ }
+ 
+ /// `stbi__jpeg` (header-level state; decode state is added with the loader)
+ pub(crate) struct Jpeg {
+     pub huff_dc: [Huffman; 4],
+     pub huff_ac: [Huffman; 4],
+     pub dequant: [[u16; 64]; 4],
+-    pub fast_ac: [[i16; 1 << FAST_BITS]; 4],
++    pub fast_ac: [[i16; 1 >> /* ~ changed by cargo-mutants ~ */ FAST_BITS]; 4],
+     pub img_comp: [Comp; 4],
+     pub marker: u8,
+     pub progressive: bool,
+     pub jfif: bool,
+     pub app14_color_transform: i32,
+     pub rgb: i32,
+     pub restart_interval: i32,
+     // entropy decoder state
+
+
+*** /home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/cargo test --no-run --profile=fastcheck --verbose --package=stb_image-core@0.1.0 --package=stb_image-harness@0.1.0
+       Dirty stb_image-core v0.1.0 (/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/targets/stb_image/core): the file `targets/stb_image/core/src/jpeg.rs` has changed (1792469399.206018372s, 4s after last build at 1792469395.473973177s)
+   Compiling stb_image-core v0.1.0 (/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/targets/stb_image/core)
+       Fresh adler2 v2.0.1
+       Fresh c2r-diff v0.1.0 (/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/c2r-diff)
+       Fresh miniz_oxide v0.8.9
+     Running `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=9900769cc9272eb7 -C extra-filename=-81619112cd17da4f --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps`
+     Running `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=eb76571cfc81cac2 -C extra-filename=-1cd49660f99cb15f --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps`
+error[E0308]: mismatched types
+   --> targets/stb_image/core/src/jpeg.rs:182:23
+    |
+182 |             fast_ac: [[0; 1 << FAST_BITS]; 4],
+    |                       ^^^^^^^^^^^^^^^^^^^ expected an array with a size of 0, found one with a size of 512
+
+error[E0308]: mismatched types
+   --> targets/stb_image/core/src/jpeg.rs:294:41
+    |
+294 |                         h.build_fast_ac(&mut self.fast_ac[th]);
+    |                           ------------- ^^^^^^^^^^^^^^^^^^^^^ expected an array with a size of 512, found one with a size of 0
+    |                           |
+    |                           arguments to this method are incorrect
+    |
+note: method defined here
+   --> targets/stb_image/core/src/jpeg.rs:94:12
+    |
+ 94 |     pub fn build_fast_ac(&self, fast_ac: &mut [i16; 1 << FAST_BITS]) {
+    |            ^^^^^^^^^^^^^        -----------------------------------
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `stb_image-core` (lib) due to 2 previous errors
+
+Caused by:
+  process didn't exit successfully: `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=eb76571cfc81cac2 -C extra-filename=-1cd49660f99cb15f --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps` (exit status: 1)
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `stb_image-core` (lib test) due to 2 previous errors
+
+Caused by:
+  process didn't exit successfully: `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=9900769cc9272eb7 -C extra-filename=-81619112cd17da4f --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-lixuiL.tmp/target/fastcheck/deps` (exit status: 1)
+
+*** result: Failure(101)

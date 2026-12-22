@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace < with <= in Jpeg::get_bit
+@@ -615,17 +615,17 @@
+         k as i32
+     }
+ 
+     /// `stbi__jpeg_get_bit`
+     fn get_bit(&mut self, ctx: &mut Ctx) -> bool {
+         if self.code_bits < 1 {
+             self.grow_buffer(ctx);
+         }
+-        if self.code_bits < 1 {
++        if self.code_bits <= /* ~ changed by cargo-mutants ~ */ 1 {
+             return false;
+         }
+         let k = self.code_buffer;
+         self.code_buffer <<= 1;
+         self.code_bits -= 1;
+         k & 0x8000_0000 != 0
+     }
+ 

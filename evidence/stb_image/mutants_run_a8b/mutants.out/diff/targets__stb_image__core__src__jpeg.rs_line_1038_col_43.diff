@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace * with + in Jpeg::finish
+@@ -1030,17 +1030,17 @@
+         }
+         for n in 0..ctx.img_n as usize {
+             let w = (self.img_comp[n].x + 7) >> 3;
+             let h = (self.img_comp[n].y + 7) >> 3;
+             let tq = self.img_comp[n].tq as usize;
+             let w2 = self.img_comp[n].w2;
+             for j in 0..h {
+                 for i in 0..w {
+-                    let off = 64 * (i + j * self.img_comp[n].coeff_w) as usize;
++                    let off = 64 * (i + j + /* ~ changed by cargo-mutants ~ */ self.img_comp[n].coeff_w) as usize;
+                     let mut blk = [0i16; 64];
+                     for (t, d) in blk.iter_mut().enumerate() {
+                         // data[i] *= dequant[i] (short *= unsigned short: computed in int, truncated to short)
+                         *d = (self.img_comp[n].coeff[off + t] as i32)
+                             .wrapping_mul(self.dequant[tq][t] as i32)
+                             as i16;
+                     }
+                     self.img_comp[n].coeff[off..off + 64].copy_from_slice(&blk);

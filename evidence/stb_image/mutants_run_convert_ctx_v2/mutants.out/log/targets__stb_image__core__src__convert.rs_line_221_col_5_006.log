@@ -1,0 +1,69 @@
+
+*** targets/stb_image/core/src/convert.rs:221:5: replace convert_8_to_16 -> Res<Vec<u16>> with Res::from(vec![0])
+
+*** mutation diff:
+--- targets/stb_image/core/src/convert.rs
++++ replace convert_8_to_16 -> Res<Vec<u16>> with Res::from(vec![0])
+@@ -213,23 +213,17 @@
+ /// `stbi__convert_8_to_16`
+ pub(crate) fn convert_8_to_16(
+     ctx: &mut Ctx,
+     orig: Vec<u8>,
+     w: i32,
+     h: i32,
+     channels: i32,
+ ) -> Res<Vec<u16>> {
+-    let img_len = w.wrapping_mul(h).wrapping_mul(channels);
+-    let Some(mut enlarged) = malloc_sized::<u16>(img_len.wrapping_mul(2) as i64) else {
+-        return ctx.fail("outofmem");
+-    };
+-    let n = (img_len.max(0) as usize).min(orig.len());
+-    enlarged.extend(orig[..n].iter().map(|&v| ((v as u16) << 8) + v as u16));
+-    Ok(enlarged)
++    Res::from(vec![0]) /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ /// `stbi__vertical_flip` on `T`-typed samples (`channels` samples per pixel).
+ pub(crate) fn vertical_flip<T: Copy>(img: &mut [T], w: i32, h: i32, channels: i32) {
+     let row_len = (w.max(0) as usize) * (channels.max(0) as usize);
+     let h = h.max(0) as usize;
+     if row_len == 0 {
+         return;
+
+
+*** /home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo test --no-run --profile=fastcheck --verbose --package=stb_image-core@0.1.0 --package=stb_image-harness@0.1.0
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+       Dirty stb_image-core v0.1.0 (/tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/targets/stb_image/core): the file `targets/stb_image/core/src/convert.rs` has changed (1791510576.233875405s, 1s after last build at 1791510575.385875848s)
+   Compiling stb_image-core v0.1.0 (/tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/targets/stb_image/core)
+       Fresh adler2 v2.0.1
+       Fresh miniz_oxide v0.8.9
+     Running `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=c424a3b506bb6194 -C extra-filename=-d27704e5d823bb86 --out-dir /tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/deps -C incremental=/tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/incremental -L dependency=/tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/deps`
+     Running `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=40718dad436ea477 -C extra-filename=-92fcb1fe14b63d93 --out-dir /tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/deps -C incremental=/tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/incremental -L dependency=/tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/deps`
+error[E0308]: mismatched types
+   --> targets/stb_image/core/src/convert.rs:221:15
+    |
+220 | ) -> Res<Vec<u16>> {
+    |      ------------- this return type influences the call expression's return type
+221 |     Res::from(vec![0]) /* ~ changed by cargo-mutants ~ */
+    |     --------- ^^^^^^^ expected `Result<Vec<u16>, Failed>`, found `Vec<{integer}>`
+    |     |
+    |     arguments to this function are incorrect
+    |
+    = note: expected enum `Result<Vec<u16>, Failed>`
+             found struct `Vec<{integer}>`
+note: associated function defined here
+   --> /rustc/b940084d7eb6a299eb4bfeb8e34901bc051e7ac4/library/core/src/convert/mod.rs:595:7
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `stb_image-core` (lib test) due to 1 previous error
+
+Caused by:
+  process didn't exit successfully: `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=c424a3b506bb6194 -C extra-filename=-d27704e5d823bb86 --out-dir /tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/deps -C incremental=/tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/incremental -L dependency=/tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/deps` (exit status: 1)
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `stb_image-core` (lib) due to 1 previous error
+
+Caused by:
+  process didn't exit successfully: `/home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=40718dad436ea477 -C extra-filename=-92fcb1fe14b63d93 --out-dir /tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/deps -C incremental=/tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/incremental -L dependency=/tmp/cargo-mutants-overnight-rust-2-yJc5Mo.tmp/target/fastcheck/deps` (exit status: 1)
+
+*** result: Failure(101)

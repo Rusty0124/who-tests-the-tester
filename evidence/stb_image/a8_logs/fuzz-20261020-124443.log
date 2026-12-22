@@ -1,0 +1,7 @@
+== a8 fuzz 20261020-124443 ==
+head: 6d8e973 A8: interop, upstream (criterion-2 gate), threaded outputs
+Error: could not read the manifest file: /home/l/overnight-rust-2-clone/fuzz/Cargo.toml
+
+Caused by:
+    No such file or directory (os error 2)
+STOP: fuzz build failed for fuzz_png

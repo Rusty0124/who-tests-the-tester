@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace > with >= in Jpeg::process_scan_header
+@@ -1078,17 +1078,17 @@
+             if which == ctx.img_n as usize {
+                 return Err(Failed); // no match
+             }
+             self.img_comp[which].hd = q >> 4;
+             if self.img_comp[which].hd > 3 {
+                 return ctx.fail("bad DC huff");
+             }
+             self.img_comp[which].ha = q & 15;
+-            if self.img_comp[which].ha > 3 {
++            if self.img_comp[which].ha >= /* ~ changed by cargo-mutants ~ */ 3 {
+                 return ctx.fail("bad AC huff");
+             }
+             self.order[i] = which;
+         }
+         self.spec_start = ctx.get8() as i32;
+         self.spec_end = ctx.get8() as i32; // should be 63, but might be 0
+         let aa = ctx.get8() as i32;
+         self.succ_high = aa >> 4;

@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/png.rs
++++ delete ! in parse_png_file
+@@ -500,17 +500,17 @@
+         let c_length = ctx.get32be();
+         let c_type = ctx.get32be();
+         match c_type {
+             t if t == png_type(b'C', b'g', b'B', b'I') => {
+                 is_iphone = true;
+                 ctx.skip(c_length as i32);
+             }
+             t if t == png_type(b'I', b'H', b'D', b'R') => {
+-                if !first {
++                if  /* ~ changed by cargo-mutants ~ */first {
+                     return ctx.fail("multiple IHDR");
+                 }
+                 first = false;
+                 if c_length != 13 {
+                     return ctx.fail("bad IHDR len");
+                 }
+                 ctx.img_x = ctx.get32be();
+                 ctx.img_y = ctx.get32be();

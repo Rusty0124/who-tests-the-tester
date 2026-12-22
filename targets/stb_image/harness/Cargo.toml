@@ -1,0 +1,18 @@
+[package]
+name = "stb_image-harness"
+version = "0.1.0"
+edition = "2021"
+build = "build.rs"
+
+[lib]
+name = "sbh"
+path = "src/lib.rs"
+
+[[bin]]
+name = "sbdiff"
+path = "src/bin/sbdiff.rs"
+
+[dependencies]
+verimun-diff = { path = "../../../verimun-diff" }
+stb_image-core = { path = "../core" }
+miniz_oxide = "0.8"

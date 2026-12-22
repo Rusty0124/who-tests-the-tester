@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace != with == in Jpeg::get_bit
+@@ -621,17 +621,17 @@
+             self.grow_buffer(ctx);
+         }
+         if self.code_bits < 1 {
+             return false;
+         }
+         let k = self.code_buffer;
+         self.code_buffer <<= 1;
+         self.code_bits -= 1;
+-        k & 0x8000_0000 != 0
++        k & 0x8000_0000 == /* ~ changed by cargo-mutants ~ */ 0
+     }
+ 
+     /// `stbi__jpeg_decode_block`
+     fn decode_block(&mut self, ctx: &mut Ctx, data: &mut [i16; 64], b: usize) -> Res<()> {
+         let (ha, tq) = (self.img_comp[b].ha as usize, self.img_comp[b].tq as usize);
+         let hd = self.img_comp[b].hd as usize;
+         if self.code_bits < 16 {
+             self.grow_buffer(ctx);

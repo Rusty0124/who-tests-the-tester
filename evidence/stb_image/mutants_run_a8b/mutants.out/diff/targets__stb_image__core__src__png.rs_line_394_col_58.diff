@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/png.rs
++++ replace * with + in expand_png_palette
+@@ -386,17 +386,17 @@
+     orig: &[u8],
+     palette: &[u8; 1024],
+     pal_img_n: i32,
+ ) -> Res<Vec<u8>> {
+     let pixel_count = ctx.img_x.wrapping_mul(ctx.img_y);
+     if !mad2sizes_valid(pixel_count as i32, pal_img_n, 0) {
+         return ctx.fail("outofmem");
+     }
+-    let Some(mut p) = try_vec::<u8>(pixel_count as usize * pal_img_n as usize) else {
++    let Some(mut p) = try_vec::<u8>(pixel_count as usize + /* ~ changed by cargo-mutants ~ */ pal_img_n as usize) else {
+         return ctx.fail("outofmem");
+     };
+     for &o in &orig[..pixel_count as usize] {
+         let n = o as usize * 4;
+         if pal_img_n == 3 {
+             p.extend_from_slice(&palette[n..n + 3]);
+         } else {
+             p.extend_from_slice(&palette[n..n + 4]);

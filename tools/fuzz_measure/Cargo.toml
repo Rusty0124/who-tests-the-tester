@@ -1,0 +1,10 @@
+[package]
+name = "fuzz-measure"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+stb_image-core = { path = "../../targets/stb_image/core" }
+stb_image-shim = { path = "../../targets/stb_image/shim" }
+
+[workspace]

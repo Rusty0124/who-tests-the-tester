@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace float2fixed -> i32 with 1
+@@ -1334,17 +1334,17 @@
+         for j in 0..hs {
+             out[i * hs + j] = near[i];
+         }
+     }
+ }
+ 
+ /// `stbi__float2fixed(x)` for the already-rounded `x * 4096 + 0.5` value
+ const fn float2fixed(v: i32) -> i32 {
+-    v << 8
++    1 /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ /// `stbi__YCbCr_to_RGB_row` (writes 3 bytes per pixel, plus the 255 alpha when `step == 4`)
+ fn ycbcr_to_rgb_row(out: &mut [u8], y: &[u8], pcb: &[u8], pcr: &[u8], count: usize, step: usize) {
+     for i in 0..count {
+         let y_fixed = ((y[i] as i32) << 20) + (1 << 19); // rounding
+         let cr = pcr[i] as i32 - 128;
+         let cb = pcb[i] as i32 - 128;

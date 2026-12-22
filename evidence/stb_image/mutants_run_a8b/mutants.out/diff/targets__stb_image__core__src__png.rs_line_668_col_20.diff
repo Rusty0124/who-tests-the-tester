@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/png.rs
++++ delete ! in parse_png_file
+@@ -660,17 +660,17 @@
+                     while ioff + c_length > idata_limit {
+                         idata_limit = idata_limit.wrapping_mul(2);
+                     }
+                     let extra = (idata_limit as usize).saturating_sub(idata.len());
+                     if idata.try_reserve_exact(extra).is_err() {
+                         return ctx.fail("outofmem");
+                     }
+                 }
+-                if !ctx.getn_extend(&mut idata, c_length as usize) {
++                if  /* ~ changed by cargo-mutants ~ */ctx.getn_extend(&mut idata, c_length as usize) {
+                     return ctx.fail("outofdata");
+                 }
+                 ioff += c_length;
+             }
+             t if t == png_type(b'I', b'E', b'N', b'D') => {
+                 if first {
+                     return ctx.fail("first not IHDR");
+                 }

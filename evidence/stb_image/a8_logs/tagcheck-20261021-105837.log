@@ -1,0 +1,3 @@
+== a8 tagcheck 20261021-105837 ==
+head: 3a15923 REPORTS: record the pre-tag generator and doc fixes
+tagcheck: PASS (evidence/stb_image/a8_logs/tagcheck.3a15923ffabe.pass)

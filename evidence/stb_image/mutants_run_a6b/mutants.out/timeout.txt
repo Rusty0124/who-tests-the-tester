@@ -1,0 +1,2 @@
+targets/stb_image/core/src/info.rs:423:5: replace hdr_gettoken -> Vec<u8> with vec![0]
+targets/stb_image/core/src/info.rs:423:5: replace hdr_gettoken -> Vec<u8> with vec![1]

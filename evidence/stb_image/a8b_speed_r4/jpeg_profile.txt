@@ -1,0 +1,1 @@
+jpeg bench profile: opt-level=3 lto=fat codegen-units=1 executable=/home/l/overnight-rust-2-clone/tools/jpeg_bench/target/release/jpeg-bench

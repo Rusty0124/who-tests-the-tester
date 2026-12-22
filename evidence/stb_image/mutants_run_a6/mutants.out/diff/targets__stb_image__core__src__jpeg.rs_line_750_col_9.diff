@@ -1,0 +1,27 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace Jpeg::refine with ()
+@@ -742,23 +742,17 @@
+                 data[0] = data[0].wrapping_add((1i32 << self.succ_low) as i16);
+             }
+         }
+         Ok(())
+     }
+ 
+     /// refinement of one already-nonzero coefficient (shared by the AC refinement paths)
+     fn refine(&mut self, ctx: &mut Ctx, p: &mut i16, bit: i16) {
+-        if self.get_bit(ctx) && (*p & bit) == 0 {
+-            if *p > 0 {
+-                *p = p.wrapping_add(bit);
+-            } else {
+-                *p = p.wrapping_sub(bit);
+-            }
+-        }
++        () /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     /// `stbi__jpeg_decode_block_prog_ac`
+     fn decode_block_prog_ac(&mut self, ctx: &mut Ctx, data: &mut [i16], b: usize) -> Res<()> {
+         let ha = self.img_comp[b].ha as usize;
+         if self.spec_start == 0 {
+             return ctx.fail("can't merge dc and ac");
+         }

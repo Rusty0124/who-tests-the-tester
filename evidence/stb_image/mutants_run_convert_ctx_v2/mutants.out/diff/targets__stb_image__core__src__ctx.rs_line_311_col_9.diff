@@ -1,0 +1,22 @@
+--- targets/stb_image/core/src/ctx.rs
++++ replace Ctx<'a>::get16be -> i32 with 0
+@@ -303,18 +303,17 @@
+             true
+         } else {
+             false
+         }
+     }
+ 
+     /// `stbi__get16be`
+     pub fn get16be(&mut self) -> i32 {
+-        let z = self.get8() as i32;
+-        (z << 8) + self.get8() as i32
++        0 /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     /// `stbi__get32be`
+     pub fn get32be(&mut self) -> u32 {
+         let z = self.get16be() as u32;
+         (z << 16).wrapping_add(self.get16be() as u32)
+     }
+ 

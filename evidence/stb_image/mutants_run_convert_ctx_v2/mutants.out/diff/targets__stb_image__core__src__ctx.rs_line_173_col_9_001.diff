@@ -1,0 +1,25 @@
+--- targets/stb_image/core/src/ctx.rs
++++ replace Ctx<'a>::byte -> u8 with 1
+@@ -165,21 +165,17 @@
+     /// Bytes fetched from the buffer but not yet consumed (C: `img_buffer_end - img_buffer`);
+     /// `stbi_load_from_file` seeks the FILE back by this amount on success.
+     pub fn unread(&self) -> i64 {
+         self.end as i64 - self.pos as i64
+     }
+ 
+     #[inline]
+     fn byte(&self, i: usize) -> u8 {
+-        if self.src.is_some() {
+-            self.buf[i]
+-        } else {
+-            self.mem[i]
+-        }
++        1 /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     /// `stbi__refill_buffer`
+     fn refill_buffer(&mut self) {
+         let n = match self.src.as_mut() {
+             Some(s) => s.read(&mut self.buf[..BUFLEN]).min(BUFLEN),
+             None => 0,
+         };

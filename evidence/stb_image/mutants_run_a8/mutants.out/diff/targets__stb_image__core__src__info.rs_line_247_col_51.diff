@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/info.rs
++++ replace == with != in tga_info
+@@ -239,17 +239,17 @@
+             // when using a colormap, tga_bits_per_pixel is the size of the indexes
+             ctx.rewind();
+             return false;
+         }
+         tga_get_comp(tga_colormap_bpp, false).0
+     } else {
+         tga_get_comp(
+             tga_bits_per_pixel,
+-            tga_image_type == 3 || tga_image_type == 11,
++            tga_image_type == 3 || tga_image_type != /* ~ changed by cargo-mutants ~ */ 11,
+         )
+         .0
+     };
+     if tga_comp == 0 {
+         ctx.rewind();
+         return false;
+     }
+     ctx.out.x = Some(tga_w);

@@ -1,0 +1,3 @@
+traced numbers: 151
+sources used: evidence/stb_image/png_gen1m_a13b.jsonl=68, evidence/stb_image/a8b_speed_r4/jpeg_table.txt=15, evidence/stb_image/a8b_fuzz_png.log=14, evidence/stb_image/MUTATION_A8B.md=13, evidence/stb_image/a8b_speed_r4/jpeg.json=12, evidence/stb_image/FUZZ_A8B.md=6, evidence/stb_image/a8b_interop/interop.txt=4, evidence/stb_image/jpeg_gen1m_a13b.jsonl=4, evidence/stb_image/a8b_fuzz_jpeg.log=4, metadata: nothings/stb issue number (FINDINGS.md)=4, evidence/stb_image/fuzz_a8b_measurements.json=2, derived from fuzz_a8b_measurements.json (peak RSS)=2
+PASS: every number was found in freeze-era evidence or a named script's output; this is a source check, not a correctness check

@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/png.rs
++++ delete ! in parse_png_file
+@@ -684,17 +684,17 @@
+                 let bpl = (ctx.img_x.wrapping_mul(z.depth as u32).wrapping_add(7)) / 8; // bytes per line, per component
+                 let raw_len = bpl
+                     .wrapping_mul(ctx.img_y)
+                     .wrapping_mul(ctx.img_n as u32)
+                     .wrapping_add(ctx.img_y);
+                 let Some(expanded) = zlib_decode_malloc_guesssize_headerflag(
+                     &idata[..ioff as usize],
+                     raw_len as i32,
+-                    !is_iphone,
++                     /* ~ changed by cargo-mutants ~ */is_iphone,
+                     &mut ctx.reason,
+                 ) else {
+                     return Err(Failed); // zlib should set error
+                 };
+                 drop(idata);
+                 let raw_len = expanded.len() as i32 as u32;
+                 if (req_comp == ctx.img_n + 1 && req_comp != 3 && pal_img_n == 0) || has_trans {
+                     ctx.img_out_n = ctx.img_n + 1;

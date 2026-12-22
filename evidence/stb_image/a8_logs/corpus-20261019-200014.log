@@ -1,0 +1,4 @@
+== a8 corpus 20261019-200014 ==
+head: 288d897 a8.sh: per-freeze pass markers, corpus gate, new OOM replay output
+corpus: 400 files hashed into evidence/stb_image/gen_corpus_jpeg_a8b.sha256
+corpus: PASS (evidence/stb_image/a8_logs/corpus.288d8971973f.pass)

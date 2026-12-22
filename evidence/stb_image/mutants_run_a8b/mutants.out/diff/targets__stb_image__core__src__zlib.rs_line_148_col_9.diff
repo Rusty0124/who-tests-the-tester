@@ -1,0 +1,31 @@
+--- targets/stb_image/core/src/zlib.rs
++++ replace Bits<'_>::fill_bits with ()
+@@ -140,27 +140,17 @@
+         } else {
+             let b = self.input[self.pos];
+             self.pos += 1;
+             b
+         }
+     }
+ 
+     fn fill_bits(&mut self) {
+-        loop {
+-            if self.code_buffer >= 1u32.wrapping_shl(self.num_bits as u32) {
+-                self.pos = self.input.len(); // treat this as EOF so we fail
+-                return;
+-            }
+-            self.code_buffer |= (self.zget8() as u32).wrapping_shl(self.num_bits as u32);
+-            self.num_bits += 8;
+-            if self.num_bits > 24 {
+-                break;
+-            }
+-        }
++        () /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     #[inline]
+     fn zreceive(&mut self, n: u32) -> u32 {
+         if self.num_bits < n as i32 {
+             self.fill_bits();
+         }
+         let k = self.code_buffer & ((1u32 << n) - 1);

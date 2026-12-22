@@ -1,0 +1,12 @@
+result: evidence/stb_image/jpeg_gen1m_a13b.jsonl
+sbdiff_sha256: 931afbb40a4739c703f05a186a16975fade960f94559986f18d958d24dc9c027
+workers:
+5f6437c43559890d14fb398de5ef39da2f977730ed278dcb0735c940710abd04  build/stb_image/workers/worker_asan_pattern
+a34e9dc2bee53713255f91b62b465adf8477fd51a2f1774185b745babecdd7e4  build/stb_image/workers/worker_asan_zero
+87d0208a3ff6569fc8cd39aa51617c2f7c071f079e6fe840acfeb16a22a0dbba  build/stb_image/workers/worker_nosimd_asan
+391d0e3ea7cc736652938673ec2bd9ed7da644d214cc147bd7d048b0f2989e47  build/stb_image/workers/worker_nosimd_pattern
+a4a74fb44e80c1d95b03c5676e9508a3c0e6e2f79278e0f6fb410734e43182d7  build/stb_image/workers/worker_release
+a69e48664722d42f89899e0803193bac9fb83fe65feadca5aaf09fa365ed505b  build/stb_image/workers/worker_release_nosimd
+bcf0120f10ebd0129560d830113048b42ba0d7feaf1b8e8993db8adc3f4ab4c7  build/stb_image/workers/worker_shim
+oracle: SB_ORACLE=release_nosimd
+oracle_flags: -O2 -fwrapv -DSTBI_NO_SIMD -ftrivial-auto-var-init=zero -DSTBI_MALLOC(sz)=calloc(1,(sz)) -DSTBI_REALLOC(p,n)=realloc((p),(n)) -DSTBI_FREE(p)=free((p))

@@ -1,0 +1,20 @@
+--- targets/stb_image/core/src/testhooks.rs
++++ replace addsizes_valid -> bool with true
+@@ -1,16 +1,16 @@
+ //! Entry points for the differential harness to reach crate-private helpers (the sanitized C oracle exposes the
+ //! corresponding `static` functions through `oracle/worker_core.h`). Not part of the stable API.
+ 
+ use crate::convert;
+ use crate::ctx::Ctx;
+ 
+ pub fn addsizes_valid(a: i32, b: i32) -> bool {
+-    convert::addsizes_valid(a, b)
++    true /* ~ changed by cargo-mutants ~ */
+ }
+ pub fn mul2sizes_valid(a: i32, b: i32) -> bool {
+     convert::mul2sizes_valid(a, b)
+ }
+ pub fn mad2sizes_valid(a: i32, b: i32, add: i32) -> bool {
+     convert::mad2sizes_valid(a, b, add)
+ }
+ pub fn mad3sizes_valid(a: i32, b: i32, c: i32, add: i32) -> bool {

@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/info.rs
++++ replace != with == in pnm_skip_whitespace
+@@ -515,17 +515,17 @@
+ pub(crate) fn pnm_skip_whitespace(ctx: &mut Ctx, c: &mut u8) {
+     loop {
+         while !ctx.at_eof() && pnm_isspace(*c) {
+             *c = ctx.get8();
+         }
+         if ctx.at_eof() || *c != b'#' {
+             break;
+         }
+-        while !ctx.at_eof() && *c != b'\n' && *c != b'\r' {
++        while !ctx.at_eof() && *c == /* ~ changed by cargo-mutants ~ */ b'\n' && *c != b'\r' {
+             *c = ctx.get8();
+         }
+     }
+ }
+ 
+ /// `stbi__pnm_getinteger`; on overflow the error reason is set and 0 is returned (`return stbi__err(...)`).
+ pub(crate) fn pnm_getinteger(ctx: &mut Ctx, c: &mut u8) -> i32 {
+     let mut value: i32 = 0;

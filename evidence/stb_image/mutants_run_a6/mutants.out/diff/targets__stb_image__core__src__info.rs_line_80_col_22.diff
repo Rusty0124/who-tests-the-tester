@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/info.rs
++++ replace != with == in bmp_parse_header
+@@ -72,17 +72,17 @@
+     }
+     if hsz == 12 {
+         ctx.img_x = ctx.get16le() as u32;
+         ctx.img_y = ctx.get16le() as u32;
+     } else {
+         ctx.img_x = ctx.get32le();
+         ctx.img_y = ctx.get32le();
+     }
+-    if ctx.get16le() != 1 {
++    if ctx.get16le() == /* ~ changed by cargo-mutants ~ */ 1 {
+         return ctx.fail("bad BMP");
+     }
+     info.bpp = ctx.get16le();
+     if hsz != 12 {
+         let compress = ctx.get32le() as i32;
+         if compress == 1 || compress == 2 {
+             return ctx.fail("BMP RLE");
+         }

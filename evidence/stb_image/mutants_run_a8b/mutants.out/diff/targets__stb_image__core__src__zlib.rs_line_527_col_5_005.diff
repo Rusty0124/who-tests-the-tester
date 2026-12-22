@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/zlib.rs
++++ replace zlib_decode_buffer -> (Vec<u8>, bool) with (vec![1], false)
+@@ -519,17 +519,10 @@
+ /// `stbi_zlib_decode_buffer` / `stbi_zlib_decode_noheader_buffer`: decode into a caller buffer of `olen` bytes.
+ /// Returns the bytes produced (valid even after a failure, as C writes sequentially) and the success flag.
+ pub fn zlib_decode_buffer(
+     input: &[u8],
+     olen: usize,
+     parse_header: bool,
+     reason: &mut Option<Reason>,
+ ) -> (Vec<u8>, bool) {
+-    let mut a = Zbuf::new(input, Vec::new(), olen, false);
+-    match a.parse_zlib(parse_header) {
+-        Ok(()) => (a.out, true),
+-        Err(f) => {
+-            record(reason, f);
+-            (a.out, false)
+-        }
+-    }
++    (vec![1], false) /* ~ changed by cargo-mutants ~ */
+ }

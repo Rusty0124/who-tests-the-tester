@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace || with && in Jpeg::prog_block
+@@ -915,17 +915,17 @@
+         }
+         false
+     }
+ 
+     /// decode one progressive block in place (the block is moved out while decoded: the decoder borrows `self`)
+     fn prog_block(&mut self, ctx: &mut Ctx, n: usize, off: usize, dc_only: bool) -> Res<()> {
+         let mut blk = [0i16; 64];
+         blk.copy_from_slice(&self.img_comp[n].coeff[off..off + 64]);
+-        let r = if dc_only || self.spec_start == 0 {
++        let r = if dc_only && /* ~ changed by cargo-mutants ~ */ self.spec_start == 0 {
+             self.decode_block_prog_dc(ctx, &mut blk, n)
+         } else {
+             self.decode_block_prog_ac(ctx, &mut blk, n)
+         };
+         self.img_comp[n].coeff[off..off + 64].copy_from_slice(&blk);
+         r
+     }
+ 

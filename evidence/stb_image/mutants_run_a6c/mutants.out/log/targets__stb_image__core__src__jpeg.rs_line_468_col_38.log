@@ -1,0 +1,38 @@
+
+*** targets/stb_image/core/src/jpeg.rs:468:38: delete - in Jpeg::decode_header
+
+*** mutation diff:
+--- targets/stb_image/core/src/jpeg.rs
++++ delete - in Jpeg::decode_header
+@@ -460,17 +460,17 @@
+             }
+         }
+         Ok(())
+     }
+ 
+     /// `stbi__decode_jpeg_header`
+     pub fn decode_header(&mut self, ctx: &mut Ctx, scan: Scan) -> Res<()> {
+         self.jfif = false;
+-        self.app14_color_transform = -1; // valid values are 0,1,2
++        self.app14_color_transform =  /* ~ changed by cargo-mutants ~ */1; // valid values are 0,1,2
+         self.marker = MARKER_NONE; // initialize cached marker to empty
+         let m = self.get_marker(ctx);
+         if m != 0xd8 {
+             return ctx.fail("no SOI");
+         }
+         if scan == Scan::Type {
+             return Ok(());
+         }
+
+
+*** /home/l/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo test --no-run --profile=fastcheck --verbose --package=stb_image-core@0.1.0 --package=stb_image-harness@0.1.0
+       Dirty stb_image-core v0.1.0 (/tmp/cargo-mutants-overnight-rust-2-clone-Hg6gYJ.tmp/targets/stb_image/core): couldn't read metadata for file `target/fastcheck/deps/libstb_image_core-1cd49660f99cb15f.rlib`
+   Compiling stb_image-core v0.1.0 (/tmp/cargo-mutants-overnight-rust-2-clone-Hg6gYJ.tmp/targets/stb_image/core)
+       Fresh adler2 v2.0.1
+       Fresh c2r-diff v0.1.0 (/tmp/cargo-mutants-overnight-rust-2-clone-Hg6gYJ.tmp/c2r-diff)
+
+thread 'main' (2143541) panicked at /rustc/b940084d7eb6a299eb4bfeb8e34901bc051e7ac4/library/std/src/thread/scoped.rs:206:46:
+failed to spawn thread: Os { code: 11, kind: WouldBlock, message: "Resource temporarily unavailable" }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+*** result: Failure(101)

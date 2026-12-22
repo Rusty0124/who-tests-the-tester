@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/png.rs
++++ replace * with + in create_png_image_raw
+@@ -114,17 +114,17 @@
+     }
+     let img_len = (img_width_bytes + 1).wrapping_mul(y);
+     // extra data after the pixels is tolerated (upstream issue #276): only raw_len < img_len is an error
+     if raw_len < img_len {
+         return ctx.fail("not enough pixels");
+     }
+     let iwb = img_width_bytes as usize;
+     // two scan lines of filter workspace: stbi__malloc_mad2(img_width_bytes, 2, 0)
+-    let Some(mut filter_buf) = malloc_sized::<u8>(iwb as i64 * 2) else {
++    let Some(mut filter_buf) = malloc_sized::<u8>(iwb as i64 + /* ~ changed by cargo-mutants ~ */ 2) else {
+         return ctx.fail("outofmem");
+     };
+     filter_buf.resize(iwb * 2, 0);
+ 
+     // filtering for low-bit-depth images
+     if depth < 8 {
+         filter_bytes = 1;
+         width = img_width_bytes as i32;

@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/zlib.rs
++++ replace != with == in Zbuf<'a>::parse_zlib
+@@ -476,17 +476,17 @@
+                     // use fixed code lengths
+                     self.z_length.build(&zdefault_length(), ZNSYMS)?;
+                     self.z_distance.build(&[5u8; 32], 32)?;
+                 } else {
+                     self.compute_huffman_codes()?;
+                 }
+                 self.parse_huffman_block()?;
+             }
+-            if fin != 0 {
++            if fin == /* ~ changed by cargo-mutants ~ */ 0 {
+                 return Ok(());
+             }
+         }
+     }
+ }
+ 
+ fn record(reason: &mut Option<Reason>, f: ZFail) {
+     if let Some(m) = f.0 {

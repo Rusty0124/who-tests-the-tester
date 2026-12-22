@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace == with != in Jpeg::get_marker
+@@ -211,17 +211,17 @@
+             let x = self.marker;
+             self.marker = MARKER_NONE;
+             return x;
+         }
+         let mut x = ctx.get8();
+         if x != 0xff {
+             return MARKER_NONE;
+         }
+-        while x == 0xff {
++        while x != /* ~ changed by cargo-mutants ~ */ 0xff {
+             x = ctx.get8(); // consume repeated 0xff fill bytes
+         }
+         x
+     }
+ 
+     /// `stbi__process_marker`
+     pub fn process_marker(&mut self, ctx: &mut Ctx, m: u8) -> Res<()> {
+         match m {

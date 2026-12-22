@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace + with - in Jpeg::parse_entropy_coded_data
+@@ -940,17 +940,17 @@
+                 let w = (self.img_comp[n].x + 7) >> 3;
+                 let h = (self.img_comp[n].y + 7) >> 3;
+                 for j in 0..h {
+                     for i in 0..w {
+                         self.decode_block(ctx, &mut data, n)?;
+                         let w2 = self.img_comp[n].w2;
+                         idct_block(
+                             &mut self.img_comp[n].data,
+-                            (w2 * j * 8 + i * 8) as usize,
++                            (w2 * j * 8 - /* ~ changed by cargo-mutants ~ */ i * 8) as usize,
+                             w2 as usize,
+                             &data,
+                         );
+                         // every data block is an MCU, so countdown the restart interval
+                         if self.restart_stop(ctx) {
+                             return Ok(());
+                         }
+                     }

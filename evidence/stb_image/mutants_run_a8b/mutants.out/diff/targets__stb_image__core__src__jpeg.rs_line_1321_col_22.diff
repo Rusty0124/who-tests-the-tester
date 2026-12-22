@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace + with - in resample_row_hv_2
+@@ -1313,17 +1313,17 @@
+ fn resample_row_hv_2(out: &mut [u8], near: &[u8], far: &[u8], w: usize) {
+     if w == 1 {
+         let v = div4(3 * near[0] as i32 + far[0] as i32 + 2);
+         out[0] = v;
+         out[1] = v;
+         return;
+     }
+     let mut t1 = 3 * near[0] as i32 + far[0] as i32;
+-    out[0] = div4(t1 + 2);
++    out[0] = div4(t1 - /* ~ changed by cargo-mutants ~ */ 2);
+     for i in 1..w {
+         let t0 = t1;
+         t1 = 3 * near[i] as i32 + far[i] as i32;
+         out[i * 2 - 1] = div16(3 * t0 + t1 + 8);
+         out[i * 2] = div16(3 * t1 + t0 + 8);
+     }
+     out[w * 2 - 1] = div4(t1 + 2);
+ }

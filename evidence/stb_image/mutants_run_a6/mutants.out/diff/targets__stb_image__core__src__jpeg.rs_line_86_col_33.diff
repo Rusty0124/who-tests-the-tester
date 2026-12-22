@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace + with - in Huffman::build
+@@ -78,17 +78,17 @@
+         // build non-spec acceleration table; 255 is flag for not-accelerated
+         self.fast = [255; 1 << FAST_BITS];
+         for i in 0..k {
+             let s = self.size[i] as usize;
+             if s <= FAST_BITS {
+                 let c = (self.code[i] as usize) << (FAST_BITS - s);
+                 let m = 1usize << (FAST_BITS - s);
+                 for j in 0..m {
+-                    self.fast[c + j] = i as u8;
++                    self.fast[c - /* ~ changed by cargo-mutants ~ */ j] = i as u8;
+                 }
+             }
+         }
+         Ok(())
+     }
+ 
+     /// `stbi__build_fast_ac`
+     pub fn build_fast_ac(&self, fast_ac: &mut [i16; 1 << FAST_BITS]) {

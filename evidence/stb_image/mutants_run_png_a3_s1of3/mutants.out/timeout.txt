@@ -1,0 +1,7 @@
+targets/stb_image/core/src/png.rs:503:18: replace match guard t == png_type(b'C', b'g', b'B', b'I') with true in parse_png_file
+targets/stb_image/core/src/png.rs:503:20: replace == with != in parse_png_file
+targets/stb_image/core/src/png.rs:569:20: replace == with != in parse_png_file
+targets/stb_image/core/src/png.rs:657:36: replace == with != in parse_png_file
+targets/stb_image/core/src/png.rs:745:27: replace & with | in parse_png_file
+targets/stb_image/core/src/zlib.rs:272:19: replace *= with /= in Zbuf<'a>::zexpand
+targets/stb_image/core/src/zlib.rs:419:15: replace += with *= in Zbuf<'a>::parse_uncompressed_block

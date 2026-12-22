@@ -1,0 +1,141 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace Jpeg::process_marker -> Res<()> with Res::new()
+@@ -219,137 +219,17 @@
+         while x == 0xff {
+             x = ctx.get8(); // consume repeated 0xff fill bytes
+         }
+         x
+     }
+ 
+     /// `stbi__process_marker`
+     pub fn process_marker(&mut self, ctx: &mut Ctx, m: u8) -> Res<()> {
+-        match m {
+-            MARKER_NONE => return ctx.fail("expected marker"),
+-            0xDD => {
+-                // DRI - specify restart interval
+-                if ctx.get16be() != 4 {
+-                    return ctx.fail("bad DRI len");
+-                }
+-                self.restart_interval = ctx.get16be();
+-                return Ok(());
+-            }
+-            0xDB => {
+-                // DQT - define quantization table
+-                let mut l = ctx.get16be() - 2;
+-                while l > 0 {
+-                    let q = ctx.get8() as i32;
+-                    let p = q >> 4;
+-                    let sixteen = p != 0;
+-                    let t = (q & 15) as usize;
+-                    if p != 0 && p != 1 {
+-                        return ctx.fail("bad DQT type");
+-                    }
+-                    if t > 3 {
+-                        return ctx.fail("bad DQT table");
+-                    }
+-                    for &z in DEZIGZAG.iter().take(64) {
+-                        let v = if sixteen {
+-                            ctx.get16be()
+-                        } else {
+-                            ctx.get8() as i32
+-                        };
+-                        self.dequant[t][z as usize] = v as u16;
+-                    }
+-                    l -= if sixteen { 129 } else { 65 };
+-                }
+-                return if l == 0 { Ok(()) } else { Err(Failed) };
+-            }
+-            0xC4 => {
+-                // DHT - define huffman table
+-                let mut l = ctx.get16be() - 2;
+-                while l > 0 {
+-                    let mut sizes = [0i32; 16];
+-                    let mut n = 0i32;
+-                    let q = ctx.get8() as i32;
+-                    let tc = q >> 4;
+-                    let th = (q & 15) as usize;
+-                    if tc > 1 || th > 3 {
+-                        return ctx.fail("bad DHT header");
+-                    }
+-                    for s in sizes.iter_mut() {
+-                        *s = ctx.get8() as i32;
+-                        n += *s;
+-                    }
+-                    if n > 256 {
+-                        return ctx.fail("bad DHT header"); // Loop over i < n would write past end of values!
+-                    }
+-                    l -= 17;
+-                    let h = if tc == 0 {
+-                        &mut self.huff_dc[th]
+-                    } else {
+-                        &mut self.huff_ac[th]
+-                    };
+-                    h.build(ctx, &sizes)?;
+-                    for i in 0..n as usize {
+-                        h.values[i] = ctx.get8();
+-                    }
+-                    if tc != 0 {
+-                        let h = self.huff_ac[th];
+-                        h.build_fast_ac(&mut self.fast_ac[th]);
+-                    }
+-                    l -= n;
+-                }
+-                return if l == 0 { Ok(()) } else { Err(Failed) };
+-            }
+-            _ => {}
+-        }
+-        // check for comment block or APP blocks
+-        if (0xE0..=0xEF).contains(&m) || m == 0xFE {
+-            let mut l = ctx.get16be();
+-            if l < 2 {
+-                return if m == 0xFE {
+-                    ctx.fail("bad COM len")
+-                } else {
+-                    ctx.fail("bad APP len")
+-                };
+-            }
+-            l -= 2;
+-            if m == 0xE0 && l >= 5 {
+-                // JFIF APP0 segment
+-                const TAG: [u8; 5] = *b"JFIF\0";
+-                let mut ok = true;
+-                for &t in &TAG {
+-                    if ctx.get8() != t {
+-                        ok = false;
+-                    }
+-                }
+-                l -= 5;
+-                if ok {
+-                    self.jfif = true;
+-                }
+-            } else if m == 0xEE && l >= 12 {
+-                // Adobe APP14 segment
+-                const TAG: [u8; 6] = *b"Adobe\0";
+-                let mut ok = true;
+-                for &t in &TAG {
+-                    if ctx.get8() != t {
+-                        ok = false;
+-                    }
+-                }
+-                l -= 6;
+-                if ok {
+-                    ctx.get8(); // version
+-                    ctx.get16be(); // flags0
+-                    ctx.get16be(); // flags1
+-                    self.app14_color_transform = ctx.get8() as i32; // color transform
+-                    l -= 6;
+-                }
+-            }
+-            ctx.skip(l);
+-            return Ok(());
+-        }
+-        ctx.fail("unknown marker")
++        Res::new() /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     /// `stbi__process_frame_header` (header/type scans; the loader's allocation part is added with the loader)
+     pub fn process_frame_header(&mut self, ctx: &mut Ctx, scan: Scan) -> Res<()> {
+         let lf = ctx.get16be();
+         if lf < 11 {
+             return ctx.fail("bad SOF len");
+         }

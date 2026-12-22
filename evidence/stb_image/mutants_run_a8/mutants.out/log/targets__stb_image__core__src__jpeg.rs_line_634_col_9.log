@@ -1,0 +1,130 @@
+
+*** targets/stb_image/core/src/jpeg.rs:634:9: replace Jpeg::decode_block -> Res<()> with Res::new()
+
+*** mutation diff:
+--- targets/stb_image/core/src/jpeg.rs
++++ replace Jpeg::decode_block -> Res<()> with Res::new()
+@@ -626,88 +626,17 @@
+         let k = self.code_buffer;
+         self.code_buffer <<= 1;
+         self.code_bits -= 1;
+         k & 0x8000_0000 != 0
+     }
+ 
+     /// `stbi__jpeg_decode_block`
+     fn decode_block(&mut self, ctx: &mut Ctx, data: &mut [i16; 64], b: usize) -> Res<()> {
+-        let (ha, tq) = (self.img_comp[b].ha as usize, self.img_comp[b].tq as usize);
+-        let hd = self.img_comp[b].hd as usize;
+-        if self.code_bits < 16 {
+-            self.grow_buffer(ctx);
+-        }
+-        let t = self.huff_decode(ctx, false, hd);
+-        if !(0..=15).contains(&t) {
+-            return ctx.fail("bad huffman code");
+-        }
+-        // 0 all the ac values now
+-        *data = [0; 64];
+-        let diff = if t != 0 {
+-            self.extend_receive(ctx, t as usize)
+-        } else {
+-            0
+-        };
+-        if !addints_valid(self.img_comp[b].dc_pred, diff) {
+-            return ctx.fail("bad delta");
+-        }
+-        let dc = self.img_comp[b].dc_pred + diff;
+-        self.img_comp[b].dc_pred = dc;
+-        if !mul2shorts_valid(dc, self.dequant[tq][0] as i32) {
+-            return ctx.fail("can't merge dc and ac");
+-        }
+-        data[0] = dc.wrapping_mul(self.dequant[tq][0] as i32) as i16;
+-        // decode AC components, see JPEG spec
+-        let mut k = 1usize;
+-        loop {
+-            if self.code_bits < 16 {
+-                self.grow_buffer(ctx);
+-            }
+-            let c = ((self.code_buffer >> (32 - FAST_BITS)) & ((1 << FAST_BITS) - 1)) as usize;
+-            let r = self.fast_ac[ha][c] as i32;
+-            if r != 0 {
+-                // fast-AC path
+-                k += ((r >> 4) & 15) as usize; // run
+-                let s = r & 15; // combined length
+-                if s > self.code_bits {
+-                    return ctx.fail("bad huffman code");
+-                }
+-                self.code_buffer <<= s;
+-                self.code_bits -= s;
+-                // decode into unzigzag'd location
+-                let zig = DEZIGZAG[k] as usize;
+-                k += 1;
+-                data[zig] = ((r >> 8).wrapping_mul(self.dequant[tq][zig] as i32)) as i16;
+-            } else {
+-                let rs = self.huff_decode(ctx, true, ha);
+-                if rs < 0 {
+-                    return ctx.fail("bad huffman code");
+-                }
+-                let s = (rs & 15) as usize;
+-                let r = (rs >> 4) as usize;
+-                if s == 0 {
+-                    if rs != 0xf0 {
+-                        break; // end block
+-                    }
+-                    k += 16;
+-                } else {
+-                    k += r;
+-                    // decode into unzigzag'd location
+-                    let zig = DEZIGZAG[k] as usize;
+-                    k += 1;
+-                    let v = self.extend_receive(ctx, s);
+-                    data[zig] = v.wrapping_mul(self.dequant[tq][zig] as i32) as i16;
+-                }
+-            }
+-            if k >= 64 {
+-                break;
+-            }
+-        }
+-        Ok(())
++        Res::new() /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     /// `stbi__jpeg_decode_block_prog_dc`
+     fn decode_block_prog_dc(&mut self, ctx: &mut Ctx, data: &mut [i16], b: usize) -> Res<()> {
+         let hd = self.img_comp[b].hd as usize;
+         if self.spec_end != 0 {
+             return ctx.fail("can't merge dc and ac");
+         }
+
+
+*** /home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/cargo test --no-run --profile=fastcheck --verbose --package=stb_image-core@0.1.0 --package=stb_image-harness@0.1.0
+       Dirty stb_image-core v0.1.0 (/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-mR95xc.tmp/targets/stb_image/core): the file `targets/stb_image/core/src/jpeg.rs` has changed (1792339120.349804000s, 4s after last build at 1792339116.676822588s)
+   Compiling stb_image-core v0.1.0 (/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-mR95xc.tmp/targets/stb_image/core)
+       Fresh adler2 v2.0.1
+       Fresh c2r-diff v0.1.0 (/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-mR95xc.tmp/c2r-diff)
+       Fresh miniz_oxide v0.8.9
+     Running `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=9900769cc9272eb7 -C extra-filename=-81619112cd17da4f --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-mR95xc.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-mR95xc.tmp/target/fastcheck/deps`
+     Running `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=eb76571cfc81cac2 -C extra-filename=-1cd49660f99cb15f --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-mR95xc.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-mR95xc.tmp/target/fastcheck/deps`
+error[E0599]: no variant, associated function, or constant named `new` found for enum `Result<T, E>` in the current scope
+   --> targets/stb_image/core/src/jpeg.rs:634:14
+    |
+634 |         Res::new() /* ~ changed by cargo-mutants ~ */
+    |              ^^^ variant, associated function, or constant not found in `Result<_, Failed>`
+    |
+help: there is a method `ne` with a similar name, but with different arguments
+   --> /home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:275:5
+    |
+275 |     fn ne(&self, other: &Rhs) -> bool {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `stb_image-core` (lib test) due to 1 previous error
+
+Caused by:
+  process didn't exit successfully: `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=9900769cc9272eb7 -C extra-filename=-81619112cd17da4f --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-mR95xc.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-mR95xc.tmp/target/fastcheck/deps` (exit status: 1)
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `stb_image-core` (lib) due to 1 previous error
+
+Caused by:
+  process didn't exit successfully: `/home/l/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name stb_image_core --edition=2021 targets/stb_image/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C debuginfo=1 -C debug-assertions=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=eb76571cfc81cac2 -C extra-filename=-1cd49660f99cb15f --out-dir /home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-mR95xc.tmp/target/fastcheck/deps -L dependency=/home/l/.cache/c2r-a8-scratch/cargo-mutants-overnight-rust-2-clone-mR95xc.tmp/target/fastcheck/deps` (exit status: 1)
+
+*** result: Failure(101)

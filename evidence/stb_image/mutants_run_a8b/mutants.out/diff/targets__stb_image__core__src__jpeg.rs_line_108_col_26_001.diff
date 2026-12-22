@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace < with > in Huffman::build_fast_ac
+@@ -100,17 +100,17 @@
+                 let run = (rs >> 4) & 15;
+                 let magbits = rs & 15;
+                 let len = self.size[fast as usize] as i32;
+                 if magbits != 0 && len + magbits <= FAST_BITS as i32 {
+                     // magnitude code followed by receive_extend code
+                     let mut k = (((i as i32) << len) & ((1 << FAST_BITS) - 1))
+                         >> (FAST_BITS as i32 - magbits);
+                     let m = 1 << (magbits - 1);
+-                    if k < m {
++                    if k > /* ~ changed by cargo-mutants ~ */ m {
+                         k = k.wrapping_add(((!0u32) << magbits).wrapping_add(1) as i32);
+                     }
+                     // if the result is small enough, we can fit it in fast_ac table
+                     if (-128..=127).contains(&k) {
+                         *fa = ((k * 256) + (run * 16) + (len + magbits)) as i16;
+                     }
+                 }
+             }

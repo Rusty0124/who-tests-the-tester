@@ -1,0 +1,5 @@
+# Pinned so a clean clone builds with the same compiler the evidence was measured with.
+# Recorded 2026-10-16 during M2. Full tool list: docs/VERSIONS.md.
+[toolchain]
+channel = "1.99.0"
+components = ["rustfmt", "clippy"]

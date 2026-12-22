@@ -1,0 +1,15 @@
+[package]
+name = "stb_image-c2rust"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[lib]
+name = "stb_image_c2rust"
+path = "src/lib.rs"
+crate-type = ["staticlib", "rlib"]
+
+[dependencies]
+c2rust-bitfields = "0.22.1"
+
+[workspace]

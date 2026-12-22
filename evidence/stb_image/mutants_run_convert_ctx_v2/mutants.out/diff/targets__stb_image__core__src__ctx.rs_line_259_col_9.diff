@@ -1,0 +1,44 @@
+--- targets/stb_image/core/src/ctx.rs
++++ replace Ctx<'a>::getn_extend -> bool with true
+@@ -251,40 +251,17 @@
+                 return;
+             }
+         }
+         self.pos += n;
+     }
+ 
+     /// `stbi__getn`, appending the `n` bytes to `dst`. On failure `dst` may hold partial data.
+     pub fn getn_extend(&mut self, dst: &mut Vec<u8>, n: usize) -> bool {
+-        if let Some(s) = self.src.as_mut() {
+-            let blen = self.end - self.pos;
+-            if blen < n {
+-                let start = dst.len();
+-                dst.extend_from_slice(&self.buf[self.pos..self.end]);
+-                if dst.try_reserve(n - blen).is_err() {
+-                    return false;
+-                }
+-                dst.resize(start + n, 0);
+-                let count = s.read(&mut dst[start + blen..start + n]);
+-                self.pos = self.end;
+-                return count == n - blen;
+-            }
+-            dst.extend_from_slice(&self.buf[self.pos..self.pos + n]);
+-            self.pos += n;
+-            return true;
+-        }
+-        if self.pos + n <= self.end {
+-            dst.extend_from_slice(&self.mem[self.pos..self.pos + n]);
+-            self.pos += n;
+-            true
+-        } else {
+-            false
+-        }
++        true /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     /// `stbi__getn` into a fixed slice.
+     pub fn getn(&mut self, dst: &mut [u8]) -> bool {
+         let n = dst.len();
+         if let Some(s) = self.src.as_mut() {
+             let blen = self.end - self.pos;
+             if blen < n {

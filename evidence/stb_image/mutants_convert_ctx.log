@@ -1,0 +1,13 @@
+Found 386 mutants to test
+ok       Unmutated baseline in 0s build + 0s test
+ INFO Auto-set test timeout to 90s
+TIMEOUT  targets/stb_image/core/src/convert.rs:7:5: replace addsizes_valid -> bool with false in 10s build + 90s test
+TIMEOUT  targets/stb_image/core/src/convert.rs:14:10: replace < with > in mul2sizes_valid in 1s build + 90s test
+TIMEOUT  targets/stb_image/core/src/convert.rs:14:19: replace < with > in mul2sizes_valid in 1s build + 90s test
+TIMEOUT  targets/stb_image/core/src/convert.rs:20:7: replace <= with > in mul2sizes_valid in 0s build + 90s test
+ERROR interrupted
+ERROR interrupted
+ERROR scenario execution internal error err=interrupted phase=Test
+ERROR scenario execution internal error err=interrupted phase=Test
+Error: interrupted
+exit=1 2026-10-08T21:41:16-04:00

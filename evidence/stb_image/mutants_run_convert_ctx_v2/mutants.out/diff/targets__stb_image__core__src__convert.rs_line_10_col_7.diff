@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/convert.rs
++++ replace <= with > in addsizes_valid
+@@ -2,17 +2,17 @@
+ //! All integer arithmetic mirrors the C `int` semantics; where C would overflow (UB) we wrap.
+ 
+ use crate::ctx::{Ctx, Failed, Res};
+ 
+ pub(crate) fn addsizes_valid(a: i32, b: i32) -> bool {
+     if b < 0 {
+         return false;
+     }
+-    a <= i32::MAX - b
++    a > /* ~ changed by cargo-mutants ~ */ i32::MAX - b
+ }
+ 
+ pub(crate) fn mul2sizes_valid(a: i32, b: i32) -> bool {
+     if a < 0 || b < 0 {
+         return false;
+     }
+     if b == 0 {
+         return true;

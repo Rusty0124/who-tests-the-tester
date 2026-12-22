@@ -1,0 +1,21 @@
+--- targets/stb_image/core/src/jpeg.rs
++++ replace < with == in Jpeg::decode_block_prog_ac
+@@ -765,17 +765,17 @@
+         if self.succ_high == 0 {
+             let shift = self.succ_low as u32;
+             if self.eob_run != 0 {
+                 self.eob_run -= 1;
+                 return Ok(());
+             }
+             let mut k = self.spec_start as usize;
+             loop {
+-                if self.code_bits < 16 {
++                if self.code_bits == /* ~ changed by cargo-mutants ~ */ 16 {
+                     self.grow_buffer(ctx);
+                 }
+                 let c = ((self.code_buffer >> (32 - FAST_BITS)) & ((1 << FAST_BITS) - 1)) as usize;
+                 let r = self.fast_ac[ha][c] as i32;
+                 if r != 0 {
+                     // fast-AC path
+                     k += ((r >> 4) & 15) as usize; // run
+                     let s = r & 15; // combined length

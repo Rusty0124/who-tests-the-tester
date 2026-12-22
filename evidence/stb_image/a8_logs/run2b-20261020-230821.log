@@ -1,0 +1,12 @@
+== a8 run2b 20261020-230821 ==
+head: bed6b78 A13 approved by operator
+png        cases=1011414 min=1000000 OK
+family minimum: PASS
+note: --ignore-cases: case/compared growth is allowed; shape fields are still gated
+family     field          baseline        run    delta
+png        divergences         273          0     -273
+unknown    unsupported        5922       6037     +115  UNEXPECTED
+TOTAL      unsupported        5922       6037     +115
+TOTAL      divergences         273          0     -273
+FAIL: 1 unexpected per-family difference(s)
+STOP: PNG family-count gate failed (see evidence/stb_image/a8_logs/run2b-20261020-230821.log)

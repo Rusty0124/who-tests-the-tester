@@ -1,0 +1,76 @@
+--- targets/stb_image/core/src/zlib.rs
++++ replace Zbuf<'a>::parse_huffman_block -> Result<(), ZFail> with Ok(())
+@@ -276,72 +276,17 @@
+             return zerr("outofmem");
+         }
+         self.limit = limit as usize;
+         Ok(())
+     }
+ 
+     /// `stbi__parse_huffman_block`
+     fn parse_huffman_block(&mut self) -> Result<(), ZFail> {
+-        loop {
+-            let mut z = self.bits.decode(&self.z_length);
+-            if z < 256 {
+-                if z < 0 {
+-                    return zerr("bad huffman code");
+-                }
+-                if self.out.len() >= self.limit {
+-                    self.zexpand(1)?;
+-                }
+-                self.out.push(z as u8);
+-            } else {
+-                if z == 256 {
+-                    if self.bits.hit_zeof_once && self.bits.num_bits < 16 {
+-                        // consumed some of the 16 padding bits: the stream read past its end
+-                        return zerr("unexpected end");
+-                    }
+-                    return Ok(());
+-                }
+-                if z >= 286 {
+-                    return zerr("bad huffman code"); // length codes 286 and 287 must not appear
+-                }
+-                z -= 257;
+-                let mut len = ZLENGTH_BASE[z as usize];
+-                if ZLENGTH_EXTRA[z as usize] != 0 {
+-                    len += self.bits.zreceive(ZLENGTH_EXTRA[z as usize]) as i32;
+-                }
+-                z = self.bits.decode(&self.z_distance);
+-                if !(0..30).contains(&z) {
+-                    return zerr("bad huffman code"); // distance codes 30 and 31 must not appear
+-                }
+-                let mut dist = ZDIST_BASE[z as usize];
+-                if ZDIST_EXTRA[z as usize] != 0 {
+-                    dist += self.bits.zreceive(ZDIST_EXTRA[z as usize]) as i32;
+-                }
+-                let (len, dist) = (len as usize, dist as usize);
+-                if self.out.len() < dist {
+-                    return zerr("bad dist");
+-                }
+-                if len > self.limit - self.out.len() {
+-                    self.zexpand(len)?;
+-                }
+-                let start = self.out.len() - dist;
+-                if dist == 1 {
+-                    let v = self.out[start];
+-                    let n = self.out.len() + len;
+-                    self.out.resize(n, v); // run of one byte; common in images
+-                } else if dist >= len {
+-                    self.out.extend_from_within(start..start + len);
+-                } else {
+-                    for i in 0..len {
+-                        let b = self.out[start + i];
+-                        self.out.push(b);
+-                    }
+-                }
+-            }
+-        }
++        Ok(()) /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     /// `stbi__compute_huffman_codes`
+     fn compute_huffman_codes(&mut self) -> Result<(), ZFail> {
+         const LENGTH_DEZIGZAG: [u8; 19] = [
+             16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15,
+         ];
+         let mut z_codelength = ZHuffman::new();
