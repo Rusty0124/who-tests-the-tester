@@ -9,8 +9,8 @@ use crate::pnggen;
 use crate::protocol::*;
 use crate::rng::Rng;
 use crate::run::*;
-use verimun_diff::driver::{all_subjects, Command};
 use std::sync::Arc;
+use verimun_diff::driver::{all_subjects, Command};
 
 pub use verimun_diff::driver::join_all;
 

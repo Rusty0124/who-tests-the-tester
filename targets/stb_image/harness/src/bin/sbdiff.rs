@@ -1,10 +1,10 @@
 //! sbdiff: differential driver CLI.
-use verimun_diff::report::{json_escape, RunInfo};
 use sbh::corpus::load_corpus;
 use sbh::driver::Opts;
 use sbh::run::*;
 use std::sync::Arc;
 use std::time::Instant;
+use verimun_diff::report::{json_escape, RunInfo};
 
 struct Args {
     cmd: String,

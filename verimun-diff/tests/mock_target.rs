@@ -1,14 +1,14 @@
 //! The generic machinery against a toy target with no C library behind it: `cat` is the "C oracle" (it echoes the
 //! framed request, so the outcome is the input), `false` is a worker that always crashes, and the in-process subject is
 //! either the identity (correct) or the identity with a planted bug.
+use std::path::PathBuf;
+use std::sync::Arc;
 use verimun_diff::compare::{compare_outside_uninit, Observed};
 use verimun_diff::driver::{all_subjects, run_cmd, Command, Job, Opts};
 use verimun_diff::oracle::{Wire, Worker};
 use verimun_diff::protocol::{frame, Result3};
 use verimun_diff::run::Runner;
 use verimun_diff::{Skip, Target};
-use std::path::PathBuf;
-use std::sync::Arc;
 
 #[derive(Clone, Debug, PartialEq)]
 struct Out(Vec<u8>);

@@ -1,9 +1,9 @@
 //! The Rust subject: runs a [`Request`] through the translated core and reports an [`Outcome`].
 
 use crate::protocol::*;
-use verimun_diff::subject::{catch_panic, with_time_limit};
 use stb_image_core as core;
 use stb_image_core::{ByteSource, Config, Ctx};
+use verimun_diff::subject::{catch_panic, with_time_limit};
 
 /// Callback source with the same behaviour as the C worker's (`oracle/worker.c`).
 pub struct SchedSource<'a> {

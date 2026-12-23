@@ -6,8 +6,8 @@ use crate::plugin::CJson;
 use crate::protocol::*;
 use crate::rng::Rng;
 use crate::run::*;
-use verimun_diff::driver::{all_subjects, Command};
 use std::sync::Arc;
+use verimun_diff::driver::{all_subjects, Command};
 
 pub type Opts = verimun_diff::driver::Opts<SubjectKind>;
 type Job = verimun_diff::driver::Job<CJson>;

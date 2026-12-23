@@ -6,8 +6,8 @@ use crate::compare::compare;
 use crate::oracle::Kind;
 use crate::plugin::CJson;
 use crate::protocol::*;
-use verimun_diff::Skip;
 use cjson_core::{Family, NOT_TRANSLATED};
+use verimun_diff::Skip;
 
 pub use verimun_diff::run::FAIL_FAST;
 pub use verimun_diff::stats::{FamStats, Stats};

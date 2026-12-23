@@ -1,10 +1,10 @@
 //! cjdiff: differential driver CLI.
-use verimun_diff::report::RunInfo;
 use cjh::corpus::load_corpus;
 use cjh::driver::Opts;
 use cjh::run::*;
 use std::sync::Arc;
 use std::time::Instant;
+use verimun_diff::report::RunInfo;
 
 struct Args {
     cmd: String,

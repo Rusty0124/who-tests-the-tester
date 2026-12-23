@@ -1,7 +1,7 @@
 //! Corpus discovery: cJSON's own test inputs and fuzzing seeds, plus this target's corpus directory.
 
-pub use verimun_diff::corpus::Item;
 use std::path::PathBuf;
+pub use verimun_diff::corpus::Item;
 
 pub fn repo_root() -> PathBuf {
     verimun_diff::corpus::find_root("CJ_ROOT", "targets/cjson/upstream")

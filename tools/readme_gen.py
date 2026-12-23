@@ -64,9 +64,13 @@ asserts = rep.disclosure_stats(d)["asserts"]
 L = []
 L.append("Verimun")
 L.append("")
-L.append("An experiment in verified C-to-Rust translation where the evidence is the product. The target is stb_image.h " + version + " (upstream commit " + up_sha + "). The question: can AI coding agents, running unattended, translate a real C library into safe Rust and produce evidence that the Rust behaves the same as the C?")
+L.append('Code and evidence for "Who Tests the Tester? Measuring Differential Testing of an LLM-Assisted C-to-Rust Translation" (ReCode 2027).')
 L.append("")
-L.append("Status: private experiment, not a finished product, no formal proof. Nothing here has been reviewed by an outside party.")
+L.append("An experiment in testing an AI-assisted C-to-Rust translation where the evidence is the product. The target is stb_image.h " + version + " (upstream commit " + up_sha + "). The question: can AI coding agents, running unattended, translate a real C library into safe Rust and produce evidence that the Rust behaves the same as the C?")
+L.append("")
+L.append("Status: research artifact for the paper above, not a finished product, no formal equivalence argument. Nothing here has been reviewed by an outside party.")
+L.append("")
+L.append('Raw logs and run outputs under evidence/ are unedited: they carry the build machine\'s own paths and the working shorthand "c2r" (C-to-Rust), used throughout development before this repo took the Verimun name.')
 _drift = rep.tag_drift() if rep.frozen_key() != rep.MARKER_KEY else None
 if _drift:
     L.append("")

@@ -1,7 +1,7 @@
 //! Checks of the harness itself: the C workers answer, and the "not translated" answer is never accepted for a
 //! translated family.
-use verimun_diff::Skip;
 use cjh::protocol::*;
+use verimun_diff::Skip;
 
 #[test]
 fn c_worker_parses_and_prints() {

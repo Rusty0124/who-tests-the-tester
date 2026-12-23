@@ -8,10 +8,10 @@ use crate::corpus::repo_root;
 use crate::oracle::Kind;
 use crate::protocol::{Outcome, Request, Result3};
 use crate::run::{self, SubjectKind};
+use std::path::PathBuf;
 use verimun_diff::driver::Command;
 use verimun_diff::oracle::Wire;
 use verimun_diff::{Skip, Target};
-use std::path::PathBuf;
 
 /// The stb_image target (zero-sized marker type; every hook is an associated function).
 pub struct StbImage;

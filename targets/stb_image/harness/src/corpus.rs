@@ -1,7 +1,7 @@
 //! Corpus discovery: pngsuite, libjpeg-turbo test images, upstream sample images, plus generated files.
 
-pub use verimun_diff::corpus::Item;
 use std::path::PathBuf;
+pub use verimun_diff::corpus::Item;
 
 pub fn repo_root() -> PathBuf {
     verimun_diff::corpus::find_root("SB_ROOT", "targets/stb_image/upstream")

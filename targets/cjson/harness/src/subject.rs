@@ -2,9 +2,9 @@
 
 use crate::protocol::*;
 use crate::run::family_of;
-use verimun_diff::subject::{catch_panic, with_time_limit};
 use cjson_core::tree::Item;
 use cjson_core::{Family, NOT_TRANSLATED};
+use verimun_diff::subject::{catch_panic, with_time_limit};
 
 /// What every subject answers for a request whose family is not translated: a NULL result with the reason
 /// "not translated". The runner counts it as unsupported, never as a pass (see `run::pre_compare`).
